@@ -1,0 +1,38 @@
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+org:Organization a owl:Class ;
+    ocdsx:hasCountryName xsd:string ;
+    ocdsx:hasIdentifierId xsd:string ;
+    ocdsx:hasIdentifierScheme xsd:string ;
+    ocdsx:hasLegalName xsd:string ;
+    ocdsx:hasLocality xsd:string ;
+    ocdsx:hasPartyRole xsd:string ;
+    ocdsx:hasRegion xsd:string ;
+    ocdsx:hasStreetAddress xsd:string ;
+    rdfs:label xsd:string .
+
+# ocdsx:hasCountryName
+#   label: has country name
+# ocdsx:hasIdentifierId
+#   label: has identifier id
+#   comment: The national register or tax number itself.
+# ocdsx:hasIdentifierScheme
+#   label: has identifier scheme
+#   comment: Register that issued the party identifier, using the org-id.guide code list (e.g. 'PY-RUC' = Paraguayan tax register).
+# ocdsx:hasLegalName
+#   label: has legal name
+# ocdsx:hasLocality
+#   label: has locality
+# ocdsx:hasPartyRole
+#   label: has party role
+#   comment: Role of the party in the contracting process: buyer | procuringEntity | supplier | tenderer | enquirer | payer | payee | ... A party may hold several roles in the same process.
+# ocdsx:hasRegion
+#   label: has region
+#   comment: Region (department) of the party's address.
+# ocdsx:hasStreetAddress
+#   label: has street address
+#   comment: Street address of the party.

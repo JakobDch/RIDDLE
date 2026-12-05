@@ -1,0 +1,289 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: wind generator
+# comment: A generator driven by wind turbines.
+# every eia:WindGenerator is also a: eia:Generator, oeo:OEO_00000308
+eia:WindGenerator a owl:Class ;
+    eia:associatedWithCHP xsd:string ;
+    eia:canBypassHRSG xsd:string ;
+    eia:capacity xsd:double ;
+    eia:carbonCapture xsd:string ;
+    eia:cofireFuels xsd:string ;
+    eia:county xsd:string ;
+    eia:designWindSpeedMph xsd:double ;
+    eia:ductBurners xsd:string ;
+    eia:energySource xsd:string ;
+    eia:energySourceName xsd:string ;
+    eia:fluidizedBedTechnology xsd:string ;
+    eia:generatorId xsd:string ;
+    eia:lifecycle xsd:string ;
+    eia:minimumLoadMW xsd:double ;
+    eia:multipleFuels xsd:string ;
+    eia:nameplateCapacityMW xsd:double ;
+    eia:nameplatePowerFactor xsd:double ;
+    eia:numberOfTurbines xsd:integer ;
+    eia:numberOfTurbinesOrBuoys xsd:integer ;
+    eia:operatingMonth xsd:integer ;
+    eia:operatingYear xsd:integer ;
+    eia:otherCombustionTechnology xsd:string ;
+    eia:otherModificationsMonth xsd:integer ;
+    eia:otherModificationsYear xsd:integer ;
+    eia:otherPlannedModifications xsd:string ;
+    eia:ownershipCode xsd:string ;
+    eia:ownershipName xsd:string ;
+    eia:plannedEnergySource xsd:string ;
+    eia:plannedNewNameplateCapacityMW xsd:double ;
+    eia:plannedNewPrimeMover xsd:string ;
+    eia:plannedOperatingMonth xsd:integer ;
+    eia:plannedOperatingYear xsd:integer ;
+    eia:plannedRepowerMonth xsd:integer ;
+    eia:plannedRepowerYear xsd:integer ;
+    eia:plannedRetirementMonth xsd:integer ;
+    eia:plannedRetirementYear xsd:integer ;
+    eia:plannedSummerUprateMW xsd:double ;
+    eia:plannedUprateMonth xsd:integer ;
+    eia:plannedUprateYear xsd:integer ;
+    eia:plannedWinterUprateMW xsd:double ;
+    eia:previouslyCanceled xsd:string ;
+    eia:primeMover xsd:string ;
+    eia:primeMoverName xsd:string ;
+    eia:pulverizedCoalTechnology xsd:string ;
+    eia:retirementMonth xsd:integer ;
+    eia:retirementYear xsd:integer ;
+    eia:rtoIsoLmpNode xsd:string ;
+    eia:rtoIsoLocationDesignation xsd:string ;
+    eia:sectorCode xsd:string ;
+    eia:sectorName xsd:string ;
+    eia:solidFuelGasification xsd:string ;
+    eia:state xsd:string ;
+    eia:status xsd:string ;
+    eia:statusEffectiveMonth xsd:integer ;
+    eia:statusEffectiveYear xsd:integer ;
+    eia:statusName xsd:string ;
+    eia:subcriticalTechnology xsd:string ;
+    eia:summerCapacityMW xsd:double ;
+    eia:supercriticalTechnology xsd:string ;
+    eia:switchBetweenOilAndGas xsd:string ;
+    eia:synchronizedToGrid xsd:string ;
+    eia:technology xsd:string ;
+    eia:timeColdShutdownToFullLoad xsd:string ;
+    eia:toppingOrBottoming xsd:string ;
+    eia:turbineHubHeightFt xsd:double ;
+    eia:turbineManufacturer xsd:string ;
+    eia:turbineModel xsd:string ;
+    eia:ultrasupercriticalTechnology xsd:string ;
+    eia:uprateOrDerateCompleted xsd:string ;
+    eia:uprateOrDerateMonth xsd:integer ;
+    eia:uprateOrDerateYear xsd:integer ;
+    eia:windQualityClass xsd:integer ;
+    eia:winterCapacityMW xsd:double ;
+    eia:atPlant eia:Plant ;
+    eia:hasOwnershipInterest eia:OwnershipInterest ;
+    eia:operatedByUtility eia:Utility .
+
+# eia:associatedWithCHP
+#   label: associated with combined heat and power system
+#   comment: "Y" if the generator is part of a combined heat and power system, otherwise "N".
+# eia:canBypassHRSG
+#   label: can bypass heat recovery steam generator
+#   comment: "Y" if the combustion turbine can operate while bypassing the heat recovery steam generator, "N" if not, "X" if not applicable.
+# eia:capacity
+#   label: capacity
+#   comment: A generic capacity term that is never populated directly, only through its more specific subtypes.
+# eia:carbonCapture
+#   label: carbon capture technology
+# eia:cofireFuels
+#   label: cofire fuels
+#   comment: "Y" if the generator can burn several fuels at the same time, otherwise "N".
+# eia:county
+#   label: county
+# eia:designWindSpeedMph
+#   label: design wind speed (mph)
+#   comment: Average annual wind speed the turbines were designed for, in miles per hour.
+# eia:ductBurners
+#   label: duct burners
+#   comment: "Y" if the combined-cycle steam part has duct burners for supplementary firing, "N" if not, "X" if not applicable.
+# eia:energySource
+#   label: energy source code
+#   comment: Fuel or energy source of the generator, drawn from the source columns Energy Source 1..6, which form a repeating group resolved via UNION in the R2RML mapping.
+# eia:energySourceName
+#   label: energy source
+#   comment: Readable name of an energy source code (eia:energySource) of the generator.
+# eia:fluidizedBedTechnology
+#   label: fluidized bed technology
+#   comment: "Y" if the generator uses fluidized bed combustion, "N" if not.
+# eia:generatorId
+#   label: generator ID
+# eia:lifecycle
+#   label: lifecycle stage
+#   comment: Lifecycle stage of the generator: OPERABLE, PROPOSED or RETIRED. In the source these are three separate Excel sheets rather than a single field; RETIRED stands for the sheet "Retired and Canceled", which also lists cancelled and indefinitely postponed projects.
+# eia:minimumLoadMW
+#   label: minimum load (MW)
+#   comment: Lowest load in megawatts at which the generator can operate continuously.
+# eia:multipleFuels
+#   label: multiple fuels
+# eia:nameplateCapacityMW
+#   label: nameplate capacity (MW)
+# eia:nameplatePowerFactor
+#   label: nameplate power factor
+# eia:numberOfTurbines
+#   label: number of turbines
+#   comment: Number of turbines, applicable only to wind generators.
+# eia:numberOfTurbinesOrBuoys
+#   label: turbines or hydrokinetic buoys
+#   comment: Number of turbines or hydrokinetic buoys of the generator, as reported on the generator schedule.
+# eia:operatingMonth
+#   label: operating month
+#   comment: Month in which the generator began commercial operation (with eia:operatingYear).
+# eia:operatingYear
+#   label: operating year
+# eia:otherCombustionTechnology
+#   label: other combustion technology
+#   comment: "Y" if the generator uses another solid-fuel combustion technology, "N" if not.
+# eia:otherModificationsMonth
+#   label: other modifications month
+# eia:otherModificationsYear
+#   label: other modifications year
+# eia:otherPlannedModifications
+#   label: other planned modifications
+#   comment: "Y" if other modifications of the generator are planned, "N" if not.
+# eia:ownershipCode
+#   label: ownership code
+#   comment: "S" single ownership by the respondent, "J" jointly owned with another entity, "W" wholly owned by an entity other than the respondent.
+# eia:ownershipName
+#   label: ownership type
+#   comment: Readable name of the ownership code (eia:ownershipCode).
+# eia:plannedEnergySource
+#   label: planned energy source
+#   comment: Energy source code after a planned repowering of the generator.
+# eia:plannedNewNameplateCapacityMW
+#   label: planned new nameplate capacity (MW)
+#   comment: Nameplate capacity in megawatts after a planned repowering of the generator.
+# eia:plannedNewPrimeMover
+#   label: planned new prime mover
+#   comment: Prime mover code after a planned repowering of the generator.
+# eia:plannedOperatingMonth
+#   label: planned operating month
+#   comment: For a proposed generator: month in which commercial operation is currently expected.
+# eia:plannedOperatingYear
+#   label: planned operating year
+#   comment: For a proposed generator: year in which commercial operation is currently expected.
+# eia:plannedRepowerMonth
+#   label: planned repower month
+#   comment: Month of a planned repowering of the generator.
+# eia:plannedRepowerYear
+#   label: planned repower year
+#   comment: Year of a planned repowering of the generator.
+# eia:plannedRetirementMonth
+#   label: planned retirement month
+# eia:plannedRetirementYear
+#   label: planned retirement year
+#   comment: Decommissioning planning.
+# eia:plannedSummerUprateMW
+#   label: planned net summer capacity uprate (MW)
+# eia:plannedUprateMonth
+#   label: planned uprate month
+# eia:plannedUprateYear
+#   label: planned uprate year
+# eia:plannedWinterUprateMW
+#   label: planned net winter capacity uprate (MW)
+# eia:previouslyCanceled
+#   label: previously canceled
+#   comment: For a proposed generator: "Y" if the project had been reported as cancelled before, "N" if not.
+# eia:primeMover
+#   label: prime mover code
+# eia:primeMoverName
+#   label: prime mover
+#   comment: Readable name of the prime mover code (eia:primeMover).
+# eia:pulverizedCoalTechnology
+#   label: pulverized coal technology
+#   comment: "Y" if the generator uses pulverized coal combustion, "N" if not.
+# eia:retirementMonth
+#   label: retirement month
+#   comment: Month in which a retired generator was retired (with eia:retirementYear).
+# eia:retirementYear
+#   label: retirement year
+#   comment: Year in which a retired generator was retired. Cancelled and indefinitely postponed projects have none.
+# eia:rtoIsoLmpNode
+#   label: RTO/ISO LMP node designation
+#   comment: Locational marginal price node of the generator in the market of its regional transmission organisation or independent system operator.
+# eia:rtoIsoLocationDesignation
+#   label: RTO/ISO location designation for wholesale sales reporting
+#   comment: Location designation under which wholesale sales of the generator are reported to the Federal Energy Regulatory Commission.
+# eia:sectorCode
+#   label: sector code
+#   comment: Numeric code 1-7 of the sector named by eia:sectorName.
+# eia:sectorName
+#   label: sector name
+# eia:solidFuelGasification
+#   label: solid fuel gasification system
+#   comment: "Y" if the generator is part of a solid fuel gasification system, otherwise "N".
+# eia:state
+#   label: state
+# eia:status
+#   label: operating status code
+#   comment: Status code of a generator or boiler as reported (e.g. OP operating, SB standby, RE retired, CN cancelled); see eia:statusName for generators.
+# eia:statusEffectiveMonth
+#   label: status effective month
+#   comment: For a proposed generator: month since which the reported status applies.
+# eia:statusEffectiveYear
+#   label: status effective year
+#   comment: For a proposed generator: year since which the reported status applies.
+# eia:statusName
+#   label: operating status
+#   comment: Readable name of the status code (eia:status) of a generator.
+# eia:subcriticalTechnology
+#   label: subcritical technology
+#   comment: "Y" if the steam cycle of the generator is subcritical, "N" if not.
+# eia:summerCapacityMW
+#   label: summer capacity (MW)
+#   comment: Summer net capacity of the generator in megawatts (MW), as reported by the source.
+# eia:supercriticalTechnology
+#   label: supercritical technology
+#   comment: "Y" if the steam cycle of the generator is supercritical, "N" if not.
+# eia:switchBetweenOilAndGas
+#   label: can switch between oil and natural gas
+#   comment: "Y" if the generator can switch between oil and natural gas, "N" if not, "U" unknown.
+# eia:synchronizedToGrid
+#   label: synchronized to transmission grid
+#   comment: "Y" if the generator is synchronized to the transmission grid, "N" if not, "X" if not applicable.
+# eia:technology
+#   label: technology
+# eia:timeColdShutdownToFullLoad
+#   label: time from cold shutdown to full load
+#   comment: "10M" up to 10 minutes, "1H" 10 minutes to 1 hour, "12H" 1 to 12 hours, "OVER" more than 12 hours.
+# eia:toppingOrBottoming
+#   label: topping or bottoming cycle
+#   comment: For a generator in a combined heat and power system: "T" topping cycle, "B" bottoming cycle, "X" not applicable.
+# eia:turbineHubHeightFt
+#   label: turbine hub height (ft)
+#   comment: In feet.
+# eia:turbineManufacturer
+#   label: predominant turbine manufacturer
+# eia:turbineModel
+#   label: predominant turbine model number
+# eia:ultrasupercriticalTechnology
+#   label: ultrasupercritical technology
+#   comment: "Y" if the steam cycle of the generator is ultrasupercritical, "N" if not.
+# eia:uprateOrDerateCompleted
+#   label: uprate or derate completed during year
+#   comment: "Y" if a capacity uprate or derate of the generator was completed during the survey year, "N" if not.
+# eia:uprateOrDerateMonth
+#   label: month uprate or derate completed
+# eia:uprateOrDerateYear
+#   label: year uprate or derate completed
+# eia:windQualityClass
+#   label: wind quality class
+#   comment: Wind quality class of the turbines: 1 high wind (10 m/s annual average), 2 medium (8.5 m/s), 3 low (7.5 m/s), 4 very low (6 m/s).
+# eia:winterCapacityMW
+#   label: winter capacity (MW)
+# eia:atPlant
+#   label: at plant
+# eia:hasOwnershipInterest
+#   label: has ownership interest
+# eia:operatedByUtility
+#   label: operated by utility
+#   comment: Links a plant, generator or ownership record to the operating utility. No rdfs:domain is declared.

@@ -1,0 +1,114 @@
+@prefix aqs: <https://www.epa.gov/aqs/ontology#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: AQS monitoring site
+# comment: A physical air monitoring location, identified by the COMPOSITE key State Code + County Code + Site Number. AQS has no single-column site id — the composite key is the identity, and it is kept as three separate properties plus a derived IRI. Hosts one or more monitors (sosa:hosts).
+# every aqs:MonitoringSite is also a: sosa:Platform
+aqs:MonitoringSite a owl:Class ;
+    aqs:address xsd:string ;
+    aqs:cbsaName xsd:string ;
+    aqs:cityName xsd:string ;
+    aqs:countyCode xsd:string ;
+    aqs:countyName xsd:string ;
+    aqs:elevation xsd:double ;
+    aqs:extractionDate xsd:date ;
+    aqs:geodeticDatum xsd:string ;
+    aqs:gmtOffset xsd:integer ;
+    aqs:landUse xsd:string ;
+    aqs:localSiteName xsd:string ;
+    aqs:locationSetting xsd:string ;
+    aqs:metSiteDirection xsd:string ;
+    aqs:metSiteDistance xsd:double ;
+    aqs:metSiteType xsd:string ;
+    aqs:siteClosedDate xsd:date ;
+    aqs:siteEstablishedDate xsd:date ;
+    aqs:siteNumber xsd:string ;
+    aqs:stateCode xsd:string ;
+    aqs:stateName xsd:string ;
+    aqs:tribeName xsd:string ;
+    aqs:zipCode xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    aqs:hasMonitor ssn:System ;
+    aqs:meteorologicalSite sosa:Platform ;
+    aqs:owningAgency rdfs:Resource ;
+    sosa:hosts ssn:System .
+
+# aqs:address
+#   label: street address
+# aqs:cbsaName
+#   label: CBSA name
+#   comment: Core Based Statistical Area — the US metropolitan-area concept, built from commuting patterns.
+# aqs:cityName
+#   label: city name
+#   comment: Often empty or "Not in a City" — many monitors sit outside municipal boundaries.
+# aqs:countyCode
+#   label: FIPS county code
+#   comment: Three-digit zero-padded county code, unique WITHIN a state.
+# aqs:countyName
+#   label: county name
+# aqs:elevation
+#   label: elevation (metres above MSL)
+# aqs:extractionDate
+#   label: extraction date
+#   comment: Date the master file snapshot was extracted from AQS.
+# aqs:geodeticDatum
+#   label: geodetic datum
+#   comment: Geodetic datum of the reported latitude/longitude (WGS84, NAD83, NAD27 or UNKNOWN); the coordinates are given as reported, not re-projected.
+# aqs:gmtOffset
+#   label: GMT offset (hours)
+#   comment: Standard-time offset of the site's local time, e.g. -6. This is the site's WINTER offset; the local timestamps in the hourly files are in local STANDARD time all year (no daylight saving), which is why local+offset reproduces the GMT timestamp exactly.
+# aqs:landUse
+#   label: land use
+#   comment: RESIDENTIAL | COMMERCIAL | AGRICULTURAL | FOREST | INDUSTRIAL | DESERT | MOBILE | BLIGHTED AREAS | MILITARY RESERVATION.
+# aqs:localSiteName
+#   label: local site name
+#   comment: Free-text local name; frequently empty.
+# aqs:locationSetting
+#   label: location setting
+#   comment: URBAN AND CENTER CITY | SUBURBAN | RURAL.
+# aqs:metSiteDirection
+#   label: direction to meteorological site
+#   comment: Compass direction from the site to the meteorological site (N, NNE, ... NNW).
+# aqs:metSiteDistance
+#   label: distance to meteorological site (m)
+# aqs:metSiteType
+#   label: meteorological site type
+#   comment: Kind of meteorological data source for the site: ON-SITE MET EQUIP | ON-SITE UA MET | NWS | AIRPORT | OTHER AIRS SITE | OTHER.
+# aqs:siteClosedDate
+#   label: site closed date
+#   comment: Date a monitoring site was closed; empty for sites that are still active. Closed sites remain listed in the master file.
+# aqs:siteEstablishedDate
+#   label: site established date
+# aqs:siteNumber
+#   label: site number
+#   comment: Four-digit zero-padded site number, unique within a county. Note the source's own inconsistency: the master file spells the column "Site Number", the hourly files spell it "Site Num" — same key.
+# aqs:stateCode
+#   label: FIPS state code
+#   comment: Two-digit FIPS state code, zero-padded as in the source ("01" = Alabama).
+# aqs:stateName
+#   label: state name
+#   comment: State or jurisdiction name as reported by AQS; includes non-state jurisdictions such as Puerto Rico, Virgin Islands, District Of Columbia, and border monitors reported under Country Of Mexico or Canada.
+# aqs:tribeName
+#   label: tribe name
+#   comment: Set where the site lies on tribal land.
+# aqs:zipCode
+#   label: ZIP code
+# aqs:hasMonitor
+#   label: has monitor
+#   comment: Sub-property of sosa:hosts, site to monitor.
+# aqs:meteorologicalSite
+#   label: meteorological site
+#   comment: The AQS site whose meteorological measurements apply to this site.
+# aqs:owningAgency
+#   label: owning agency
+#   comment: The agency that owns the site, as an IRI derived from the agency name (the source carries only the name).
+# sosa:hosts
+#   label: hosts
+#   comment: Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it.

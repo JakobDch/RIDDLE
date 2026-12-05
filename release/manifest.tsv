@@ -1,0 +1,44 @@
+dataset	databases	kg_graphs	licences	upstream_notices
+adventureworks	adventureworks	adventureworks	MIT	adventureworks-microsoft.license.txt adventureworks-lorint.LICENSE
+agribalyse	agribalyse	agribalyse	etalab-2.0
+agribalyse_lci	agribalyse_lci	agribalyse-lci	etalab-2.0
+ais_gom	ais_gom	ais_gom	CC0-1.0
+batterypass12k	batterypass12k	batterypass12k	CC-BY-4.0
+bsee	bsee	bsee	PD-US-Gov
+catena_x	catena_x catena_x_material catena_x_oem catena_x_tier1 catena_x_tier2	catena_x cx_material cx_oem cx_tier1 cx_tier2	Apache-2.0 CC-BY-4.0	catena_x-irs.LICENSE catena_x-irs.NOTICE.md catena_x-samm.LICENSE catena_x-samm.NOTICE.md
+chinook	chinook	chinook	MIT	chinook.LICENSE.md
+cms	cms	cms	PD-US-Gov
+cordis	cordis	cordis	CC-BY-4.0
+cwd	cwd	cwd	Apache-2.0	cwd.LICENSE.txt
+cwe_secutable	cwe_secutable	cwe_secutable	CC-BY-4.0
+destatis	destatis	destatis	DL-DE-BY-2.0
+dwd	dwd	dwd	CC-BY-4.0
+eea_airquality	eea_airquality	eea_airquality	CC-BY-4.0
+eea_industrial	eea_industrial	eea_industrial	CC-BY-4.0
+eia860	eia860	eia860	PD-US-Gov
+eia_stats	eia_stats	eia_stats	PD-US-Gov
+epa_aqs	epa_aqs	epa_aqs	PD-US-Gov
+epa_tri	epa_tri	epa_tri	PD-US-Gov MIT
+eu_fts	eu_fts	eu_fts	CC-BY-4.0
+eu_vocabularies	euvoc	eu_vocabularies	CC-BY-4.0
+eurlex	eurlex	eurlex	CC-BY-4.0
+eurostat	eurostat	eurostat	CC-BY-4.0
+fiben	fiben	fiben	Apache-2.0
+ghg_factors	ghg	ghg_factors	PD-US-Gov OGL-UK-3.0
+gleif_l1 gleif_l2	gleif	gleif_l1 gleif_l2	CC0-1.0
+gtfs	gtfs	gtfs	CRTM-LDA Apache-2.0	gtfs.LICENSE gtfs.CRTM_LDA_licencia-de-uso_2026-11-18.html
+gtfs_entur	gtfs_entur	gtfs_entur	NLOD-2.0
+gtfs_hsl	gtfs_hsl	gtfs_hsl	CC-BY-4.0
+irs990	irs990	irs990	PD-US-Gov
+mastr	mastr	mastr	DL-DE-BY-2.0
+npd	npd	npd	NLOD-2.0
+nsta	nsta	nsta	OGL-UK-3.0
+ocds	ocds	ocds	CC-BY-4.0
+openfoodfacts	openfoodfacts	off	ODbL-1.0 DbCL-1.0
+synthea	synthea	synthea	Apache-2.0	synthea.LICENSE synthea.NOTICE
+ted	ted	ted	CC-BY-4.0
+traci	traci	traci	CC0-1.0
+uk_charity	uk_charity	uk_charity	OGL-UK-3.0
+uk_price_paid	uk_price_paid	uk_price_paid	OGL-UK-3.0
+uslci	uslci	uslci	CC0-1.0
+uspto	uspto	uspto	PD-US-Gov CC-BY-4.0

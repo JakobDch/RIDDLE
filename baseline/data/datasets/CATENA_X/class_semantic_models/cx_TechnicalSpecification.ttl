@@ -1,0 +1,16 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Technical specification
+# comment: Further technical specifications.
+cx:TechnicalSpecification a owl:Class ;
+    cx:technicalSpecificationKey xsd:string ;
+    cx:technicalValue xsd:string .
+
+# cx:technicalSpecificationKey
+#   label: key
+#   comment: The key of the key value pair
+# cx:technicalValue
+#   label: technical value
+#   comment: The value of the key value pair.

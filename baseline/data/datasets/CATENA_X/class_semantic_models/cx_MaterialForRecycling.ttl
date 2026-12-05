@@ -1,0 +1,19 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Material For Recycling
+# comment: This model depicts a material as seen by the recycler at the end of the lifecycle of a product. If a material consists of only one single component the name and class for the aspect are not used
+cx:MaterialForRecycling a owl:Class ;
+    cx:materialClass xsd:string ;
+    cx:materialName xsd:string ;
+    cx:hasMaterialComponent cx:RecyclingMaterialComponent .
+
+# cx:materialClass
+#   label: material class
+# cx:materialName
+#   label: material name
+#   comment: Name of the material
+# cx:hasMaterialComponent
+#   label: has material component
+#   comment: Components the material consists of

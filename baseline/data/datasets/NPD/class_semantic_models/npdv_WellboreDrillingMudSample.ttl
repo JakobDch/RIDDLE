@@ -1,0 +1,17 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellboreDrillingMudSample is also a: n11:Entity, snap:Continuant
+npdv:WellboreDrillingMudSample a owl:Class ;
+    npdv:dateMudMeasured xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:mudMeasuredDepth xsd:decimal ;
+    npdv:mudType xsd:string ;
+    npdv:mudViscosity xsd:decimal ;
+    npdv:mudWeight xsd:decimal ;
+    npdv:mudYieldPoint xsd:decimal ;
+    npdv:mudTestForWellbore n11:Entity .

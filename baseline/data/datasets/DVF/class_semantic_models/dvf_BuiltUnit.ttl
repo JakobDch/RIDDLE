@@ -1,0 +1,27 @@
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: built unit (local)
+# comment: A built unit transferred in a transaction: a house (Maison), a flat (Appartement), an outbuilding (Dependance) or industrial or commercial premises (type_local). The source has no identifier for a unit and repeats it on one row per land-use line of its parcel; here every unit is stated once. The number of built units of a mutation is its dvf:localCount.
+# every dvf:BuiltUnit is also a: geo:Feature, realign:RealProperty
+dvf:BuiltUnit a owl:Class ;
+    dvf:builtArea xsd:decimal ;
+    dvf:roomCount xsd:integer ;
+    dvf:builtUnitOf realign:PropertyTransaction ;
+    dvf:hasTypeLocal skos:Concept ;
+    dvf:unitOnParcel geo:Feature .
+
+# dvf:builtArea
+#   label: real built area (m2)
+# dvf:roomCount
+#   label: number of main rooms
+# dvf:builtUnitOf
+#   label: built unit of mutation
+# dvf:hasTypeLocal
+#   label: has type of built unit
+# dvf:unitOnParcel
+#   label: built unit on cadastral parcel

@@ -1,0 +1,37 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Bill of materials entry
+# comment: A component-of relation between two products, with quantity per assembly, unit of measure and validity period. Recursive: a component can itself be an assembly.
+aw:BillOfMaterialsEntry a owl:Class ;
+    aw:hasBOMLevel xsd:integer ;
+    aw:hasEndDate xsd:dateTime ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasPerAssemblyQty xsd:decimal ;
+    aw:hasStartDate xsd:dateTime ;
+    aw:hasAssembly aw:Product ;
+    aw:hasComponent aw:Product ;
+    aw:hasUnitMeasure aw:UnitMeasure .
+
+# aw:hasBOMLevel
+#   label: has BOM level
+#   comment: Depth of the entry in the assembly tree; 0 is the top level.
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasPerAssemblyQty
+#   label: has per-assembly quantity
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasAssembly
+#   label: has assembly
+#   comment: The parent product. NULL at the top level.
+# aw:hasComponent
+#   label: has component
+#   comment: The part that goes INTO the assembly.
+# aw:hasUnitMeasure
+#   label: has unit of measure

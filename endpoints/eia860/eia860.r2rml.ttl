@@ -1,0 +1,2244 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix eia:  <https://www.eia.gov/ontology/eia860#> .
+
+# R2RML: EIA-860  ->  eia860 ontology (OEO-aligned like mastr)
+# IRI strategy
+#   Utility     .../data/utility/{utility_id}
+#   Plant       .../data/plant/{plant_code}
+#   Generator   .../data/generator/{plant_code}/{generator_id}/{lifecycle}
+#   Ownership   .../data/ownership/{plant_code}/{generator_id}/{ownership_id}
+#   Boiler      .../data/boiler/{plant_code}/{boiler_id}
+#   Cooling     .../data/cooling/{plant_code}/{cooling_id}
+#   Controls    .../data/pm-control|so2-control|nox-control|mercury-control/{plant_code}/{id}
+#   Stack/flue  .../data/stack-flue/{plant_code}/{stack_flue_id}
+#   Equipment   .../data/emission-control-equipment/{plant_code}/{seq}
+#
+# Deliberately unmapped columns (copies of the utility, plant or generator
+# record, reachable via the links): utility_name and plant_name wherever they
+# repeat; eia860_owner.status; utility_id/state/county/status/technology/
+# nameplate_capacity_mw on the wind, solar and storage tables;
+# eia860_enviro_equip.plant_name; utility_id and steam_plant_type of the
+# association, multifuel and equipment tables (steam plant type is mapped once
+# per plant through <#PlantSteamPlantTypeMap>); the copied columns of
+# eia860_multifuel are not loaded at all (see sources/eia860/MODELING.md).
+#
+# Supplementary sheets on the generator IRI (wind, solar, storage, multifuel)
+# carry properties only, never a class: each class has exactly one class-bearing
+# TriplesMap (with several, Ontop 5.4 miscounts COUNT aggregates). No predicate appears twice in one
+# TriplesMap; repeating groups (energy sources, startup sources, pipelines,
+# storage technologies, firing types, ...) are stacked with UNION ALL into one
+# predicate map.
+#
+# The lifecycle is part of the generator IRI, because the same (plant_code,
+# generator_id) can appear in several sheets (e.g. first proposed,
+# later operable). Without it, two lifecycle phases would silently merge into
+# one node.
+#
+# rr:datatype is explicit everywhere.
+
+
+# 1. Utility
+<#UtilityMap>
+    rr:logicalTable [ rr:tableName "eia860_utility" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/utility/{utility_id}" ;
+        rr:class eia:Utility
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:utilityId ;
+        rr:objectMap [ rr:column "utility_id" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "utility_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:entityType ;
+        rr:objectMap [ rr:column "entity_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:streetAddress ;
+        rr:objectMap [ rr:column "street_address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:zip ;
+        rr:objectMap [ rr:column "zip" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerOfPlants ;
+        rr:objectMap [ rr:column "owner_of_plants" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatorOfPlants ;
+        rr:objectMap [ rr:column "operator_of_plants" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:assetManagerOfPlants ;
+        rr:objectMap [ rr:column "asset_manager_of_plants" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherRelationshipsWithPlants ;
+        rr:objectMap [ rr:column "other_relationships" ; rr:datatype xsd:string ]
+    ] .
+
+<#UtilityEntityTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT utility_id,
+               CASE entity_type
+                 WHEN 'C'   THEN 'Cooperative'
+                 WHEN 'F'   THEN 'Federal'
+                 WHEN 'I'   THEN 'Investor-owned'
+                 WHEN 'M'   THEN 'Municipal'
+                 WHEN 'P'   THEN 'Political subdivision'
+                 WHEN 'Q'   THEN 'Independent power producer or qualifying facility'
+                 WHEN 'S'   THEN 'State'
+                 WHEN 'COM' THEN 'Commercial'
+                 WHEN 'IND' THEN 'Industrial'
+               END AS entity_type_name
+        FROM eia860_utility
+        WHERE entity_type IN ('C','F','I','M','P','Q','S','COM','IND')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/utility/{utility_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:entityTypeName ;
+        rr:objectMap [ rr:column "entity_type_name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Plant — the intermediate level that mastr lacks
+<#PlantMap>
+    rr:logicalTable [ rr:tableName "eia860_plant" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/plant/{plant_code}" ;
+        rr:class eia:Plant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plantCode ;
+        rr:objectMap [ rr:column "plant_code" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "plant_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:county ;
+        rr:objectMap [ rr:column "county" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:latitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:longitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nercRegion ;
+        rr:objectMap [ rr:column "nerc_region" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:balancingAuthorityCode ;
+        rr:objectMap [ rr:column "balancing_authority_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sectorName ;
+        rr:objectMap [ rr:column "sector_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:streetAddress ;
+        rr:objectMap [ rr:column "street_address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:zip ;
+        rr:objectMap [ rr:column "zip" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:balancingAuthorityName ;
+        rr:objectMap [ rr:column "balancing_authority_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:waterSourceName ;
+        rr:objectMap [ rr:column "name_of_water_source" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:primaryPurposeNaics ;
+        rr:objectMap [ rr:column "primary_purpose_naics" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:regulatoryStatus ;
+        rr:objectMap [ rr:column "regulatory_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sectorCode ;
+        rr:objectMap [ rr:column "sector" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fercCogenerationStatus ;
+        rr:objectMap [ rr:column "ferc_cogeneration_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fercSmallPowerProducerStatus ;
+        rr:objectMap [ rr:column "ferc_small_power_producer_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fercExemptWholesaleGeneratorStatus ;
+        rr:objectMap [ rr:column "ferc_exempt_wholesale_generator_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ashImpoundment ;
+        rr:objectMap [ rr:column "ash_impoundment" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ashImpoundmentLined ;
+        rr:objectMap [ rr:column "ash_impoundment_lined" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ashImpoundmentStatus ;
+        rr:objectMap [ rr:column "ash_impoundment_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:transmissionOwnerName ;
+        rr:objectMap [ rr:column "transmission_owner" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:transmissionOwnerId ;
+        rr:objectMap [ rr:column "transmission_owner_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gridVoltageKV ;
+        rr:objectMap [ rr:column "grid_voltage_kv" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gridVoltage2KV ;
+        rr:objectMap [ rr:column "grid_voltage_2_kv" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gridVoltage3KV ;
+        rr:objectMap [ rr:column "grid_voltage_3_kv" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasEnergyStorage ;
+        rr:objectMap [ rr:column "energy_storage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:naturalGasLdcName ;
+        rr:objectMap [ rr:column "natural_gas_ldc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:naturalGasStorage ;
+        rr:objectMap [ rr:column "natural_gas_storage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:liquefiedNaturalGasStorage ;
+        rr:objectMap [ rr:column "liquefied_natural_gas_storage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fercCogenerationDocket ;
+        rr:objectMap [ rr:column "ferc_cogeneration_docket" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fercSmallPowerProducerDocket ;
+        rr:objectMap [ rr:column "ferc_small_power_producer_docket" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fercExemptWholesaleGeneratorDocket ;
+        rr:objectMap [ rr:column "ferc_exempt_wholesale_generator_docket" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:transmissionOwnerState ;
+        rr:objectMap [ rr:column "transmission_owner_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pipelineNotes ;
+        rr:objectMap [ rr:column "pipeline_notes" ; rr:datatype xsd:string ]
+    ] .
+
+<#PlantUtilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, utility_id FROM eia860_plant
+        WHERE utility_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatedByUtility ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/utility/{utility_id}" ]
+    ] .
+
+# Natural Gas Pipeline Name 1..3 (repeating group)
+<#PlantPipelineMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, natural_gas_pipeline_1 AS v
+          FROM eia860_plant WHERE natural_gas_pipeline_1 IS NOT NULL
+        UNION ALL SELECT plant_code, natural_gas_pipeline_2
+          FROM eia860_plant WHERE natural_gas_pipeline_2 IS NOT NULL
+        UNION ALL SELECT plant_code, natural_gas_pipeline_3
+          FROM eia860_plant WHERE natural_gas_pipeline_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:naturalGasPipelineName ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+# Steam Plant Type is reported on every 6_x sheet and is constant per plant
+# and is mapped once, only for plants of the plant sheet.
+<#PlantSteamPlantTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT s.plant_code, s.steam_plant_type FROM (
+          SELECT plant_code, steam_plant_type FROM eia860_enviro_equip
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_generator
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_cooling
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_pm
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_so2
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_nox
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_mercury
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_boiler_stack_flue
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_emission_control_equipment
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_cooling
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_fgp
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_fgd
+          UNION ALL SELECT plant_code, steam_plant_type FROM eia860_stack_flue
+        ) s JOIN eia860_plant p ON p.plant_code = s.plant_code
+        WHERE s.steam_plant_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:steamPlantType ;
+        rr:objectMap [ rr:column "steam_plant_type" ; rr:datatype xsd:integer ]
+    ] .
+
+
+# 3. Generator — all three lifecycles
+<#GeneratorMap>
+    rr:logicalTable [ rr:tableName "eia860_generator" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ;
+        rr:class eia:Generator
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:generatorId ;
+        rr:objectMap [ rr:column "generator_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:lifecycle ;
+        rr:objectMap [ rr:column "lifecycle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:status ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:technology ;
+        rr:objectMap [ rr:column "technology" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:primeMover ;
+        rr:objectMap [ rr:column "prime_mover" ; rr:datatype xsd:string ]
+    ] ;
+    # Three capacity figures for the same unit
+    rr:predicateObjectMap [
+        rr:predicate eia:nameplateCapacityMW ;
+        rr:objectMap [ rr:column "nameplate_capacity_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:summerCapacityMW ;
+        rr:objectMap [ rr:column "summer_capacity_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:winterCapacityMW ;
+        rr:objectMap [ rr:column "winter_capacity_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatingYear ;
+        rr:objectMap [ rr:column "operating_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedRetirementYear ;
+        rr:objectMap [ rr:column "planned_retirement_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:carbonCapture ;
+        rr:objectMap [ rr:column "carbon_capture" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:multipleFuels ;
+        rr:objectMap [ rr:column "multiple_fuels" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:county ;
+        rr:objectMap [ rr:column "county" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:unitCode ;
+        rr:objectMap [ rr:column "unit_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownershipCode ;
+        rr:objectMap [ rr:column "ownership" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:minimumLoadMW ;
+        rr:objectMap [ rr:column "minimum_load_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nameplatePowerFactor ;
+        rr:objectMap [ rr:column "nameplate_power_factor" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatingMonth ;
+        rr:objectMap [ rr:column "operating_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedRetirementMonth ;
+        rr:objectMap [ rr:column "planned_retirement_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:retirementMonth ;
+        rr:objectMap [ rr:column "retirement_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:retirementYear ;
+        rr:objectMap [ rr:column "retirement_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedOperatingMonth ;
+        rr:objectMap [ rr:column "current_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedOperatingYear ;
+        rr:objectMap [ rr:column "current_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:statusEffectiveMonth ;
+        rr:objectMap [ rr:column "effective_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:statusEffectiveYear ;
+        rr:objectMap [ rr:column "effective_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:synchronizedToGrid ;
+        rr:objectMap [ rr:column "synchronized_to_grid" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:associatedWithCHP ;
+        rr:objectMap [ rr:column "associated_with_chp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sectorName ;
+        rr:objectMap [ rr:column "sector_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sectorCode ;
+        rr:objectMap [ rr:column "sector" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:cofireFuels ;
+        rr:objectMap [ rr:column "cofire_fuels" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:solidFuelGasification ;
+        rr:objectMap [ rr:column "solid_fuel_gasification" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedNewPrimeMover ;
+        rr:objectMap [ rr:column "planned_new_prime_mover" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedEnergySource ;
+        rr:objectMap [ rr:column "planned_energy_source_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedNewNameplateCapacityMW ;
+        rr:objectMap [ rr:column "planned_new_nameplate_capacity_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ductBurners ;
+        rr:objectMap [ rr:column "duct_burners" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:canBypassHRSG ;
+        rr:objectMap [ rr:column "can_bypass_hrsg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:rtoIsoLmpNode ;
+        rr:objectMap [ rr:column "rto_iso_lmp_node" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:rtoIsoLocationDesignation ;
+        rr:objectMap [ rr:column "rto_iso_location_wholesale" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:uprateOrDerateCompleted ;
+        rr:objectMap [ rr:column "uprate_derate_completed" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:uprateOrDerateMonth ;
+        rr:objectMap [ rr:column "uprate_derate_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:uprateOrDerateYear ;
+        rr:objectMap [ rr:column "uprate_derate_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:toppingOrBottoming ;
+        rr:objectMap [ rr:column "topping_bottoming" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:numberOfTurbinesOrBuoys ;
+        rr:objectMap [ rr:column "turbines_or_buoys" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:timeColdShutdownToFullLoad ;
+        rr:objectMap [ rr:column "time_cold_shutdown_full_load" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fluidizedBedTechnology ;
+        rr:objectMap [ rr:column "fluidized_bed_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pulverizedCoalTechnology ;
+        rr:objectMap [ rr:column "pulverized_coal_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:stokerTechnology ;
+        rr:objectMap [ rr:column "stoker_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherCombustionTechnology ;
+        rr:objectMap [ rr:column "other_combustion_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:subcriticalTechnology ;
+        rr:objectMap [ rr:column "subcritical_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:supercriticalTechnology ;
+        rr:objectMap [ rr:column "supercritical_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ultrasupercriticalTechnology ;
+        rr:objectMap [ rr:column "ultrasupercritical_tech" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedSummerUprateMW ;
+        rr:objectMap [ rr:column "planned_summer_uprate_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedWinterUprateMW ;
+        rr:objectMap [ rr:column "planned_winter_uprate_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedUprateMonth ;
+        rr:objectMap [ rr:column "planned_uprate_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedUprateYear ;
+        rr:objectMap [ rr:column "planned_uprate_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedSummerDerateMW ;
+        rr:objectMap [ rr:column "planned_summer_derate_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedWinterDerateMW ;
+        rr:objectMap [ rr:column "planned_winter_derate_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedDerateMonth ;
+        rr:objectMap [ rr:column "planned_derate_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedDerateYear ;
+        rr:objectMap [ rr:column "planned_derate_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedRepowerMonth ;
+        rr:objectMap [ rr:column "planned_repower_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:plannedRepowerYear ;
+        rr:objectMap [ rr:column "planned_repower_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherPlannedModifications ;
+        rr:objectMap [ rr:column "other_planned_modifications" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherModificationsMonth ;
+        rr:objectMap [ rr:column "other_modifications_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherModificationsYear ;
+        rr:objectMap [ rr:column "other_modifications_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:switchBetweenOilAndGas ;
+        rr:objectMap [ rr:column "switch_oil_gas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:previouslyCanceled ;
+        rr:objectMap [ rr:column "previously_canceled" ; rr:datatype xsd:string ]
+    ] .
+
+# Startup Source 1..4 (repeating group)
+<#GeneratorStartupSourceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle, startup_source_1 AS v
+          FROM eia860_generator WHERE startup_source_1 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, startup_source_2
+          FROM eia860_generator WHERE startup_source_2 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, startup_source_3
+          FROM eia860_generator WHERE startup_source_3 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, startup_source_4
+          FROM eia860_generator WHERE startup_source_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:startupSource ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+# Code values made readable (EIA-860 layout file, Reference Tables 2-3, and
+#     the status code list of the EIA-860 instructions)
+<#GeneratorCodeLabelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle,
+               CASE status
+                 WHEN 'OP' THEN 'Operating'
+                 WHEN 'SB' THEN 'Standby/backup'
+                 WHEN 'OA' THEN 'Out of service, expected to return to service next calendar year'
+                 WHEN 'OS' THEN 'Out of service, not expected to return to service next calendar year'
+                 WHEN 'P'  THEN 'Planned, regulatory approvals not initiated'
+                 WHEN 'L'  THEN 'Regulatory approvals pending, not under construction'
+                 WHEN 'T'  THEN 'Regulatory approvals received, not under construction'
+                 WHEN 'U'  THEN 'Under construction, 50 percent or less complete'
+                 WHEN 'V'  THEN 'Under construction, more than 50 percent complete'
+                 WHEN 'TS' THEN 'Construction complete, not yet in commercial operation'
+                 WHEN 'OT' THEN 'Other'
+                 WHEN 'RE' THEN 'Retired'
+                 WHEN 'CN' THEN 'Cancelled'
+                 WHEN 'IP' THEN 'Indefinitely postponed'
+               END AS status_name,
+               CASE prime_mover
+                 WHEN 'BA' THEN 'Energy Storage, Battery'
+                 WHEN 'CE' THEN 'Energy Storage, Compressed Air'
+                 WHEN 'CP' THEN 'Energy Storage, Concentrated Solar Power'
+                 WHEN 'FW' THEN 'Energy Storage, Flywheel'
+                 WHEN 'PS' THEN 'Energy Storage, Reversible Hydraulic Turbine (Pumped Storage)'
+                 WHEN 'ES' THEN 'Energy Storage, Other'
+                 WHEN 'ST' THEN 'Steam Turbine, including nuclear, geothermal and solar steam (does not include combined cycle)'
+                 WHEN 'GT' THEN 'Combustion (Gas) Turbine (does not include the combustion turbine part of a combined cycle)'
+                 WHEN 'IC' THEN 'Internal Combustion Engine (diesel, piston, reciprocating)'
+                 WHEN 'CA' THEN 'Combined Cycle Steam Part'
+                 WHEN 'CT' THEN 'Combined Cycle Combustion Turbine Part'
+                 WHEN 'CS' THEN 'Combined Cycle Single Shaft'
+                 WHEN 'CC' THEN 'Combined Cycle Total Unit'
+                 WHEN 'HA' THEN 'Hydrokinetic, Axial Flow Turbine'
+                 WHEN 'HB' THEN 'Hydrokinetic, Wave Buoy'
+                 WHEN 'HK' THEN 'Hydrokinetic, Other'
+                 WHEN 'HY' THEN 'Hydroelectric Turbine'
+                 WHEN 'BT' THEN 'Turbines Used in a Binary Cycle'
+                 WHEN 'PV' THEN 'Photovoltaic'
+                 WHEN 'WT' THEN 'Wind Turbine, Onshore'
+                 WHEN 'WS' THEN 'Wind Turbine, Offshore'
+                 WHEN 'FC' THEN 'Fuel Cell'
+                 WHEN 'OT' THEN 'Other'
+               END AS prime_mover_name,
+               CASE ownership
+                 WHEN 'S' THEN 'Single ownership by respondent'
+                 WHEN 'J' THEN 'Jointly owned with another entity'
+                 WHEN 'W' THEN 'Wholly owned by an entity other than respondent'
+               END AS ownership_name
+        FROM eia860_generator
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:statusName ;
+        rr:objectMap [ rr:column "status_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:primeMoverName ;
+        rr:objectMap [ rr:column "prime_mover_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownershipName ;
+        rr:objectMap [ rr:column "ownership_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#GeneratorPlantMap>
+    rr:logicalTable [ rr:tableName "eia860_generator" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] .
+
+<#GeneratorUtilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle, utility_id
+        FROM eia860_generator WHERE utility_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatedByUtility ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/utility/{utility_id}" ]
+    ] .
+
+# Energy sources 1..6 resolved via UNION (repeating group of the source) --
+<#GeneratorEnergySourceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle, energy_source_1 AS src
+          FROM eia860_generator WHERE energy_source_1 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, energy_source_2
+          FROM eia860_generator WHERE energy_source_2 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, energy_source_3
+          FROM eia860_generator WHERE energy_source_3 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, energy_source_4
+          FROM eia860_generator WHERE energy_source_4 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, energy_source_5
+          FROM eia860_generator WHERE energy_source_5 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, energy_source_6
+          FROM eia860_generator WHERE energy_source_6 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:energySource ;
+        rr:objectMap [ rr:column "src" ; rr:datatype xsd:string ]
+    ] .
+
+<#GeneratorEnergySourceNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT g.plant_code, g.generator_id, g.lifecycle, c.description AS src_name
+        FROM eia860_generator g
+        JOIN eia860_energy_source c
+          ON c.code = g.energy_source_1 OR c.code = g.energy_source_2
+          OR c.code = g.energy_source_3 OR c.code = g.energy_source_4
+          OR c.code = g.energy_source_5 OR c.code = g.energy_source_6
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:energySourceName ;
+        rr:objectMap [ rr:column "src_name" ; rr:datatype xsd:string ]
+    ] .
+
+# Technology subclasses via the supplementary sheets
+<#WindGeneratorMap>
+    rr:logicalTable [ rr:tableName "eia860_wind" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:numberOfTurbines ;
+        rr:objectMap [ rr:column "number_of_turbines" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:turbineHubHeightFt ;
+        rr:objectMap [ rr:column "turbine_hub_height_ft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:turbineManufacturer ;
+        rr:objectMap [ rr:column "predominant_turbine_manufacturer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:turbineModel ;
+        rr:objectMap [ rr:column "predominant_turbine_model" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:designWindSpeedMph ;
+        rr:objectMap [ rr:column "design_wind_speed_mph" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:windQualityClass ;
+        rr:objectMap [ rr:column "wind_quality_class" ; rr:datatype xsd:integer ]
+    ] .
+
+<#SolarGeneratorMap>
+    rr:logicalTable [ rr:tableName "eia860_solar" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:singleAxisTracking ;
+        rr:objectMap [ rr:column "single_axis_tracking" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:dualAxisTracking ;
+        rr:objectMap [ rr:column "dual_axis_tracking" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fixedTilt ;
+        rr:objectMap [ rr:column "fixed_tilt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:crystallineSilicon ;
+        rr:objectMap [ rr:column "crystalline_silicon" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:thinFilmCdTe ;
+        rr:objectMap [ rr:column "thin_film_cdte" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:lensesMirrors ;
+        rr:objectMap [ rr:column "lenses_mirrors" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:bifacial ;
+        rr:objectMap [ rr:column "bifacial" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:eastWestFixedTilt ;
+        rr:objectMap [ rr:column "east_west_fixed_tilt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:parabolicTrough ;
+        rr:objectMap [ rr:column "parabolic_trough" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:linearFresnel ;
+        rr:objectMap [ rr:column "linear_fresnel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:powerTower ;
+        rr:objectMap [ rr:column "power_tower" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:dishEngine ;
+        rr:objectMap [ rr:column "dish_engine" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherSolarTechnology ;
+        rr:objectMap [ rr:column "other_solar_technology" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:azimuthAngle ;
+        rr:objectMap [ rr:column "azimuth_angle" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:tiltAngle ;
+        rr:objectMap [ rr:column "tilt_angle" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:dcNetCapacityMW ;
+        rr:objectMap [ rr:column "dc_net_capacity_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:thinFilmASi ;
+        rr:objectMap [ rr:column "thin_film_asi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:thinFilmCIGS ;
+        rr:objectMap [ rr:column "thin_film_cigs" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:thinFilmOther ;
+        rr:objectMap [ rr:column "thin_film_other" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherPanelMaterials ;
+        rr:objectMap [ rr:column "other_materials" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:netMeteringAgreement ;
+        rr:objectMap [ rr:column "net_metering" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:netMeteringDCCapacityMW ;
+        rr:objectMap [ rr:column "net_metering_dc_capacity_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:virtualNetMeteringAgreement ;
+        rr:objectMap [ rr:column "virtual_net_metering" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:virtualNetMeteringDCCapacityMW ;
+        rr:objectMap [ rr:column "virtual_net_metering_dc_capacity_mw" ; rr:datatype xsd:double ]
+    ] .
+
+<#StorageGeneratorMap>
+    rr:logicalTable [ rr:tableName "eia860_storage" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nameplateEnergyCapacityMWh ;
+        rr:objectMap [ rr:column "nameplate_energy_capacity_mwh" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:maximumChargeRateMW ;
+        rr:objectMap [ rr:column "max_charge_rate_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:maximumDischargeRateMW ;
+        rr:objectMap [ rr:column "max_discharge_rate_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nameplateReactivePowerRating ;
+        rr:objectMap [ rr:column "nameplate_reactive_power_rating" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:storageEnclosureType ;
+        rr:objectMap [ rr:column "storage_enclosure_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForArbitrage ;
+        rr:objectMap [ rr:column "arbitrage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForFrequencyRegulation ;
+        rr:objectMap [ rr:column "frequency_regulation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForLoadFollowing ;
+        rr:objectMap [ rr:column "load_following" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForRampingSpinningReserve ;
+        rr:objectMap [ rr:column "ramping_spinning_reserve" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForCoLocatedRenewableFirming ;
+        rr:objectMap [ rr:column "co_located_renewable_firming" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForTransmissionDistributionDeferral ;
+        rr:objectMap [ rr:column "td_deferral" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForSystemPeakShaving ;
+        rr:objectMap [ rr:column "system_peak_shaving" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForLoadManagement ;
+        rr:objectMap [ rr:column "load_management" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForVoltageSupport ;
+        rr:objectMap [ rr:column "voltage_reactive_power_support" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForBackupPower ;
+        rr:objectMap [ rr:column "backup_power" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:usedForExcessWindSolarGeneration ;
+        rr:objectMap [ rr:column "excess_wind_solar_generation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:acCoupled ;
+        rr:objectMap [ rr:column "ac_coupled" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:dcCoupled ;
+        rr:objectMap [ rr:column "dc_coupled" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:dcTightlyCoupled ;
+        rr:objectMap [ rr:column "dc_tightly_coupled" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:independentStorage ;
+        rr:objectMap [ rr:column "independent" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:directSupportOfAnotherUnit ;
+        rr:objectMap [ rr:column "direct_support_another_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:supportsTransmissionDistributionAsset ;
+        rr:objectMap [ rr:column "support_td_asset" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Storage Technology 1..4 (repeating group)
+<#StorageTechnologyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle, storage_technology_1 AS v
+          FROM eia860_storage WHERE storage_technology_1 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, storage_technology_2
+          FROM eia860_storage WHERE storage_technology_2 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, storage_technology_3
+          FROM eia860_storage WHERE storage_technology_3 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, storage_technology_4
+          FROM eia860_storage WHERE storage_technology_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:storageTechnology ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+# Direct Support Plant/Gen ID 1..3; the target lifecycle comes from the generator table
+<#StorageDirectSupportMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT s.plant_code, s.generator_id, s.lifecycle,
+               t.plant_code AS t_plant, t.generator_id AS t_gen, t.lifecycle AS t_life
+        FROM (SELECT plant_code, generator_id, lifecycle,
+                     direct_support_plant_id_1 AS sp, direct_support_gen_id_1 AS sg FROM eia860_storage
+              UNION ALL SELECT plant_code, generator_id, lifecycle,
+                     direct_support_plant_id_2, direct_support_gen_id_2 FROM eia860_storage
+              UNION ALL SELECT plant_code, generator_id, lifecycle,
+                     direct_support_plant_id_3, direct_support_gen_id_3 FROM eia860_storage) s
+        JOIN eia860_generator t ON t.plant_code = s.sp AND t.generator_id = s.sg
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:directlySupportsGenerator ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/generator/{t_plant}/{t_gen}/{t_life}" ]
+    ] .
+
+# Fuel switching (3_5_Multifuel)
+# Lifecycle of the multifuel sheet = lifecycle of the generator (checked).
+<#MultifuelMap>
+    rr:logicalTable [ rr:tableName "eia860_multifuel" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:switchWhenOperating ;
+        rr:objectMap [ rr:column "switch_when_operating" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:netSummerCapacityNaturalGasMW ;
+        rr:objectMap [ rr:column "net_summer_capacity_gas_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:netWinterCapacityNaturalGasMW ;
+        rr:objectMap [ rr:column "net_winter_capacity_gas_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:netSummerCapacityOilMW ;
+        rr:objectMap [ rr:column "net_summer_capacity_oil_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:netWinterCapacityOilMW ;
+        rr:objectMap [ rr:column "net_winter_capacity_oil_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:timeToSwitchGasToOil ;
+        rr:objectMap [ rr:column "time_to_switch_gas_to_oil" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:timeToSwitchOilToGas ;
+        rr:objectMap [ rr:column "time_to_switch_oil_to_gas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:factorsLimitSwitching ;
+        rr:objectMap [ rr:column "factors_limit_switching" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:switchingLimitedByStorage ;
+        rr:objectMap [ rr:column "storage_limits" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:switchingLimitedByAirPermit ;
+        rr:objectMap [ rr:column "air_permit_limits" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:switchingLimitedByOther ;
+        rr:objectMap [ rr:column "other_limits" ; rr:datatype xsd:string ]
+    ] .
+
+# Cofire Energy Source 1..6 (repeating group)
+<#MultifuelCofireSourceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle, cofire_energy_source_1 AS v
+          FROM eia860_multifuel WHERE cofire_energy_source_1 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, cofire_energy_source_2
+          FROM eia860_multifuel WHERE cofire_energy_source_2 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, cofire_energy_source_3
+          FROM eia860_multifuel WHERE cofire_energy_source_3 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, cofire_energy_source_4
+          FROM eia860_multifuel WHERE cofire_energy_source_4 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, cofire_energy_source_5
+          FROM eia860_multifuel WHERE cofire_energy_source_5 IS NOT NULL
+        UNION ALL SELECT plant_code, generator_id, lifecycle, cofire_energy_source_6
+          FROM eia860_multifuel WHERE cofire_energy_source_6 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:cofireEnergySource ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Technology subclasses
+# One mapping per subject IRI carries the class assertion (Ontop 5.4.0 computed
+# aggregates over the superclass incorrectly when the class was asserted by
+# several mappings with identical subject IRIs).
+# Wind and solar are typed from the generator technology: the wind and solar
+# sheets have no "Proposed" sheet, and for operable and retired generators the
+# sheet membership and the technology coincide exactly. Storage is typed from
+# the energy storage sheet (all three lifecycle sheets); pumped hydro storage is
+# not reported there.
+<#WindGeneratorClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle FROM eia860_generator
+        WHERE technology IN ('Onshore Wind Turbine', 'Offshore Wind Turbine')
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ;
+        rr:class eia:WindGenerator
+    ] .
+
+<#SolarGeneratorClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, lifecycle FROM eia860_generator
+        WHERE technology IN ('Solar Photovoltaic', 'Solar Thermal with Energy Storage',
+                             'Solar Thermal without Energy Storage')
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ;
+        rr:class eia:SolarGenerator
+    ] .
+
+<#StorageGeneratorClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT g.plant_code, g.generator_id, g.lifecycle
+        FROM eia860_generator g
+        JOIN eia860_storage st ON g.plant_code = st.plant_code
+                              AND g.generator_id = st.generator_id
+                              AND g.lifecycle = st.lifecycle
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ;
+        rr:class eia:StorageGenerator
+    ] .
+
+# 4. Ownership interests — the key point compared with mastr
+<#OwnershipMap>
+    rr:logicalTable [ rr:tableName "eia860_owner" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/ownership/{plant_code}/{generator_id}/{ownership_id}" ;
+        rr:class eia:OwnershipInterest
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerName ;
+        rr:objectMap [ rr:column "owner_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:percentOwned ;
+        rr:objectMap [ rr:column "percent_owned" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerId ;
+        rr:objectMap [ rr:column "ownership_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerStreetAddress ;
+        rr:objectMap [ rr:column "owner_street_address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerCity ;
+        rr:objectMap [ rr:column "owner_city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerState ;
+        rr:objectMap [ rr:column "owner_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:ownerZip ;
+        rr:objectMap [ rr:column "owner_zip" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnershipUtilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, generator_id, ownership_id, utility_id
+        FROM eia860_owner WHERE utility_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/ownership/{plant_code}/{generator_id}/{ownership_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatedByUtility ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/utility/{utility_id}" ]
+    ] .
+
+# The generator points to its ownership interests. The owner sheet names no
+# lifecycle; the generator key (plant code, generator ID) is unique across the
+# three generator sheets, so the lifecycle is taken from the generator table
+# (the owner sheet also covers proposed and retired generators).
+<#GeneratorOwnershipMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT o.plant_code, o.generator_id, o.ownership_id, g.lifecycle
+        FROM eia860_owner o
+        JOIN eia860_generator g ON g.plant_code = o.plant_code
+                               AND g.generator_id = o.generator_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasOwnershipInterest ;
+        rr:objectMap [
+            rr:template "https://www.eia.gov/data/ownership/{plant_code}/{generator_id}/{ownership_id}"
+        ]
+    ] .
+
+
+# 5. Boilers and environmental equipment (Schedule 6)
+<#EnviroEquipMap>
+    rr:logicalTable [ rr:tableName "eia860_enviro_equip" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ;
+        rr:class eia:EnvironmentalEquipment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:typeOfBoiler ;
+        rr:objectMap [ rr:column "type_of_boiler" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:status ;
+        rr:objectMap [ rr:column "boiler_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:boilerId ;
+        rr:objectMap [ rr:column "boiler_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:newSourceReview ;
+        rr:objectMap [ rr:column "new_source_review" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:operatedByUtility ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/utility/{utility_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:newSourceReviewPermit ;
+        rr:objectMap [ rr:column "new_source_review_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:newSourceReviewMonth ;
+        rr:objectMap [ rr:column "new_source_review_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:newSourceReviewYear ;
+        rr:objectMap [ rr:column "new_source_review_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurRegulation ;
+        rr:objectMap [ rr:column "regulation_sulfur" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurStandardRate ;
+        rr:objectMap [ rr:column "standard_sulfur_rate" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurStandardPercentScrubbed ;
+        rr:objectMap [ rr:column "standard_sulfur_percent_scrubbed" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurStandardUnit ;
+        rr:objectMap [ rr:column "unit_sulfur" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurStandardPeriod ;
+        rr:objectMap [ rr:column "period_sulfur" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurComplianceYear ;
+        rr:objectMap [ rr:column "compliance_year_sulfur" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nitrogenRegulation ;
+        rr:objectMap [ rr:column "regulation_nitrogen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nitrogenStandardRate ;
+        rr:objectMap [ rr:column "standard_nitrogen_rate" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nitrogenStandardUnit ;
+        rr:objectMap [ rr:column "unit_nitrogen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nitrogenStandardPeriod ;
+        rr:objectMap [ rr:column "period_nitrogen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:nitrogenComplianceYear ;
+        rr:objectMap [ rr:column "compliance_year_nitrogen" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:particulateRegulation ;
+        rr:objectMap [ rr:column "regulation_particulate" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:particulateStandardRate ;
+        rr:objectMap [ rr:column "standard_particulate_rate" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:particulateStandardUnit ;
+        rr:objectMap [ rr:column "unit_particulate" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:particulateStandardPeriod ;
+        rr:objectMap [ rr:column "period_particulate" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:particulateComplianceYear ;
+        rr:objectMap [ rr:column "compliance_year_particulate" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:mercuryRegulation ;
+        rr:objectMap [ rr:column "regulation_mercury" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:mercuryComplianceYear ;
+        rr:objectMap [ rr:column "compliance_year_mercury" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:heatRecoverySteamGenerator ;
+        rr:objectMap [ rr:column "hrsg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceMonth ;
+        rr:objectMap [ rr:column "inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceYear ;
+        rr:objectMap [ rr:column "inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentRetirementMonth ;
+        rr:objectMap [ rr:column "retirement_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentRetirementYear ;
+        rr:objectMap [ rr:column "retirement_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:maxSteamFlow ;
+        rr:objectMap [ rr:column "max_steam_flow_klb_per_hr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:firingRateCoal ;
+        rr:objectMap [ rr:column "firing_rate_coal" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:firingRatePetroleum ;
+        rr:objectMap [ rr:column "firing_rate_petroleum" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:firingRateGas ;
+        rr:objectMap [ rr:column "firing_rate_gas" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:firingRateOtherFuels ;
+        rr:objectMap [ rr:column "firing_rate_other" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:wasteHeatInput ;
+        rr:objectMap [ rr:column "waste_heat_input_mmbtu_per_hr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:turndownRatio ;
+        rr:objectMap [ rr:column "turndown_ratio" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:efficiencyFullLoad ;
+        rr:objectMap [ rr:column "efficiency_100_load" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:efficiencyHalfLoad ;
+        rr:objectMap [ rr:column "efficiency_50_load" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:airFlowFullLoadCFM ;
+        rr:objectMap [ rr:column "air_flow_100_load_cfm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:wetOrDryBottom ;
+        rr:objectMap [ rr:column "wet_dry_bottom" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:flyAshReinjection ;
+        rr:objectMap [ rr:column "fly_ash_reinjection" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Boiler repeating groups
+<#BoilerFiringTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, firing_type_1 AS v
+          FROM eia860_enviro_equip WHERE firing_type_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, firing_type_2
+          FROM eia860_enviro_equip WHERE firing_type_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, firing_type_3
+          FROM eia860_enviro_equip WHERE firing_type_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:firingType ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerPrimaryFuelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, primary_fuel_1 AS v
+          FROM eia860_enviro_equip WHERE primary_fuel_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, primary_fuel_2
+          FROM eia860_enviro_equip WHERE primary_fuel_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, primary_fuel_3
+          FROM eia860_enviro_equip WHERE primary_fuel_3 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, primary_fuel_4
+          FROM eia860_enviro_equip WHERE primary_fuel_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:primaryFuel ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerSo2ExistingStrategyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, so2_existing_strategy_1 AS v
+          FROM eia860_enviro_equip WHERE so2_existing_strategy_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, so2_existing_strategy_2
+          FROM eia860_enviro_equip WHERE so2_existing_strategy_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, so2_existing_strategy_3
+          FROM eia860_enviro_equip WHERE so2_existing_strategy_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:so2ExistingStrategy ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerSo2ProposedStrategyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, so2_proposed_strategy_1 AS v
+          FROM eia860_enviro_equip WHERE so2_proposed_strategy_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, so2_proposed_strategy_2
+          FROM eia860_enviro_equip WHERE so2_proposed_strategy_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, so2_proposed_strategy_3
+          FROM eia860_enviro_equip WHERE so2_proposed_strategy_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:so2ProposedStrategy ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerNoxExistingStrategyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, nox_existing_strategy_1 AS v
+          FROM eia860_enviro_equip WHERE nox_existing_strategy_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, nox_existing_strategy_2
+          FROM eia860_enviro_equip WHERE nox_existing_strategy_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, nox_existing_strategy_3
+          FROM eia860_enviro_equip WHERE nox_existing_strategy_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:noxExistingStrategy ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerNoxProposedStrategyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, nox_proposed_strategy_1 AS v
+          FROM eia860_enviro_equip WHERE nox_proposed_strategy_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, nox_proposed_strategy_2
+          FROM eia860_enviro_equip WHERE nox_proposed_strategy_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, nox_proposed_strategy_3
+          FROM eia860_enviro_equip WHERE nox_proposed_strategy_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:noxProposedStrategy ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerMercuryExistingStrategyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, mercury_existing_strategy_1 AS v
+          FROM eia860_enviro_equip WHERE mercury_existing_strategy_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, mercury_existing_strategy_2
+          FROM eia860_enviro_equip WHERE mercury_existing_strategy_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, mercury_existing_strategy_3
+          FROM eia860_enviro_equip WHERE mercury_existing_strategy_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:mercuryExistingStrategy ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#BoilerMercuryProposedStrategyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, boiler_id, mercury_proposed_strategy_1 AS v
+          FROM eia860_enviro_equip WHERE mercury_proposed_strategy_1 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, mercury_proposed_strategy_2
+          FROM eia860_enviro_equip WHERE mercury_proposed_strategy_2 IS NOT NULL
+        UNION ALL SELECT plant_code, boiler_id, mercury_proposed_strategy_3
+          FROM eia860_enviro_equip WHERE mercury_proposed_strategy_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:mercuryProposedStrategy ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+# Boiler associations (6_1_EnviroAssoc)
+# Boiler -> generator: the association names no lifecycle; the generator key is
+# unique across the three generator sheets, so the lifecycle is taken from the
+# generator table (1 of 7,179 pairs names no generator of the release and yields
+# no triple).
+<#BoilerGeneratorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.plant_code, a.boiler_id, g.generator_id, g.lifecycle
+        FROM eia860_boiler_generator a
+        JOIN eia860_generator g ON g.plant_code = a.plant_code
+                               AND g.generator_id = a.generator_id
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:feedsGenerator ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/generator/{plant_code}/{generator_id}/{lifecycle}" ]
+    ] .
+
+<#BoilerCoolingMap>
+    rr:logicalTable [ rr:tableName "eia860_boiler_cooling" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasCoolingSystem ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/cooling/{plant_code}/{cooling_id}" ]
+    ] .
+
+<#BoilerParticulateControlMap>
+    rr:logicalTable [ rr:tableName "eia860_boiler_pm" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasParticulateControl ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/pm-control/{plant_code}/{pm_control_id}" ]
+    ] .
+
+<#BoilerSO2ControlMap>
+    rr:logicalTable [ rr:tableName "eia860_boiler_so2" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasSO2Control ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ]
+    ] .
+
+<#BoilerNOxControlMap>
+    rr:logicalTable [ rr:tableName "eia860_boiler_nox" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasNOxControl ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/nox-control/{plant_code}/{nox_control_id}" ]
+    ] .
+
+<#BoilerMercuryControlMap>
+    rr:logicalTable [ rr:tableName "eia860_boiler_mercury" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasMercuryControl ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/mercury-control/{plant_code}/{mercury_control_id}" ]
+    ] .
+
+<#BoilerStackFlueMap>
+    rr:logicalTable [ rr:tableName "eia860_boiler_stack_flue" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/boiler/{plant_code}/{boiler_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:hasStackFlue ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/stack-flue/{plant_code}/{stack_flue_id}" ]
+    ] .
+
+# Cooling systems (Schedule 6D)
+<#CoolingSystemMap>
+    rr:logicalTable [ rr:tableName "eia860_cooling" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/cooling/{plant_code}/{cooling_id}" ;
+        rr:class eia:CoolingSystem
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coolingId ;
+        rr:objectMap [ rr:column "cooling_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentStatus ;
+        rr:objectMap [ rr:column "cooling_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceMonth ;
+        rr:objectMap [ rr:column "inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceYear ;
+        rr:objectMap [ rr:column "inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:percentDryCooling ;
+        rr:objectMap [ rr:column "percent_dry_cooling" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coolingWaterSource ;
+        rr:objectMap [ rr:column "cooling_water_source" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coolingWaterDischarge ;
+        rr:objectMap [ rr:column "cooling_water_discharge" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coolingWaterSourceCode ;
+        rr:objectMap [ rr:column "water_source_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coolingWaterTypeCode ;
+        rr:objectMap [ rr:column "water_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:intakeRateGPM ;
+        rr:objectMap [ rr:column "intake_rate_100_gpm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:chlorineInServiceMonth ;
+        rr:objectMap [ rr:column "chlorine_inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:chlorineInServiceYear ;
+        rr:objectMap [ rr:column "chlorine_inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pondInServiceMonth ;
+        rr:objectMap [ rr:column "pond_inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pondInServiceYear ;
+        rr:objectMap [ rr:column "pond_inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pondSurfaceAreaAcres ;
+        rr:objectMap [ rr:column "pond_surface_area_acres" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pondVolumeAcreFeet ;
+        rr:objectMap [ rr:column "pond_volume_acre_ft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:towerInServiceMonth ;
+        rr:objectMap [ rr:column "tower_inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:towerInServiceYear ;
+        rr:objectMap [ rr:column "tower_inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:towerWaterRateGPM ;
+        rr:objectMap [ rr:column "tower_water_rate_gpm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:powerRequirementMW ;
+        rr:objectMap [ rr:column "power_requirement_mw" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:totalCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_total_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pondCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_ponds_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:towerCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_towers_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:chlorineEquipmentCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_chlorine_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:intakeDistanceShoreFt ;
+        rr:objectMap [ rr:column "intake_distance_shore_ft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:outletDistanceShoreFt ;
+        rr:objectMap [ rr:column "outlet_distance_shore_ft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:intakeDistanceSurfaceFt ;
+        rr:objectMap [ rr:column "intake_distance_surface_ft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:outletDistanceSurfaceFt ;
+        rr:objectMap [ rr:column "outlet_distance_surface_ft" ; rr:datatype xsd:double ]
+    ] .
+
+<#CoolingTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, cooling_id, cooling_type_1 AS v
+          FROM eia860_cooling WHERE cooling_type_1 IS NOT NULL
+        UNION ALL SELECT plant_code, cooling_id, cooling_type_2
+          FROM eia860_cooling WHERE cooling_type_2 IS NOT NULL
+        UNION ALL SELECT plant_code, cooling_id, cooling_type_3
+          FROM eia860_cooling WHERE cooling_type_3 IS NOT NULL
+        UNION ALL SELECT plant_code, cooling_id, cooling_type_4
+          FROM eia860_cooling WHERE cooling_type_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/cooling/{plant_code}/{cooling_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coolingType ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#CoolingTowerTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, cooling_id, tower_type_1 AS v
+          FROM eia860_cooling WHERE tower_type_1 IS NOT NULL
+        UNION ALL SELECT plant_code, cooling_id, tower_type_2
+          FROM eia860_cooling WHERE tower_type_2 IS NOT NULL
+        UNION ALL SELECT plant_code, cooling_id, tower_type_3
+          FROM eia860_cooling WHERE tower_type_3 IS NOT NULL
+        UNION ALL SELECT plant_code, cooling_id, tower_type_4
+          FROM eia860_cooling WHERE tower_type_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/cooling/{plant_code}/{cooling_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:towerType ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+# Pollution controls (Schedule 6A/6E/6F)
+# A control is identified per plant by its control ID. IDs occur in the design
+# sheet (particulate: FGP, sulfur dioxide: FGD), in the boiler associations and
+# in the emission control equipment sheet; the single class-bearing map per
+# class takes the union of all three.
+<#ParticulateControlClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, pm_control_id FROM (
+          SELECT plant_code, pm_control_id FROM eia860_fgp WHERE pm_control_id IS NOT NULL
+          UNION SELECT plant_code, pm_control_id FROM eia860_boiler_pm WHERE pm_control_id IS NOT NULL
+          UNION SELECT plant_code, pm_control_id FROM eia860_emission_control_equipment WHERE pm_control_id IS NOT NULL
+        ) c
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/pm-control/{plant_code}/{pm_control_id}" ;
+        rr:class eia:ParticulateControl
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:controlId ;
+        rr:objectMap [ rr:column "pm_control_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#ParticulateControlPlantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.plant_code, c.pm_control_id FROM (
+          SELECT plant_code, pm_control_id FROM eia860_fgp WHERE pm_control_id IS NOT NULL
+          UNION SELECT plant_code, pm_control_id FROM eia860_boiler_pm WHERE pm_control_id IS NOT NULL
+          UNION SELECT plant_code, pm_control_id FROM eia860_emission_control_equipment WHERE pm_control_id IS NOT NULL
+        ) c JOIN eia860_plant p ON p.plant_code = c.plant_code
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/pm-control/{plant_code}/{pm_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] .
+
+<#SO2ControlClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, so2_control_id FROM (
+          SELECT plant_code, so2_control_id FROM eia860_fgd WHERE so2_control_id IS NOT NULL
+          UNION SELECT plant_code, so2_control_id FROM eia860_boiler_so2 WHERE so2_control_id IS NOT NULL
+          UNION SELECT plant_code, so2_control_id FROM eia860_emission_control_equipment WHERE so2_control_id IS NOT NULL
+        ) c
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ;
+        rr:class eia:SO2Control
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:controlId ;
+        rr:objectMap [ rr:column "so2_control_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#SO2ControlPlantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.plant_code, c.so2_control_id FROM (
+          SELECT plant_code, so2_control_id FROM eia860_fgd WHERE so2_control_id IS NOT NULL
+          UNION SELECT plant_code, so2_control_id FROM eia860_boiler_so2 WHERE so2_control_id IS NOT NULL
+          UNION SELECT plant_code, so2_control_id FROM eia860_emission_control_equipment WHERE so2_control_id IS NOT NULL
+        ) c JOIN eia860_plant p ON p.plant_code = c.plant_code
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] .
+
+<#NOxControlClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, nox_control_id FROM (
+          SELECT plant_code, nox_control_id FROM eia860_boiler_nox WHERE nox_control_id IS NOT NULL
+          UNION SELECT plant_code, nox_control_id FROM eia860_emission_control_equipment WHERE nox_control_id IS NOT NULL
+        ) c
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/nox-control/{plant_code}/{nox_control_id}" ;
+        rr:class eia:NOxControl
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:controlId ;
+        rr:objectMap [ rr:column "nox_control_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#NOxControlPlantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.plant_code, c.nox_control_id FROM (
+          SELECT plant_code, nox_control_id FROM eia860_boiler_nox WHERE nox_control_id IS NOT NULL
+          UNION SELECT plant_code, nox_control_id FROM eia860_emission_control_equipment WHERE nox_control_id IS NOT NULL
+        ) c JOIN eia860_plant p ON p.plant_code = c.plant_code
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/nox-control/{plant_code}/{nox_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] .
+
+<#MercuryControlClassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, mercury_control_id FROM (
+          SELECT plant_code, mercury_control_id FROM eia860_boiler_mercury WHERE mercury_control_id IS NOT NULL
+          UNION SELECT plant_code, mercury_control_id FROM eia860_emission_control_equipment WHERE mercury_control_id IS NOT NULL
+        ) c
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/mercury-control/{plant_code}/{mercury_control_id}" ;
+        rr:class eia:MercuryControl
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:controlId ;
+        rr:objectMap [ rr:column "mercury_control_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#MercuryControlPlantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.plant_code, c.mercury_control_id FROM (
+          SELECT plant_code, mercury_control_id FROM eia860_boiler_mercury WHERE mercury_control_id IS NOT NULL
+          UNION SELECT plant_code, mercury_control_id FROM eia860_emission_control_equipment WHERE mercury_control_id IS NOT NULL
+        ) c JOIN eia860_plant p ON p.plant_code = c.plant_code
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/mercury-control/{plant_code}/{mercury_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] .
+
+<#FgpMap>
+    rr:logicalTable [ rr:tableName "eia860_fgp" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/pm-control/{plant_code}/{pm_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coalAshSpecification ;
+        rr:objectMap [ rr:column "fuel_spec_ash_coal" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:petroleumAshSpecification ;
+        rr:objectMap [ rr:column "fuel_spec_ash_petroleum" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coalSulfurSpecification ;
+        rr:objectMap [ rr:column "fuel_spec_sulfur_coal" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:petroleumSulfurSpecification ;
+        rr:objectMap [ rr:column "fuel_spec_sulfur_petroleum" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:collectionEfficiency ;
+        rr:objectMap [ rr:column "collection_efficiency" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:particulateEmissionRateLbPerHour ;
+        rr:objectMap [ rr:column "emission_rate_lb_per_hr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gasExitRateCFM ;
+        rr:objectMap [ rr:column "gas_exit_rate_cfm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gasExitTemperatureF ;
+        rr:objectMap [ rr:column "gas_exit_temperature_f" ; rr:datatype xsd:double ]
+    ] .
+
+<#FgpCollectorTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, pm_control_id, collector_type_1 AS v
+          FROM eia860_fgp WHERE collector_type_1 IS NOT NULL
+        UNION ALL SELECT plant_code, pm_control_id, collector_type_2
+          FROM eia860_fgp WHERE collector_type_2 IS NOT NULL
+        UNION ALL SELECT plant_code, pm_control_id, collector_type_3
+          FROM eia860_fgp WHERE collector_type_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/pm-control/{plant_code}/{pm_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:collectorType ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#FgdMap>
+    rr:logicalTable [ rr:tableName "eia860_fgd" ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:byproductRecovery ;
+        rr:objectMap [ rr:column "byproduct_recovery" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:pondLandfillRequirement ;
+        rr:objectMap [ rr:column "pond_landfill_acre_ft_per_yr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sludgePond ;
+        rr:objectMap [ rr:column "sludge_pond" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sludgePondLined ;
+        rr:objectMap [ rr:column "sludge_pond_lined" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:flueGasBypass ;
+        rr:objectMap [ rr:column "flue_gas_bypass" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coalAshSpecification ;
+        rr:objectMap [ rr:column "spec_coal_ash" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:coalSulfurSpecification ;
+        rr:objectMap [ rr:column "spec_coal_sulfur" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fgdTrainsTotal ;
+        rr:objectMap [ rr:column "fgd_trains_total" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:fgdTrainsFullLoad ;
+        rr:objectMap [ rr:column "fgd_trains_100" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurRemovalEfficiency ;
+        rr:objectMap [ rr:column "removal_efficiency_sulfur" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sulfurEmissionRateLbPerHour ;
+        rr:objectMap [ rr:column "sulfur_emission_rate_lb_per_hr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gasExitRateCFM ;
+        rr:objectMap [ rr:column "flue_gas_exit_rate_cfm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:gasExitTemperatureF ;
+        rr:objectMap [ rr:column "flue_gas_exit_temperature_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:flueGasEnteringPercent ;
+        rr:objectMap [ rr:column "flue_gas_entering_fgd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:structureCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_structure_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:disposalCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_disposal_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:otherCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_other_thousand_usd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:totalCostThousandUSD ;
+        rr:objectMap [ rr:column "cost_total_thousand_usd" ; rr:datatype xsd:double ]
+    ] .
+
+<#FgdTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, so2_control_id, so2_type_1 AS v
+          FROM eia860_fgd WHERE so2_type_1 IS NOT NULL
+        UNION ALL SELECT plant_code, so2_control_id, so2_type_2
+          FROM eia860_fgd WHERE so2_type_2 IS NOT NULL
+        UNION ALL SELECT plant_code, so2_control_id, so2_type_3
+          FROM eia860_fgd WHERE so2_type_3 IS NOT NULL
+        UNION ALL SELECT plant_code, so2_control_id, so2_type_4
+          FROM eia860_fgd WHERE so2_type_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:so2ControlType ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+<#FgdSorbentTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, so2_control_id, sorbent_type_1 AS v
+          FROM eia860_fgd WHERE sorbent_type_1 IS NOT NULL
+        UNION ALL SELECT plant_code, so2_control_id, sorbent_type_2
+          FROM eia860_fgd WHERE sorbent_type_2 IS NOT NULL
+        UNION ALL SELECT plant_code, so2_control_id, sorbent_type_3
+          FROM eia860_fgd WHERE sorbent_type_3 IS NOT NULL
+        UNION ALL SELECT plant_code, so2_control_id, sorbent_type_4
+          FROM eia860_fgd WHERE sorbent_type_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:sorbentType ;
+        rr:objectMap [ rr:column "v" ; rr:datatype xsd:string ]
+    ] .
+
+# Stacks and flues (Schedule 6G)
+<#StackFlueMap>
+    rr:logicalTable [ rr:tableName "eia860_stack_flue" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/stack-flue/{plant_code}/{stack_flue_id}" ;
+        rr:class eia:StackFlue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:stackFlueId ;
+        rr:objectMap [ rr:column "stack_flue_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceMonth ;
+        rr:objectMap [ rr:column "inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceYear ;
+        rr:objectMap [ rr:column "inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentStatus ;
+        rr:objectMap [ rr:column "stack_flue_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:stackHeightFt ;
+        rr:objectMap [ rr:column "stack_height_ft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:areaAtTopSqFt ;
+        rr:objectMap [ rr:column "area_at_top_sqft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitRateFullLoadCFM ;
+        rr:objectMap [ rr:column "exit_rate_100_cfm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitRateHalfLoadCFM ;
+        rr:objectMap [ rr:column "exit_rate_50_cfm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitTemperatureFullLoadF ;
+        rr:objectMap [ rr:column "exit_temperature_100_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitTemperatureHalfLoadF ;
+        rr:objectMap [ rr:column "exit_temperature_50_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitVelocityFullLoadFtPerSec ;
+        rr:objectMap [ rr:column "exit_velocity_100_fps" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitVelocityHalfLoadFtPerSec ;
+        rr:objectMap [ rr:column "exit_velocity_50_fps" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitTemperatureSummerF ;
+        rr:objectMap [ rr:column "exit_temperature_summer_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitTemperatureWinterF ;
+        rr:objectMap [ rr:column "exit_temperature_winter_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:exitTemperatureMeasuredOrEstimated ;
+        rr:objectMap [ rr:column "exit_temperature_measured_estimated" ; rr:datatype xsd:string ]
+    ] .
+
+# Emission control equipment (Schedule 6A)
+<#EmissionControlEquipmentMap>
+    rr:logicalTable [ rr:tableName "eia860_emission_control_equipment" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ;
+        rr:class eia:EmissionControlEquipment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentType ;
+        rr:objectMap [ rr:column "equipment_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:acidGasControl ;
+        rr:objectMap [ rr:column "acid_gas_control" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceMonth ;
+        rr:objectMap [ rr:column "inservice_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:inServiceYear ;
+        rr:objectMap [ rr:column "inservice_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentRetirementMonth ;
+        rr:objectMap [ rr:column "retirement_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentRetirementYear ;
+        rr:objectMap [ rr:column "retirement_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:totalCostThousandUSD ;
+        rr:objectMap [ rr:column "total_cost_thousand_usd" ; rr:datatype xsd:double ]
+    ] .
+
+# 14 rows name plants that are not in the plant sheet; they get no eia:atPlant.
+<#EmissionControlEquipmentPlantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.plant_code, e.seq FROM eia860_emission_control_equipment e
+        JOIN eia860_plant p ON p.plant_code = e.plant_code
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:atPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plant_code}" ]
+    ] .
+
+# Equipment type names: EIA-860 layout file, Reference Table 7.
+<#EmissionControlEquipmentTypeNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, seq,
+               CASE equipment_type
+                 WHEN 'JB'  THEN 'Jet bubbling reactor (wet) scrubber'
+                 WHEN 'MA'  THEN 'Mechanically aided type (wet) scrubber'
+                 WHEN 'PA'  THEN 'Packed type (wet) scrubber'
+                 WHEN 'SP'  THEN 'Spray type (wet) scrubber'
+                 WHEN 'TR'  THEN 'Tray type (wet) scrubber'
+                 WHEN 'VE'  THEN 'Venturi type (wet) scrubber'
+                 WHEN 'BS'  THEN 'Baghouse (fabric filter), shake and deflate'
+                 WHEN 'BP'  THEN 'Baghouse (fabric filter), pulse'
+                 WHEN 'BR'  THEN 'Baghouse (fabric filter), reverse air'
+                 WHEN 'EC'  THEN 'Electrostatic precipitator, cold side, with flue gas conditioning'
+                 WHEN 'EH'  THEN 'Electrostatic precipitator, hot side, with flue gas conditioning'
+                 WHEN 'EK'  THEN 'Electrostatic precipitator, cold side, without flue gas conditioning'
+                 WHEN 'EW'  THEN 'Electrostatic precipitator, hot side, without flue gas conditioning'
+                 WHEN 'MC'  THEN 'Multiple cyclone'
+                 WHEN 'SC'  THEN 'Single cyclone'
+                 WHEN 'CD'  THEN 'Circulating dry scrubber'
+                 WHEN 'SD'  THEN 'Spray dryer type / dry FGD / semi-dry FGD'
+                 WHEN 'DSI' THEN 'Dry sorbent (powder) injection type (DSI)'
+                 WHEN 'ACI' THEN 'Activated carbon injection system'
+                 WHEN 'SN'  THEN 'Selective noncatalytic reduction'
+                 WHEN 'SR'  THEN 'Selective catalytic reduction'
+                 WHEN 'OT'  THEN 'Other equipment'
+               END AS equipment_type_name
+        FROM eia860_emission_control_equipment
+        WHERE equipment_type IN ('JB','MA','PA','SP','TR','VE','BS','BP','BR','EC','EH',
+                                 'EK','EW','MC','SC','CD','SD','DSI','ACI','SN','SR','OT')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:equipmentTypeName ;
+        rr:objectMap [ rr:column "equipment_type_name" ; rr:datatype xsd:string ]
+    ] .
+
+# Equipment -> the pollution controls it belongs to (a row can name up to four
+# control IDs, one per pollutant; one predicate per pollutant).
+
+<#EmissionControlEquipmentParticulateControlMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, seq, pm_control_id FROM eia860_emission_control_equipment
+        WHERE pm_control_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:partOfParticulateControl ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/pm-control/{plant_code}/{pm_control_id}" ]
+    ] .
+
+<#EmissionControlEquipmentSO2ControlMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, seq, so2_control_id FROM eia860_emission_control_equipment
+        WHERE so2_control_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:partOfSO2Control ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/so2-control/{plant_code}/{so2_control_id}" ]
+    ] .
+
+<#EmissionControlEquipmentNOxControlMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, seq, nox_control_id FROM eia860_emission_control_equipment
+        WHERE nox_control_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:partOfNOxControl ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/nox-control/{plant_code}/{nox_control_id}" ]
+    ] .
+
+<#EmissionControlEquipmentMercuryControlMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT plant_code, seq, mercury_control_id FROM eia860_emission_control_equipment
+        WHERE mercury_control_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/data/emission-control-equipment/{plant_code}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eia:partOfMercuryControl ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/mercury-control/{plant_code}/{mercury_control_id}" ]
+    ] .

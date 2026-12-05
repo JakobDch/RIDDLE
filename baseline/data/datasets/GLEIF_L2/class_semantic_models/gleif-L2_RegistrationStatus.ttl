@@ -1,0 +1,16 @@
+@prefix gleif-L2: <https://www.gleif.org/ontology/L2/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: relationship registration status
+# comment: The status of the legal entity's relationship record registration with the Managing LOU.
+# every gleif-L2:RegistrationStatus is also a: gleif-base:RegistrationStatus
+gleif-L2:RegistrationStatus a owl:Class ;
+    gleif-base:hasTag xsd:string ;
+    skos:notation xsd:string .
+
+# gleif-base:hasTag
+#   label: has tag
+#   comment: Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies.

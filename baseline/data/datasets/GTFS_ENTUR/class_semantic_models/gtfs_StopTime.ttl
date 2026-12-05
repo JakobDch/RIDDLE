@@ -1,0 +1,45 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Stop time
+# comment: Describes a stop time as part of a trip
+gtfs:StopTime a owl:Class ;
+    gtfs:arrivalTime xsd:string ;
+    gtfs:departureTime xsd:string ;
+    gtfs:distanceTraveled xsd:double ;
+    gtfs:headsign xsd:string ;
+    gtfs:stopSequence xsd:integer ;
+    gtfs:dropOffType rdfs:Resource ;
+    gtfs:pickupType rdfs:Resource ;
+    gtfs:stop gtfs:Location ;
+    gtfs:trip gtfs:Trip .
+
+# gtfs:arrivalTime
+#   label: Arrival time
+#   comment: Check the original specification for special cases
+# gtfs:departureTime
+#   label: Departure time
+#   comment: Check the original specification for special cases
+# gtfs:distanceTraveled
+#   label: Distance Traveled
+#   comment: Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route.
+# gtfs:headsign
+#   label: Headsign
+#   comment: The gtfs:headsign property contains the text that appears on a sign that identifies the trip's destination to passengers.
+# gtfs:stopSequence
+#   label: Stop sequence
+#   comment: The stopSequence property identifies the order of the stops for a particular trip. The values must increase along the gtfs:Trip referenced in the gtfs:trip property.
+# gtfs:dropOffType
+#   label: Drop off type
+#   comment: Indicates drop off method.
+# gtfs:pickupType
+#   label: Pickup type
+#   comment: Indicates pickup method.
+# gtfs:stop
+#   label: Stop
+#   comment: Indicates that this has a certain stop.
+# gtfs:trip
+#   label: Trip
+#   comment: Indicates that this is part of a certain gtfs:Trip

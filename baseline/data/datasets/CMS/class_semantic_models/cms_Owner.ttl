@@ -1,0 +1,38 @@
+@prefix cms: <https://data.cms.gov/ontology/medicare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: owner
+# comment: An owner, either an organisation or a natural person. For individual owners the source publishes first and last names.
+cms:Owner a owl:Class ;
+    cms:addressLine1 xsd:string ;
+    cms:addressLine2 xsd:string ;
+    cms:city xsd:string ;
+    cms:doingBusinessAsName xsd:string ;
+    cms:firstName xsd:string ;
+    cms:lastName xsd:string ;
+    cms:middleName xsd:string ;
+    cms:ownerName xsd:string ;
+    cms:state xsd:string ;
+    cms:zipCode xsd:string .
+
+# cms:addressLine1
+#   label: address line 1
+# cms:addressLine2
+#   label: address line 2
+# cms:city
+#   label: city
+# cms:doingBusinessAsName
+#   label: doing-business-as name
+# cms:firstName
+#   label: first name
+# cms:lastName
+#   label: last name
+# cms:middleName
+#   label: middle name
+# cms:ownerName
+#   label: owner name
+# cms:state
+#   label: state
+# cms:zipCode
+#   label: ZIP code

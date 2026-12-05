@@ -1,0 +1,36 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Usage edge
+# comment: One entry of a single-level usage as built (SingleLevelUsageAsBuilt): the child twin is built into the parent twin. Published by the owner of the child; it is recorded independently of the bill of materials of the parent.
+cx:UsageEdge a owl:Class ;
+    cx:createdOn xsd:dateTime ;
+    cx:isOnlyPotentialParent xsd:boolean ;
+    cx:lastModifiedOn xsd:dateTime ;
+    cx:quantityUnit xsd:string ;
+    cx:quantityValue xsd:double ;
+    cx:hasChild cx:DigitalTwin, cx:Part, cx:PartAsSpecified ;
+    cx:hasParent cx:DigitalTwin, cx:Part, cx:PartAsSpecified ;
+    cx:suppliedBy cx:BusinessPartner .
+
+# cx:createdOn
+#   label: created on
+# cx:isOnlyPotentialParent
+#   label: is only potential parent
+# cx:lastModifiedOn
+#   label: last modified on
+# cx:quantityUnit
+#   label: quantity unit
+#   comment: unit:piece, unit:kilogram, … (SAMM unit namespace).
+# cx:quantityValue
+#   label: quantity value
+# cx:hasChild
+#   label: has child
+#   comment: Declared without an rdfs:domain because both BomEdge and UsageEdge use it.
+# cx:hasParent
+#   label: has parent
+#   comment: Declared without an rdfs:domain because both BomEdge and UsageEdge use it.
+# cx:suppliedBy
+#   label: supplied by
+#   comment: The business partner named on a bill-of-materials or usage line as the one that supplies the child part.

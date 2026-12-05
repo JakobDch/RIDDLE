@@ -1,0 +1,31 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Information submitted by the Economic Operator to specify its Offer regarding a specific Lot, in response to the call for Tender.
+# every epo:Tender is also a: epo:MaskableObject
+epo:Tender a owl:Class ;
+    epox:hasNoticeLocalId xsd:string ;
+    epox:hasTenderRank xsd:integer ;
+    epo:concernsLot epo:MaskableObject, epo:ProcurementElement ;
+    epo:hasFinancialOfferValue epo:MaskableObject ;
+    epo:isSubmittedBy org:Organization ;
+    epox:appearsInNotice epo:Notice .
+
+# epox:hasNoticeLocalId
+#   label: has notice-local id
+#   comment: Identifier valid only within one notice (ORG-0001, LOT-0001, TEN-0001, RES-0001, CON-0001). The same identifier in another notice denotes a different resource.
+# epox:hasTenderRank
+#   label: has tender rank
+#   comment: Position of the tender in the ranking of the lot (BT-171); 1 is the best ranked tender.
+# epo:concernsLot
+#   comment: Relates to Lot.
+# epo:hasFinancialOfferValue
+#   comment: The value offered by the Tenderer for a Lot. Additional Information: This value is normally the one awarded for a winning Tender Lot. In case of negotiated procedures the original financial value may be reviewed and the offer updated.
+# epo:isSubmittedBy
+#   comment: Relation indicating the submission of a tender by an economic operator.
+# epox:appearsInNotice
+#   label: appears in notice
+#   comment: The notice in which this organisation, lot, tender, lot result or contract occurs.

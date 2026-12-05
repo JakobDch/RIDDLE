@@ -1,0 +1,19 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Grant Payment
+# comment: A single payment to a recipient or beneficiary of a Grant within a research project.
+eurio:GrantPayment a owl:Class ;
+    eurio:hasPaymentAmount eurio:MonetaryAmount ;
+    eurio:hasRecipient eurio:Role ;
+    eurio:isPaymentOf eurio:Grant .
+
+# eurio:hasPaymentAmount
+#   label: has payment amount
+#   comment: Relates the payment to the amount of money that was given to the beneficiary of the payment.
+# eurio:hasRecipient
+#   label: has recipient
+#   comment: Relates the grant payment to the organisation or person role(s) which have received the grant payment. Inverse property of isRecipientOf.
+# eurio:isPaymentOf
+#   label: is payment of
+#   comment: Relates a payment to the grant of which it is a part.

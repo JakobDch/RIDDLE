@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Code list for the Time Format as written in the SDMX-EDI and SDMX-ML messages - codelist class
+# comment: These codes (based on the ISO 8601 standard) indicate the type of time references used in the data. The numeric codes below (203, 102,...,702) are used only in the SDMX-EDI messages; and the alphanumeric codes (P1D...PT1M) only in the SDMX-ML messages.
+# every sdmx-code:TimeFormat is also a: skos:Concept
+sdmx-code:TimeFormat a owl:Class .

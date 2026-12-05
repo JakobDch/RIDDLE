@@ -1,0 +1,56 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Employee
+# comment: A member of staff.
+ch:Employee a owl:Class ;
+    ch:hasAddress xsd:string ;
+    ch:hasBirthDate xsd:dateTime ;
+    ch:hasCity xsd:string ;
+    ch:hasCountry xsd:string ;
+    ch:hasEmail xsd:string ;
+    ch:hasFax xsd:string ;
+    ch:hasFirstName xsd:string ;
+    ch:hasHireDate xsd:dateTime ;
+    ch:hasJobTitle xsd:string ;
+    ch:hasLastName xsd:string ;
+    ch:hasPhone xsd:string ;
+    ch:hasPostalCode xsd:string ;
+    ch:hasState xsd:string ;
+    ch:reportsTo ch:Employee ;
+    org:reportsTo ch:Employee .
+
+# ch:hasAddress
+#   label: has address
+# ch:hasBirthDate
+#   label: has birth date
+# ch:hasCity
+#   label: has city
+# ch:hasCountry
+#   label: has country
+# ch:hasEmail
+#   label: has email
+# ch:hasFax
+#   label: has fax
+# ch:hasFirstName
+#   label: has first name
+# ch:hasHireDate
+#   label: has hire date
+# ch:hasJobTitle
+#   label: has job title
+# ch:hasLastName
+#   label: has last name
+# ch:hasPhone
+#   label: has phone
+# ch:hasPostalCode
+#   label: has postal code
+# ch:hasState
+#   label: has state
+# ch:reportsTo
+#   label: reports to
+#   comment: Self-reference on employee. NULL for the General Manager -- that NULL is what makes the top of the hierarchy findable.
+# org:reportsTo
+#   label: reports to
+#   comment: Indicates a reporting relationship as might be depicted on an organizational chart. The precise semantics of the reporting relationship will vary by organization but is intended to encompass both direct supervisory relationships (e.g. carrying objective and salary setting authority) and more general reporting or accountability relationships (e.g. so called _dotted line_ reporting).

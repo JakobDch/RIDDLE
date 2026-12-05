@@ -1,0 +1,15 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Regulation Type Code
+# comment: The code indicating a type of regulation.
+# every gs1:RegulationTypeCode is also a: gs1:TypeCode, voc2:TypeCode, voc:TypeCode
+gs1:RegulationTypeCode a owl:Class ;
+    gs1:originalCodeValue xsd:string .
+
+# gs1:originalCodeValue
+#   label: Original Code Value
+#   comment: Links to the alphanumeric code value defined elsewhere in GS1 or the GS1 Global Data Dictionary

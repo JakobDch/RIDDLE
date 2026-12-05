@@ -1,0 +1,19 @@
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: co-ownership lot
+# comment: A lot of a co-ownership (copropriété) on a cadastral parcel, identified by the parcel and the lot number. The source lists up to five lots per row.
+dvf:Lot a owl:Class ;
+    dvf:carrezArea xsd:decimal ;
+    dvf:lotNumber xsd:string ;
+    dvf:lotOnParcel geo:Feature .
+
+# dvf:carrezArea
+#   label: Carrez floor area (m2)
+#   comment: Private floor area of the lot in square metres as defined by the Carrez law (loi n° 96-1107), recorded at the sale.
+# dvf:lotNumber
+#   label: lot number
+# dvf:lotOnParcel
+#   label: lot on parcel

@@ -1,0 +1,24 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Site
+# comment: The physical extension of entities that participate in or form part of research projects.
+eurio:Site a owl:Class ;
+    eurio:hasAddress eurio:PostalAddress ;
+    eurio:hasCoordinates eurio:Coordinates ;
+    eurio:hasGeographicalLocation eurio:AdministrativeArea, skos:Concept ;
+    eurio:isSiteOf eurio:Organisation, eurio:Person .
+
+# eurio:hasAddress
+#   label: has address
+#   comment: Relates a physical location to its registered address.
+# eurio:hasCoordinates
+#   label: has coordinates
+#   comment: The geo-coordinates of a place
+# eurio:hasGeographicalLocation
+#   label: has geographical location
+#   comment: The basic containment relation between a place and one that contains it
+# eurio:isSiteOf
+#   label: is site of
+#   comment: Indicates an entity which has presence at the given site

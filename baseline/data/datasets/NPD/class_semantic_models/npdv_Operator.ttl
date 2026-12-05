@@ -1,0 +1,23 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ptl: <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Operator is also a: n11:Entity, npdv:Agent, snap:Continuant, snap:DependentContinuant
+npdv:Operator a owl:Class ;
+    npdv:dateFieldOperatorFrom xsd:date ;
+    npdv:dateFieldOperatorTo xsd:date ;
+    npdv:dateOperatorValidFrom xsd:date ;
+    npdv:dateOperatorValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateTUFOperatorValidFrom xsd:date ;
+    npdv:dateTUFOperatorValidTo xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:fieldOperator n11:Entity ;
+    npdv:licenceOperatorCompany n11:Entity ;
+    npdv:operatorForField n11:Entity ;
+    npdv:operatorForLicence n11:Entity ;
+    ptl:TUFOperatorCompany n11:Entity ;
+    ptl:TUFOperatorForLicence n11:Entity .

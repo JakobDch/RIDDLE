@@ -1,0 +1,46 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Vehicle Product Description
+# comment: vehicle specific data
+cx:VehicleProductDescription a owl:Class ;
+    cx:anonymisedIdentifier xsd:string ;
+    cx:bodyVariant xsd:string ;
+    cx:emptyWeight xsd:double ;
+    cx:enginePower xsd:double ;
+    cx:engineSize xsd:double ;
+    cx:fuel xsd:string ;
+    cx:productionDateGMT xsd:date ;
+    cx:vehicleModel xsd:string ;
+    cx:hasEquipmentVariant cx:EquipmentVariant ;
+    cx:hasMileageRecord cx:MileageRecord .
+
+# cx:anonymisedIdentifier
+#   label: anonymisedIdentifier
+#   comment: anonymised IdentifierVehicle. Can be an anonymised number converted from a VIN
+# cx:bodyVariant
+#   label: body variant
+#   comment: vehicle variant - Body shapes: Sedan, station wagon, hatchback, coupe, convertible, SUV, pickup, Doka (double cab), etc. Also special models that may differ from the basic shapes (e.g. BMW M-series, Audi S-series, Long version, right-hand drive, special vehicles (armor). etc. ).
+# cx:emptyWeight
+#   label: empty weight
+#   comment: The empty weight of the vehicle in kg as specified. For motor vehicles of class M1 registered up to December 31, 1996: Empty weight according to vehicle registration certificate or registration certificate Part I minus weight of tank contents at 90 percent filling. For motor vehicles of category M1 registered on or after January 1, 1997: Empty weight according to vehicle registration certificate or registration certificate Part I minus weight of tank contents at 90 percent filling and minus weight of driver (75 kg). For motor vehicles of class N1: empty weight according to the vehicle registration document or registration certificate Part I minus the weight of the tank contents with a 90 percent filling and minus the weight of the driver (75 kg).
+# cx:enginePower
+#   label: engine power
+# cx:engineSize
+#   label: engine size
+# cx:fuel
+#   label: fuel
+#   comment: the fuel type of the vehicle
+# cx:productionDateGMT
+#   label: production Date GMT
+#   comment: the production data in GMT time zone
+# cx:vehicleModel
+#   label: vehicle model
+#   comment: base model / basic vehicle type
+# cx:hasEquipmentVariant
+#   label: has equipment variant
+#   comment: equipment variants which are build into a specific vehicle
+# cx:hasMileageRecord
+#   label: has mileage record
+#   comment: mileage of the vehicle

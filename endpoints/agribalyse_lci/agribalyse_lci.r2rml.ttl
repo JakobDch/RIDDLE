@@ -1,0 +1,456 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix oriont:  <https://orienting.eu/oriont#> .
+@prefix ext:     <https://orienting.eu/oriont-ext#> .
+@prefix lciext:  <https://orienting.eu/oriont-lci-ext#> .
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+
+# R2RML: AGRIBALYSE 3.2 Core (LCI) -> ORIONT
+# Source : sources/agribalyse_lci/mapping/schema.sql (exported from the openLCA Derby database)
+# Target : ORIONT + oriont-ext (KG4S2026) + oriont-lci-ext (sources/uslci)
+#          + oriont-agrilci-ext (this dataset)
+# Engine : Ontop (PostgreSQL)
+#
+# Same pattern as endpoints/uslci/uslci.r2rml.ttl: the Exchange is a
+# first-class object, and an ORIONT-style flow instance per exchange keeps the
+# KG4S2026 competency questions runnable. One triples map per subject and
+# predicate (no predicate is produced for the same subject by two maps).
+#
+# IRI strategy (base https://agribalyse.ademe.fr/lci/data/)
+#   Activity         activity/{process_id}
+#   Exchange         exchange/{process_id}/{internal_id}
+#   Flow instance    flowinstance/{process_id}/{internal_id}
+#   Flow             flow/{flow_id}
+#   FlowObject       flowobject/{flow_id}
+#   Unit / group     unit/{unit_id}, unitgroup/{unit_group_id}
+#   Flow property    flowproperty/{flow_property_id}
+#   Property factor  flowpropertyfactor/{flow_id}/{flow_property_id}
+#   Location         location/{location_id}
+#   Source           source/{source_id}
+#   Parameter        parameter/{parameter_id}
+#   Allocation       allocationfactor/{allocation_factor_id}
+
+
+# 1. Activity (process)
+
+<#ActivityMap>
+    rr:logicalTable [ rr:tableName "lci_process" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ;
+        rr:class oriont:Activity
+    ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasActivityName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasProcessType ;
+        rr:objectMap [ rr:column "process_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isInfrastructureProcess ;
+        rr:objectMap [ rr:column "is_infrastructure" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasAllocationMethod ;
+        rr:objectMap [ rr:column "default_allocation_method" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:hasLocation ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/location/{location_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasTag ;
+        rr:objectMap [ rr:column "process_tag" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasVersion ;
+        rr:objectMap [ rr:column "version" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasLastChange ;
+        rr:objectMap [ rr:column "last_change" ; rr:datatype xsd:dateTime ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasCreationDate ;
+        rr:objectMap [ rr:column "creation_date" ; rr:datatype xsd:dateTime ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasInventoryMethodDescription ;
+        rr:objectMap [ rr:column "inventory_method_description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDataTreatmentDescription ;
+        rr:objectMap [ rr:column "data_treatment_description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasSamplingDescription ;
+        rr:objectMap [ rr:column "sampling_description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasProjectDescription ;
+        rr:objectMap [ rr:column "project_description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isCopyrightProtected ;
+        rr:objectMap [ rr:column "is_copyright_protected" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasCiqualCode ;
+        rr:objectMap [ rr:column "ciqual_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:isPlaceholderDataset ;
+        rr:objectMap [ rr:column "is_placeholder" ; rr:datatype xsd:boolean ] ] .
+
+<#ProcessSourceMap>
+    rr:logicalTable [ rr:tableName "lci_process_source" ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasSource ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/source/{source_id}" ] ] .
+
+<#ActivityParameterMap>
+    rr:logicalTable [ rr:tableName "lci_parameter" ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameter ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/parameter/{parameter_id}" ] ] .
+
+<#ActivityAllocationFactorMap>
+    rr:logicalTable [ rr:tableName "lci_allocation_factor" ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasAllocationFactor ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/allocationfactor/{allocation_factor_id}" ] ] .
+
+
+# 2. Exchange
+
+<#ExchangeMap>
+    rr:logicalTable [ rr:tableName "lci_exchange" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/exchange/{process_id}/{internal_id}" ;
+        rr:class lciext:Exchange
+    ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:exchangeOf ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:exchangedFlow ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flow/{flow_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasAmount ;
+        rr:objectMap [ rr:column "amount" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasAmountFormula ;
+        rr:objectMap [ rr:column "amount_formula" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isInput ;
+        rr:objectMap [ rr:column "is_input" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isQuantitativeReference ;
+        rr:objectMap [ rr:column "is_quantitative_reference" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isAvoidedProduct ;
+        rr:objectMap [ rr:column "is_avoided_product" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUnit ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/unit/{unit_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasMeasureUnit ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasFlowProperty ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowproperty/{flow_property_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyType ;
+        rr:objectMap [ rr:column "uncertainty_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyMean ;
+        rr:objectMap [ rr:column "uncertainty_mean" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintySd ;
+        rr:objectMap [ rr:column "uncertainty_sd" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyGeometricMean ;
+        rr:objectMap [ rr:column "uncertainty_geom_mean" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyGeometricSd ;
+        rr:objectMap [ rr:column "uncertainty_geom_sd" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyMinimum ;
+        rr:objectMap [ rr:column "uncertainty_minimum" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyMode ;
+        rr:objectMap [ rr:column "uncertainty_mode" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUncertaintyMaximum ;
+        rr:objectMap [ rr:column "uncertainty_maximum" ; rr:datatype xsd:double ] ] .
+
+
+# 3. ORIONT-compatible flow view (one flow instance per exchange)
+# The ORIONT flow type is taken from the column (rdf:type via rr:template), as in
+# KG4S2026. This is the only map that types flow-instance IRIs.
+
+<#FlowInstanceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.process_id, e.internal_id, CAST(e.amount AS NUMERIC) AS amount_dec,
+               e.unit_name, f.flow_id, f.name AS flow_name,
+               CASE f.flow_type
+                    WHEN 'PRODUCT_FLOW'    THEN 'ProductFlow'
+                    WHEN 'WASTE_FLOW'      THEN 'WasteFlow'
+                    WHEN 'ELEMENTARY_FLOW' THEN 'ElementaryFlow'
+                    ELSE 'OtherFlow' END AS oriont_type
+        FROM lci_exchange e
+        JOIN lci_flow f ON f.flow_id = e.flow_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdf:type ;
+        rr:objectMap [ rr:template "https://orienting.eu/oriont#{oriont_type}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasFlowName ;
+        rr:objectMap [ rr:column "flow_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasMeasureValue ;
+        rr:objectMap [ rr:column "amount_dec" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasMeasureUnit ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:hasObjectType ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowobject/{flow_id}" ] ] .
+
+<#FlowInputMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, internal_id FROM lci_exchange WHERE is_input = TRUE
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:isInputOf ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ] ] .
+
+<#FlowOutputMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, internal_id FROM lci_exchange WHERE is_input = FALSE
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:isOutputOf ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/activity/{process_id}" ] ] .
+
+<#ElementaryFlowCategorisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.process_id, e.internal_id, f.category AS flow_category
+        FROM lci_exchange e JOIN lci_flow f ON f.flow_id = e.flow_id
+        WHERE f.flow_type = 'ELEMENTARY_FLOW' AND f.category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:hasEFCategorisation ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/efcat/{flow_category}" ] ] .
+
+<#TechnosphereFlowClassificationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.process_id, e.internal_id, f.category AS flow_category
+        FROM lci_exchange e JOIN lci_flow f ON f.flow_id = e.flow_id
+        WHERE f.flow_type <> 'ELEMENTARY_FLOW' AND f.category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:hasFlowClassification ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowclass/{flow_category}" ] ] .
+
+<#EFCategorisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT category AS flow_category FROM lci_flow
+        WHERE flow_type = 'ELEMENTARY_FLOW' AND category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/efcat/{flow_category}" ;
+        rr:class oriont:EFCategorisation
+    ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ] ] .
+
+<#FlowClassificationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT category AS flow_category FROM lci_flow
+        WHERE flow_type <> 'ELEMENTARY_FLOW' AND category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowclass/{flow_category}" ;
+        rr:class oriont:FlowClassification
+    ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ] ] .
+
+
+# 4. Flow and FLOWOBJECT
+
+<#FlowMap>
+    rr:logicalTable [ rr:tableName "lci_flow" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flow/{flow_id}" ;
+        rr:class oriont:Flow
+    ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasFlowName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasCasNumber ;
+        rr:objectMap [ rr:column "cas" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasChemicalFormula ;
+        rr:objectMap [ rr:column "formula" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isInfrastructureFlow ;
+        rr:objectMap [ rr:column "is_infrastructure" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasTag ;
+        rr:objectMap [ rr:column "flow_tag" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasReferenceUnitName ;
+        rr:objectMap [ rr:column "ref_unit" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasReferenceFlowProperty ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowproperty/{ref_flow_property_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:hasLocation ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/location/{location_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasVersion ;
+        rr:objectMap [ rr:column "version" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasLastChange ;
+        rr:objectMap [ rr:column "last_change" ; rr:datatype xsd:dateTime ] ] ;
+    rr:predicateObjectMap [ rr:predicate oriont:hasObjectType ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowobject/{flow_id}" ] ] .
+
+<#FlowObjectMap>
+    rr:logicalTable [ rr:tableName "lci_flow" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowobject/{flow_id}" ;
+        rr:class oriont:FlowObject
+    ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasFlowObjectName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasFlowUuid ;
+        rr:objectMap [ rr:column "flow_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+<#FlowPropertyFactorMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowpropertyfactor/{flow_id}/{flow_property_id}" ;
+        rr:class lciext:FlowPropertyFactor
+    ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:forFlowProperty ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowproperty/{flow_property_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasConversionFactor ;
+        rr:objectMap [ rr:column "conversion_factor" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isReferenceFlowProperty ;
+        rr:objectMap [ rr:column "is_ref_flow_property" ; rr:datatype xsd:boolean ] ] .
+
+<#FlowHasPropertyFactorMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property_factor" ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flow/{flow_id}" ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasFlowPropertyFactor ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowpropertyfactor/{flow_id}/{flow_property_id}" ] ] .
+
+
+# 5. Units, unit groups, flow properties
+
+<#UnitMap>
+    rr:logicalTable [ rr:tableName "lci_unit" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/unit/{unit_id}" ;
+        rr:class lciext:Unit
+    ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUnitName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasUnitSynonym ;
+        rr:objectMap [ rr:column "synonyms" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasConversionFactor ;
+        rr:objectMap [ rr:column "conversion_factor" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:isReferenceUnit ;
+        rr:objectMap [ rr:column "is_reference_unit" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:belongsToUnitGroup ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/unitgroup/{unit_group_id}" ] ] .
+
+<#UnitGroupMap>
+    rr:logicalTable [ rr:tableName "lci_unit_group" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/unitgroup/{unit_group_id}" ;
+        rr:class lciext:UnitGroup
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasReferenceUnit ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/unit/{reference_unit_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasDefaultFlowProperty ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flowproperty/{default_flow_property_id}" ] ] .
+
+<#FlowPropertyMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/flowproperty/{flow_property_id}" ;
+        rr:class lciext:FlowProperty
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasFlowPropertyType ;
+        rr:objectMap [ rr:column "flow_property_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasUnitGroup ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/unitgroup/{unit_group_id}" ] ] .
+
+
+# 6. Location, source
+
+<#LocationMap>
+    rr:logicalTable [ rr:tableName "lci_location" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/location/{location_id}" ;
+        rr:class oriont:Location
+    ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasLocationName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasLocationCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasLatitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasLongitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ] ] .
+
+<#SourceMap>
+    rr:logicalTable [ rr:tableName "lci_source" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/source/{source_id}" ;
+        rr:class lciext:Source
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasSourceUrl ;
+        rr:objectMap [ rr:column "url" ; rr:datatype xsd:string ] ] .
+
+
+# 7. Parameters, allocation factors
+
+<#ParameterMap>
+    rr:logicalTable [ rr:tableName "lci_parameter" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/parameter/{parameter_id}" ;
+        rr:class agrilci:Parameter
+    ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameterName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:isInputParameter ;
+        rr:objectMap [ rr:column "is_input_parameter" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameterValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameterFormula ;
+        rr:objectMap [ rr:column "formula" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameterUncertaintyType ;
+        rr:objectMap [ rr:column "uncertainty_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameterUncertaintyGeometricMean ;
+        rr:objectMap [ rr:column "uncertainty_geom_mean" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasParameterUncertaintyGeometricSd ;
+        rr:objectMap [ rr:column "uncertainty_geom_sd" ; rr:datatype xsd:double ] ] .
+
+<#AllocationFactorMap>
+    rr:logicalTable [ rr:tableName "lci_allocation_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/lci/data/allocationfactor/{allocation_factor_id}" ;
+        rr:class agrilci:AllocationFactor
+    ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasAllocationType ;
+        rr:objectMap [ rr:column "allocation_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasAllocationFactorValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:hasAllocationFormula ;
+        rr:objectMap [ rr:column "formula" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:allocatedProduct ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/flow/{product_flow_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate agrilci:allocatedExchange ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/lci/data/exchange/{process_id}/{exchange_internal_id}" ] ] .

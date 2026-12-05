@@ -1,0 +1,2946 @@
+# DCAT 3 catalogue of the RIDDLE data space: every SPARQL endpoint a system can query
+# Hand-written fields (title, description, publisher, keywords, theme, licence, landing page)
+# are preserved across rebuilds; endpoint URLs come from endpoints.json.
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vkgqa: <urn:vkgqa:> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+vkgqa:catalog a dcat:Catalog ;
+    dct:conformsTo <https://www.w3.org/TR/vocab-dcat-3/> ;
+    dct:description "Catalogue of every SPARQL endpoint of the federated VKGQA benchmark data space: what each one holds, who publishes it, under which licence and where it is reached. Each dataset is described by its publisher in its own terms."@en ;
+    dct:modified "2026-11-05"^^xsd:date ;
+    dct:publisher <urn:vkgqa:agent:vkgqa-benchmark> ;
+    dct:title "VKGQA data space — catalogue of endpoints"@en ;
+    dcat:dataset <urn:vkgqa:dataset:ep01>,
+        <urn:vkgqa:dataset:ep02>,
+        <urn:vkgqa:dataset:ep03>,
+        <urn:vkgqa:dataset:ep04>,
+        <urn:vkgqa:dataset:ep05>,
+        <urn:vkgqa:dataset:ep06>,
+        <urn:vkgqa:dataset:ep07>,
+        <urn:vkgqa:dataset:ep08>,
+        <urn:vkgqa:dataset:ep09>,
+        <urn:vkgqa:dataset:ep10>,
+        <urn:vkgqa:dataset:ep11>,
+        <urn:vkgqa:dataset:ep12>,
+        <urn:vkgqa:dataset:ep13>,
+        <urn:vkgqa:dataset:ep14>,
+        <urn:vkgqa:dataset:ep15>,
+        <urn:vkgqa:dataset:ep16>,
+        <urn:vkgqa:dataset:ep17>,
+        <urn:vkgqa:dataset:ep18>,
+        <urn:vkgqa:dataset:ep19>,
+        <urn:vkgqa:dataset:ep20>,
+        <urn:vkgqa:dataset:ep21>,
+        <urn:vkgqa:dataset:ep22>,
+        <urn:vkgqa:dataset:ep23>,
+        <urn:vkgqa:dataset:ep24>,
+        <urn:vkgqa:dataset:ep25>,
+        <urn:vkgqa:dataset:ep26>,
+        <urn:vkgqa:dataset:ep27>,
+        <urn:vkgqa:dataset:ep28>,
+        <urn:vkgqa:dataset:ep29>,
+        <urn:vkgqa:dataset:ep30>,
+        <urn:vkgqa:dataset:ep31>,
+        <urn:vkgqa:dataset:ep32>,
+        <urn:vkgqa:dataset:ep33>,
+        <urn:vkgqa:dataset:ep34>,
+        <urn:vkgqa:dataset:ep35>,
+        <urn:vkgqa:dataset:ep36>,
+        <urn:vkgqa:dataset:ep37>,
+        <urn:vkgqa:dataset:ep38>,
+        <urn:vkgqa:dataset:ep39>,
+        <urn:vkgqa:dataset:ep40>,
+        <urn:vkgqa:dataset:ep41>,
+        <urn:vkgqa:dataset:ep42>,
+        <urn:vkgqa:dataset:ep43>,
+        <urn:vkgqa:dataset:ep44>,
+        <urn:vkgqa:dataset:ep45>,
+        <urn:vkgqa:dataset:ep46>,
+        <urn:vkgqa:dataset:ep47>,
+        <urn:vkgqa:dataset:ep48>,
+        <urn:vkgqa:dataset:ep49>,
+        <urn:vkgqa:dataset:ep50>,
+        <urn:vkgqa:dataset:ep51>,
+        <urn:vkgqa:dataset:ep52>,
+        <urn:vkgqa:dataset:ep53>,
+        <urn:vkgqa:dataset:ep54>,
+        <urn:vkgqa:dataset:ep55>,
+        <urn:vkgqa:dataset:ep56>,
+        <urn:vkgqa:dataset:ep57>,
+        <urn:vkgqa:dataset:ep58>,
+        <urn:vkgqa:dataset:ep59>,
+        <urn:vkgqa:dataset:ep60>,
+        <urn:vkgqa:dataset:ep61>,
+        <urn:vkgqa:dataset:ep62>,
+        <urn:vkgqa:dataset:ep63>,
+        <urn:vkgqa:dataset:ep64>,
+        <urn:vkgqa:dataset:ep65>,
+        <urn:vkgqa:dataset:ep66>,
+        <urn:vkgqa:dataset:ep67>,
+        <urn:vkgqa:dataset:ep68>,
+        <urn:vkgqa:dataset:ep69>,
+        <urn:vkgqa:dataset:ep70>,
+        <urn:vkgqa:dataset:ep71>,
+        <urn:vkgqa:dataset:ep72>,
+        <urn:vkgqa:dataset:ep73>,
+        <urn:vkgqa:dataset:ep74>,
+        <urn:vkgqa:dataset:ep75>,
+        <urn:vkgqa:dataset:ep76>,
+        <urn:vkgqa:dataset:ep77>,
+        <urn:vkgqa:dataset:ep78>,
+        <urn:vkgqa:dataset:ep79>,
+        <urn:vkgqa:dataset:ep80>,
+        <urn:vkgqa:dataset:ep81>,
+        <urn:vkgqa:dataset:ep82>,
+        <urn:vkgqa:dataset:ep83>,
+        <urn:vkgqa:dataset:ep84>,
+        <urn:vkgqa:dataset:ep85>,
+        <urn:vkgqa:dataset:ep86>,
+        <urn:vkgqa:dataset:ep87>,
+        <urn:vkgqa:dataset:ep88> ;
+    dcat:service <urn:vkgqa:service:ep01>,
+        <urn:vkgqa:service:ep02>,
+        <urn:vkgqa:service:ep03>,
+        <urn:vkgqa:service:ep04>,
+        <urn:vkgqa:service:ep05>,
+        <urn:vkgqa:service:ep06>,
+        <urn:vkgqa:service:ep07>,
+        <urn:vkgqa:service:ep08>,
+        <urn:vkgqa:service:ep09>,
+        <urn:vkgqa:service:ep10>,
+        <urn:vkgqa:service:ep11>,
+        <urn:vkgqa:service:ep12>,
+        <urn:vkgqa:service:ep13>,
+        <urn:vkgqa:service:ep14>,
+        <urn:vkgqa:service:ep15>,
+        <urn:vkgqa:service:ep16>,
+        <urn:vkgqa:service:ep17>,
+        <urn:vkgqa:service:ep18>,
+        <urn:vkgqa:service:ep19>,
+        <urn:vkgqa:service:ep20>,
+        <urn:vkgqa:service:ep21>,
+        <urn:vkgqa:service:ep22>,
+        <urn:vkgqa:service:ep23>,
+        <urn:vkgqa:service:ep24>,
+        <urn:vkgqa:service:ep25>,
+        <urn:vkgqa:service:ep26>,
+        <urn:vkgqa:service:ep27>,
+        <urn:vkgqa:service:ep28>,
+        <urn:vkgqa:service:ep29>,
+        <urn:vkgqa:service:ep30>,
+        <urn:vkgqa:service:ep31>,
+        <urn:vkgqa:service:ep32>,
+        <urn:vkgqa:service:ep33>,
+        <urn:vkgqa:service:ep34>,
+        <urn:vkgqa:service:ep35>,
+        <urn:vkgqa:service:ep36>,
+        <urn:vkgqa:service:ep37>,
+        <urn:vkgqa:service:ep38>,
+        <urn:vkgqa:service:ep39>,
+        <urn:vkgqa:service:ep40>,
+        <urn:vkgqa:service:ep41>,
+        <urn:vkgqa:service:ep42>,
+        <urn:vkgqa:service:ep43>,
+        <urn:vkgqa:service:ep44>,
+        <urn:vkgqa:service:ep45>,
+        <urn:vkgqa:service:ep46>,
+        <urn:vkgqa:service:ep47>,
+        <urn:vkgqa:service:ep48>,
+        <urn:vkgqa:service:ep49>,
+        <urn:vkgqa:service:ep50>,
+        <urn:vkgqa:service:ep51>,
+        <urn:vkgqa:service:ep52>,
+        <urn:vkgqa:service:ep53>,
+        <urn:vkgqa:service:ep54>,
+        <urn:vkgqa:service:ep55>,
+        <urn:vkgqa:service:ep56>,
+        <urn:vkgqa:service:ep57>,
+        <urn:vkgqa:service:ep58>,
+        <urn:vkgqa:service:ep59>,
+        <urn:vkgqa:service:ep60>,
+        <urn:vkgqa:service:ep61>,
+        <urn:vkgqa:service:ep62>,
+        <urn:vkgqa:service:ep63>,
+        <urn:vkgqa:service:ep64>,
+        <urn:vkgqa:service:ep65>,
+        <urn:vkgqa:service:ep66>,
+        <urn:vkgqa:service:ep67>,
+        <urn:vkgqa:service:ep68>,
+        <urn:vkgqa:service:ep69>,
+        <urn:vkgqa:service:ep70>,
+        <urn:vkgqa:service:ep71>,
+        <urn:vkgqa:service:ep72>,
+        <urn:vkgqa:service:ep73>,
+        <urn:vkgqa:service:ep74>,
+        <urn:vkgqa:service:ep75>,
+        <urn:vkgqa:service:ep76>,
+        <urn:vkgqa:service:ep77>,
+        <urn:vkgqa:service:ep78>,
+        <urn:vkgqa:service:ep79>,
+        <urn:vkgqa:service:ep80>,
+        <urn:vkgqa:service:ep81>,
+        <urn:vkgqa:service:ep82>,
+        <urn:vkgqa:service:ep83>,
+        <urn:vkgqa:service:ep84>,
+        <urn:vkgqa:service:ep85>,
+        <urn:vkgqa:service:ep86>,
+        <urn:vkgqa:service:ep87>,
+        <urn:vkgqa:service:ep88>,
+        <urn:vkgqa:service:federation> .
+
+<urn:vkgqa:agent:ademe> a foaf:Agent ;
+    foaf:name "ADEME" .
+
+<urn:vkgqa:agent:ademe-core-variant-prepared-by-greendelta> a foaf:Agent ;
+    foaf:name "ADEME (Core variant prepared by GreenDelta)" .
+
+<urn:vkgqa:agent:aes-distributed-energy> a foaf:Agent ;
+    foaf:name "AES Distributed Energy" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-california> a foaf:Agent ;
+    foaf:name "Air monitoring agency of California" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-florida> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Florida" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-iowa> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Iowa" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-montana> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Montana" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-new-york> a foaf:Agent ;
+    foaf:name "Air monitoring agency of New York" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-ohio> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Ohio" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-pennsylvania> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Pennsylvania" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-tennessee> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Tennessee" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-texas> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Texas" .
+
+<urn:vkgqa:agent:air-monitoring-agency-of-wisconsin> a foaf:Agent ;
+    foaf:name "Air monitoring agency of Wisconsin" .
+
+<urn:vkgqa:agent:benchmark-operator> a foaf:Agent ;
+    foaf:name "Benchmark operator" .
+
+<urn:vkgqa:agent:bundesnetzagentur> a foaf:Agent ;
+    foaf:name "Bundesnetzagentur" .
+
+<urn:vkgqa:agent:bureau-of-safety-and-environmental-enforcement-us-department-of-the-interior> a foaf:Agent ;
+    foaf:name "Bureau of Safety and Environmental Enforcement (US Department of the Interior)" .
+
+<urn:vkgqa:agent:centers-for-medicare-medicaid-services> a foaf:Agent ;
+    foaf:name "Centers for Medicare & Medicaid Services" .
+
+<urn:vkgqa:agent:charity-commission-for-england-and-wales> a foaf:Agent ;
+    foaf:name "Charity Commission for England and Wales" .
+
+<urn:vkgqa:agent:chinook-sample-database> a foaf:Agent ;
+    foaf:name "Chinook sample database" .
+
+<urn:vkgqa:agent:consorcio-regional-de-transportes-de-madrid-data-via-oeg-upm-gtfs-bench> a foaf:Agent ;
+    foaf:name "Consorcio Regional de Transportes de Madrid (data), via oeg-upm/gtfs-bench" .
+
+<urn:vkgqa:agent:cypress-creek-renewables> a foaf:Agent ;
+    foaf:name "Cypress Creek Renewables" .
+
+<urn:vkgqa:agent:data-world-cwd-benchmark-synthetic> a foaf:Agent ;
+    foaf:name "data.world (cwd benchmark, synthetic)" .
+
+<urn:vkgqa:agent:deutscher-wetterdienst-climate-data-center> a foaf:Agent ;
+    foaf:name "Deutscher Wetterdienst, Climate Data Center" .
+
+<urn:vkgqa:agent:direction-g-n-rale-des-finances-publiques> a foaf:Agent ;
+    foaf:name "Direction générale des Finances publiques" .
+
+<urn:vkgqa:agent:entur-as> a foaf:Agent ;
+    foaf:name "Entur AS" .
+
+<urn:vkgqa:agent:european-commission-dg-budget> a foaf:Agent ;
+    foaf:name "European Commission, DG Budget" .
+
+<urn:vkgqa:agent:european-commission-publications-office-cordis> a foaf:Agent ;
+    foaf:name "European Commission, Publications Office (CORDIS)" .
+
+<urn:vkgqa:agent:european-environment-agency> a foaf:Agent ;
+    foaf:name "European Environment Agency" .
+
+<urn:vkgqa:agent:european-environment-agency-eea> a foaf:Agent ;
+    foaf:name "European Environment Agency (EEA)" .
+
+<urn:vkgqa:agent:eurostat> a foaf:Agent ;
+    foaf:name "Eurostat" .
+
+<urn:vkgqa:agent:florida-power-light-co> a foaf:Agent ;
+    foaf:name "Florida Power & Light Co" .
+
+<urn:vkgqa:agent:helsingin-seudun-liikenne> a foaf:Agent ;
+    foaf:name "Helsingin seudun liikenne" .
+
+<urn:vkgqa:agent:hm-land-registry> a foaf:Agent ;
+    foaf:name "HM Land Registry" .
+
+<urn:vkgqa:agent:ibm-fiben-benchmark-sec-xbrl-data> a foaf:Agent ;
+    foaf:name "IBM FIBEN benchmark (SEC/XBRL data)" .
+
+<urn:vkgqa:agent:industrial-power-generating-company-llc> a foaf:Agent ;
+    foaf:name "Industrial Power Generating Company LLC" .
+
+<urn:vkgqa:agent:internal-revenue-service> a foaf:Agent ;
+    foaf:name "Internal Revenue Service" .
+
+<urn:vkgqa:agent:microsoft-sample-database> a foaf:Agent ;
+    foaf:name "Microsoft (sample database)" .
+
+<urn:vkgqa:agent:mitre-cwe-via-secutable> a foaf:Agent ;
+    foaf:name "MITRE (CWE), via SecuTable" .
+
+<urn:vkgqa:agent:mn8-energy-llc> a foaf:Agent ;
+    foaf:name "MN8 Energy LLC" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-croatia> a foaf:Agent ;
+    foaf:name "National procurement portal of Croatia" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-finland> a foaf:Agent ;
+    foaf:name "National procurement portal of Finland" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-france> a foaf:Agent ;
+    foaf:name "National procurement portal of France" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-germany> a foaf:Agent ;
+    foaf:name "National procurement portal of Germany" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-italy> a foaf:Agent ;
+    foaf:name "National procurement portal of Italy" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-lithuania> a foaf:Agent ;
+    foaf:name "National procurement portal of Lithuania" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-poland> a foaf:Agent ;
+    foaf:name "National procurement portal of Poland" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-portugal> a foaf:Agent ;
+    foaf:name "National procurement portal of Portugal" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-romania> a foaf:Agent ;
+    foaf:name "National procurement portal of Romania" .
+
+<urn:vkgqa:agent:national-procurement-portal-of-spain> a foaf:Agent ;
+    foaf:name "National procurement portal of Spain" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-belgium> a foaf:Agent ;
+    foaf:name "National PRTR authority of Belgium" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-czechia> a foaf:Agent ;
+    foaf:name "National PRTR authority of Czechia" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-denmark> a foaf:Agent ;
+    foaf:name "National PRTR authority of Denmark" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-france> a foaf:Agent ;
+    foaf:name "National PRTR authority of France" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-germany> a foaf:Agent ;
+    foaf:name "National PRTR authority of Germany" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-italy> a foaf:Agent ;
+    foaf:name "National PRTR authority of Italy" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-netherlands> a foaf:Agent ;
+    foaf:name "National PRTR authority of Netherlands" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-poland> a foaf:Agent ;
+    foaf:name "National PRTR authority of Poland" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-spain> a foaf:Agent ;
+    foaf:name "National PRTR authority of Spain" .
+
+<urn:vkgqa:agent:national-prtr-authority-of-united-kingdom> a foaf:Agent ;
+    foaf:name "National PRTR authority of United Kingdom" .
+
+<urn:vkgqa:agent:national-renewable-energy-laboratory-and-partner-agencies-federal-lca-commons> a foaf:Agent ;
+    foaf:name "National Renewable Energy Laboratory and partner agencies (Federal LCA Commons)" .
+
+<urn:vkgqa:agent:noaa-office-for-coastal-management-boem-marinecadastre> a foaf:Agent ;
+    foaf:name "NOAA Office for Coastal Management / BOEM (MarineCadastre)" .
+
+<urn:vkgqa:agent:north-sea-transition-authority> a foaf:Agent ;
+    foaf:name "North Sea Transition Authority" .
+
+<urn:vkgqa:agent:norwegian-petroleum-directorate-sodir-factpages-as-of-2013-05-08> a foaf:Agent ;
+    foaf:name "Norwegian Petroleum Directorate (Sodir), FactPages as of 2013-05-08" .
+
+<urn:vkgqa:agent:open-contracting-partnership-schema-direcci-n-nacional-de-contrataciones-p-blicas-paraguay-data> a foaf:Agent ;
+    foaf:name "Open Contracting Partnership (schema); Dirección Nacional de Contrataciones Públicas, Paraguay (data)" .
+
+<urn:vkgqa:agent:open-food-facts-community-database> a foaf:Agent ;
+    foaf:name "Open Food Facts (community database)" .
+
+<urn:vkgqa:agent:power-depot-group-a> a foaf:Agent ;
+    foaf:name "Power Depot Group A" .
+
+<urn:vkgqa:agent:publications-office-of-the-european-union-cellar> a foaf:Agent ;
+    foaf:name "Publications Office of the European Union (Cellar)" .
+
+<urn:vkgqa:agent:recat-ltu-synthetic-variations-of-the-global-battery-alliance-pilot-passports> a foaf:Agent ;
+    foaf:name "RECAT-LTU (synthetic variations of the Global Battery Alliance pilot passports)" .
+
+<urn:vkgqa:agent:southern-california-edison-co> a foaf:Agent ;
+    foaf:name "Southern California Edison Co" .
+
+<urn:vkgqa:agent:statistisches-bundesamt-federal-statistical-office-of-germany> a foaf:Agent ;
+    foaf:name "Statistisches Bundesamt (Federal Statistical Office of Germany)" .
+
+<urn:vkgqa:agent:synthea-synthetic-patient-generator> a foaf:Agent ;
+    foaf:name "Synthea (synthetic patient generator)" .
+
+<urn:vkgqa:agent:tennessee-valley-authority> a foaf:Agent ;
+    foaf:name "Tennessee Valley Authority" .
+
+<urn:vkgqa:agent:u-s-energy-information-administration> a foaf:Agent ;
+    foaf:name "U.S. Energy Information Administration" .
+
+<urn:vkgqa:agent:u-s-environmental-protection-agency-uk-defra-desnz> a foaf:Agent ;
+    foaf:name "U.S. Environmental Protection Agency; UK DEFRA/DESNZ" .
+
+<urn:vkgqa:agent:u-s-patent-and-trademark-office-patentsview> a foaf:Agent ;
+    foaf:name "U.S. Patent and Trademark Office (PatentsView)" .
+
+<urn:vkgqa:agent:us-energy-information-administration-eia> a foaf:Agent ;
+    foaf:name "US Energy Information Administration (EIA)" .
+
+<urn:vkgqa:agent:us-environmental-protection-agency-epa> a foaf:Agent ;
+    foaf:name "US Environmental Protection Agency (EPA)" .
+
+<urn:vkgqa:agent:vkgqa-benchmark> a foaf:Agent ;
+    foaf:name "VKGQA benchmark" .
+
+<urn:vkgqa:agent:walmart-stores-texas> a foaf:Agent ;
+    foaf:name "Walmart Stores Texas" .
+
+<urn:vkgqa:agent:wm-renewable-energy-llc> a foaf:Agent ;
+    foaf:name "WM Renewable Energy LLC" .
+
+<urn:vkgqa:service:federation> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:description "A FedX federation over the participant endpoints of the data space. Accepts SPARQL queries and routes each triple pattern to the members that can answer it; a query whose answer needs several sources is joined here."@en ;
+    dct:identifier "federation" ;
+    dct:publisher <urn:vkgqa:agent:benchmark-operator> ;
+    dct:title "Federation endpoint spanning the entire data space"@en ;
+    dcat:endpointURL <http://127.0.0.1:18190/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep01>,
+        <urn:vkgqa:dataset:ep02>,
+        <urn:vkgqa:dataset:ep03>,
+        <urn:vkgqa:dataset:ep04>,
+        <urn:vkgqa:dataset:ep05>,
+        <urn:vkgqa:dataset:ep06>,
+        <urn:vkgqa:dataset:ep07>,
+        <urn:vkgqa:dataset:ep08>,
+        <urn:vkgqa:dataset:ep09>,
+        <urn:vkgqa:dataset:ep10>,
+        <urn:vkgqa:dataset:ep11>,
+        <urn:vkgqa:dataset:ep12>,
+        <urn:vkgqa:dataset:ep13>,
+        <urn:vkgqa:dataset:ep14>,
+        <urn:vkgqa:dataset:ep15>,
+        <urn:vkgqa:dataset:ep16>,
+        <urn:vkgqa:dataset:ep17>,
+        <urn:vkgqa:dataset:ep18>,
+        <urn:vkgqa:dataset:ep19>,
+        <urn:vkgqa:dataset:ep20>,
+        <urn:vkgqa:dataset:ep21>,
+        <urn:vkgqa:dataset:ep22>,
+        <urn:vkgqa:dataset:ep23>,
+        <urn:vkgqa:dataset:ep24>,
+        <urn:vkgqa:dataset:ep25>,
+        <urn:vkgqa:dataset:ep26>,
+        <urn:vkgqa:dataset:ep27>,
+        <urn:vkgqa:dataset:ep28>,
+        <urn:vkgqa:dataset:ep29>,
+        <urn:vkgqa:dataset:ep30>,
+        <urn:vkgqa:dataset:ep31>,
+        <urn:vkgqa:dataset:ep32>,
+        <urn:vkgqa:dataset:ep33>,
+        <urn:vkgqa:dataset:ep34>,
+        <urn:vkgqa:dataset:ep35>,
+        <urn:vkgqa:dataset:ep36>,
+        <urn:vkgqa:dataset:ep37>,
+        <urn:vkgqa:dataset:ep38>,
+        <urn:vkgqa:dataset:ep39>,
+        <urn:vkgqa:dataset:ep40>,
+        <urn:vkgqa:dataset:ep41>,
+        <urn:vkgqa:dataset:ep42>,
+        <urn:vkgqa:dataset:ep43>,
+        <urn:vkgqa:dataset:ep44>,
+        <urn:vkgqa:dataset:ep45>,
+        <urn:vkgqa:dataset:ep46>,
+        <urn:vkgqa:dataset:ep47>,
+        <urn:vkgqa:dataset:ep48>,
+        <urn:vkgqa:dataset:ep49>,
+        <urn:vkgqa:dataset:ep50>,
+        <urn:vkgqa:dataset:ep51>,
+        <urn:vkgqa:dataset:ep52>,
+        <urn:vkgqa:dataset:ep53>,
+        <urn:vkgqa:dataset:ep54>,
+        <urn:vkgqa:dataset:ep55>,
+        <urn:vkgqa:dataset:ep56>,
+        <urn:vkgqa:dataset:ep57>,
+        <urn:vkgqa:dataset:ep58>,
+        <urn:vkgqa:dataset:ep59>,
+        <urn:vkgqa:dataset:ep60>,
+        <urn:vkgqa:dataset:ep61>,
+        <urn:vkgqa:dataset:ep62>,
+        <urn:vkgqa:dataset:ep63>,
+        <urn:vkgqa:dataset:ep64>,
+        <urn:vkgqa:dataset:ep65>,
+        <urn:vkgqa:dataset:ep66>,
+        <urn:vkgqa:dataset:ep67>,
+        <urn:vkgqa:dataset:ep68>,
+        <urn:vkgqa:dataset:ep69>,
+        <urn:vkgqa:dataset:ep70>,
+        <urn:vkgqa:dataset:ep71>,
+        <urn:vkgqa:dataset:ep72>,
+        <urn:vkgqa:dataset:ep73>,
+        <urn:vkgqa:dataset:ep74>,
+        <urn:vkgqa:dataset:ep75>,
+        <urn:vkgqa:dataset:ep76>,
+        <urn:vkgqa:dataset:ep77>,
+        <urn:vkgqa:dataset:ep78>,
+        <urn:vkgqa:dataset:ep79>,
+        <urn:vkgqa:dataset:ep80>,
+        <urn:vkgqa:dataset:ep81>,
+        <urn:vkgqa:dataset:ep82>,
+        <urn:vkgqa:dataset:ep83>,
+        <urn:vkgqa:dataset:ep84>,
+        <urn:vkgqa:dataset:ep85>,
+        <urn:vkgqa:dataset:ep86>,
+        <urn:vkgqa:dataset:ep87>,
+        <urn:vkgqa:dataset:ep88> .
+
+<urn:vkgqa:agent:global-legal-entity-identifier-foundation> a foaf:Agent ;
+    foaf:name "Global Legal Entity Identifier Foundation" .
+
+<urn:vkgqa:agent:publications-office-of-the-european-union> a foaf:Agent ;
+    foaf:name "Publications Office of the European Union" .
+
+<urn:vkgqa:agent:u-s-environmental-protection-agency> a foaf:Agent ;
+    foaf:name "U.S. Environmental Protection Agency" .
+
+<urn:vkgqa:service:ep01> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Norwegian offshore authority (NPD) — licences, fields and production of the Norwegian shelf"@en ;
+    dcat:endpointURL <http://127.0.0.1:18150/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep01> .
+
+<urn:vkgqa:service:ep02> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Southern California Edison Co"@en ;
+    dcat:endpointURL <http://127.0.0.1:19021/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep02> .
+
+<urn:vkgqa:service:ep03> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Emission factor registries (US EPA hub and UK government conversion factors)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18172/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep03> .
+
+<urn:vkgqa:service:ep04> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Norwegian national journey planner (Entur) — timetable (GTFS)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18125/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep04> .
+
+<urn:vkgqa:service:ep05> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Synthetic patient records (Synthea) — individual cases, claims"@en ;
+    dcat:endpointURL <http://127.0.0.1:18166/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep05> .
+
+<urn:vkgqa:service:ep06> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: French environmental agency (ADEME) — Agribalyse, life cycle assessment of food products"@en ;
+    dcat:endpointURL <http://127.0.0.1:18171/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep06> .
+
+<urn:vkgqa:service:ep07> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Portugal"@en ;
+    dcat:endpointURL <http://127.0.0.1:19038/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep07> .
+
+<urn:vkgqa:service:ep08> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Tennessee Valley Authority"@en ;
+    dcat:endpointURL <http://127.0.0.1:19023/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep08> .
+
+<urn:vkgqa:service:ep09> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: European Commission — Financial Transparency System (EU budget beneficiaries)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18144/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep09> .
+
+<urn:vkgqa:service:ep10> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: German market master data register (BNetzA) — energy installation register"@en ;
+    dcat:endpointURL <http://127.0.0.1:18164/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep10> .
+
+<urn:vkgqa:service:ep11> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Texas"@en ;
+    dcat:endpointURL <http://127.0.0.1:19015/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep11> .
+
+<urn:vkgqa:service:ep12> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Tier-1 supplier in the Catena-X supply chain"@en ;
+    dcat:endpointURL <http://127.0.0.1:18111/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep12> .
+
+<urn:vkgqa:service:ep13> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Environmental Protection Agency — life cycle impact assessment method (TRACI 2.2)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18170/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep13> .
+
+<urn:vkgqa:service:ep14> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Patent and Trademark Office (PatentsView) — battery and EV propulsion patents"@en ;
+    dcat:endpointURL <http://127.0.0.1:18147/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep14> .
+
+<urn:vkgqa:service:ep15> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of France"@en ;
+    dcat:endpointURL <http://127.0.0.1:19003/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep15> .
+
+<urn:vkgqa:service:ep16> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Wisconsin"@en ;
+    dcat:endpointURL <http://127.0.0.1:19017/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep16> .
+
+<urn:vkgqa:service:ep17> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Helsinki Region Transport (HSL) — timetable (GTFS)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18124/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep17> .
+
+<urn:vkgqa:service:ep18> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: German weather service (DWD) — hourly station observations"@en ;
+    dcat:endpointURL <http://127.0.0.1:18138/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep18> .
+
+<urn:vkgqa:service:ep19> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: European statistical office (Eurostat) — regional and energy statistics"@en ;
+    dcat:endpointURL <http://127.0.0.1:18134/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep19> .
+
+<urn:vkgqa:service:ep20> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Energy Information Administration: Form EIA-860 filings of all other utilities"@en ;
+    dcat:endpointURL <http://127.0.0.1:19053/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep20> .
+
+<urn:vkgqa:service:ep21> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Germany"@en ;
+    dcat:endpointURL <http://127.0.0.1:19002/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep21> .
+
+<urn:vkgqa:service:ep22> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Industrial Power Generating Company LLC"@en ;
+    dcat:endpointURL <http://127.0.0.1:19022/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep22> .
+
+<urn:vkgqa:service:ep23> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Bicycle manufacturer (AdventureWorks) — ERP: products, production, purchasing, sales"@en ;
+    dcat:endpointURL <http://127.0.0.1:18167/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep23> .
+
+<urn:vkgqa:service:ep24> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: European Environment Agency: facilities of the member states without a national PRTR portal of their own"@en ;
+    dcat:endpointURL <http://127.0.0.1:19051/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep24> .
+
+<urn:vkgqa:service:ep25> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US marine authorities (NOAA/BOEM) — vessel traffic in the Gulf of Mexico"@en ;
+    dcat:endpointURL <http://127.0.0.1:18139/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep25> .
+
+<urn:vkgqa:service:ep26> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Germany"@en ;
+    dcat:endpointURL <http://127.0.0.1:19040/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep26> .
+
+<urn:vkgqa:service:ep27> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Paraguayan public procurement agency (DNCP) — procurement processes (OCDS)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18126/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep27> .
+
+<urn:vkgqa:service:ep28> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Open Food Facts — food products: ingredients, nutrition, packaging, environmental indicators"@en ;
+    dcat:endpointURL <http://127.0.0.1:18130/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep28> .
+
+<urn:vkgqa:service:ep29> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: HM Land Registry — property sales in England and Wales"@en ;
+    dcat:endpointURL <http://127.0.0.1:18142/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep29> .
+
+<urn:vkgqa:service:ep30> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Tennessee"@en ;
+    dcat:endpointURL <http://127.0.0.1:19019/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep30> .
+
+<urn:vkgqa:service:ep31> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Battery passport issuer (BatteryPass-12K) — digital battery passports"@en ;
+    dcat:endpointURL <http://127.0.0.1:18115/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep31> .
+
+<urn:vkgqa:service:ep32> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: ADEME AGRIBALYSE 3.2, Core variant — life cycle inventories of agriculture and food"@en ;
+    dcat:endpointURL <http://127.0.0.1:18173/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep32> .
+
+<urn:vkgqa:service:ep33> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Spain"@en ;
+    dcat:endpointURL <http://127.0.0.1:19037/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep33> .
+
+<urn:vkgqa:service:ep34> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: WM Renewable Energy LLC"@en ;
+    dcat:endpointURL <http://127.0.0.1:19025/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep34> .
+
+<urn:vkgqa:service:ep35> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of California"@en ;
+    dcat:endpointURL <http://127.0.0.1:19012/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep35> .
+
+<urn:vkgqa:service:ep36> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Pennsylvania"@en ;
+    dcat:endpointURL <http://127.0.0.1:19014/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep36> .
+
+<urn:vkgqa:service:ep37> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: AES Distributed Energy"@en ;
+    dcat:endpointURL <http://127.0.0.1:19026/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep37> .
+
+<urn:vkgqa:service:ep38> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Material and cell suppliers in the Catena-X supply chain"@en ;
+    dcat:endpointURL <http://127.0.0.1:18113/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep38> .
+
+<urn:vkgqa:service:ep39> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Denmark"@en ;
+    dcat:endpointURL <http://127.0.0.1:19009/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep39> .
+
+<urn:vkgqa:service:ep40> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Italy"@en ;
+    dcat:endpointURL <http://127.0.0.1:19004/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep40> .
+
+<urn:vkgqa:service:ep41> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Energy Information Administration — official electricity statistics"@en ;
+    dcat:endpointURL <http://127.0.0.1:18135/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep41> .
+
+<urn:vkgqa:service:ep42> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Internal Revenue Service — tax-exempt organisations and Form 990 filings"@en ;
+    dcat:endpointURL <http://127.0.0.1:18145/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep42> .
+
+<urn:vkgqa:service:ep43> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Vehicle manufacturer (OEM) in the Catena-X supply chain"@en ;
+    dcat:endpointURL <http://127.0.0.1:18110/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep43> .
+
+<urn:vkgqa:service:ep44> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: EU research funding (CORDIS) — Horizon Europe projects and participants"@en ;
+    dcat:endpointURL <http://127.0.0.1:18140/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep44> .
+
+<urn:vkgqa:service:ep45> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Madrid metro — timetable (GTFS)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18151/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep45> .
+
+<urn:vkgqa:service:ep46> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Ohio"@en ;
+    dcat:endpointURL <http://127.0.0.1:19011/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep46> .
+
+<urn:vkgqa:service:ep47> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Montana"@en ;
+    dcat:endpointURL <http://127.0.0.1:19020/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep47> .
+
+<urn:vkgqa:service:ep48> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Poland"@en ;
+    dcat:endpointURL <http://127.0.0.1:19007/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep48> .
+
+<urn:vkgqa:service:ep49> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Cypress Creek Renewables"@en ;
+    dcat:endpointURL <http://127.0.0.1:19029/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep49> .
+
+<urn:vkgqa:service:ep50> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US EPA Air Quality System: monitoring sites of the states that do not publish their own data"@en ;
+    dcat:endpointURL <http://127.0.0.1:19052/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep50> .
+
+<urn:vkgqa:service:ep51> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Belgium"@en ;
+    dcat:endpointURL <http://127.0.0.1:19010/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep51> .
+
+<urn:vkgqa:service:ep52> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: French tax administration (DGFiP) — property transactions"@en ;
+    dcat:endpointURL <http://127.0.0.1:18141/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep52> .
+
+<urn:vkgqa:service:ep53> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: German official statistics (destatis) — monthly electricity supply and cross-border exchange"@en ;
+    dcat:endpointURL <http://127.0.0.1:18146/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep53> .
+
+<urn:vkgqa:service:ep54> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of France"@en ;
+    dcat:endpointURL <http://127.0.0.1:19032/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep54> .
+
+<urn:vkgqa:service:ep55> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Netherlands"@en ;
+    dcat:endpointURL <http://127.0.0.1:19006/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep55> .
+
+<urn:vkgqa:service:ep56> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: EU Publications Office (TED): notices of buyers in the countries without a national portal of their own"@en ;
+    dcat:endpointURL <http://127.0.0.1:19054/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep56> .
+
+<urn:vkgqa:service:ep57> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Medicare (CMS) — hospital register, ownership, inpatient billing"@en ;
+    dcat:endpointURL <http://127.0.0.1:18129/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep57> .
+
+<urn:vkgqa:service:ep58> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Environmental Protection Agency — Toxics Release Inventory"@en ;
+    dcat:endpointURL <http://127.0.0.1:18133/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep58> .
+
+<urn:vkgqa:service:ep59> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Italy"@en ;
+    dcat:endpointURL <http://127.0.0.1:19035/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep59> .
+
+<urn:vkgqa:service:ep60> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Charity Commission for England and Wales — register and annual accounts"@en ;
+    dcat:endpointURL <http://127.0.0.1:18143/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep60> .
+
+<urn:vkgqa:service:ep61> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: EU Publications Office — reference vocabularies (CPV, NUTS, countries, EuroVoc)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18180/euvoc/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep61> .
+
+<urn:vkgqa:service:ep62> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Romania"@en ;
+    dcat:endpointURL <http://127.0.0.1:19034/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep62> .
+
+<urn:vkgqa:service:ep63> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Florida"@en ;
+    dcat:endpointURL <http://127.0.0.1:19013/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep63> .
+
+<urn:vkgqa:service:ep64> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Croatia"@en ;
+    dcat:endpointURL <http://127.0.0.1:19033/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep64> .
+
+<urn:vkgqa:service:ep65> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Digital music shop (Chinook) — catalogue, customers, invoices"@en ;
+    dcat:endpointURL <http://127.0.0.1:18168/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep65> .
+
+<urn:vkgqa:service:ep66> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Software weakness catalogue (MITRE CWE)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18153/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep66> .
+
+<urn:vkgqa:service:ep67> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: UK offshore regulator (NSTA) — wellbores, licences and fields of the UK shelf"@en ;
+    dcat:endpointURL <http://127.0.0.1:18162/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep67> .
+
+<urn:vkgqa:service:ep68> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Lithuania"@en ;
+    dcat:endpointURL <http://127.0.0.1:19036/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep68> .
+
+<urn:vkgqa:service:ep69> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of United Kingdom"@en ;
+    dcat:endpointURL <http://127.0.0.1:19001/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep69> .
+
+<urn:vkgqa:service:ep70> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US Federal LCA Commons — life cycle inventories"@en ;
+    dcat:endpointURL <http://127.0.0.1:18169/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep70> .
+
+<urn:vkgqa:service:ep71> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Poland"@en ;
+    dcat:endpointURL <http://127.0.0.1:19031/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep71> .
+
+<urn:vkgqa:service:ep72> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of New York"@en ;
+    dcat:endpointURL <http://127.0.0.1:19018/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep72> .
+
+<urn:vkgqa:service:ep73> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Power Depot Group A"@en ;
+    dcat:endpointURL <http://127.0.0.1:19027/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep73> .
+
+<urn:vkgqa:service:ep74> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: European Environment Agency — air quality measurements, Germany"@en ;
+    dcat:endpointURL <http://127.0.0.1:18136/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep74> .
+
+<urn:vkgqa:service:ep75> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Florida Power & Light Co"@en ;
+    dcat:endpointURL <http://127.0.0.1:19024/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep75> .
+
+<urn:vkgqa:service:ep76> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Global LEI Foundation — ownership relationships (level 2)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18161/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep76> .
+
+<urn:vkgqa:service:ep77> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Global LEI Foundation — legal entity register (level 1)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18160/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep77> .
+
+<urn:vkgqa:service:ep78> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: US offshore regulator (BSEE) — leases, wells, platforms and production in the Gulf of Mexico"@en ;
+    dcat:endpointURL <http://127.0.0.1:18163/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep78> .
+
+<urn:vkgqa:service:ep79> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Insurer (ACME Insurance) — policies, claims, agents"@en ;
+    dcat:endpointURL <http://127.0.0.1:18152/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep79> .
+
+<urn:vkgqa:service:ep80> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Spain"@en ;
+    dcat:endpointURL <http://127.0.0.1:19005/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep80> .
+
+<urn:vkgqa:service:ep81> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Tier-2 component suppliers in the Catena-X supply chain"@en ;
+    dcat:endpointURL <http://127.0.0.1:18112/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep81> .
+
+<urn:vkgqa:service:ep82> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National procurement portal of Finland"@en ;
+    dcat:endpointURL <http://127.0.0.1:19039/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep82> .
+
+<urn:vkgqa:service:ep83> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: Walmart Stores Texas"@en ;
+    dcat:endpointURL <http://127.0.0.1:19028/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep83> .
+
+<urn:vkgqa:service:ep84> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Listed US companies (FIBEN, from SEC filings) — securities, financial statements, client accounts"@en ;
+    dcat:endpointURL <http://127.0.0.1:18165/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep84> .
+
+<urn:vkgqa:service:ep85> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: National PRTR reporting authority of Czechia"@en ;
+    dcat:endpointURL <http://127.0.0.1:19008/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep85> .
+
+<urn:vkgqa:service:ep86> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: State air monitoring agency of Iowa"@en ;
+    dcat:endpointURL <http://127.0.0.1:19016/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep86> .
+
+<urn:vkgqa:service:ep87> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: Utility filing Form EIA-860: MN8 Energy LLC"@en ;
+    dcat:endpointURL <http://127.0.0.1:19030/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep87> .
+
+<urn:vkgqa:service:ep88> a dcat:DataService ;
+    dct:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dct:title "SPARQL endpoint: EU Publications Office — legal acts and their citation network (EUR-Lex)"@en ;
+    dcat:endpointURL <http://127.0.0.1:18131/sparql> ;
+    dcat:servesDataset <urn:vkgqa:dataset:ep88> .
+
+<urn:vkgqa:dataset:ep01> a dcat:Dataset ;
+    dct:conformsTo <http://resource.geosciml.org/classifier/ics/ischart/>,
+        <http://sws.ifi.uio.no/vocab/npd-v2#>,
+        <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> ;
+    dct:description "Register of the Norwegian continental shelf as of May 2013: production licences with licensees and operators, fields with status and operator history, wellbores, discoveries, facilities and pipelines, the companies involved and monthly production per field."@en ;
+    dct:identifier "ep01" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/NLOD_2_0> ;
+    dct:publisher <urn:vkgqa:agent:norwegian-petroleum-directorate-sodir-factpages-as-of-2013-05-08> ;
+    dct:rights "NLOD 2.0"@en ;
+    dct:title "Norwegian offshore authority (NPD) — licences, fields and production of the Norwegian shelf"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep01> ;
+            dcat:accessURL <http://127.0.0.1:18150/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Norwegian continental shelf"@en,
+        "offshore oil and gas"@en ;
+    dcat:landingPage <https://factpages.sodir.no/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep02> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Southern California Edison Co files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep02" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:southern-california-edison-co> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Southern California Edison Co"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep02> ;
+            dcat:accessURL <http://127.0.0.1:19021/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep03> a dcat:Dataset ;
+    dct:conformsTo <http://qudt.org/schema/qudt/>,
+        <https://w3id.org/ecfo#>,
+        <https://w3id.org/ecfo-ext#> ;
+    dct:description "Emission factors for corporate greenhouse gas accounting from two official registries, the US EPA Emission Factor Hub and the UK government conversion factors: per fuel, activity or electricity grid the factors, and the global warming potentials applied."@en ;
+    dct:identifier "ep03" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/OGL_3_0> ;
+    dct:publisher <urn:vkgqa:agent:u-s-environmental-protection-agency-uk-defra-desnz> ;
+    dct:rights "Public domain (EPA); OGL v3.0 (UK)"@en ;
+    dct:title "Emission factor registries (US EPA hub and UK government conversion factors)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep03> ;
+            dcat:accessURL <http://127.0.0.1:18172/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "greenhouse gas emission factors"@en ;
+    dcat:landingPage <https://www.epa.gov/climateleadership/ghg-emission-factors-hub> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep04> a dcat:Dataset ;
+    dct:conformsTo <http://vocab.gtfs.org/terms#>,
+        <http://vocab.gtfs.org/terms-ext#>,
+        <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        foaf: ;
+    dct:description "Nationwide Norwegian public transport timetable in GTFS form, covering all operators with their routes, trips, stops and stop times, service calendars, transfers and the shapes (geographic paths) of the trips, for rail, bus, tram, metro and ferry."@en ;
+    dct:identifier "ep04" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/NLOD_2_0> ;
+    dct:publisher <urn:vkgqa:agent:entur-as> ;
+    dct:rights "NLOD 2.0"@en ;
+    dct:title "Norwegian national journey planner (Entur) — timetable (GTFS)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep04> ;
+            dcat:accessURL <http://127.0.0.1:18125/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Norway"@en,
+        "public transport"@en ;
+    dcat:landingPage <https://developer.entur.org/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/TRAN> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep05> a dcat:Dataset ;
+    dct:conformsTo <https://synthetichealth.github.io/synthea/data/>,
+        <https://synthetichealth.github.io/synthea/ontology#> ;
+    dct:description "Synthetic electronic health records of patients: demographics, encounters with their type and dates, conditions, medications, procedures, observations, and per encounter its billing."@en ;
+    dct:identifier "ep05" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/APACHE_2_0> ;
+    dct:publisher <urn:vkgqa:agent:synthea-synthetic-patient-generator> ;
+    dct:rights "Apache 2.0"@en ;
+    dct:title "Synthetic patient records (Synthea) — individual cases, claims"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep05> ;
+            dcat:accessURL <http://127.0.0.1:18166/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "patient records"@en ;
+    dcat:landingPage <https://github.com/synthetichealth/synthea> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/HEAL> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep06> a dcat:Dataset ;
+    dct:conformsTo <https://orienting.eu/oriont#>,
+        <https://orienting.eu/oriont-agri-ext#>,
+        <https://orienting.eu/oriont-ext#> ;
+    dct:description "Agribalyse, the environmental footprint of food products as consumed in France: per product the impact categories of the EU Environmental Footprint method, the aggregated EF single score and a data quality rating, with the classification of the products. All values refer to one kilogram of product."@en ;
+    dct:identifier "ep06" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/ETALAB_2_0> ;
+    dct:publisher <urn:vkgqa:agent:ademe> ;
+    dct:rights "Licence Ouverte 2.0 (Etalab)"@en ;
+    dct:title "French environmental agency (ADEME) — Agribalyse, life cycle assessment of food products"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep06> ;
+            dcat:accessURL <http://127.0.0.1:18171/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "food"@en,
+        "life cycle assessment"@en ;
+    dcat:landingPage <https://agribalyse.ademe.fr/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/AGRI>,
+        <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep07> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Portugal: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep07" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-portugal> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Portugal"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep07> ;
+            dcat:accessURL <http://127.0.0.1:19038/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep08> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Tennessee Valley Authority files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep08" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:tennessee-valley-authority> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Tennessee Valley Authority"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep08> ;
+            dcat:accessURL <http://127.0.0.1:19023/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep09> a dcat:Dataset ;
+    dct:conformsTo skos:,
+        org:,
+        <https://ec.europa.eu/budget/financial-transparency-system/ontology#>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/ISO4217-CurrencyCodes/> ;
+    dct:description "The Financial Transparency System for 2023 and 2024: beneficiary shares of commitments from the EU budget with the beneficiary organisation, its country and legal type, the amount, the budget line and the responsible department."@en ;
+    dct:identifier "ep09" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:european-commission-dg-budget> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "European Commission — Financial Transparency System (EU budget beneficiaries)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep09> ;
+            dcat:accessURL <http://127.0.0.1:18144/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU budget beneficiaries"@en ;
+    dcat:landingPage <https://ec.europa.eu/budget/financial-transparency-system/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep10> a dcat:Dataset ;
+    dct:conformsTo <https://marktstammdatenregister.de/ontology/> ;
+    dct:description "The German register of energy installations, snapshot of February 2025: every generation and storage unit, solar and battery storage included, with technology, capacity, location, commissioning date, operating status, operator and grid connection point, including wind farms as named groups of turbines."@en ;
+    dct:identifier "ep10" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/DLDE_BY_2_0> ;
+    dct:publisher <urn:vkgqa:agent:bundesnetzagentur> ;
+    dct:rights "DL-DE-BY-2.0"@en ;
+    dct:title "German market master data register (BNetzA) — energy installation register"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep10> ;
+            dcat:accessURL <http://127.0.0.1:18164/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Germany"@en,
+        "energy installations"@en ;
+    dcat:landingPage <https://www.marktstammdatenregister.de/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep11> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Texas for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep11" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-texas> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Texas"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep11> ;
+            dcat:accessURL <http://127.0.0.1:19015/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep12> a dcat:Dataset ;
+    dct:conformsTo <https://catenax.example.org/ontology/ext#> ;
+    dct:description "Digital twins held by the tier-1 supplier: the modules and systems it builds, their bills of materials, the components it buys from its own suppliers and the products it delivers to its customer."@en ;
+    dct:identifier "ep12" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:catena-x-eclipse-tractus-x-models-synthetic-instances> ;
+    dct:rights "CC BY 4.0 (SAMM models); Apache 2.0 / CC BY 4.0 (IRS test data)"@en ;
+    dct:title "Tier-1 supplier in the Catena-X supply chain"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep12> ;
+            dcat:accessURL <http://127.0.0.1:18111/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "automotive supply chain"@en ;
+    dcat:landingPage <https://github.com/eclipse-tractusx/sldt-semantic-models> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep13> a dcat:Dataset ;
+    dct:conformsTo <https://orienting.eu/oriont#>,
+        <https://orienting.eu/oriont-ext#>,
+        <https://orienting.eu/oriont-lcia-ext#> ;
+    dct:description "TRACI 2.2, the US EPA method for life cycle impact assessment: characterisation factors per elementary flow and impact category (global warming, acidification, eutrophication, ozone depletion, smog, human and eco-toxicity), linked to the Federal Elementary Flow List."@en ;
+    dct:identifier "ep13" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC0> ;
+    dct:publisher <urn:vkgqa:agent:u-s-environmental-protection-agency> ;
+    dct:rights "CC0 1.0"@en ;
+    dct:title "US Environmental Protection Agency — life cycle impact assessment method (TRACI 2.2)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep13> ;
+            dcat:accessURL <http://127.0.0.1:18170/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "life cycle impact assessment"@en ;
+    dcat:landingPage <https://www.epa.gov/chemical-research/tool-reduction-and-assessment-chemicals-and-other-environmental-impacts-traci> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep14> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        org:,
+        foaf:,
+        <https://data.uspto.gov/ontology/patentsview#> ;
+    dct:description "Granted US patents on batteries, fuel cells and electric vehicle propulsion: patents with title, grant date and CPC assignments, the citations these patents make to earlier US patents, the CPC classification with its official titles, and the assignees as companies or individuals, with the locations of the assignee companies."@en ;
+    dct:identifier "ep14" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:u-s-patent-and-trademark-office-patentsview> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "US Patent and Trademark Office (PatentsView) — battery and EV propulsion patents"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep14> ;
+            dcat:accessURL <http://127.0.0.1:18147/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "patents"@en ;
+    dcat:landingPage <https://patentsview.org/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep15> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of France in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep15" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-france> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of France"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep15> ;
+            dcat:accessURL <http://127.0.0.1:19003/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep16> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Wisconsin for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep16" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-wisconsin> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Wisconsin"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep16> ;
+            dcat:accessURL <http://127.0.0.1:19017/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep17> a dcat:Dataset ;
+    dct:conformsTo <http://vocab.gtfs.org/terms#>,
+        <http://vocab.gtfs.org/terms-ext#>,
+        <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        foaf: ;
+    dct:description "Timetable of the Helsinki region in GTFS form: agencies, routes, trips, stops, stop times, service calendars, shapes and, per route, vehicle type and emission data."@en ;
+    dct:identifier "ep17" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:helsingin-seudun-liikenne> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "Helsinki Region Transport (HSL) — timetable (GTFS)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep17> ;
+            dcat:accessURL <http://127.0.0.1:18124/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Helsinki"@en,
+        "public transport"@en ;
+    dcat:landingPage <https://dev.hsl.fi/gtfs/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/TRAN> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep18> a dcat:Dataset ;
+    dct:conformsTo <http://qudt.org/schema/qudt/>,
+        <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://opendata.dwd.de/ontology/cdc#> ;
+    dct:description "Hourly air temperature and relative humidity for all German climate stations from 2020 to 2024, together with the station register and the periods during which each station stood at a given location."@en ;
+    dct:identifier "ep18" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:deutscher-wetterdienst-climate-data-center> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "German weather service (DWD) — hourly station observations"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep18> ;
+            dcat:accessURL <http://127.0.0.1:18138/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Germany"@en,
+        "weather observations"@en ;
+    dcat:landingPage <https://opendata.dwd.de/climate_environment/CDC/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep19> a dcat:Dataset ;
+    dct:conformsTo qb:,
+        <http://purl.org/linked-data/sdmx/2009/attribute#>,
+        <http://purl.org/linked-data/sdmx/2009/dimension#>,
+        <http://purl.org/linked-data/sdmx/2009/measure#>,
+        skos:,
+        <https://ec.europa.eu/eurostat/ontology/cube#> ;
+    dct:description "Five Eurostat tables as data cubes: electricity production capacity by country, energy carrier and technology, monthly net electricity generation by country and energy carrier, regional gross domestic product, regional population by sex and age, and the number of physicians by region, each by reference area and year or month."@en ;
+    dct:identifier "ep19" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:eurostat> ;
+    dct:rights "CC BY 4.0 (Eurostat copyright notice)"@en ;
+    dct:title "European statistical office (Eurostat) — regional and energy statistics"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep19> ;
+            dcat:accessURL <http://127.0.0.1:18134/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "European statistics"@en ;
+    dcat:landingPage <https://ec.europa.eu/eurostat/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/ENER>,
+        <http://publications.europa.eu/resource/authority/data-theme/REGI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep20> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators of all other utilities, those that publish no filings of their own, as filed on Form EIA-860 and published by the EIA: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep20" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:us-energy-information-administration-eia> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US Energy Information Administration: Form EIA-860 filings of all other utilities"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep20> ;
+            dcat:accessURL <http://127.0.0.1:19053/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep21> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Germany in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep21" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-germany> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Germany"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep21> ;
+            dcat:accessURL <http://127.0.0.1:19002/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep22> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Industrial Power Generating Company LLC files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep22" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:industrial-power-generating-company-llc> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Industrial Power Generating Company LLC"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep22> ;
+            dcat:accessURL <http://127.0.0.1:19022/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep23> a dcat:Dataset ;
+    dct:conformsTo org:,
+        <https://adventureworks.example.org/ontology#> ;
+    dct:description "Operational database of a fictitious bicycle manufacturer: products and bills of materials, production work orders, purchasing from vendors, sales orders of resellers and online customers, sales territories and sales staff, and the persons and employees behind them. One company's complete ERP view."@en ;
+    dct:identifier "ep23" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/MIT> ;
+    dct:publisher <urn:vkgqa:agent:microsoft-sample-database> ;
+    dct:rights "MIT"@en ;
+    dct:title "Bicycle manufacturer (AdventureWorks) — ERP: products, production, purchasing, sales"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep23> ;
+            dcat:accessURL <http://127.0.0.1:18167/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "manufacturing ERP"@en ;
+    dcat:landingPage <https://github.com/microsoft/sql-server-samples> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep24> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of the countries that publish no national register of their own, in the European industrial emissions register as kept by the European Environment Agency: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep24" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:european-environment-agency-eea> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "European Environment Agency: facilities of the member states without a national PRTR portal of their own"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep24> ;
+            dcat:accessURL <http://127.0.0.1:19051/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep25> a dcat:Dataset ;
+    dct:conformsTo geo:,
+        skos:,
+        time:,
+        sosa:,
+        <https://marinecadastre.gov/codelist/vesseltype/>,
+        <https://marinecadastre.gov/codelist/vesseltypegroup/>,
+        <https://marinecadastre.gov/ontology/ais#> ;
+    dct:description "Vessel position reports from the Automatic Identification System for the Gulf of Mexico in January 2023: positions with timestamp, coordinates, speed and heading, and the vessels with their name, type and dimensions."@en ;
+    dct:identifier "ep25" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC0> ;
+    dct:publisher <urn:vkgqa:agent:noaa-office-for-coastal-management-boem-marinecadastre> ;
+    dct:rights "CC0 1.0"@en ;
+    dct:title "US marine authorities (NOAA/BOEM) — vessel traffic in the Gulf of Mexico"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep25> ;
+            dcat:accessURL <http://127.0.0.1:18139/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "vessel traffic"@en ;
+    dcat:landingPage <https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/TRAN> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep26> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Germany: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep26" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-germany> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Germany"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep26> ;
+            dcat:accessURL <http://127.0.0.1:19040/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep27> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <https://standard.open-contracting.org/ontology-ext#> ;
+    dct:description "Procurement processes of the Paraguayan national procurement agency DNCP in the Open Contracting Data Standard, released January to June 2026: tenders with lots and items, awards and contracts with buyers, suppliers, values and dates, payments under the contracts, and bids with their tenderers."@en ;
+    dct:identifier "ep27" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:open-contracting-partnership-schema-direcci-n-nacional-de-contrataciones-p-blicas-paraguay-data> ;
+    dct:rights "Apache 2.0 (schema); CC BY 4.0 (data)"@en ;
+    dct:title "Paraguayan public procurement agency (DNCP) — procurement processes (OCDS)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep27> ;
+            dcat:accessURL <http://127.0.0.1:18126/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "public procurement"@en ;
+    dcat:landingPage <https://standard.open-contracting.org/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep28> a dcat:Dataset ;
+    dct:conformsTo skos:,
+        <https://orienting.eu/oriont#>,
+        <https://orienting.eu/oriont-ext#>,
+        <https://ref.gs1.org/voc/>,
+        <https://world.openfoodfacts.org/oriont-off-ext#> ;
+    dct:description "Food products from the Open Food Facts database: products with GTIN barcode, brand, categories, ingredients, nutrition facts, packaging materials, labels and certificates, and the environmental indicators greenhouse gas balance and Environmental Footprint score per kilogram."@en ;
+    dct:identifier "ep28" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/ODC_BL> ;
+    dct:publisher <urn:vkgqa:agent:open-food-facts-community-database> ;
+    dct:rights "ODbL 1.0"@en ;
+    dct:title "Open Food Facts — food products: ingredients, nutrition, packaging, environmental indicators"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep28> ;
+            dcat:accessURL <http://127.0.0.1:18130/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "food products"@en ;
+    dcat:landingPage <https://world.openfoodfacts.org/data> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/AGRI>,
+        <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep29> a dcat:Dataset ;
+    dct:conformsTo skos:,
+        <http://www.w3.org/ns/locn#>,
+        <https://w3id.org/benchmark/real-estate-alignment#>,
+        <https://w3id.org/benchmark/uk-price-paid#> ;
+    dct:description "Property sales in England and Wales for 2023 and 2024: transactions with price, date, postcode district (the outward part of the postcode), property type, new-build flag, tenure and transaction category."@en ;
+    dct:identifier "ep29" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/OGL_3_0> ;
+    dct:publisher <urn:vkgqa:agent:hm-land-registry> ;
+    dct:rights "OGL v3.0"@en ;
+    dct:title "HM Land Registry — property sales in England and Wales"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep29> ;
+            dcat:accessURL <http://127.0.0.1:18142/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "England and Wales"@en,
+        "real estate"@en ;
+    dcat:landingPage <https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/REGI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep30> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Tennessee for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep30" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-tennessee> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Tennessee"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep30> ;
+            dcat:accessURL <http://127.0.0.1:19019/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep31> a dcat:Dataset ;
+    dct:conformsTo <https://www.globalbattery.org/ontology/battery-passport#> ;
+    dct:description "Digital battery passports: identification and technical data of each battery, the raw materials traced into it with supplier shares, ESG and traceability indicators, the parties that assured them and a conformance label. Generated as variations of the six Global Battery Alliance pilot passports of 2024."@en ;
+    dct:identifier "ep31" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:recat-ltu-synthetic-variations-of-the-global-battery-alliance-pilot-passports> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "Battery passport issuer (BatteryPass-12K) — digital battery passports"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep31> ;
+            dcat:accessURL <http://127.0.0.1:18115/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "batteries"@en,
+        "digital product passports"@en ;
+    dcat:landingPage <https://huggingface.co/datasets/RECAT-LTU/batterypass12K> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI>,
+        <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep32> a dcat:Dataset ;
+    dct:conformsTo <https://orienting.eu/oriont#>,
+        <https://orienting.eu/oriont-agrilci-ext#>,
+        <https://orienting.eu/oriont-ext#>,
+        <https://orienting.eu/oriont-lci-ext#> ;
+    dct:description "Life cycle inventories of agricultural production, food processing, packaging, transport and the consumption stage, mainly for France: per process its input and output flows with amounts, units and uncertainty, process parameters and allocation factors, locations, flow properties and literature sources, following the openLCA schema. Processes for food products as consumed carry their Ciqual food code. Some processes are placeholders without inventory data. Background datasets of commercial databases are removed, so supply chains are not closed and amounts are not suitable for LCA claims."@en ;
+    dct:identifier "ep32" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/ETALAB_2_0> ;
+    dct:publisher <urn:vkgqa:agent:ademe-core-variant-prepared-by-greendelta> ;
+    dct:rights "Licence Ouverte 2.0 (Etalab)"@en ;
+    dct:title "ADEME AGRIBALYSE 3.2, Core variant — life cycle inventories of agriculture and food"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep32> ;
+            dcat:accessURL <http://127.0.0.1:18173/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "agriculture"@en,
+        "food"@en,
+        "life cycle inventory"@en ;
+    dcat:landingPage <https://nexus.openlca.org/database/Agribalyse> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/AGRI>,
+        <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep33> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Spain: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep33" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-spain> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Spain"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep33> ;
+            dcat:accessURL <http://127.0.0.1:19037/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep34> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that WM Renewable Energy LLC files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep34" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:wm-renewable-energy-llc> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: WM Renewable Energy LLC"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep34> ;
+            dcat:accessURL <http://127.0.0.1:19025/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep35> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in California for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep35" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-california> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of California"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep35> ;
+            dcat:accessURL <http://127.0.0.1:19012/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep36> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Pennsylvania for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep36" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-pennsylvania> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Pennsylvania"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep36> ;
+            dcat:accessURL <http://127.0.0.1:19014/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep37> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that AES Distributed Energy files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep37" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:aes-distributed-energy> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: AES Distributed Energy"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep37> ;
+            dcat:accessURL <http://127.0.0.1:19026/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep38> a dcat:Dataset ;
+    dct:conformsTo <https://catenax.example.org/ontology/ext#> ;
+    dct:description "Digital twins held by the material and cell suppliers at the start of the chain: battery cells and raw parts with their master data, supplied to the companies further down the chain."@en ;
+    dct:identifier "ep38" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:catena-x-eclipse-tractus-x-models-synthetic-instances> ;
+    dct:rights "CC BY 4.0 (SAMM models); Apache 2.0 / CC BY 4.0 (IRS test data)"@en ;
+    dct:title "Material and cell suppliers in the Catena-X supply chain"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep38> ;
+            dcat:accessURL <http://127.0.0.1:18113/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "automotive supply chain"@en ;
+    dcat:landingPage <https://github.com/eclipse-tractusx/sldt-semantic-models> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep39> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Denmark in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep39" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-denmark> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Denmark"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep39> ;
+            dcat:accessURL <http://127.0.0.1:19009/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep40> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Italy in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep40" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-italy> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Italy"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep40> ;
+            dcat:accessURL <http://127.0.0.1:19004/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep41> a dcat:Dataset ;
+    dct:conformsTo qb:,
+        <http://purl.org/linked-data/sdmx/2009/attribute#>,
+        <http://purl.org/linked-data/sdmx/2009/dimension#>,
+        <http://purl.org/linked-data/sdmx/2009/measure#>,
+        skos:,
+        <https://www.eia.gov/ontology/eia-stats#>,
+        <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "Official US electricity statistics as a data cube: annual generation, consumption and capacity by state, fuel and sector, and per plant the annual and monthly net generation."@en ;
+    dct:identifier "ep41" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:u-s-energy-information-administration> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US Energy Information Administration — official electricity statistics"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep41> ;
+            dcat:accessURL <http://127.0.0.1:18135/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "electricity statistics"@en ;
+    dcat:landingPage <https://www.eia.gov/opendata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep42> a dcat:Dataset ;
+    dct:conformsTo skos:,
+        org:,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/ISO4217-CurrencyCodes/>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/>,
+        <https://www.irs.gov/charities-non-profits/ontology#> ;
+    dct:description "US tax-exempt organisations: the complete register of exempt organisations with EIN, name, state, subsection and activity codes, and the Form 990-series e-filed returns the IRS published in 2024 with revenue, expenses, assets, officers and grants."@en ;
+    dct:identifier "ep42" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:internal-revenue-service> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US Internal Revenue Service — tax-exempt organisations and Form 990 filings"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep42> ;
+            dcat:accessURL <http://127.0.0.1:18145/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "US nonprofits"@en ;
+    dcat:landingPage <https://www.irs.gov/charities-non-profits/form-990-series-downloads> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE>,
+        <http://publications.europa.eu/resource/authority/data-theme/SOCI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep43> a dcat:Dataset ;
+    dct:conformsTo <https://catenax.example.org/ontology/ext#> ;
+    dct:description "Digital twins held by the vehicle manufacturer of the chain: its own end products and modules, their bills of materials and the identifiers of the parts it buys. Parts bought from suppliers appear only as references."@en ;
+    dct:identifier "ep43" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:catena-x-eclipse-tractus-x-models-synthetic-instances> ;
+    dct:rights "CC BY 4.0 (SAMM models); Apache 2.0 / CC BY 4.0 (IRS test data)"@en ;
+    dct:title "Vehicle manufacturer (OEM) in the Catena-X supply chain"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep43> ;
+            dcat:accessURL <http://127.0.0.1:18110/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "automotive supply chain"@en ;
+    dcat:landingPage <https://github.com/eclipse-tractusx/sldt-semantic-models> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep44> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/s66#>,
+        <http://data.europa.eu/s66/ontology-ext#>,
+        skos: ;
+    dct:description "Projects of the Horizon Europe framework programme 2021 to 2027: projects with budget, topic and duration, the participating organisations with their role in each project, the funding they received, and the publications and deliverables reported."@en ;
+    dct:identifier "ep44" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:european-commission-publications-office-cordis> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "EU research funding (CORDIS) — Horizon Europe projects and participants"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep44> ;
+            dcat:accessURL <http://127.0.0.1:18140/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU research funding"@en ;
+    dcat:landingPage <https://cordis.europa.eu/data/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep45> a dcat:Dataset ;
+    dct:conformsTo void:,
+        <http://schema.org/>,
+        <http://vocab.gtfs.org/terms#>,
+        <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        foaf: ;
+    dct:description "Timetable of the Madrid metro in GTFS form: agencies, routes, trips, stops and stop times, service calendars with the days each timetable applies, and frequency entries per route and time band."@en ;
+    dct:identifier "ep45" ;
+    dct:publisher <urn:vkgqa:agent:consorcio-regional-de-transportes-de-madrid-data-via-oeg-upm-gtfs-bench> ;
+    dct:rights "CRTM open-data licence (data); Apache 2.0 (gtfs-bench conversion)"@en ;
+    dct:title "Madrid metro — timetable (GTFS)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep45> ;
+            dcat:accessURL <http://127.0.0.1:18151/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Madrid"@en,
+        "public transport"@en ;
+    dcat:landingPage <https://github.com/oeg-upm/gtfs-bench> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/TRAN> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep46> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Ohio for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep46" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-ohio> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Ohio"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep46> ;
+            dcat:accessURL <http://127.0.0.1:19011/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep47> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Montana for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep47" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-montana> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Montana"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep47> ;
+            dcat:accessURL <http://127.0.0.1:19020/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep48> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Poland in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep48" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-poland> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Poland"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep48> ;
+            dcat:accessURL <http://127.0.0.1:19007/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep49> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Cypress Creek Renewables files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep49" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:cypress-creek-renewables> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Cypress Creek Renewables"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep49> ;
+            dcat:accessURL <http://127.0.0.1:19029/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep50> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements for 2023 of the monitoring sites in the states that publish no data of their own, as held in EPA's Air Quality System, with the sites and measurement methods."@en ;
+    dct:identifier "ep50" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:us-environmental-protection-agency-epa> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US EPA Air Quality System: monitoring sites of the states that do not publish their own data"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep50> ;
+            dcat:accessURL <http://127.0.0.1:19052/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep51> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Belgium in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep51" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-belgium> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Belgium"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep51> ;
+            dcat:accessURL <http://127.0.0.1:19010/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep52> a dcat:Dataset ;
+    dct:conformsTo geo:,
+        skos:,
+        <http://www.w3.org/ns/locn#>,
+        <https://w3id.org/benchmark/dvf#>,
+        <https://w3id.org/benchmark/real-estate-alignment#> ;
+    dct:description "Property transactions recorded by the French tax administration for 2023 and 2024: mutations with sale price, date, municipality, cadastral parcel, type of property, number of rooms, surface and point geometry."@en ;
+    dct:identifier "ep52" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/ETALAB_2_0> ;
+    dct:publisher <urn:vkgqa:agent:direction-g-n-rale-des-finances-publiques> ;
+    dct:rights "Licence Ouverte 2.0 (Etalab)"@en ;
+    dct:title "French tax administration (DGFiP) — property transactions"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep52> ;
+            dcat:accessURL <http://127.0.0.1:18141/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "France"@en,
+        "real estate"@en ;
+    dcat:landingPage <https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/REGI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep53> a dcat:Dataset ;
+    dct:conformsTo qb:,
+        <http://purl.org/linked-data/sdmx/2009/attribute#>,
+        <http://purl.org/linked-data/sdmx/2009/dimension#>,
+        <http://purl.org/linked-data/sdmx/2009/measure#>,
+        skos:,
+        <https://www-genesis.destatis.de/ontology/cube#> ;
+    dct:description "Official monthly statistics of electricity supply in Germany as data cubes: per energy carrier and month the figures on electricity generation, and per partner country and month the cross-border exchange of electricity, from statistic 43312 of the Federal Statistical Office."@en ;
+    dct:identifier "ep53" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/DLDE_BY_2_0> ;
+    dct:publisher <urn:vkgqa:agent:statistisches-bundesamt-federal-statistical-office-of-germany> ;
+    dct:rights "DL-DE-BY-2.0"@en ;
+    dct:title "German official statistics (destatis) — monthly electricity supply and cross-border exchange"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep53> ;
+            dcat:accessURL <http://127.0.0.1:18146/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "German energy statistics"@en ;
+    dcat:landingPage <https://www-genesis.destatis.de/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep54> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in France: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep54" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-france> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of France"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep54> ;
+            dcat:accessURL <http://127.0.0.1:19032/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep55> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Netherlands in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep55" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-netherlands> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Netherlands"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep55> ;
+            dcat:accessURL <http://127.0.0.1:19006/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep56> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in the countries without a national procurement portal of their own, as published in TED: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep56" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:publications-office-of-the-european-union> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "EU Publications Office (TED): notices of buyers in the countries without a national portal of their own"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep56> ;
+            dcat:accessURL <http://127.0.0.1:19054/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep57> a dcat:Dataset ;
+    dct:conformsTo <https://data.cms.gov/ontology/medicare#> ;
+    dct:description "Medicare provider data on US hospitals: the register of enrolled hospitals with provider numbers and state, their owners with ownership category and share, changes of ownership with the owners of buyer and seller, and per hospital and data year from 2013 to 2024 the aggregated inpatient billing of Medicare cases."@en ;
+    dct:identifier "ep57" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:centers-for-medicare-medicaid-services> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US Medicare (CMS) — hospital register, ownership, inpatient billing"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep57> ;
+            dcat:accessURL <http://127.0.0.1:18129/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "US healthcare providers"@en ;
+    dcat:landingPage <https://data.cms.gov/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/HEAL> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep58> a dcat:Dataset ;
+    dct:conformsTo <https://www.epa.gov/tri/ontology#> ;
+    dct:description "Toxics Release Inventory for the reporting years 2021 to 2023: the forms filed by US industrial facilities per chemical, with the quantities released to air, water and land and transferred off site, and the facility's location, industry sector and parent company."@en ;
+    dct:identifier "ep58" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:u-s-environmental-protection-agency> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US Environmental Protection Agency — Toxics Release Inventory"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep58> ;
+            dcat:accessURL <http://127.0.0.1:18133/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "toxic releases"@en ;
+    dcat:landingPage <https://www.epa.gov/toxics-release-inventory-tri-program> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep59> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Italy: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep59" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-italy> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Italy"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep59> ;
+            dcat:accessURL <http://127.0.0.1:19035/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep60> a dcat:Dataset ;
+    dct:conformsTo skos:,
+        org:,
+        <https://register-of-charities.charitycommission.gov.uk/ontology#>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/ISO4217-CurrencyCodes/>,
+        <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/>,
+        <https://www.gleif.org/ontology/Base/>,
+        <https://www.gleif.org/ontology/L1/> ;
+    dct:description "The register of charities in England and Wales: charities with registration number, name, status, governing document and charitable objects, classification and areas of operation, other names, register events and annual returns, and for part of them the annual accounts with income, expenditure, assets and the SORP financial positions."@en ;
+    dct:identifier "ep60" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/OGL_3_0> ;
+    dct:publisher <urn:vkgqa:agent:charity-commission-for-england-and-wales> ;
+    dct:rights "OGL v3.0"@en ;
+    dct:title "Charity Commission for England and Wales — register and annual accounts"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep60> ;
+            dcat:accessURL <http://127.0.0.1:18143/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "England and Wales"@en,
+        "nonprofits"@en ;
+    dcat:landingPage <https://register-of-charities.charitycommission.gov.uk/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/SOCI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep61> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/eli/ontology#>,
+        <http://data.europa.eu/nuts/>,
+        <http://publications.europa.eu/ontology/authority/>,
+        <http://publications.europa.eu/ontology/euvoc#>,
+        <http://publications.europa.eu/resource/authority/>,
+        <http://rdf-vocabulary.ddialliance.org/xkos#>,
+        <http://schema.org/>,
+        <http://www.lexinfo.net/ontology/2.0/lexinfo#>,
+        skos:,
+        <http://www.w3.org/2008/05/skos-xl#>,
+        <http://www.w3.org/ns/adms#>,
+        dcat:,
+        <https://www.w3.org/ns/locn#> ;
+    dct:description "Controlled vocabularies of the EU as SKOS concept schemes: the Common Procurement Vocabulary (main vocabulary), the NUTS regions of all classification versions with their validity and status, the EU country authority table and the EuroVoc thesaurus, each concept with labels in several languages and its position in the hierarchy."@en ;
+    dct:identifier "ep61" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:publications-office-of-the-european-union> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "EU Publications Office — reference vocabularies (CPV, NUTS, countries, EuroVoc)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep61> ;
+            dcat:accessURL <http://127.0.0.1:18180/euvoc/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "reference vocabularies"@en ;
+    dcat:landingPage <https://op.europa.eu/en/web/eu-vocabularies> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep62> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Romania: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep62" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-romania> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Romania"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep62> ;
+            dcat:accessURL <http://127.0.0.1:19034/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep63> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Florida for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep63" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-florida> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Florida"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep63> ;
+            dcat:accessURL <http://127.0.0.1:19013/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep64> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Croatia: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep64" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-croatia> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Croatia"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep64> ;
+            dcat:accessURL <http://127.0.0.1:19033/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep65> a dcat:Dataset ;
+    dct:conformsTo <https://chinook.example.org/ontology#> ;
+    dct:description "Sales records of a digital music shop: the catalogue of artists, albums, tracks and genres, the customers with their country and the support representative assigned to them, the employees with their reporting lines, and the invoices with line items."@en ;
+    dct:identifier "ep65" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/MIT> ;
+    dct:publisher <urn:vkgqa:agent:chinook-sample-database> ;
+    dct:rights "MIT"@en ;
+    dct:title "Digital music shop (Chinook) — catalogue, customers, invoices"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep65> ;
+            dcat:accessURL <http://127.0.0.1:18168/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "digital media retail"@en ;
+    dcat:landingPage <https://github.com/lerocha/chinook-database> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep66> a dcat:Dataset ;
+    dct:conformsTo <http://w3id.org/sepses/vocab/ref/cwe#>,
+        <http://w3id.org/sepses/vocab/ref/cwe-ext#> ;
+    dct:description "Catalogue of known software weaknesses (Common Weakness Enumeration): entries with their abstraction level, relations between them, documented mitigations and detection methods."@en ;
+    dct:identifier "ep66" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:mitre-cwe-via-secutable> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "Software weakness catalogue (MITRE CWE)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep66> ;
+            dcat:accessURL <http://127.0.0.1:18153/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "IT security"@en ;
+    dcat:landingPage <https://huggingface.co/datasets/jiofidelus/SecuTable> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep67> a dcat:Dataset ;
+    dct:conformsTo <http://sws.ifi.uio.no/vocab/npd-v2#>,
+        <https://www.nstauthority.co.uk/ontology/ukcs#> ;
+    dct:description "Register of the UK continental shelf: licences with their blocks, parties and relinquishments, fields with equity holders and monthly production, wellbores with depths, temperatures and operators, pipelines, subsea infrastructure, unlicensed blocks and carbon storage licences."@en ;
+    dct:identifier "ep67" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/OGL_3_0> ;
+    dct:publisher <urn:vkgqa:agent:north-sea-transition-authority> ;
+    dct:rights "OGL v3.0"@en ;
+    dct:title "UK offshore regulator (NSTA) — wellbores, licences and fields of the UK shelf"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep67> ;
+            dcat:accessURL <http://127.0.0.1:18162/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "UK continental shelf"@en,
+        "offshore oil and gas"@en ;
+    dcat:landingPage <https://www.nstauthority.co.uk/data-centre/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep68> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Lithuania: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep68" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-lithuania> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Lithuania"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep68> ;
+            dcat:accessURL <http://127.0.0.1:19036/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep69> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of United Kingdom in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep69" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-united-kingdom> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of United Kingdom"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep69> ;
+            dcat:accessURL <http://127.0.0.1:19001/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep70> a dcat:Dataset ;
+    dct:conformsTo <https://orienting.eu/oriont#>,
+        <https://orienting.eu/oriont-agrilci-ext#>,
+        <https://orienting.eu/oriont-ext#>,
+        <https://orienting.eu/oriont-lci-ext#> ;
+    dct:description "Life cycle inventories of US federal agencies: processes with their input and output flows and quantities, the providers of each flow, process parameters and allocation factors, locations and process documentation, following the openLCA schema."@en ;
+    dct:identifier "ep70" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC0> ;
+    dct:publisher <urn:vkgqa:agent:national-renewable-energy-laboratory-and-partner-agencies-federal-lca-commons> ;
+    dct:rights "CC0 1.0"@en ;
+    dct:title "US Federal LCA Commons — life cycle inventories"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep70> ;
+            dcat:accessURL <http://127.0.0.1:18169/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "life cycle inventory"@en ;
+    dcat:landingPage <https://www.lcacommons.gov/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep71> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Poland: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep71" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-poland> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Poland"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep71> ;
+            dcat:accessURL <http://127.0.0.1:19031/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep72> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in New York for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep72" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-new-york> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of New York"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep72> ;
+            dcat:accessURL <http://127.0.0.1:19018/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep73> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Power Depot Group A files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep73" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:power-depot-group-a> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Power Depot Group A"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep73> ;
+            dcat:accessURL <http://127.0.0.1:19027/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep74> a dcat:Dataset ;
+    dct:conformsTo <http://qudt.org/schema/qudt/>,
+        <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.eea.europa.eu/ontology/airquality#> ;
+    dct:description "Validated air quality measurements of the German monitoring network for 2022 and 2023: hourly concentrations per sampling point with validity and verification flags, the sampling points and the stations they belong to with their area type, and the pollutants measured."@en ;
+    dct:identifier "ep74" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:european-environment-agency> ;
+    dct:rights "CC BY (EEA legal notice)"@en ;
+    dct:title "European Environment Agency — air quality measurements, Germany"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep74> ;
+            dcat:accessURL <http://127.0.0.1:18136/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Germany"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://eeadmz1-downloads-webapp.azurewebsites.net/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep75> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Florida Power & Light Co files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep75" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:florida-power-light-co> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Florida Power & Light Co"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep75> ;
+            dcat:accessURL <http://127.0.0.1:19024/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep76> a dcat:Dataset ;
+    dct:conformsTo <https://www.gleif.org/ontology/Base/>,
+        <https://www.gleif.org/ontology/L2-ext/>,
+        <https://www.gleif.org/ontology/L2/> ;
+    dct:description "The Global LEI Index, level 2, golden copy of 4 November 2026: relationships between legal entities, namely parent companies, fund management and branches, with validity periods and accounting standard, plus the reporting exceptions stating why an entity reports no parent."@en ;
+    dct:identifier "ep76" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC0> ;
+    dct:publisher <urn:vkgqa:agent:global-legal-entity-identifier-foundation> ;
+    dct:rights "CC0 1.0"@en ;
+    dct:title "Global LEI Foundation — ownership relationships (level 2)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep76> ;
+            dcat:accessURL <http://127.0.0.1:18161/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "corporate ownership"@en ;
+    dcat:landingPage <https://www.gleif.org/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep77> a dcat:Dataset ;
+    dct:conformsTo <https://www.gleif.org/ontology/Base/>,
+        <https://www.gleif.org/ontology/EntityLegalForm/>,
+        <https://www.gleif.org/ontology/L1-ext/>,
+        <https://www.gleif.org/ontology/L1/>,
+        <https://www.omg.org/spec/LCC/Countries/CountryRepresentation/> ;
+    dct:description "The Global LEI Index, level 1, golden copy of 4 November 2026: every legal entity with its Legal Entity Identifier, names, legal form, addresses, national register number and registration authority, registration status, corporate events and successors, and the issuing organisation."@en ;
+    dct:identifier "ep77" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC0> ;
+    dct:publisher <urn:vkgqa:agent:global-legal-entity-identifier-foundation> ;
+    dct:rights "CC0 1.0"@en ;
+    dct:title "Global LEI Foundation — legal entity register (level 1)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep77> ;
+            dcat:accessURL <http://127.0.0.1:18160/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "legal entity register"@en ;
+    dcat:landingPage <https://www.gleif.org/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep78> a dcat:Dataset ;
+    dct:conformsTo <http://sws.ifi.uio.no/vocab/npd-v2#>,
+        <https://www.data.bsee.gov/ontology/ocs#> ;
+    dct:description "Register of the US outer continental shelf: leases with their owners and ownership shares, wells with API numbers and status, platforms and pipelines, monthly production of oil, gas and water per lease and platform, decommissioning cost estimates, and safety incidents."@en ;
+    dct:identifier "ep78" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:bureau-of-safety-and-environmental-enforcement-us-department-of-the-interior> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "US offshore regulator (BSEE) — leases, wells, platforms and production in the Gulf of Mexico"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep78> ;
+            dcat:accessURL <http://127.0.0.1:18163/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "US outer continental shelf"@en,
+        "offshore oil and gas"@en ;
+    dcat:landingPage <https://www.data.bsee.gov/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep79> a dcat:Dataset ;
+    dct:conformsTo <https://cwd.example.org/ontology#>,
+        <https://ontology.data.world/v0#> ;
+    dct:description "Records of a synthetic insurer: policies with their holders and coverages, claims with payments, the agents who sold the policies and the catastrophe events claims are linked to."@en ;
+    dct:identifier "ep79" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/APACHE_2_0> ;
+    dct:publisher <urn:vkgqa:agent:data-world-cwd-benchmark-synthetic> ;
+    dct:rights "Apache 2.0"@en ;
+    dct:title "Insurer (ACME Insurance) — policies, claims, agents"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep79> ;
+            dcat:accessURL <http://127.0.0.1:18152/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "insurance"@en ;
+    dcat:landingPage <https://github.com/datadotworld/cwd-benchmark-data> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep80> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Spain in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep80" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-spain> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Spain"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep80> ;
+            dcat:accessURL <http://127.0.0.1:19005/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep81> a dcat:Dataset ;
+    dct:conformsTo <https://catenax.example.org/ontology/ext#> ;
+    dct:description "Digital twins held by the component suppliers of the chain: components and sub-assemblies with their bills of materials and the parts they are built from."@en ;
+    dct:identifier "ep81" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:catena-x-eclipse-tractus-x-models-synthetic-instances> ;
+    dct:rights "CC BY 4.0 (SAMM models); Apache 2.0 / CC BY 4.0 (IRS test data)"@en ;
+    dct:title "Tier-2 component suppliers in the Catena-X supply chain"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep81> ;
+            dcat:accessURL <http://127.0.0.1:18112/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "automotive supply chain"@en ;
+    dcat:landingPage <https://github.com/eclipse-tractusx/sldt-semantic-models> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON>,
+        <http://publications.europa.eu/resource/authority/data-theme/TECH> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep82> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/a4g/ontology#>,
+        <http://data.europa.eu/a4g/ontology-ext#> ;
+    dct:description "EU procurement notices of buyers in Finland: contract and award notices with lots, values, CPV codes, NUTS locations, legal basis and tenderers."@en ;
+    dct:identifier "ep82" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-procurement-portal-of-finland> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National procurement portal of Finland"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep82> ;
+            dcat:accessURL <http://127.0.0.1:19039/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU"@en,
+        "public procurement"@en ;
+    dcat:landingPage <https://ted.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/GOVE> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep83> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that Walmart Stores Texas files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep83" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:walmart-stores-texas> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: Walmart Stores Texas"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep83> ;
+            dcat:accessURL <http://127.0.0.1:19028/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep84> a dcat:Dataset ;
+    dct:conformsTo <https://github.com/IBM/fiben-benchmark/ontology#> ;
+    dct:description "Financial data of listed US companies from SEC filings: companies with ticker symbols and industry, the securities they issue, their stock exchange listings with dates, balance sheet and income statement positions per filing, and company officers. Also the clients of a financial services firm with their accounts, the holdings in these accounts and the securities transactions."@en ;
+    dct:identifier "ep84" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/APACHE_2_0> ;
+    dct:publisher <urn:vkgqa:agent:ibm-fiben-benchmark-sec-xbrl-data> ;
+    dct:rights "Apache 2.0"@en ;
+    dct:title "Listed US companies (FIBEN, from SEC filings) — securities, financial statements, client accounts"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep84> ;
+            dcat:accessURL <http://127.0.0.1:18165/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "financial markets"@en ;
+    dcat:landingPage <https://github.com/IBM/fiben-benchmark> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ECON> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep85> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        <https://www.eea.europa.eu/ontology/industrial#> ;
+    dct:description "The industrial facilities of Czechia in the European industrial emissions register, as reported by its national PRTR authority: location, economic activity, permits, and per year the releases of pollutants, transfers and fuel input."@en ;
+    dct:identifier "ep85" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:national-prtr-authority-of-czechia> ;
+    dct:rights "CC BY 4.0"@en ;
+    dct:title "National PRTR reporting authority of Czechia"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep85> ;
+            dcat:accessURL <http://127.0.0.1:19008/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "Europe"@en,
+        "industrial emissions"@en ;
+    dcat:landingPage <https://www.eea.europa.eu/en/datahub/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep86> a dcat:Dataset ;
+    dct:conformsTo <http://www.w3.org/2003/01/geo/wgs84_pos#>,
+        skos:,
+        time:,
+        sosa:,
+        <https://benchmark.example.org/ontology/observation-ext#>,
+        <https://www.epa.gov/aqs/ontology#> ;
+    dct:description "Hourly ozone and nitrogen dioxide measurements of the monitoring sites in Iowa for 2023, as submitted by the state's air monitoring agency, with the sites and measurement methods."@en ;
+    dct:identifier "ep86" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:air-monitoring-agency-of-iowa> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "State air monitoring agency of Iowa"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep86> ;
+            dcat:accessURL <http://127.0.0.1:19016/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "air quality"@en ;
+    dcat:landingPage <https://aqs.epa.gov/aqsweb/airdata/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep87> a dcat:Dataset ;
+    dct:conformsTo <https://www.eia.gov/ontology/eia860#> ;
+    dct:description "The plants and generators that MN8 Energy LLC files on Form EIA-860: location, technology, fuel, capacity, status and commissioning year."@en ;
+    dct:identifier "ep87" ;
+    dct:license <https://www.usa.gov/government-works> ;
+    dct:publisher <urn:vkgqa:agent:mn8-energy-llc> ;
+    dct:rights "Public domain (US federal government work)"@en ;
+    dct:title "Utility filing Form EIA-860: MN8 Energy LLC"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep87> ;
+            dcat:accessURL <http://127.0.0.1:19030/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "USA"@en,
+        "power plant register"@en ;
+    dcat:landingPage <https://www.eia.gov/electricity/data/eia860/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENER> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:dataset:ep88> a dcat:Dataset ;
+    dct:conformsTo <http://data.europa.eu/eli/ontology#>,
+        <http://data.europa.eu/eli/ontology-ext#> ;
+    dct:description "Metadata of EU legal acts from EUR-Lex: directives, regulations, decisions and decisions of the Court of Justice, with title, date, type and in-force status, and the typed relations between acts, such as changes and citations, including the works at the other end of each relation."@en ;
+    dct:identifier "ep88" ;
+    dct:license <http://publications.europa.eu/resource/authority/licence/CC_BY_4_0> ;
+    dct:publisher <urn:vkgqa:agent:publications-office-of-the-european-union-cellar> ;
+    dct:rights "CC BY 4.0 (Commission Decision 2011/833/EU)"@en ;
+    dct:title "EU Publications Office — legal acts and their citation network (EUR-Lex)"@en ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcat:accessService <urn:vkgqa:service:ep88> ;
+            dcat:accessURL <http://127.0.0.1:18131/sparql> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ] ;
+    dcat:keyword "EU law"@en ;
+    dcat:landingPage <https://eur-lex.europa.eu/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/JUST> ;
+    odrl:hasPolicy [ a odrl:Offer ;
+            odrl:permission [ odrl:action odrl:use ] ] .
+
+<urn:vkgqa:agent:catena-x-eclipse-tractus-x-models-synthetic-instances> a foaf:Agent ;
+    foaf:name "Catena-X / Eclipse Tractus-X models, synthetic instances" .
+

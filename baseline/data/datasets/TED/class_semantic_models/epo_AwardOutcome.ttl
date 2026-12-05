@@ -1,0 +1,37 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Result concerning the competition that was attributed by the Awarder.
+# every epo:AwardOutcome is also a: epo:ContextualProjection
+epo:AwardOutcome a owl:Class ;
+    epox:hasNoticeLocalId xsd:string ;
+    epox:hasResultCode xsd:string ;
+    epox:hasTenderCount xsd:integer ;
+    epo:concernsLot epo:MaskableObject, epo:ProcurementElement ;
+    epo:concernsTender epo:MaskableObject ;
+    epo:hasHighestReceivedTenderValue epo:MaskableObject ;
+    epo:hasLowestReceivedTenderValue epo:MaskableObject ;
+    epox:appearsInNotice epo:Notice .
+
+# epox:hasNoticeLocalId
+#   label: has notice-local id
+#   comment: Identifier valid only within one notice (ORG-0001, LOT-0001, TEN-0001, RES-0001, CON-0001). The same identifier in another notice denotes a different resource.
+# epox:hasResultCode
+#   label: has result code
+#   comment: Winner selection status of the lot result (BT-142): selec-w = at least one winner chosen, clos-nw = no winner chosen and the competition is closed, open-nw = no winner chosen yet.
+# epox:hasTenderCount
+#   label: has tender count
+#   comment: Number of tenders received for the lot (received-submissions statistic with code 'tenders', BT-759).
+# epo:concernsLot
+#   comment: Relates to Lot.
+# epo:concernsTender
+#   comment: Relates to Tender.
+# epo:hasHighestReceivedTenderValue
+#   comment: Amount of the Tender with the highest value. Additional Information The value must correspond to an admissible tender. For example, tenders compliant with the procurement document requirements, not having an abnormally low price or cost, etc.
+# epo:hasLowestReceivedTenderValue
+#   comment: Amount of the Tender with the lowest value. Additional Information The value must correspond to an admissible tender. For example, tenders compliant with the procurement document requirements, not having an abnormally low price or cost, etc.
+# epox:appearsInNotice
+#   label: appears in notice
+#   comment: The notice in which this organisation, lot, tender, lot result or contract occurs.

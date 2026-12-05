@@ -1,0 +1,6 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Drop Off Type
+# comment: Instances of this class can be used by gtfs:dropOffType
+gtfs:DropOffType a owl:Class .

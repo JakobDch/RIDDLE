@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Measurement type
+# comment: A set of measurement types for properties that can be measured or sensed by appropriate measuring devices or sensors
+# every gs1:MeasurementType is also a: gs1:TypeCode, voc2:MeasurementType, voc2:TypeCode, voc:MeasurementType, voc:TypeCode
+gs1:MeasurementType a owl:Class .

@@ -1,0 +1,1517 @@
+@prefix nsta:  <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix npdv:  <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+
+# NSTA / UKCS — ontology for the British offshore domain data
+# strategy: npd-v2 (Univ. of Oslo) is reused as the backbone, not replaced.
+#
+# Rationale: npd-v2 models exactly the same domain (offshore concession,
+# field, wellbore, facility, pipeline) and is already used in the benchmark for `npd`.
+# If a second, independent vocabulary were built for the UK, the
+# federated question "Which corporations operate on both sides of the median line?"
+# could only be answered via a retrofitted alignment — the dataset would lose
+# precisely the property for which it was selected.
+#
+# Checked against the real NSTA fields: npd-v2 covers Wellbore, Field,
+# ProductionLicence, Company, Facility, Pipeline, Block and Quadrant.
+# Not covered and therefore added here:
+#   1. Relinquishment (return of licence blocks) — npd only has the
+#      phase history, no relinquishment as a fact in its own right
+#   2. Carbon storage licences — did not yet exist in npd-v2 (as of 2013)
+#   3. The four UK operator roles (npd knows only one)
+#   4. Dual-recorded units (ft/m, C/F) as explicitly separate properties
+#
+# Licence note: npd-v2 itself carries no licence statement in the OWL file.
+#    The repo ontop/npd-benchmark is under Apache 2.0.
+#    The same caution applies as for ORIONT: npd-v2 is not shipped with
+#    this file but referenced. This file is our own work (CC BY 4.0).
+
+<https://www.nstauthority.co.uk/ontology/ukcs>
+    a owl:Ontology ;
+    dct:title "UKCS Offshore Petroleum Ontology (NSTA)"@en ;
+    dct:description """Vocabulary for the open data of the UK North Sea Transition
+        Authority. Extends npd-v2 with relinquishments, CO2 storage, multiple
+        operator roles and dual-recorded units of measure."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <http://sws.ifi.uio.no/vocab/npd-v2> ;
+    owl:versionInfo "1.0 (2026-07-28)" .
+
+# 1. Classes — alignment to npd-v2 where a counterpart exists
+
+nsta:Wellbore a owl:Class ;
+    rdfs:subClassOf npdv:Wellbore ;
+    rdfs:label "UKCS wellbore"@en ;
+    rdfs:comment """A wellbore on the UK continental shelf. Each wellbore appears twice in the dataset, once with ED50 coordinates and once with WGS84, distinguished by crs and linked via nsta:sameWellboreAs."""@en .
+
+nsta:Field a owl:Class ;
+    rdfs:subClassOf npdv:Field ;
+    rdfs:label "UKCS hydrocarbon field"@en .
+
+nsta:FieldName a owl:Class ;
+    rdfs:label "field name"@en ;
+    rdfs:comment """A field name as it is used in wellbore targets, monthly production reports and licence field lists. Linked to the field record of the same name via nsta:refersToField where such a record exists."""@en .
+
+nsta:ProductionLicence a owl:Class ;
+    rdfs:subClassOf npdv:ProductionLicence ;
+    rdfs:label "UKCS petroleum licence"@en ;
+    rdfs:comment """A UK production licence, tied to a quadrant/block designation (e.g. '21/25a') rather than to an area."""@en .
+
+nsta:LicenceBlock a owl:Class ;
+    rdfs:subClassOf npdv:Block ;
+    rdfs:label "licensed block"@en .
+
+nsta:UnlicensedBlock a owl:Class ;
+    rdfs:subClassOf npdv:Block ;
+    rdfs:label "unlicensed block"@en ;
+    rdfs:comment """A block for which no licence is currently in force."""@en .
+
+nsta:Pipeline a owl:Class ;
+    rdfs:subClassOf npdv:Pipeline ;
+    rdfs:label "UKCS pipeline"@en ;
+    rdfs:comment """A linear subsea infrastructure feature as reported to NSTA: a pipeline or umbilical segment, a riser, or linear protection such as a rock dump or mattress line (see nsta:infrastructureType). Active and removed features."""@en .
+
+nsta:SurfaceInstallation a owl:Class ;
+    rdfs:subClassOf npdv:Facility ;
+    rdfs:label "offshore surface installation"@en ;
+    rdfs:comment """An offshore installation at the sea surface as reported to NSTA, e.g. a platform, FPSO, FSO, buoy, single buoy mooring or terminal (see nsta:infrastructureType). Current and removed installations; nsta:removed marks those listed as removed."""@en .
+
+nsta:SubseaPoint a owl:Class ;
+    rdfs:label "subsea infrastructure point"@en ;
+    rdfs:comment """A point subsea infrastructure feature, e.g. a wellhead, manifold, protection structure, mattress or grout bag (see nsta:infrastructureType)."""@en .
+
+nsta:Organisation a owl:Class ;
+    rdfs:subClassOf npdv:Company ;
+    rdfs:label "organisation"@en .
+
+nsta:OrganisationGroup a owl:Class ;
+    rdfs:label "corporate group"@en ;
+    rdfs:comment """A corporate group, from the source fields SUBOPGRP and LICORGGRP, identified by its brand name."""@en .
+
+# New compared to npd-v2
+
+nsta:Relinquishment a owl:Class ;
+    rdfs:label "licence block relinquishment"@en ;
+    rdfs:comment """The return of a licence block to the authority."""@en .
+
+nsta:CarbonStorageLicence a owl:Class ;
+    rdfs:label "carbon storage licence"@en ;
+    rdfs:comment """A carbon dioxide storage licence issued by the NSTA."""@en .
+
+nsta:FieldProductionRecord a owl:Class ;
+    rdfs:subClassOf npdv:FieldMonthlyProduction ;
+    rdfs:label "monthly field production record"@en .
+
+nsta:LicenceParty a owl:Class ;
+    rdfs:label "licence party"@en ;
+    rdfs:comment """Resolved role from the comma-separated multi-value fields
+        LICORG/SUBOPORG. The raw columns are retained in addition."""@en .
+
+nsta:EquityInterest a owl:Class ;
+    rdfs:label "equity interest in a field"@en ;
+    rdfs:comment """A licensee's ownership share in a field, in percent. In the source this is stored as the repeating group CURRLIC1..20/EQUITY1..20 in a single row. Shares recorded in the source do not always sum to 100."""@en .
+
+# 2. Operator roles — the UK peculiarity
+# npd knows exactly one role (wlbDrillingOperator). The UK distinguishes four.
+# "Who operates wellbore X?" is therefore underspecified across sources.
+
+nsta:hasOperatorRole a owl:ObjectProperty ;
+    rdfs:label "has operator role"@en .
+
+nsta:subareaOperator a owl:ObjectProperty ;
+    rdfs:subPropertyOf nsta:hasOperatorRole ;
+    rdfs:label "subarea operator at well origin"@en ;
+    skos:notation "SUBAREAOP" .
+
+nsta:tdOperator a owl:ObjectProperty ;
+    rdfs:subPropertyOf nsta:hasOperatorRole ;
+    rdfs:label "subarea operator at total depth"@en ;
+    rdfs:comment "May differ from the operator at the well origin."@en ;
+    skos:notation "TDOPERATOR" .
+
+nsta:responsibleWellOperator a owl:ObjectProperty ;
+    rdfs:subPropertyOf nsta:hasOperatorRole ;
+    rdfs:label "responsible wellbore operator"@en ;
+    skos:notation "RESWOP" .
+
+nsta:responsibleDataOperator a owl:ObjectProperty ;
+    rdfs:subPropertyOf nsta:hasOperatorRole ;
+    rdfs:label "responsible data reporting operator"@en ;
+    skos:notation "RESDOP" .
+
+nsta:belongsToGroup a owl:ObjectProperty ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "belongs to corporate group"@en .
+
+# 3. Object relations
+# Note on the domain conjunction trap:
+# Properties that occur in more than one class deliberately get
+# no rdfs:domain. Only unambiguous properties are domain-annotated.
+
+nsta:targetField a owl:ObjectProperty ;
+    rdfs:range nsta:FieldName ;
+    rdfs:label "target field"@en ;
+    skos:notation "TARGETFLD" .
+
+nsta:originLicence a owl:ObjectProperty ;
+    rdfs:range nsta:ProductionLicence ;
+    rdfs:label "licence at well origin"@en ;
+    skos:notation "LICNO" .
+
+nsta:tdLicence a owl:ObjectProperty ;
+    rdfs:range nsta:ProductionLicence ;
+    rdfs:label "licence at total depth"@en ;
+    skos:notation "TDLICNO" .
+
+nsta:blockForLicence a owl:ObjectProperty ;
+    rdfs:range nsta:ProductionLicence ;
+    rdfs:label "block belongs to licence"@en ;
+    rdfs:comment """Links a block to the licence covering it; UK licences are granted per block."""@en .
+
+nsta:relinquishedFrom a owl:ObjectProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:range nsta:ProductionLicence ;
+    rdfs:label "relinquished from licence"@en .
+
+nsta:relinquishedBlock a owl:ObjectProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:label "relinquished block"@en .
+
+nsta:hasEquityInterest a owl:ObjectProperty ;
+    rdfs:range nsta:EquityInterest ;
+    rdfs:label "has equity interest"@en .
+
+nsta:interestHolder a owl:ObjectProperty ;
+    rdfs:domain nsta:EquityInterest ;
+    rdfs:range nsta:Organisation ;
+    rdfs:label "interest holder"@en .
+
+nsta:producedByField a owl:ObjectProperty ;
+    rdfs:range nsta:FieldName ;
+    rdfs:label "production of field"@en .
+
+nsta:refersToField a owl:ObjectProperty ;
+    rdfs:domain nsta:FieldName ;
+    rdfs:range nsta:Field ;
+    rdfs:label "refers to field"@en ;
+    rdfs:comment """Links a field name to the field record that carries this name."""@en .
+
+nsta:sameWellboreAs a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "same wellbore in another CRS"@en ;
+    rdfs:comment """Links the ED50 and WGS84 instances of the same wellbore."""@en .
+
+nsta:licenceParty a owl:ObjectProperty ;
+    rdfs:range nsta:LicenceParty ;
+    rdfs:label "licence party"@en .
+
+# 4. Data properties
+
+nsta:licenceReference a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "licence reference"@en ; skos:notation "LICREF" .
+nsta:licenceStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "licence status"@en ; skos:notation "LICSTATUS" .
+nsta:licenceType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "licence type"@en ; skos:notation "LICTYPE" .
+nsta:blockReference a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "block reference"@en ;
+    rdfs:comment "Quadrant/block, e.g. '21/25a'. UK-specific."@en ;
+    skos:notation "BLOCKREF" .
+nsta:quadrantNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "quadrant number"@en ; skos:notation "QUADNO" .
+nsta:companiesHouseNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "Companies House registration number"@en ;
+    rdfs:comment """The Companies House registration number (UK company register), used as a bridge identifier to company registers such as GLEIF (RA000585)."""@en ;
+    skos:notation "ADMORGNO" .
+nsta:relinquishmentDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:Relinquishment ; rdfs:range xsd:date ;
+    rdfs:label "relinquishment date"@en ; skos:notation "RELDATE" .
+nsta:equityPercentage a owl:DatatypeProperty ;
+    rdfs:domain nsta:EquityInterest ; rdfs:range xsd:double ;
+    rdfs:label "equity percentage"@en .
+nsta:coordinateReferenceSystem a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "coordinate reference system"@en .
+
+# Dual units: two separate properties, one common superproperty
+# This makes it visible in the graph that they are the same quantity —
+# and at the same time that the question "how deep?" has two answers.
+
+nsta:totalDepthMD a owl:DatatypeProperty ;
+    rdfs:label "total depth (measured)"@en .
+
+nsta:totalDepthMDFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:totalDepthMD ; rdfs:range xsd:double ;
+    rdfs:label "total depth MD (ft)"@en ;
+    qudt:hasUnit unit:FT ; skos:notation "TDMDDEPF" .
+
+nsta:totalDepthMDMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:totalDepthMD ; rdfs:range xsd:double ;
+    rdfs:label "total depth MD (m)"@en ;
+    qudt:hasUnit unit:M ; skos:notation "TDMDDEPM" .
+
+nsta:waterDepth a owl:DatatypeProperty ; rdfs:label "water depth"@en .
+nsta:waterDepthFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:waterDepth ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:FT ; rdfs:label "water depth (ft)"@en ; skos:notation "WATDEP_F" .
+nsta:waterDepthMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:waterDepth ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:M ; rdfs:label "water depth (m)"@en ; skos:notation "WATDEP_M" .
+
+nsta:maxTemperature a owl:DatatypeProperty ; rdfs:label "maximum hole temperature"@en .
+nsta:maxTemperatureCelsius a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:maxTemperature ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:DEG_C ; rdfs:label "max temperature (C)"@en ; skos:notation "MXTDTEMPC" .
+nsta:maxTemperatureFahrenheit a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:maxTemperature ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:DEG_F ; rdfs:label "max temperature (F)"@en ; skos:notation "MXTDTEMPF" .
+
+# Production quantities: the same quantity in up to three units
+nsta:oilProduction a owl:DatatypeProperty ; rdfs:label "oil production"@en .
+nsta:oilProductionMass a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:oilProduction ; rdfs:range xsd:double ;
+    rdfs:label "oil production (mass)"@en ; skos:notation "OILPRODMAS" .
+nsta:oilProductionVolume a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:oilProduction ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:M3 ; rdfs:label "oil production (m3)"@en ; skos:notation "OILPRODM3" .
+nsta:oilProductionMBD a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:oilProduction ; rdfs:range xsd:double ;
+    rdfs:label "oil production (mbd)"@en ; skos:notation "OILPRODMBD" .
+
+nsta:gasFlared a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "gas flared (volume)"@en ; skos:notation "GASFLARVOL" .
+nsta:gasVented a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "gas vented (volume)"@en ; skos:notation "GASVENTVOL" .
+
+nsta:productionYear a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "production year"@en ; skos:notation "PERIODYR" .
+nsta:productionMonth a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "production month"@en ; skos:notation "PERIODMNTH" .
+
+nsta:spudDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "spud date"@en ; skos:notation "SPUDDATE" .
+nsta:pipelineEndDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "end date"@en ;
+    rdfs:comment "Date on which the infrastructure feature (pipeline, subsea point or surface installation) went out of use or was removed."@en ; skos:notation "END_DATE" .
+nsta:pipelineEndReason a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "end reason"@en ;
+    rdfs:comment "Reason recorded for the end date of the infrastructure feature."@en ; skos:notation "END_REAS" .
+nsta:removed a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "physically removed"@en .
+nsta:latitude a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "latitude (WGS84)"@en ;
+    rdfs:comment "Latitude of the feature position in decimal degrees, WGS84."@en .
+nsta:longitude a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "longitude (WGS84)"@en ;
+    rdfs:comment "Longitude of the feature position in decimal degrees, WGS84."@en .
+
+
+# -----------------------------------------------------------------------------
+
+# 6. Further source columns
+
+# -----------------------------------------------------------------------------
+
+
+
+nsta:datumElevation a owl:DatatypeProperty ;
+    rdfs:label "datum elevation"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:totalDepthTVDSS a owl:DatatypeProperty ;
+    rdfs:label "total depth TVDSS"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:sidetrackStartDepth a owl:DatatypeProperty ;
+    rdfs:label "sidetrack start depth"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:groundElevation a owl:DatatypeProperty ;
+    rdfs:label "ground elevation"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:minTemperature a owl:DatatypeProperty ;
+    rdfs:label "minimum hole temperature"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:associatedGasProduction a owl:DatatypeProperty ;
+    rdfs:label "associated gas production"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:dryGasProduction a owl:DatatypeProperty ;
+    rdfs:label "dry gas production"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:condensateProduction a owl:DatatypeProperty ;
+    rdfs:label "condensate production"@en ;
+    rdfs:comment """A generic term that is populated only through its unit-specific subproperties."""@en .
+
+nsta:wellRegistrationNumber a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "well registration number"@en ;
+    rdfs:comment """NSTA registration number of the wellbore (e.g. 16/26-A20). Shared by the ED50 and the WGS84 record of the same wellbore."""@en ; skos:notation "WELLREGNO" .
+
+nsta:wellOrigin a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "well origin"@en ;
+    rdfs:comment """Registration number of the well at whose origin the wellbore starts."""@en ; skos:notation "WELLORIGIN" .
+
+nsta:wellOriginStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "well origin status"@en ;
+    rdfs:comment """Status of the well origin: Present, Decommissioned or Derogated."""@en ; skos:notation "ORIGINSTAT" .
+
+nsta:parentWellboreNumber a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "parent wellbore registration number"@en ;
+    rdfs:comment """Registration number of the wellbore this wellbore was sidetracked, re-drilled or re-spudded from."""@en ; skos:notation "PARENTWELL" .
+
+nsta:wellAlias a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "well alias"@en ;
+    rdfs:comment """Alternative name of the wellbore."""@en ; skos:notation "WELLALIAS" .
+
+nsta:wellSuffix a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "well suffix"@en ;
+    rdfs:comment """Letter suffix of the registration number that marks sidetracks and re-drills."""@en ; skos:notation "WELLSUFFIX" .
+
+nsta:slotNumber a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "slot number"@en ;
+    rdfs:comment """Number of the platform or template slot the wellbore was drilled from."""@en ; skos:notation "SLOTNO" .
+
+nsta:multilateral a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "multilateral"@en ;
+    rdfs:comment """"Y" if the wellbore is part of a multilateral well, otherwise "N"."""@en ; skos:notation "MULTILAT" .
+
+nsta:designated a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "designated (DESIGNATED flag)"@en ;
+    rdfs:comment """Y/N flag DESIGNATED as reported by NSTA for the wellbore."""@en ; skos:notation "DESIGNATED" .
+
+nsta:totalDepthDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:date ;
+    rdfs:label "date total depth reached"@en ;
+    rdfs:comment """Date on which the wellbore reached its total depth."""@en ; skos:notation "DATETDREAC" .
+
+nsta:completionDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:date ;
+    rdfs:label "completion date"@en ;
+    rdfs:comment """Date on which drilling of the wellbore was completed."""@en ; skos:notation "COMPLETEDATE" .
+
+nsta:dataReleaseDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:date ;
+    rdfs:label "data release date"@en ;
+    rdfs:comment """Date from which the well data is released to the public."""@en ; skos:notation "RELEASEDAT" .
+
+nsta:originalIntent a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "original intent"@en ;
+    rdfs:comment """Purpose for which the wellbore was drilled: Exploration, Appraisal, Development or Carbon capture & storage."""@en ; skos:notation "ORIGINTENT" .
+
+nsta:currentIntent a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "current intent"@en ;
+    rdfs:comment """Current purpose of the wellbore (same categories as nsta:originalIntent)."""@en ; skos:notation "CURRWELLIN" .
+
+nsta:developmentWellType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "development well type"@en ;
+    rdfs:comment """Type of a development wellbore: Producer, Injector, Disposal or Other."""@en ; skos:notation "DEVTYPE" .
+
+nsta:completionStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "completion status"@en ;
+    rdfs:comment """Completion and abandonment status, e.g. Completed (Operating), Abandoned Phase 1/2/3."""@en ; skos:notation "COMPLESTAT" .
+
+nsta:wellOperationalStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "well operational status"@en ;
+    rdfs:comment """Operational status of the wellbore: Constructing, Constructed, Suspended or Decommissioned (source spelling "Decomissioned")."""@en ; skos:notation "WELLOPSTAT" .
+
+nsta:primaryTarget a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "primary target"@en ;
+    rdfs:comment """Primary geological target of the wellbore."""@en ; skos:notation "PRIMARYTAR" .
+
+nsta:prospect a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "prospect"@en ;
+    rdfs:comment """Name of the prospect the wellbore was drilled on."""@en ; skos:notation "PROSPECT" .
+
+nsta:subareaOperatorPreviousNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "previous names of the subarea operator"@en ;
+    rdfs:comment """Earlier company names of the subarea operator at well origin (comma-separated)."""@en ; skos:notation "SUBOPPREV" .
+
+nsta:tdOperatorPreviousNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "previous names of the operator at total depth"@en ;
+    rdfs:comment """Earlier company names of the subarea operator at total depth (comma-separated)."""@en ; skos:notation "TDOPPREV" .
+
+nsta:responsibleWellOperatorPreviousNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "previous names of the responsible well operator"@en ;
+    rdfs:comment """Earlier company names of the responsible well operator (comma-separated)."""@en ; skos:notation "RESWOPPREV" .
+
+nsta:responsibleDataOperatorPreviousNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "previous names of the responsible data operator"@en ;
+    rdfs:comment """Earlier company names of the responsible data operator (comma-separated)."""@en ; skos:notation "RESDOPPREV" .
+
+nsta:responsibleWellOperatorReason a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "reason for the responsible well operator"@en ;
+    rdfs:comment """Why the company is the responsible well operator, e.g. Field Operator, Subarea Operator at Well Origin."""@en ; skos:notation "RESWOPRES" .
+
+nsta:responsibleDataOperatorReason a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "reason for the responsible data operator"@en ;
+    rdfs:comment """Why the company is the responsible data operator, e.g. Field Operator, Subarea Operator at Well Origin."""@en ; skos:notation "RESDOPREAS" .
+
+nsta:deviationType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "deviation type"@en ;
+    rdfs:comment """Vertical, Deviated or Horizontal."""@en ; skos:notation "DEVIATTYP" .
+
+nsta:depthDatumType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "depth reference datum"@en ;
+    rdfs:comment """Reference point of the depth measurements, e.g. Kelly Bushing, Rotary Table, Mean Sea Level."""@en ; skos:notation "DATUMTYPE" .
+
+nsta:datumElevationFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:datumElevation ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "datum elevation (ft)"@en ;
+    rdfs:comment """Elevation of the depth reference datum above mean sea level, in feet."""@en ; skos:notation "DATELEV_F" .
+
+nsta:datumElevationMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:datumElevation ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "datum elevation (m)"@en ;
+    rdfs:comment """Elevation of the depth reference datum above mean sea level, in metres."""@en ; skos:notation "DATELEV_M" .
+
+nsta:totalDepthTVDSSFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:totalDepthTVDSS ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "total depth TVDSS (ft)"@en ;
+    rdfs:comment """True vertical depth subsea at total depth, in feet."""@en ; skos:notation "TDTVDSSF" .
+
+nsta:totalDepthTVDSSMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:totalDepthTVDSS ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "total depth TVDSS (m)"@en ;
+    rdfs:comment """True vertical depth subsea at total depth, in metres."""@en ; skos:notation "TDTVDSSM" .
+
+nsta:tdDatumElevationFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:datumElevation ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "datum elevation at total depth (ft)"@en ;
+    rdfs:comment """Elevation of the depth reference datum used at total depth, in feet."""@en ; skos:notation "TDDATDEP_F" .
+
+nsta:tdDatumElevationMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:datumElevation ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "datum elevation at total depth (m)"@en ;
+    rdfs:comment """Elevation of the depth reference datum used at total depth, in metres."""@en ; skos:notation "TDDATDEP_M" .
+
+nsta:sidetrackStartDepthMDFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:sidetrackStartDepth ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "sidetrack start depth MD (ft)"@en ;
+    rdfs:comment """Measured depth at which the sidetrack leaves the parent wellbore, in feet."""@en ; skos:notation "STMDDEPF" .
+
+nsta:sidetrackStartDepthMDMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:sidetrackStartDepth ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "sidetrack start depth MD (m)"@en ;
+    rdfs:comment """Measured depth at which the sidetrack leaves the parent wellbore, in metres."""@en ; skos:notation "STMDDEPM" .
+
+nsta:sidetrackStartDepthTVDSSFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:sidetrackStartDepth ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "sidetrack start depth TVDSS (ft)"@en ;
+    rdfs:comment """True vertical depth subsea at which the sidetrack leaves the parent wellbore, in feet."""@en ; skos:notation "STTVDSSF" .
+
+nsta:sidetrackStartDepthTVDSSMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:sidetrackStartDepth ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "sidetrack start depth TVDSS (m)"@en ;
+    rdfs:comment """True vertical depth subsea at which the sidetrack leaves the parent wellbore, in metres."""@en ; skos:notation "STTVDSSM" .
+
+nsta:groundElevationFeet a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:groundElevation ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "ground elevation (ft)"@en ;
+    rdfs:comment """Ground elevation of an onshore well, in feet."""@en ; skos:notation "GRNDELEV_F" .
+
+nsta:groundElevationMetres a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:groundElevation ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "ground elevation (m)"@en ;
+    rdfs:comment """Ground elevation of an onshore well, in metres."""@en ; skos:notation "GRNDELEV_M" .
+
+nsta:minTemperatureCelsius a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:minTemperature ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "minimum hole temperature (°C)"@en ;
+    rdfs:comment """Minimum temperature recorded in the hole, in degrees Celsius."""@en ; skos:notation "MNTDTEMPC" .
+
+nsta:minTemperatureFahrenheit a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:minTemperature ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "minimum hole temperature (°F)"@en ;
+    rdfs:comment """Minimum temperature recorded in the hole, in degrees Fahrenheit."""@en ; skos:notation "MNTDTEMPF" .
+
+nsta:ageAtTotalDepth a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "geological age at total depth"@en ;
+    rdfs:comment """Stratigraphic age of the formation at total depth."""@en ; skos:notation "TD_AGE" .
+
+nsta:sidetrackType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "sidetrack type"@en ;
+    rdfs:comment """Mechanical or Geological."""@en ; skos:notation "SDTRKTYPE" .
+
+nsta:parentRelation a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "relation to parent wellbore"@en ;
+    rdfs:comment """How the wellbore derives from its parent: Sidetrack, Re-drill or Re-spud."""@en ; skos:notation "PARENTROLE" .
+
+nsta:fluidTypes a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "fluid types"@en ;
+    rdfs:comment """Fluids encountered by the wellbore (comma-separated, e.g. Oil, Gas, Condensate, Water)."""@en ; skos:notation "FLUIDTYPES" .
+
+nsta:flowClassification a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "flow classification"@en ;
+    rdfs:comment """Result classification, e.g. Oil Well, Gas Well, Dry Hole, Oil Show."""@en ; skos:notation "FLOWCLASS" .
+
+nsta:otherClassification a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "other classification"@en ;
+    rdfs:comment """Further classification, e.g. Junked Well, Water Disposal, Observation Well."""@en ; skos:notation "OTHERCLASS" .
+
+nsta:conventionality a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "conventional or unconventional"@en ;
+    rdfs:comment """Conventional or Unconventional."""@en ; skos:notation "WELLCONVEN" .
+
+nsta:unconventionalWellType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "unconventional well type"@en ;
+    rdfs:comment """Type of an unconventional wellbore, e.g. tight gas."""@en ; skos:notation "UNCWELTYP" .
+
+nsta:temperatureClass a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "temperature class"@en ;
+    rdfs:comment """NT normal, HT high or UHT ultra-high temperature."""@en ; skos:notation "TEMPCLASS" .
+
+nsta:pressureClass a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "pressure class"@en ;
+    rdfs:comment """NP normal, HP high or UHP ultra-high pressure."""@en ; skos:notation "PRESSCLASS" .
+
+nsta:platformCode a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "platform code"@en ;
+    rdfs:comment """Letter identifying the platform the wellbore was drilled from."""@en ; skos:notation "PLATFORM" .
+
+nsta:facilityName a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "facility name"@en ;
+    rdfs:comment """Name of the facility (platform or rig) the wellbore was drilled from."""@en ; skos:notation "FACILITY" .
+
+nsta:facilityType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "facility type"@en ;
+    rdfs:comment """Type of the facility, e.g. PLS - Platform - Large Steel, MDRJ - Mobile Drilling Jackup."""@en ; skos:notation "FACTYPE" .
+
+nsta:facilityStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "facility status"@en ;
+    rdfs:comment """Status of the facility: OP - Operational, CD - Closed Down, DECD - Decommissioned."""@en ; skos:notation "FACSTATUS" .
+
+nsta:rigType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "rig type"@en ;
+    rdfs:comment """Kind of rig used: Platform, Semi, Jackup, Jackup over platform, No rig and others."""@en ; skos:notation "FIXMOBILE" .
+
+nsta:topHoleLongitude a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "top hole longitude"@en ;
+    rdfs:comment """Longitude of the top hole in decimal degrees, in the coordinate reference system of the record (nsta:coordinateReferenceSystem)."""@en ; skos:notation "TOPHOLEXDD" .
+
+nsta:topHoleLatitude a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "top hole latitude"@en ;
+    rdfs:comment """Latitude of the top hole in decimal degrees, in the coordinate reference system of the record (nsta:coordinateReferenceSystem)."""@en ; skos:notation "TOPHOLEYDD" .
+
+nsta:bottomHoleLongitude a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "bottom hole longitude"@en ;
+    rdfs:comment """Longitude of the bottom hole in decimal degrees, in the coordinate reference system of the record."""@en ; skos:notation "BOTHOLEXDD" .
+
+nsta:bottomHoleLatitude a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:double ;
+    rdfs:label "bottom hole latitude"@en ;
+    rdfs:comment """Latitude of the bottom hole in decimal degrees, in the coordinate reference system of the record."""@en ; skos:notation "BOTHOLEYDD" .
+
+nsta:topHoleDatum a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "original datum of the top hole position"@en ;
+    rdfs:comment """Geodetic datum in which the top hole position was originally recorded (e.g. ED50)."""@en ; skos:notation "TOPHOLEDTM" .
+
+nsta:bottomHoleDatum a owl:DatatypeProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range xsd:string ;
+    rdfs:label "original datum of the bottom hole position"@en ;
+    rdfs:comment """Geodetic datum in which the bottom hole position was originally recorded."""@en ; skos:notation "BOTHOLEDTM" .
+
+nsta:shortName a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:string ;
+    rdfs:label "short name"@en ;
+    rdfs:comment """Short name of the field."""@en ; skos:notation "NAME_SHORT" .
+
+nsta:fieldType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:string ;
+    rdfs:label "field type"@en ;
+    rdfs:comment """Main hydrocarbon of the field: OIL, GAS or COND (condensate)."""@en ; skos:notation "FIELDTYPE" .
+
+nsta:statusCode a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:string ;
+    rdfs:label "field status code"@en ;
+    rdfs:comment """Numeric code of the field status given by npd-v2:currentStatus (e.g. 700 producing, 900 production ceased)."""@en ; skos:notation "STAT_CODE" .
+
+nsta:discoveryMonth a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:gYearMonth ;
+    rdfs:label "discovery month"@en ;
+    rdfs:comment """Year and month in which the field was discovered."""@en ; skos:notation "DISC_DATE" .
+
+nsta:productionStartMonth a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:gYearMonth ;
+    rdfs:label "production start month"@en ;
+    rdfs:comment """Year and month in which production from the field started."""@en ; skos:notation "PROD_DATE" .
+
+nsta:discoveryWellNumber a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:string ;
+    rdfs:label "discovery well"@en ;
+    rdfs:comment """Registration number of the wellbore that discovered the field."""@en ; skos:notation "DISC_WELL" .
+
+nsta:determinationStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:string ;
+    rdfs:label "determination status"@en ;
+    rdfs:comment """Whether the field is DETERMINED (field boundaries determined), a SUB AREA or UNDETERMINED."""@en ; skos:notation "DET_STATUS" .
+
+nsta:originalOperatorName a owl:DatatypeProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range xsd:string ;
+    rdfs:label "original operator"@en ;
+    rdfs:comment """Name of the operator at discovery."""@en ; skos:notation "ORIG_OP" .
+
+nsta:fieldArea a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "field area"@en ;
+    rdfs:comment """Area of the field: CNS, NNS, SNS (central, northern, southern North Sea), IS (Irish Sea), WOS (west of Shetland), LAND (onshore)."""@en ; skos:notation "FIELDAREA" .
+
+nsta:onshoreOffshore a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "onshore or offshore"@en ;
+    rdfs:comment """Onshore or Offshore."""@en ; skos:notation "LOCATION" .
+
+nsta:reportingUnitName a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "reporting unit"@en ;
+    rdfs:comment """Name of the reporting unit (field or tanker loader) of the production record."""@en ; skos:notation "UNITNAME" .
+
+nsta:reportingUnitTypeCode a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "reporting unit type code"@en ;
+    rdfs:comment """Code of the reporting unit type (P, G, OTL, T)."""@en ; skos:notation "UNITTYPCOD" .
+
+nsta:reportingUnitType a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "reporting unit type"@en ;
+    rdfs:comment """Type of the reporting unit, e.g. Oil Field Exporting to Pipeline, Dry Gas Field, Offshore Tanker Loader, Onshore Oil Field."""@en ; skos:notation "UNITTYPDES" .
+
+nsta:productionPeriodDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:date ;
+    rdfs:label "production period date"@en ;
+    rdfs:comment """Representative date (the 15th) of the production month."""@en ; skos:notation "PERIODDATE" .
+
+nsta:oilDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "oil density (kg/m3)"@en ;
+    rdfs:comment """Density of the produced oil in kilograms per cubic metre."""@en ; skos:notation "OILPRDDENS" .
+
+nsta:associatedGasProductionMass a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:associatedGasProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "associated gas production (t)"@en ;
+    rdfs:comment """Associated gas produced in the month, in tonnes."""@en ; skos:notation "AGASPRODMA" .
+
+nsta:associatedGasProductionVolume a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:associatedGasProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "associated gas production (thousand sm3)"@en ;
+    rdfs:comment """Associated gas produced in the month, in thousand standard cubic metres."""@en ; skos:notation "AGASPROKSM" .
+
+nsta:associatedGasProductionMMSCFD a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:associatedGasProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "associated gas production (MMscf/d)"@en ;
+    rdfs:comment """Associated gas production as a daily rate in million standard cubic feet per day."""@en ; skos:notation "AGASPROMMS" .
+
+nsta:associatedGasDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "associated gas density (kg/m3)"@en ;
+    rdfs:comment """Density of the associated gas in kilograms per standard cubic metre."""@en ; skos:notation "AGASPRODEN" .
+
+nsta:dryGasProductionMass a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:dryGasProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "dry gas production (t)"@en ;
+    rdfs:comment """Dry gas produced in the month, in tonnes."""@en ; skos:notation "DGASPRODMA" .
+
+nsta:dryGasProductionVolume a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:dryGasProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "dry gas production (thousand sm3)"@en ;
+    rdfs:comment """Dry gas produced in the month, in thousand standard cubic metres."""@en ; skos:notation "DGASPROKSM" .
+
+nsta:dryGasProductionMMSCFD a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:dryGasProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "dry gas production (MMscf/d)"@en ;
+    rdfs:comment """Dry gas production as a daily rate in million standard cubic feet per day."""@en ; skos:notation "DGASPROMMS" .
+
+nsta:dryGasDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "dry gas density (kg/m3)"@en ;
+    rdfs:comment """Density of the dry gas in kilograms per standard cubic metre."""@en ; skos:notation "DGASPRODEN" .
+
+nsta:condensateProductionMass a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:condensateProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "condensate production (t)"@en ;
+    rdfs:comment """Condensate produced in the month, in tonnes."""@en ; skos:notation "GCONDMASS" .
+
+nsta:condensateProductionVolume a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:condensateProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "condensate production (m3)"@en ;
+    rdfs:comment """Condensate produced in the month, in cubic metres."""@en ; skos:notation "GCONDVOL" .
+
+nsta:condensateProductionMBD a owl:DatatypeProperty ;
+    rdfs:subPropertyOf nsta:condensateProduction ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "condensate production (thousand bbl/d)"@en ;
+    rdfs:comment """Condensate production as a daily rate in thousand barrels per day."""@en ; skos:notation "GCONDMBD" .
+
+nsta:condensateDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "condensate density (kg/m3)"@en ;
+    rdfs:comment """Density of the condensate in kilograms per cubic metre."""@en ; skos:notation "GCONDDEN" .
+
+nsta:gasInjectedCalorificValue a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "calorific value of injected gas"@en ;
+    rdfs:comment """Calorific value of the injected gas as reported (MJ per standard cubic metre)."""@en ; skos:notation "GASINJCV" .
+
+nsta:gasInjected a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "gas injected (thousand sm3)"@en ;
+    rdfs:comment """Gas injected in the month, in thousand standard cubic metres."""@en ; skos:notation "GASINJVOL" .
+
+nsta:gasExportedCalorificValue a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "calorific value of exported gas"@en ;
+    rdfs:comment """Calorific value of the gas exported by pipeline as reported (MJ per standard cubic metre)."""@en ; skos:notation "GASPIPCV" .
+
+nsta:gasExported a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "gas exported by pipeline (thousand sm3)"@en ;
+    rdfs:comment """Gas exported by pipeline in the month, in thousand standard cubic metres."""@en ; skos:notation "GASPIPVOL" .
+
+nsta:gasExportedMMSCFD a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "gas exported by pipeline (MMscf/d)"@en ;
+    rdfs:comment """Gas exported by pipeline as a daily rate in million standard cubic feet per day."""@en ; skos:notation "GASPIPVOLM" .
+
+nsta:gasExportedDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "exported gas density (kg/m3)"@en ;
+    rdfs:comment """Density of the gas exported by pipeline in kilograms per standard cubic metre."""@en ; skos:notation "GASPIPDENS" .
+
+nsta:gasFlaredDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "flared gas density (kg/m3)"@en ;
+    rdfs:comment """Density of the flared gas in kilograms per standard cubic metre."""@en ; skos:notation "GASFLARDEN" .
+
+nsta:gasFlaredNH a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "flared gas NH value"@en ;
+    rdfs:comment """Value reported in the source field GASFLARNH for the flared gas."""@en ; skos:notation "GASFLARNH" .
+
+nsta:gasVentedDensity a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "vented gas density (kg/m3)"@en ;
+    rdfs:comment """Density of the vented gas in kilograms per standard cubic metre."""@en ; skos:notation "GASVENTDEN" .
+
+nsta:gasVentedNH a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "vented gas NH value"@en ;
+    rdfs:comment """Value reported in the source field GASVENTNH for the vented gas."""@en ; skos:notation "GASVENTNH" .
+
+nsta:waterInjected a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "water injected (m3)"@en ;
+    rdfs:comment """Water injected in the month, in cubic metres."""@en ; skos:notation "INJWATVOL" .
+
+nsta:waterInjectedMBD a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "water injected (thousand bbl/d)"@en ;
+    rdfs:comment """Water injected as a daily rate in thousand barrels per day."""@en ; skos:notation "INJWATMBD" .
+
+nsta:waterProduced a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "water produced (m3)"@en ;
+    rdfs:comment """Water produced in the month, in cubic metres."""@en ; skos:notation "WATPRODVOL" .
+
+nsta:waterProducedMBD a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "water produced (thousand bbl/d)"@en ;
+    rdfs:comment """Water produced as a daily rate in thousand barrels per day."""@en ; skos:notation "WATPRODMBD" .
+
+nsta:producedWaterReinjected a owl:DatatypeProperty ;
+    rdfs:domain nsta:FieldProductionRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "produced water re-injected (m3)"@en ;
+    rdfs:comment """Produced water re-injected in the month, in cubic metres."""@en ; skos:notation "REINJWATVO" .
+
+nsta:licenceNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "licence number"@en ;
+    rdfs:comment """Number part of the licence reference (without the prefix)."""@en ; skos:notation "LICNO" .
+
+nsta:blockList a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "blocks of the licence"@en ;
+    rdfs:comment """Blocks and part blocks of the licence (comma-separated block references)."""@en ; skos:notation "BLOCKREF" .
+
+nsta:region a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "region"@en ;
+    rdfs:comment """Region of the UK continental shelf, e.g. Central North Sea, West of Shetlands (comma-separated if several)."""@en ; skos:notation "REGIONS" .
+
+nsta:licenceExpiryDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "licence expiry date"@en ;
+    rdfs:comment """Date on which the licence expires."""@en ; skos:notation "LICEXPDT" .
+
+nsta:agreedAreaKm2 a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "agreed area (km2)"@en ;
+    rdfs:comment """Licensed area as agreed in the licence, in square kilometres."""@en ; skos:notation "AGREED_KM2" .
+
+nsta:calculatedAreaKm2 a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "calculated area (km2)"@en ;
+    rdfs:comment """Licensed area as calculated from the geometry, in square kilometres."""@en ; skos:notation "CALC_KM2" .
+
+nsta:phaseAStartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "phase A start date"@en ;
+    rdfs:comment """Start of phase A of an Innovate licence."""@en ; skos:notation "PH_A_START" .
+
+nsta:phaseAEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "phase A end date"@en ;
+    rdfs:comment """End of phase A of an Innovate licence."""@en ; skos:notation "PH_A_END" .
+
+nsta:phaseBStartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "phase B start date"@en ;
+    rdfs:comment """Start of phase B of an Innovate licence."""@en ; skos:notation "PH_B_START" .
+
+nsta:phaseBEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "phase B end date"@en ;
+    rdfs:comment """End of phase B of an Innovate licence."""@en ; skos:notation "PH_B_END" .
+
+nsta:phaseCStartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "phase C start date"@en ;
+    rdfs:comment """Start of phase C of an Innovate licence."""@en ; skos:notation "PH_C_START" .
+
+nsta:phaseCEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "phase C end date"@en ;
+    rdfs:comment """End of phase C of an Innovate licence."""@en ; skos:notation "PH_C_END" .
+
+nsta:currentPhase a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "current phase"@en ;
+    rdfs:comment """Current phase of an Innovate licence (Phase A, B or C)."""@en ; skos:notation "CUR_PHASE" .
+
+nsta:term1StartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "term 1 start date"@en ;
+    rdfs:comment """Start of the licence term 1 (initial, second and third term)."""@en ; skos:notation "TM_1_START" .
+
+nsta:term1EndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "term 1 end date"@en ;
+    rdfs:comment """End of the licence term 1."""@en ; skos:notation "TM_1_END" .
+
+nsta:term2StartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "term 2 start date"@en ;
+    rdfs:comment """Start of the licence term 2 (initial, second and third term)."""@en ; skos:notation "TM_2_START" .
+
+nsta:term2EndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "term 2 end date"@en ;
+    rdfs:comment """End of the licence term 2."""@en ; skos:notation "TM_2_END" .
+
+nsta:term3StartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "term 3 start date"@en ;
+    rdfs:comment """Start of the licence term 3 (initial, second and third term)."""@en ; skos:notation "TM_3_START" .
+
+nsta:term3EndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "term 3 end date"@en ;
+    rdfs:comment """End of the licence term 3."""@en ; skos:notation "TM_3_END" .
+
+nsta:currentTerm a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "current term"@en ;
+    rdfs:comment """Current licence term (Term 1, 2 or 3)."""@en ; skos:notation "CUR_TERM" .
+
+nsta:numberOfExtensions a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:integer ;
+    rdfs:label "number of extensions"@en ;
+    rdfs:comment """Number of extensions granted to the licence."""@en ; skos:notation "NO_EXTNS" .
+
+nsta:hasTerm1 a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "has term 1"@en ;
+    rdfs:comment """"Y" if the licence has an initial term, otherwise "N"."""@en ; skos:notation "HASTM1" .
+
+nsta:licensingRoundType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "licensing round type"@en ;
+    rdfs:comment """Type of the licensing round in which the licence was awarded (spelled out in the licence and block tables, a one-letter code in the relinquishment table)."""@en ; skos:notation "RNDTYPE" .
+
+nsta:licensingRoundNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "licensing round number"@en ;
+    rdfs:comment """Number of the licensing round in which the licence was awarded."""@en ; skos:notation "RNDNO" .
+
+nsta:licensingRoundStartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "licensing round start date"@en ;
+    rdfs:comment """Start date of the licensing round in which the licence was awarded."""@en ; skos:notation "RNDSTARTDT" .
+
+nsta:licensingRoundEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "licensing round end date"@en ;
+    rdfs:comment """End date of the licensing round in which the licence was awarded."""@en ; skos:notation "RNDENDDT" .
+
+nsta:administratorName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "licence administrator"@en ;
+    rdfs:comment """Name of the licence administrator (the company that administers the licence on behalf of the licensees); in the block table followed by its company number in brackets."""@en ; skos:notation "ADMORG" .
+
+nsta:administratorHistoricName a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "administrator name at award"@en ;
+    rdfs:comment """Name of the licence administrator as recorded historically."""@en ; skos:notation "ADMHISTNME" .
+
+nsta:administratorPreviousNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "previous names of the administrator"@en ;
+    rdfs:comment """Earlier company names of the licence administrator (comma-separated)."""@en ; skos:notation "ADMPRVNAMS" .
+
+nsta:licenceDocumentUrl a owl:DatatypeProperty ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "licence document"@en ;
+    rdfs:comment """Link to the licence document."""@en ; skos:notation "URL" .
+
+nsta:licenceBlockId a owl:DatatypeProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range xsd:integer ;
+    rdfs:label "licence block ID"@en ;
+    rdfs:comment """NSTA identifier of the licensed block or part block."""@en ; skos:notation "LICBLOCKID" .
+
+nsta:blockNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "block number"@en ;
+    rdfs:comment """Number of the block within its quadrant."""@en ; skos:notation "BLOCKNO" .
+
+nsta:blockSuffix a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "block suffix"@en ;
+    rdfs:comment """Letter suffix of a part block."""@en ; skos:notation "BLOCKSUFF", "BLOCKSUFFI" .
+
+nsta:blockStartDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "block start date"@en ;
+    rdfs:comment """Date from which the block is (or was) part of the licence."""@en ; skos:notation "BLCKSTRTDT" .
+
+nsta:initialTermEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range xsd:date ;
+    rdfs:label "initial term end date"@en ;
+    rdfs:comment """End of the initial term for the block."""@en ; skos:notation "INITENDDT" .
+
+nsta:secondTermEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range xsd:date ;
+    rdfs:label "second term end date"@en ;
+    rdfs:comment """End of the second term for the block."""@en ; skos:notation "SECENDDT" .
+
+nsta:licenceEndDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range xsd:date ;
+    rdfs:label "licence end date"@en ;
+    rdfs:comment """End date of the licence for the block."""@en ; skos:notation "LICENDDT" .
+
+nsta:licenceSubtype a owl:DatatypeProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range xsd:string ;
+    rdfs:label "licence subtype"@en ;
+    rdfs:comment """Subtype of the licence, e.g. Traditional, Promote, Innovate with Phase C only."""@en ; skos:notation "LICSUBTYPE" .
+
+nsta:originalDatum a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "original datum"@en ;
+    rdfs:comment """Geodetic datum in which the block geometry was originally defined."""@en ; skos:notation "ORIGDATUM", "ORIGIDATUM" .
+
+nsta:blockOperatorName a owl:DatatypeProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range xsd:string ;
+    rdfs:label "block operator"@en ;
+    rdfs:comment """Operator of the block or part block ("NO OPERATOR" if none), with the company number in brackets."""@en ; skos:notation "OPORG" .
+
+nsta:licenseeNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:range xsd:string ;
+    rdfs:label "licensees"@en ;
+    rdfs:comment """Licensees of the licence at the time of the relinquishment (comma-separated)."""@en ; skos:notation "LICORG" .
+
+nsta:licenseeGroupNames a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "licensee groups"@en ;
+    rdfs:comment """Corporate groups of the licensees as published with the licence or the relinquishment (comma-separated, each group listed once; the order does not correspond to the order of the licensees)."""@en ; skos:notation "LICORGGRP" .
+
+nsta:operatorGroupNames a owl:DatatypeProperty ;
+    rdfs:domain nsta:ProductionLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "operator groups"@en ;
+    rdfs:comment """Corporate groups of the operators of the licence as published (comma-separated, each group listed once; the order does not correspond to the order of the operators)."""@en ; skos:notation "SUBOPGRPS" .
+
+nsta:subareaOperatorName a owl:DatatypeProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:range xsd:string ;
+    rdfs:label "subarea operator"@en ;
+    rdfs:comment """Operator of the relinquished block or part block ("NO OPERATOR" if none)."""@en ; skos:notation "SUBAREAORG" .
+
+nsta:relinquishmentReportUrl a owl:DatatypeProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "relinquishment report"@en ;
+    rdfs:comment """Link to the relinquishment report."""@en ; skos:notation "RELREPORT" .
+
+nsta:relinquishmentExtent a owl:DatatypeProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:range xsd:string ;
+    rdfs:label "relinquishment extent"@en ;
+    rdfs:comment """Full or Partial relinquishment of the block."""@en ; skos:notation "REL_CHECK" .
+
+nsta:explorationOperatorName a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "exploration operator"@en ;
+    rdfs:comment """Operator of the carbon storage licence in the exploration phase."""@en ; skos:notation "EXPLO_OPR" .
+
+nsta:awardProcess a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "award process"@en ;
+    rdfs:comment """How the licence was awarded: LICENSING ROUND or OUT OF ROUND."""@en ; skos:notation "LICAWRDPRO" .
+
+nsta:publicRegisterUrl a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "public register"@en ;
+    rdfs:comment """Link to the public register entry."""@en ; skos:notation "PUBREGURL" .
+
+nsta:storagePermitApproved a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "storage permit approved"@en ;
+    rdfs:comment """"Y" if a storage permit has been approved."""@en ; skos:notation "PMIT_APRV" .
+
+nsta:storagePermitStartDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:date ;
+    rdfs:label "storage permit start date"@en ;
+    rdfs:comment """Start date of the storage permit."""@en ; skos:notation "PMIT_ST_DT" .
+
+nsta:storagePermitDocumentUrl a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "storage permit document"@en ;
+    rdfs:comment """Link to the storage permit document."""@en ; skos:notation "PMITDOCURL" .
+
+nsta:storageOperatorName a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "storage operator"@en ;
+    rdfs:comment """Operator of the storage site under the storage permit."""@en ; skos:notation "STORE_OPR" .
+
+nsta:featureId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "feature ID"@en ;
+    rdfs:comment """Unique identifier (GUID) of the infrastructure feature."""@en ; skos:notation "FEATURE_ID" .
+
+nsta:infrastructureType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "infrastructure type"@en ;
+    rdfs:comment """Kind of infrastructure feature, e.g. PIPELINE, UMBILICAL, ROCK DUMP, MATTRESS, WELLHEAD."""@en ; skos:notation "INF_TYPE" .
+
+nsta:description a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "description"@en ;
+    rdfs:comment """Free-text description of the infrastructure feature."""@en ; skos:notation "DESCRIPTIO" .
+
+nsta:sourceCrsCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source CRS code"@en ;
+    rdfs:comment """EPSG code of the coordinate reference system in which the feature was reported (0 = unknown)."""@en ; skos:notation "CRS_CODE" .
+
+nsta:sourceCrsName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "source CRS name"@en ;
+    rdfs:comment """Name of the coordinate reference system in which the feature was reported."""@en ; skos:notation "CRS_NAME" .
+
+nsta:startDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "start date"@en ;
+    rdfs:comment """Date from which the infrastructure feature is in place."""@en ; skos:notation "START_DATE" .
+
+nsta:legacyId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "legacy ID"@en ;
+    rdfs:comment """Identifier of the feature in the former NSTA infrastructure database."""@en ; skos:notation "LEGACY_ID" .
+
+nsta:pipelineNumber a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "pipeline number"@en ;
+    rdfs:comment """NSTA pipeline number (PL...). One pipeline number covers several segment records."""@en ; skos:notation "NSTAPIPNO" .
+
+nsta:reporterIsOwner a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "reporting group is owner"@en ;
+    rdfs:comment """"Y" if the reporting corporate group owns the asset."""@en ; skos:notation "REP_OWNER" .
+
+nsta:reporterIsOperator a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "reporting group is operator"@en ;
+    rdfs:comment """"Y" if the reporting corporate group operates the asset."""@en ; skos:notation "REP_OPERTR" .
+
+nsta:reporterIsHolder a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "reporting group is holder"@en ;
+    rdfs:comment """"Y" if the reporting corporate group holds the works authorisation."""@en ; skos:notation "REP_HOLDER" .
+
+nsta:fluid a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "conveyed fluid"@en ;
+    rdfs:comment """Fluid conveyed, e.g. GAS, OIL, WATER, HYDRAULIC, CHEMICAL."""@en ; skos:notation "FLUID" .
+
+nsta:pipelineSystem a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "pipeline system"@en ;
+    rdfs:comment """Name of the pipeline system the pipeline segment or surface installation belongs to."""@en ; skos:notation "PIPE_SYS" .
+
+nsta:diameterMm a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:double ;
+    rdfs:label "diameter (mm)"@en ;
+    rdfs:comment """Nominal outer diameter in millimetres."""@en ; skos:notation "DIAMETERMM" .
+
+nsta:lengthMetres a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:double ;
+    rdfs:label "length (m)"@en ;
+    rdfs:comment """Length of the segment in metres."""@en ; skos:notation "LENGTH_M" .
+
+nsta:internalDiameterMm a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:double ;
+    rdfs:label "internal diameter (mm)"@en ;
+    rdfs:comment """Internal diameter in millimetres."""@en ; skos:notation "INT_DIAM" .
+
+nsta:maxOperatingPressure a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:double ;
+    rdfs:label "maximum operating pressure"@en ;
+    rdfs:comment """Maximum allowable operating pressure as reported (bar)."""@en ; skos:notation "MX_OP_PRES" .
+
+nsta:wallThicknessMm a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:double ;
+    rdfs:label "wall thickness (mm)"@en ;
+    rdfs:comment """Wall thickness in millimetres."""@en ; skos:notation "THICKNESS" .
+
+nsta:insulationType a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "insulation or coating type"@en ;
+    rdfs:comment """Insulation or coating of the line."""@en ; skos:notation "INSUL_TYPE" .
+
+nsta:bundleId a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "bundle ID"@en ;
+    rdfs:comment """Identifier of the bundle the line is part of (0 = none)."""@en ; skos:notation "BUNDLE" .
+
+nsta:trenchStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "trench status"@en ;
+    rdfs:comment """U untrenched or T trenched."""@en ; skos:notation "UNTRENCHED" .
+
+nsta:exposureStatus a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:string ;
+    rdfs:label "exposure status"@en ;
+    rdfs:comment """E exposed or B buried."""@en ; skos:notation "EXPOSED" .
+
+nsta:updateDate a owl:DatatypeProperty ;
+    rdfs:domain nsta:Pipeline ;
+    rdfs:range xsd:date ;
+    rdfs:label "update date"@en ;
+    rdfs:comment """Date of the last update of the record."""@en ; skos:notation "UPD_DATE" .
+
+nsta:remarks a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "remarks"@en ;
+    rdfs:comment """Free-text remarks on the subsea point or surface installation."""@en ; skos:notation "COMMENTS" .
+
+nsta:originalX a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "original X / longitude"@en ;
+    rdfs:comment """X coordinate (easting or longitude) in the source coordinate reference system nsta:sourceCrsName."""@en ; skos:notation "ORIG_X_LON" .
+
+nsta:originalY a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "original Y / latitude"@en ;
+    rdfs:comment """Y coordinate (northing or latitude) in the source coordinate reference system nsta:sourceCrsName."""@en ; skos:notation "ORIG_Y_LAT" .
+
+nsta:pointDescription a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "point description"@en ;
+    rdfs:comment """Which point of the structure the position refers to, e.g. CENTRE POINT."""@en ; skos:notation "POINT_DESC" .
+
+nsta:protectedBy a owl:DatatypeProperty ;
+    rdfs:domain nsta:SubseaPoint ;
+    rdfs:range xsd:string ;
+    rdfs:label "protected by"@en ;
+    rdfs:comment """Kind of protection, e.g. ROCK DUMP."""@en ; skos:notation "PROTECT_BY" .
+
+nsta:parentWellbore a owl:ObjectProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range nsta:Wellbore ;
+    rdfs:label "parent wellbore"@en ;
+    rdfs:comment """The wellbore (record in the same coordinate reference system) from which this wellbore was sidetracked, re-drilled or re-spudded."""@en ; skos:notation "PARENTWELL" .
+
+nsta:tdOperatorGroup a owl:ObjectProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "corporate group of the operator at total depth"@en ;
+    rdfs:comment """Corporate group of the subarea operator at total depth."""@en ; skos:notation "TDOPGRP" .
+
+nsta:responsibleWellOperatorGroup a owl:ObjectProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "corporate group of the responsible well operator"@en ;
+    rdfs:comment """Corporate group of the responsible well operator."""@en ; skos:notation "RESWOPGRP" .
+
+nsta:responsibleDataOperatorGroup a owl:ObjectProperty ;
+    rdfs:domain nsta:Wellbore ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "corporate group of the responsible data operator"@en ;
+    rdfs:comment """Corporate group of the responsible data operator."""@en ; skos:notation "RESDOPGRP" .
+
+nsta:originalLicence a owl:ObjectProperty ;
+    rdfs:domain nsta:Field ;
+    rdfs:range nsta:ProductionLicence ;
+    rdfs:label "original licence"@en ;
+    rdfs:comment """A licence under which the field was discovered (up to five per field)."""@en ; skos:notation "ORIG_LIC" .
+
+nsta:administratorGroup a owl:ObjectProperty ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "corporate group of the administrator"@en ;
+    rdfs:comment """Corporate group of the licence administrator."""@en ; skos:notation "ADMORGGRP" .
+
+nsta:blockOperatorGroup a owl:ObjectProperty ;
+    rdfs:domain nsta:LicenceBlock ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "corporate group of the block operator"@en ;
+    rdfs:comment """Corporate group of the operator of the block or part block."""@en ; skos:notation "OPORGGRP" .
+
+nsta:subareaOperatorGroup a owl:ObjectProperty ;
+    rdfs:domain nsta:Relinquishment ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "corporate group of the subarea operator"@en ;
+    rdfs:comment """Corporate group of the operator of the relinquished block or part block."""@en ; skos:notation "SAREAORGRP" .
+
+nsta:reportingGroup a owl:ObjectProperty ;
+    rdfs:range nsta:OrganisationGroup ;
+    rdfs:label "reporting corporate group"@en ;
+    rdfs:comment """Corporate group that reports the production record or the infrastructure feature."""@en ; skos:notation "ORGGRPNM, REP_GROUP" .
+
+nsta:partnerName a owl:DatatypeProperty ;
+    rdfs:domain nsta:CarbonStorageLicence ;
+    rdfs:range xsd:string ;
+    rdfs:label "partner"@en ;
+    rdfs:comment """Name of a partner company in the carbon storage licence (up to four)."""@en ; skos:notation "PART_ORG_1", "PART_ORG_2", "PART_ORG_3", "PART_ORG_4" .

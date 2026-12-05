@@ -1,0 +1,20 @@
+@prefix cwdx: <https://cwd.example.org/ontology#> .
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Policy Holder
+in:PolicyHolder a owl:Class ;
+    cwdx:firstName xsd:string ;
+    cwdx:lastName xsd:string ;
+    cwdx:middleName xsd:string ;
+    in:policyHolderId xsd:string .
+
+# cwdx:firstName
+#   label: first name
+# cwdx:lastName
+#   label: last name
+# cwdx:middleName
+#   label: middle name
+# in:policyHolderId
+#   label: Policy Holder ID

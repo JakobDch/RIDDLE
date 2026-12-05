@@ -1,0 +1,37 @@
+name: Error in a query
+description: The SPARQL query of a reading does not return the data that its description states.
+title: "[query] <block id>: "
+labels: ["query error"]
+body:
+  - type: input
+    id: block
+    attributes:
+      label: Block id
+      description: The `id` of the block in `blocks/blocks.yaml`.
+    validations:
+      required: true
+  - type: input
+    id: reading
+    attributes:
+      label: Reading
+      description: The key of the reading, e.g. `intent`.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Which rows or values are wrong or missing, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Corrected query
+      description: The corrected SPARQL query and the result it returns on the endpoint, if you have it.
+      render: sparql
+  - type: input
+    id: version
+    attributes:
+      label: Release
+      description: The release of RIDDLE you used.

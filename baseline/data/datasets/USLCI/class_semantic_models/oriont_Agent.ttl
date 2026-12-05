@@ -1,0 +1,47 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Agent
+# comment: An entity (person or thing) that performs an activity, usually it has a specific location. (Ghose et al. 2021)
+# every oriont:Agent is also a: skos:ConceptScheme
+oriont:Agent a owl:Class ;
+    ext:hasCategoryPath xsd:string ;
+    lciext:hasAgentAddress xsd:string ;
+    lciext:hasAgentCity xsd:string ;
+    lciext:hasAgentCountry xsd:string ;
+    lciext:hasAgentName xsd:string ;
+    lciext:hasAgentPostalCode xsd:string ;
+    lciext:hasAgentWebsite xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasLibrary xsd:string ;
+    rdfs:label xsd:string .
+
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# lciext:hasAgentAddress
+#   label: has agent address
+#   comment: Street address of an agent.
+# lciext:hasAgentCity
+#   label: has agent city
+#   comment: City of the address of an agent.
+# lciext:hasAgentCountry
+#   label: has agent country
+# lciext:hasAgentName
+#   label: has agent name
+# lciext:hasAgentPostalCode
+#   label: has agent postal code
+#   comment: Postal code of the address of an agent.
+# lciext:hasAgentWebsite
+#   label: has agent website
+#   comment: Web site of an agent.
+# lciext:hasDescription
+#   label: has description
+# lciext:hasLibrary
+#   label: has library
+#   comment: Identifier of the openLCA library that contains the dataset.

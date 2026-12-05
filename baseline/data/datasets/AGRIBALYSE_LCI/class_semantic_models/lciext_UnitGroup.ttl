@@ -1,0 +1,24 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Unit group
+# comment: A set of mutually convertible units, e.g. 'Units of mass'.
+lciext:UnitGroup a owl:Class ;
+    ext:hasCategoryPath xsd:string ;
+    rdfs:label xsd:string ;
+    agrilci:hasDefaultFlowProperty lciext:FlowProperty ;
+    agrilci:hasReferenceUnit lciext:Unit .
+
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# agrilci:hasDefaultFlowProperty
+#   label: has default flow property
+#   comment: The flow property measured by default in the units of this group.
+# agrilci:hasReferenceUnit
+#   label: has reference unit
+#   comment: The unit of the group in which conversion factors of the other units are expressed.

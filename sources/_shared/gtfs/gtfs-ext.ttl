@@ -1,0 +1,203 @@
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix gtfs:  <http://vocab.gtfs.org/terms#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+
+# GTFS extension, shared by all GTFS feeds in the benchmark.
+# The official vocabulary vocab.gtfs.org (Colpaert/Byrd) covers the standard
+# with 47 classes and 85 properties, including FareClass, FareRule, Zone,
+# Translation, Transfer, Pathway and Level. It is reused in
+# endpoints/gtfs/gtfs.ttl, adapted for OWL 2 QL.
+#
+# This file adds what the standard does not cover but real feeds deliver:
+#   1. emissions.txt, HSL's own file outside the GTFS standard, with CO2 per
+#      vehicle-km and the average occupancy per route. GTFS itself has neither
+#      emission data nor vehicle consumption; this file lets the join to
+#      ghg_factors and traci rest on data.
+#   2. Two items that several feeds carry but the standard does not model as a
+#      concept of its own (vehicle type at stop, maximum delay).
+#   3. Fare price and currency, trip-level transfers, areas, the fare-rule
+#      route and what a translation translates (sections 3-5).
+
+<http://vocab.gtfs.org/terms-ext#>
+    a owl:Ontology ;
+    dct:title "GTFS benchmark extension"@en ;
+    dct:description """Minimal extension of the official Linked GTFS
+        vocabulary with real, non-standardised feed contents —
+        in particular the emission data of the HSL feed."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <http://vocab.gtfs.org/terms#> ;
+    owl:versionInfo "1.0 (2026-07-28)" .
+
+
+# 1. Emissions (link to the LCA datasets)
+
+gtfsx:EmissionProfile a owl:Class ;
+    rdfs:label "route emission profile"@en ;
+    rdfs:comment """Emission characteristics of a transit line as published by the operator outside the GTFS standard: average CO2 emitted per vehicle-kilometre (tank-to-wheel, i.e. direct vehicle emissions only) and average number of passengers on board."""@en .
+
+gtfsx:hasEmissionProfile a owl:ObjectProperty ;
+    rdfs:range gtfsx:EmissionProfile ;
+    rdfs:label "has emission profile"@en .
+
+gtfsx:avgCo2PerVehicleKm a owl:DatatypeProperty ;
+    rdfs:domain gtfsx:EmissionProfile ;
+    rdfs:range xsd:double ;
+    qudt:hasUnit unit:GM-PER-KiloM ;
+    rdfs:label "average CO2 per vehicle-kilometre"@en ;
+    rdfs:comment """Average direct (tank-to-wheel) CO2 emissions of a vehicle of the line per kilometre driven, in grams; emissions from generating electricity are outside this boundary."""@en ;
+    skos:notation "avg_co2_per_vehicle_per_km" .
+
+gtfsx:avgPassengerCount a owl:DatatypeProperty ;
+    rdfs:domain gtfsx:EmissionProfile ;
+    rdfs:range xsd:double ;
+    rdfs:label "average passenger count"@en ;
+    rdfs:comment """Average number of passengers on board a vehicle of the line."""@en ;
+    skos:notation "avg_passenger_count" .
+
+gtfsx:vehicleCategory a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "vehicle category"@en ;
+    rdfs:comment "Vehicle category of the line as named by the operator, e.g. tram, metro, train or a bus category."@en ;
+    skos:notation "Type" .
+
+gtfsx:routeShortName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "route short name of an emission profile"@en ;
+    rdfs:comment """Short name of the line as given in the operator's emission file, recorded on the emission profile."""@en ;
+    skos:notation "route_short_name" .
+
+
+# 2. Feed contents without a standard counterpart
+
+gtfsx:vehicleType a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "vehicle type at stop"@en ;
+    rdfs:comment """Type of vehicle serving a stop, recorded on the stop as a route type code (same code list as the route type of a route)."""@en ;
+    skos:notation "vehicle_type" .
+
+gtfsx:maxDelay a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "maximum delay"@en ;
+    rdfs:comment "Operator-specific attribute of a trip: maximum delay class of the trip as published in the feed (code value of the source)."@en ;
+    skos:notation "max_delay" .
+
+# 3. Fare amount
+# vocab.gtfs.org has gtfs:FareClass and gtfs:FareRule but no property for
+# price or currency, although fare_attributes.txt carries both.
+gtfsx:farePrice a owl:DatatypeProperty ;
+    rdfs:domain gtfs:FareClass ;
+    rdfs:range xsd:double ;
+    rdfs:label "fare price"@en ;
+    skos:notation "price" .
+
+gtfsx:fareCurrency a owl:DatatypeProperty ;
+    rdfs:domain gtfs:FareClass ;
+    rdfs:range xsd:string ;
+    rdfs:label "fare currency"@en ;
+    rdfs:comment "ISO 4217, e.g. EUR."@en ;
+    skos:notation "currency_type" .
+
+
+# 4. Transfers at trip level
+# The official vocabulary has gtfs:originStop/destinationStop, i.e. transfers
+# between stops. Entur additionally carries from_trip_id/to_trip_id, which bind
+# the transfer to concrete trips, so "where can I transfer?" has a different
+# granularity depending on the source.
+gtfsx:originTrip a owl:ObjectProperty ;
+    rdfs:domain gtfs:TransferRule ;
+    rdfs:range gtfs:Trip ;
+    rdfs:label "origin trip of a transfer"@en ;
+    skos:notation "from_trip_id" .
+
+gtfsx:destinationTrip a owl:ObjectProperty ;
+    rdfs:domain gtfs:TransferRule ;
+    rdfs:range gtfs:Trip ;
+    rdfs:label "destination trip of a transfer"@en ;
+    skos:notation "to_trip_id" .
+
+
+# 5. Further feed contents without a term in the official vocabulary
+
+gtfsx:vehicleRouteType a owl:ObjectProperty ;
+    rdfs:domain gtfs:Stop ;
+    rdfs:label "vehicle type at stop (route type)"@en ;
+    rdfs:comment "Type of vehicle serving a stop, as the route type concept that carries the readable name of the code given by gtfsx:vehicleType."@en ;
+    skos:notation "vehicle_type" .
+
+gtfsx:digistopId a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Stop ;
+    rdfs:range xsd:string ;
+    rdfs:label "digital stop display identifier"@en ;
+    rdfs:comment "Identifier of the electronic passenger information display at a stop, assigned by the operator."@en ;
+    skos:notation "digistop_id" .
+
+# Fares v2 areas (areas.txt, stop_areas.txt): named groups of stops.
+gtfsx:Area a owl:Class ;
+    rdfs:label "area"@en ;
+    rdfs:comment "A named group of stops defined by the feed (GTFS areas.txt), used to describe where fares or services apply."@en .
+
+gtfsx:inArea a owl:ObjectProperty ;
+    rdfs:domain gtfs:Stop ;
+    rdfs:range gtfsx:Area ;
+    rdfs:label "in area"@en ;
+    rdfs:comment "Assigns a stop to an area (GTFS stop_areas.txt)."@en .
+
+gtfsx:fareRoute a owl:ObjectProperty ;
+    rdfs:domain gtfs:FareRule ;
+    rdfs:range gtfs:Route ;
+    rdfs:label "route of a fare rule"@en ;
+    rdfs:comment "Route to which a fare rule applies (fare_rules.txt route_id)."@en ;
+    skos:notation "route_id" .
+
+# translations.txt: what a translation translates.
+gtfsx:translatedTable a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Translation ;
+    rdfs:range xsd:string ;
+    rdfs:label "translated table"@en ;
+    rdfs:comment "Name of the GTFS file whose field is translated, e.g. stops or stop_times."@en ;
+    skos:notation "table_name" .
+
+gtfsx:translatedField a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Translation ;
+    rdfs:range xsd:string ;
+    rdfs:label "translated field"@en ;
+    rdfs:comment "Name of the GTFS field that is translated, e.g. stop_name or stop_headsign."@en ;
+    skos:notation "field_name" .
+
+gtfsx:translatedValue a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Translation ;
+    rdfs:range xsd:string ;
+    rdfs:label "translated value"@en ;
+    rdfs:comment "Original text that is translated; set when the translation applies to every record carrying this text."@en ;
+    skos:notation "field_value" .
+
+gtfsx:translatedRecordId a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Translation ;
+    rdfs:range xsd:string ;
+    rdfs:label "translated record identifier"@en ;
+    rdfs:comment "Identifier of the record whose field is translated (for stop times: the trip identifier); set when the translation applies to one record."@en ;
+    skos:notation "record_id" .
+
+gtfsx:translatedRecordSubId a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Translation ;
+    rdfs:range xsd:string ;
+    rdfs:label "translated record sub-identifier"@en ;
+    rdfs:comment "Second part of the record identifier (for stop times: the stop sequence)."@en ;
+    skos:notation "record_sub_id" .
+
+gtfsx:translationOf a owl:ObjectProperty ;
+    rdfs:domain gtfs:Translation ;
+    rdfs:label "translation of"@en ;
+    rdfs:comment "The record whose field the translation translates."@en .
+
+gtfsx:municipality a owl:DatatypeProperty ;
+    rdfs:domain gtfs:Stop ;
+    rdfs:range xsd:string ;
+    rdfs:label "municipality"@en ;
+    rdfs:comment """The municipality the operator assigns the stop to, by its name in the operator's first language. HSL states it with the letters in front of the digits of the stop code."""@en .

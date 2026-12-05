@@ -1,0 +1,23 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Agency
+# comment: An agency operates a certain schedule based transport mode
+# every gtfs:Agency is also a: foaf:Agent
+gtfs:Agency a owl:Class ;
+    dct:identifier xsd:string ;
+    foaf:name xsd:string ;
+    gtfs:phoneNumber xsd:string ;
+    gtfs:timezone xsd:string ;
+    foaf:page rdfs:Resource .
+
+# gtfs:phoneNumber
+#   label: PhoneNumber
+#   comment: A voice telephone number for the specified agency.
+# gtfs:timezone
+#   label: Timezone
+#   comment: Timezone of the agency or the location.

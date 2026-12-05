@@ -1,0 +1,29 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellborePoint is also a: geo:Geometry, geo:SpatialObject, n11:Entity, npdv:Point, snap:Continuant
+npdv:WellborePoint a owl:Class ;
+    npdv:codeEW xsd:string ;
+    npdv:codeNS xsd:string ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:decimalDegreesEW xsd:decimal ;
+    npdv:decimalDegreesNS xsd:decimal ;
+    npdv:degreesEW xsd:integer ;
+    npdv:degreesNS xsd:integer ;
+    npdv:geodeticDatum xsd:string ;
+    npdv:minutesEW xsd:integer ;
+    npdv:minutesNS xsd:integer ;
+    npdv:secondsEW xsd:decimal ;
+    npdv:secondsNS xsd:decimal ;
+    npdv:utmEW xsd:decimal ;
+    npdv:utmNS xsd:decimal ;
+    npdv:utmZone xsd:integer ;
+    npdv:coordinateForWellbore n11:Entity ;
+    npdv:isGeometryOfFeature n11:Entity .
+
+# npdv:isGeometryOfFeature
+#   comment: Note: There is no geos:hasFeature. This property is created for reasons of convenience.

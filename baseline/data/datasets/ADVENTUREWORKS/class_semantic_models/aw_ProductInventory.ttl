@@ -1,0 +1,28 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Product inventory
+# comment: Stock of a product at a location, by shelf and bin.
+aw:ProductInventory a owl:Class ;
+    aw:hasBin xsd:integer ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasQuantity xsd:integer ;
+    aw:hasShelf xsd:string ;
+    aw:hasLocation org:Site ;
+    aw:hasProduct aw:Product .
+
+# aw:hasBin
+#   label: has bin
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasQuantity
+#   label: has quantity
+# aw:hasShelf
+#   label: has shelf
+# aw:hasLocation
+#   label: has location
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.

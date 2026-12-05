@@ -1,0 +1,152 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: power plant
+# comment: A power plant site bundling one or more generators, identified by Plant Code.
+eia:Plant a owl:Class ;
+    eia:ashImpoundment xsd:string ;
+    eia:ashImpoundmentLined xsd:string ;
+    eia:ashImpoundmentStatus xsd:string ;
+    eia:balancingAuthorityCode xsd:string ;
+    eia:balancingAuthorityName xsd:string ;
+    eia:city xsd:string ;
+    eia:county xsd:string ;
+    eia:fercCogenerationDocket xsd:string ;
+    eia:fercCogenerationStatus xsd:string ;
+    eia:fercExemptWholesaleGeneratorDocket xsd:string ;
+    eia:fercExemptWholesaleGeneratorStatus xsd:string ;
+    eia:fercSmallPowerProducerDocket xsd:string ;
+    eia:fercSmallPowerProducerStatus xsd:string ;
+    eia:gridVoltage2KV xsd:double ;
+    eia:gridVoltage3KV xsd:double ;
+    eia:gridVoltageKV xsd:double ;
+    eia:hasEnergyStorage xsd:string ;
+    eia:latitude xsd:double ;
+    eia:liquefiedNaturalGasStorage xsd:string ;
+    eia:longitude xsd:double ;
+    eia:naturalGasLdcName xsd:string ;
+    eia:naturalGasPipelineName xsd:string ;
+    eia:naturalGasStorage xsd:string ;
+    eia:nercRegion xsd:string ;
+    eia:pipelineNotes xsd:string ;
+    eia:plantCode xsd:integer ;
+    eia:primaryPurposeNaics xsd:string ;
+    eia:regulatoryStatus xsd:string ;
+    eia:sectorCode xsd:string ;
+    eia:sectorName xsd:string ;
+    eia:state xsd:string ;
+    eia:steamPlantType xsd:integer ;
+    eia:streetAddress xsd:string ;
+    eia:transmissionOwnerId xsd:string ;
+    eia:transmissionOwnerName xsd:string ;
+    eia:transmissionOwnerState xsd:string ;
+    eia:waterSourceName xsd:string ;
+    eia:zip xsd:string ;
+    rdfs:label xsd:string ;
+    eia:operatedByUtility eia:Utility .
+
+# eia:ashImpoundment
+#   label: ash impoundment
+#   comment: "Y" if the plant has an ash impoundment (surface impoundment for coal combustion residuals), otherwise "N".
+# eia:ashImpoundmentLined
+#   label: ash impoundment lined
+#   comment: "Y" if the ash impoundment is lined, "N" if not, "X" if not applicable.
+# eia:ashImpoundmentStatus
+#   label: ash impoundment status
+#   comment: Status code of the ash impoundment: "OP" operating, "SB" standby/backup, "OA" out of service but expected to return to service next calendar year, "OS" out of service and not expected to return to service next calendar year.
+# eia:balancingAuthorityCode
+#   label: balancing authority code
+#   comment: Balancing authority code of the plant.
+# eia:balancingAuthorityName
+#   label: balancing authority name
+# eia:city
+#   label: city
+# eia:county
+#   label: county
+# eia:fercCogenerationDocket
+#   label: FERC cogeneration docket number
+# eia:fercCogenerationStatus
+#   label: FERC cogeneration status
+#   comment: "Y" if the plant has FERC qualifying facility status as a cogenerator, otherwise "N".
+# eia:fercExemptWholesaleGeneratorDocket
+#   label: FERC exempt wholesale generator docket number
+# eia:fercExemptWholesaleGeneratorStatus
+#   label: FERC exempt wholesale generator status
+#   comment: "Y" if the plant has FERC exempt wholesale generator status, otherwise "N".
+# eia:fercSmallPowerProducerDocket
+#   label: FERC small power producer docket number
+# eia:fercSmallPowerProducerStatus
+#   label: FERC small power producer status
+#   comment: "Y" if the plant has FERC qualifying facility status as a small power producer, otherwise "N".
+# eia:gridVoltage2KV
+#   label: grid voltage 2 (kV)
+#   comment: Voltage of the second grid connection of the plant in kilovolts.
+# eia:gridVoltage3KV
+#   label: grid voltage 3 (kV)
+#   comment: Voltage of the third grid connection of the plant in kilovolts.
+# eia:gridVoltageKV
+#   label: grid voltage (kV)
+#   comment: Voltage of the (first) grid connection of the plant in kilovolts.
+# eia:hasEnergyStorage
+#   label: energy storage at plant
+#   comment: "Y" if the plant has energy storage, otherwise "N".
+# eia:latitude
+#   label: latitude
+# eia:liquefiedNaturalGasStorage
+#   label: liquefied natural gas storage
+#   comment: "Y" if the plant has on-site liquefied natural gas storage, "N" if not, "X" if not applicable.
+# eia:longitude
+#   label: longitude
+# eia:naturalGasLdcName
+#   label: natural gas local distribution company
+#   comment: Name of the local distribution company that delivers natural gas to the plant.
+# eia:naturalGasPipelineName
+#   label: natural gas pipeline name
+#   comment: Name of an interstate or intrastate pipeline that delivers natural gas to the plant (up to three per plant).
+# eia:naturalGasStorage
+#   label: natural gas storage
+#   comment: "Y" if the plant has on-site natural gas storage, "N" if not, "X" if not applicable.
+# eia:nercRegion
+#   label: NERC region
+# eia:pipelineNotes
+#   label: pipeline notes
+#   comment: Free-text notes of the respondent on the natural gas supply of the plant.
+# eia:plantCode
+#   label: plant code
+# eia:primaryPurposeNaics
+#   label: primary purpose (NAICS code)
+#   comment: North American Industry Classification System code of the plant's primary purpose.
+# eia:regulatoryStatus
+#   label: regulatory status
+#   comment: "RE" = regulated, "NR" = non-regulated.
+# eia:sectorCode
+#   label: sector code
+#   comment: Numeric code 1-7 of the sector named by eia:sectorName.
+# eia:sectorName
+#   label: sector name
+# eia:state
+#   label: state
+# eia:steamPlantType
+#   label: steam plant type
+#   comment: 1 = combustible-fueled steam-electric capacity of 100 MW or more; 2 = 10 MW or more but less than 100 MW; 3 = nuclear, combined cycle without duct firing or solar thermal steam capacity of 100 MW or more; 4 = other plants. Determines which parts of Schedule 6 the plant reports.
+# eia:streetAddress
+#   label: street address
+# eia:transmissionOwnerId
+#   label: transmission or distribution system owner ID
+#   comment: EIA ID of the owner of the transmission or distribution system the plant is connected to.
+# eia:transmissionOwnerName
+#   label: transmission or distribution system owner
+#   comment: Name of the owner of the transmission or distribution system the plant is connected to.
+# eia:transmissionOwnerState
+#   label: transmission or distribution system owner state
+#   comment: State of the owner of the transmission or distribution system the plant is connected to.
+# eia:waterSourceName
+#   label: name of water source
+#   comment: Name of the water source used by the plant (e.g. for cooling or hydropower).
+# eia:zip
+#   label: ZIP code
+# eia:operatedByUtility
+#   label: operated by utility
+#   comment: Links a plant, generator or ownership record to the operating utility. No rdfs:domain is declared.

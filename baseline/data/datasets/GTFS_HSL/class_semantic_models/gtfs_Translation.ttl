@@ -1,0 +1,41 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Translation
+# comment: Translated information of a transit agency.
+gtfs:Translation a owl:Class ;
+    dct:language xsd:string ;
+    gtfs:language xsd:string ;
+    gtfsx:translatedField xsd:string ;
+    gtfsx:translatedRecordId xsd:string ;
+    gtfsx:translatedRecordSubId xsd:string ;
+    gtfsx:translatedTable xsd:string ;
+    gtfsx:translatedValue xsd:string ;
+    rdfs:label xsd:string ;
+    gtfsx:translationOf gtfs:StopTime .
+
+# gtfs:language
+#   label: Language
+#   comment: Language used by a transit agency, used for the text in the GTFS dataset or default language used when the data consumer doesn’t know the language of the rider.
+# gtfsx:translatedField
+#   label: translated field
+#   comment: Name of the GTFS field that is translated, e.g. stop_name or stop_headsign.
+# gtfsx:translatedRecordId
+#   label: translated record identifier
+#   comment: Identifier of the record whose field is translated (for stop times: the trip identifier); set when the translation applies to one record.
+# gtfsx:translatedRecordSubId
+#   label: translated record sub-identifier
+#   comment: Second part of the record identifier (for stop times: the stop sequence).
+# gtfsx:translatedTable
+#   label: translated table
+#   comment: Name of the GTFS file whose field is translated, e.g. stops or stop_times.
+# gtfsx:translatedValue
+#   label: translated value
+#   comment: Original text that is translated; set when the translation applies to every record carrying this text.
+# gtfsx:translationOf
+#   label: translation of
+#   comment: The record whose field the translation translates.

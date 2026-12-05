@@ -1,0 +1,6 @@
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: currency identifier
+# comment: sequence of characters representing some currency
+fibo-fnd-acc-cur:CurrencyIdentifier a owl:Class .

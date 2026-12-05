@@ -1,0 +1,147 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:ConceptScheme a owl:Class ;
+    agrilci:hasCiqualCode xsd:string ;
+    agrilci:hasProjectDescription xsd:string ;
+    agrilci:hasTag xsd:string ;
+    agrilci:isPlaceholderDataset xsd:boolean ;
+    ext:hasActivityName xsd:string ;
+    ext:hasCategoryPath xsd:string ;
+    ext:hasFlowName xsd:string ;
+    ext:hasFlowObjectName xsd:string ;
+    ext:hasMeasureUnit xsd:string ;
+    ext:hasMeasureValue xsd:decimal ;
+    lciext:hasAllocationMethod xsd:string ;
+    lciext:hasCasNumber xsd:string ;
+    lciext:hasChemicalFormula xsd:string ;
+    lciext:hasCreationDate xsd:dateTime ;
+    lciext:hasDataTreatmentDescription xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasFlowUuid xsd:string ;
+    lciext:hasInventoryMethodDescription xsd:string ;
+    lciext:hasLastChange xsd:dateTime ;
+    lciext:hasProcessType xsd:string ;
+    lciext:hasReferenceUnitName xsd:string ;
+    lciext:hasSamplingDescription xsd:string ;
+    lciext:hasVersion xsd:string ;
+    lciext:isCopyrightProtected xsd:boolean ;
+    lciext:isInfrastructureFlow xsd:boolean ;
+    lciext:isInfrastructureProcess xsd:boolean ;
+    rdfs:label xsd:string ;
+    agrilci:hasAllocationFactor agrilci:AllocationFactor ;
+    agrilci:hasParameter agrilci:Parameter ;
+    lciext:hasFlowPropertyFactor lciext:FlowPropertyFactor ;
+    lciext:hasReferenceFlowProperty lciext:FlowProperty ;
+    lciext:hasSource lciext:Source ;
+    oriont:hasEFCategorisation oriont:EFCategorisation ;
+    oriont:hasFlowClassification oriont:FlowClassification ;
+    oriont:hasLocation oriont:Location ;
+    oriont:hasObjectType skos:ConceptScheme ;
+    oriont:isInputOf skos:ConceptScheme ;
+    oriont:isOutputOf skos:ConceptScheme .
+
+# agrilci:hasCiqualCode
+#   label: has Ciqual code
+#   comment: Code of the food in the French Ciqual food composition table to which the activity's product corresponds.
+# agrilci:hasProjectDescription
+#   label: has project description
+#   comment: The project or system within which the dataset was created.
+# agrilci:hasTag
+#   label: has tag
+#   comment: A free keyword assigned to a dataset.
+# agrilci:isPlaceholderDataset
+#   label: is placeholder dataset
+#   comment: True if the activity is a placeholder that carries only its reference product and no further inventory data.
+# ext:hasActivityName
+#   label: has activity name
+#   comment: Name or label of the activity or process. Extension property.
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# ext:hasFlowName
+#   label: has flow name
+#   comment: Name or label of the flow (material, energy, emission). Extension property.
+# ext:hasFlowObjectName
+#   label: has flow object name
+#   comment: Name of the flow object. Extension property.
+# ext:hasMeasureUnit
+#   label: has measure unit
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# ext:hasMeasureValue
+#   label: has measure value
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# lciext:hasAllocationMethod
+#   label: has allocation method
+#   comment: Default allocation method for multi-output processes (CAUSAL_ALLOCATION, ECONOMIC_ALLOCATION, PHYSICAL_ALLOCATION).
+# lciext:hasCasNumber
+#   label: has CAS number
+#   comment: Chemical Abstracts Service registry number of the substance of the flow.
+# lciext:hasChemicalFormula
+#   label: has chemical formula
+# lciext:hasCreationDate
+#   label: has creation date
+# lciext:hasDataTreatmentDescription
+#   label: has data treatment description
+#   comment: How the data were treated, e.g. extrapolations and cut-offs (openLCA process documentation).
+# lciext:hasDescription
+#   label: has description
+# lciext:hasFlowUuid
+#   label: has flow UUID
+#   comment: Federal Elementary Flow List (FEDEFL) UUID of the flow.
+# lciext:hasInventoryMethodDescription
+#   label: has inventory method description
+# lciext:hasLastChange
+#   label: has last change
+# lciext:hasProcessType
+#   label: has process type
+#   comment: UNIT_PROCESS (single operation) or LCI_RESULT (aggregated cradle-to-gate result). The distinction matters: aggregated results must not be combined with their own upstream processes, or impacts are double counted.
+# lciext:hasReferenceUnitName
+#   label: has reference unit name
+#   comment: Name of the reference unit in which amounts of the flow are given, e.g. kg or MJ.
+# lciext:hasSamplingDescription
+#   label: has sampling description
+#   comment: Sampling procedure of the data (openLCA process documentation).
+# lciext:hasVersion
+#   label: has version
+# lciext:isCopyrightProtected
+#   label: is copyright protected
+# lciext:isInfrastructureFlow
+#   label: is infrastructure flow
+#   comment: True when the flow is a capital good (infrastructure) rather than a consumable.
+# lciext:isInfrastructureProcess
+#   label: is infrastructure process
+# agrilci:hasAllocationFactor
+#   label: has allocation factor
+# agrilci:hasParameter
+#   label: has parameter
+# lciext:hasFlowPropertyFactor
+#   label: has flow property factor
+# lciext:hasReferenceFlowProperty
+#   label: has reference flow property
+# lciext:hasSource
+#   label: has source
+# oriont:hasEFCategorisation
+#   label: has elementary flow categorisation
+#   comment: Specifies the categorisation of an elementary flow
+# oriont:hasFlowClassification
+#   label: has flow classification
+#   comment: Specifies the classification of a product, waste, or other flow
+# oriont:hasLocation
+#   label: has location
+#   comment: Specifies the location of an Activity, Agent, Flow or Characterization Factor (CF)
+# oriont:hasObjectType
+#   label: has object type
+#   comment: Specifies the Flow Object consumed or produced
+# oriont:isInputOf
+#   label: is input of
+#   comment: Specifies the Activity that a Flow is an input to
+# oriont:isOutputOf
+#   label: is output of
+#   comment: Specifies the Activity that a Flow is an output of

@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+
+# label: Component set
+# comment: Abstract class of things which reference one or more ComponentProperties
+qb:ComponentSet a owl:Class .

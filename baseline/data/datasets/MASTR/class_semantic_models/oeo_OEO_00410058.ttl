@@ -1,0 +1,12 @@
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: voltage classification system
+# comment: Voltage classifications are crucial because they determine system requirements, equipment standards, and safety protocols. These classifications serve as a framework that industries—ranging from utility networks to manufacturers—use to design systems and equipment in accordance with predetermined voltage levels. By standardizing voltage levels, it ensures that the systems operate safely, efficiently, and consistently across different applications and regions. (source: https://missioncriticalengineers.com/voltage-classifications/ accessed 2025-07-04)
+# every oeo:OEO_00410058 is also a: obo:BFO_0000001, obo:BFO_0000002, obo:BFO_0000031, obo:IAO_0000030
+oeo:OEO_00410058 a owl:Class ;
+    obo:BFO_0000051 obo:BFO_0000001 .
+
+# obo:BFO_0000051
+#   label: has part

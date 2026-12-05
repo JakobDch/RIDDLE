@@ -1,0 +1,14 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:Concept a owl:Class ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string ;
+    sosa:isObservedBy ssn:System .
+
+# sosa:isObservedBy
+#   label: is observed by
+#   comment: Relation between an ObservableProperty and the Sensor able to observe it.

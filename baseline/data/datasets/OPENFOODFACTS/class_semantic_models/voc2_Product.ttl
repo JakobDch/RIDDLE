@@ -1,0 +1,294 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix offext: <https://world.openfoodfacts.org/oriont-off-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every voc2:Product is also a: gs1:Product, voc:Product
+voc2:Product a owl:Class ;
+    gs1:gtin xsd:string ;
+    gs1:ingredientStatement rdf:langString, xsd:string ;
+    gs1:productName rdf:langString, xsd:string ;
+    offext:hasAgribalyseCode xsd:string ;
+    offext:hasBrandStatement xsd:string ;
+    offext:hasDataQualityRating xsd:decimal ;
+    offext:hasEcoscoreGrade xsd:string ;
+    offext:hasEcoscoreOriginsAdjustment xsd:decimal ;
+    offext:hasEcoscoreOriginsEPIAdjustment xsd:decimal ;
+    offext:hasEcoscorePackagingAdjustment xsd:decimal ;
+    offext:hasEcoscoreProductionSystemAdjustment xsd:decimal ;
+    offext:hasEcoscoreStatus xsd:string ;
+    offext:hasEcoscoreThreatenedSpeciesAdjustment xsd:decimal ;
+    offext:hasEcoscoreTransportAdjustment xsd:decimal ;
+    offext:hasEcoscoreValue xsd:integer ;
+    offext:hasIngredientCount xsd:integer ;
+    offext:hasManufacturingPlace xsd:string ;
+    offext:hasNetContentStatement xsd:string ;
+    offext:hasNetContentUnit xsd:string ;
+    offext:hasNetContentValue xsd:decimal ;
+    offext:hasNoNutritionLabel xsd:boolean ;
+    offext:hasNovaGroup xsd:integer ;
+    offext:hasNutriscoreGrade xsd:string ;
+    offext:hasNutritionBasis xsd:string ;
+    offext:hasNutritionPreparationState xsd:string ;
+    offext:hasPlantCode xsd:string ;
+    offext:hasProductLanguage xsd:string ;
+    offext:isProxyMatch xsd:boolean ;
+    offext:lastModified xsd:dateTime ;
+    rdfs:label xsd:string ;
+    schema1:name rdf:langString, xsd:string ;
+    gs1:brand voc:Brand ;
+    gs1:calciumPerNutrientBasis rdfs:Resource ;
+    gs1:carbohydratesPerNutrientBasis rdfs:Resource ;
+    gs1:cholesterolPerNutrientBasis rdfs:Resource ;
+    gs1:copperPerNutrientBasis rdfs:Resource ;
+    gs1:energyPerNutrientBasis rdfs:Resource ;
+    gs1:fatPerNutrientBasis rdfs:Resource ;
+    gs1:fibrePerNutrientBasis rdfs:Resource ;
+    gs1:hasAllergen rdfs:Resource ;
+    gs1:ironPerNutrientBasis rdfs:Resource ;
+    gs1:magnesiumPerNutrientBasis rdfs:Resource ;
+    gs1:manganesePerNutrientBasis rdfs:Resource ;
+    gs1:monounsaturatedFatPerNutrientBasis rdfs:Resource ;
+    gs1:niacinPerNutrientBasis rdfs:Resource ;
+    gs1:packaging rdfs:Resource ;
+    gs1:packagingMarkedLabelAccreditation rdfs:Resource ;
+    gs1:phosphorusPerNutrientBasis rdfs:Resource ;
+    gs1:polyunsaturatedFatPerNutrientBasis rdfs:Resource ;
+    gs1:potassiumPerNutrientBasis rdfs:Resource ;
+    gs1:proteinPerNutrientBasis rdfs:Resource ;
+    gs1:saltPerNutrientBasis rdfs:Resource ;
+    gs1:saturatedFatPerNutrientBasis rdfs:Resource ;
+    gs1:seleniumPerNutrientBasis rdfs:Resource ;
+    gs1:sodiumPerNutrientBasis rdfs:Resource ;
+    gs1:starchPerNutrientBasis rdfs:Resource ;
+    gs1:sugarsPerNutrientBasis rdfs:Resource ;
+    gs1:transFatPerNutrientBasis rdfs:Resource ;
+    gs1:vitaminAPerNutrientBasis rdfs:Resource ;
+    gs1:vitaminCPerNutrientBasis rdfs:Resource ;
+    gs1:vitaminDPerNutrientBasis rdfs:Resource ;
+    gs1:vitaminEPerNutrientBasis rdfs:Resource ;
+    gs1:vitaminKPerNutrientBasis rdfs:Resource ;
+    gs1:zincPerNutrientBasis rdfs:Resource ;
+    offext:containsIngredient rdfs:Resource ;
+    offext:hasAgribalyseReference skos:ConceptScheme ;
+    offext:hasCategory rdfs:Resource ;
+    offext:hasIngredientOrigin rdfs:Resource ;
+    offext:hasLCIAResult oriont:LCIAResult ;
+    offext:hasNutrientMeasurement rdfs:Resource ;
+    offext:isSoldInCountry rdfs:Resource ;
+    schema1:brand voc:Brand .
+
+# gs1:gtin
+#   label: GTIN
+#   comment: A Global Trade Item Number (GTIN) is the 14 digit GS1 Identification Key used to identify products. The key comprises a GS1 Company Prefix followed by an Item Reference Number and a Check Digit. See https://www.gs1.org/gtin for more details.
+# gs1:ingredientStatement
+#   label: Ingredient Statement
+#   comment: Information on the constituent ingredient make up of the product specified as one string.
+# gs1:productName
+#   label: Product Name
+#   comment: Consumer friendly short description of the product suitable for compact presentation.
+# offext:hasAgribalyseCode
+#   label: has Agribalyse code
+#   comment: The Agribalyse 'Code AGB' as a literal.
+# offext:hasBrandStatement
+#   label: has brand statement
+#   comment: Brands as entered for the product, comma separated, in their original spelling (OFF 'brands'). gs1:brand links the normalised brand tags.
+# offext:hasDataQualityRating
+#   label: has data quality rating
+#   comment: Agribalyse Data Quality Rating (DQR), 1 = best, 5 = worst.
+# offext:hasEcoscoreGrade
+#   label: has Eco-Score grade
+#   comment: Eco-Score letter grade (a-e, or 'unknown'), computed by Open Food Facts from the Agribalyse footprint plus adjustments.
+# offext:hasEcoscoreOriginsAdjustment
+#   label: has Eco-Score origins adjustment
+#   comment: Eco-Score bonus/malus points for the origins of the ingredients; sum of offext:hasEcoscoreOriginsEPIAdjustment and offext:hasEcoscoreTransportAdjustment.
+# offext:hasEcoscoreOriginsEPIAdjustment
+#   label: has Eco-Score origins EPI adjustment
+#   comment: Eco-Score bonus/malus points for the environmental performance index of the countries of origin of the ingredients.
+# offext:hasEcoscorePackagingAdjustment
+#   label: has Eco-Score packaging adjustment
+#   comment: Eco-Score bonus/malus points for the packaging.
+# offext:hasEcoscoreProductionSystemAdjustment
+#   label: has Eco-Score production system adjustment
+#   comment: Eco-Score bonus points for production-system labels (e.g. organic, fair trade).
+# offext:hasEcoscoreStatus
+#   label: has Eco-Score status
+#   comment: Whether the Eco-Score of the product could be computed: 'known' or 'unknown'.
+# offext:hasEcoscoreThreatenedSpeciesAdjustment
+#   label: has Eco-Score threatened species adjustment
+#   comment: Eco-Score malus points for ingredients that threaten species (e.g. palm oil).
+# offext:hasEcoscoreTransportAdjustment
+#   label: has Eco-Score transport adjustment
+#   comment: Eco-Score bonus/malus points for the transport of the ingredients.
+# offext:hasEcoscoreValue
+#   label: has Eco-Score value
+#   comment: Numeric Eco-Score (0-100). Derived, see offext:hasEcoscoreGrade.
+# offext:hasIngredientCount
+#   label: has ingredient count
+#   comment: Number of ingredients recognised by Open Food Facts in the ingredient statement.
+# offext:hasManufacturingPlace
+#   label: has manufacturing place
+#   comment: Free-text manufacturing or processing location as stated by the producer.
+# offext:hasNetContentStatement
+#   label: has net content statement
+#   comment: Net quantity exactly as printed on the package (e.g. '500 g'). gs1:netContent is an object property requiring a QuantitativeValue; OFF stores the printed string, which is not always parseable.
+# offext:hasNetContentUnit
+#   label: has net content unit
+#   comment: Unit of offext:hasNetContentValue (e.g. 'g', 'ml').
+# offext:hasNetContentValue
+#   label: has net content value
+#   comment: Net quantity of the product as a number, parsed by Open Food Facts from the printed quantity; the unit is given by offext:hasNetContentUnit.
+# offext:hasNoNutritionLabel
+#   label: has no nutrition label
+#   comment: True when the package of the product carries no nutrition table.
+# offext:hasNovaGroup
+#   label: has NOVA group
+#   comment: NOVA food processing classification (1-4).
+# offext:hasNutriscoreGrade
+#   label: has Nutri-Score grade
+#   comment: Nutri-Score letter grade (a-e).
+# offext:hasNutritionBasis
+#   label: has nutrition basis
+#   comment: Reference quantity of the nutrient values of the product: '100g' or '100ml'.
+# offext:hasNutritionPreparationState
+#   label: has nutrition preparation state
+#   comment: State of the product the nutrient values refer to: 'as_sold' or 'prepared'.
+# offext:hasPlantCode
+#   label: has plant code
+#   comment: Official EU health/approval mark of the packaging plant (OFF 'emb_codes', e.g. 'NL-1060218-411426'). Closest real-world counterpart to the 'unique facility identifier' required by ESPR Annex III.
+# offext:hasProductLanguage
+#   label: has product language
+#   comment: Main language of the product record (ISO 639-1 code), i.e. the language of its name and ingredient statement.
+# offext:isProxyMatch
+#   label: is proxy match
+#   comment: True when the Agribalyse reference is a proxy, i.e. the footprint of a generic reference product is used for this product; false when the reference product matches the product itself.
+# offext:lastModified
+#   label: last modified
+#   comment: Time of the last edit of the product record in Open Food Facts (UTC).
+# gs1:brand
+#   label: Has Brand
+#   comment: The brand of the product that appears on the consumer package.
+# gs1:calciumPerNutrientBasis
+#   label: Calcium Per Nutrient Basis Quantity
+#   comment: Calcium per specified nutrient basis quantity.
+# gs1:carbohydratesPerNutrientBasis
+#   label: Carbohydrates Per Nutrient Basis Quantity
+#   comment: Carbohydrates per specified nutrient basis quantity.
+# gs1:cholesterolPerNutrientBasis
+#   label: Cholesterol Per Nutrient Basis Quantity
+#   comment: Cholesterol per specified nutrient basis quantity.
+# gs1:copperPerNutrientBasis
+#   label: Copper Per Nutrient Basis Quantity
+#   comment: Copper per specified nutrient basis quantity.
+# gs1:energyPerNutrientBasis
+#   label: Energy Per Nutrient Basis Quantity
+#   comment: Energy Per specified nutrient basis quantity.
+# gs1:fatPerNutrientBasis
+#   label: Fat Per Nutrient Basis Quantity
+#   comment: Fat per specified nutrient basis quantity.
+# gs1:fibrePerNutrientBasis
+#   label: Fibre Per Nutrient Basis Quantity
+#   comment: Fibre per specified nutrient basis quantity.
+# gs1:hasAllergen
+#   label: Has Allergen
+#   comment: Relates to details about allergens
+# gs1:ironPerNutrientBasis
+#   label: Iron Per Nutrient Basis Quantity
+#   comment: Iron per specified nutrient basis quantity.
+# gs1:magnesiumPerNutrientBasis
+#   label: Magnesium Per Nutrient Basis Quantity
+#   comment: Magnesium per specified nutrient basis quantity.
+# gs1:manganesePerNutrientBasis
+#   label: Manganese Per Nutrient Basis Quantity
+#   comment: Manganese per specified nutrient basis quantity.
+# gs1:monounsaturatedFatPerNutrientBasis
+#   label: Monounsaturated Fat Per Nutrient Basis Quantity
+#   comment: Monounsaturated fat per specified nutrient basis quantity.
+# gs1:niacinPerNutrientBasis
+#   label: Niacin Per Nutrient Basis Quantity
+#   comment: Niacin per specified nutrient basis quantity.
+# gs1:packaging
+#   label: Has Packaging
+#   comment: Details on the packaging for a product including type, weight and materials.
+# gs1:packagingMarkedLabelAccreditation
+#   label: Accreditation Code
+#   comment: A marking that the product received recognition, endorsement, certification by following guidelines by the label issuing agency. This does not represent claims for regulatory purposes on products such as free from markings.
+# gs1:phosphorusPerNutrientBasis
+#   label: Phosphorus Per Nutrient Basis Quantity
+#   comment: Phosphorus per specified nutrient basis quantity.
+# gs1:polyunsaturatedFatPerNutrientBasis
+#   label: Polyunsaturated Fat Per Nutrient Basis Quantity
+#   comment: Polyunsaturated fat per specified nutrient basis quantity.
+# gs1:potassiumPerNutrientBasis
+#   label: Potassium Per Nutrient Basis Quantity
+#   comment: Potassium per specified nutrient basis quantity.
+# gs1:proteinPerNutrientBasis
+#   label: Protein Per Nutrient Basis Quantity
+#   comment: Protein per specified nutrient basis quantity.
+# gs1:saltPerNutrientBasis
+#   label: Salt Per Nutrient Basis Quantity
+#   comment: Salt per specified nutrient basis quantity.
+# gs1:saturatedFatPerNutrientBasis
+#   label: Saturated Fat Per Nutrient Basis Quantity
+#   comment: Saturated fat per specified nutrient basis quantity.
+# gs1:seleniumPerNutrientBasis
+#   label: Selenium Per Nutrient Basis Quantity
+#   comment: Selenium per specified nutrient basis quantity.
+# gs1:sodiumPerNutrientBasis
+#   label: Sodium Per Nutrient Basis Quantity
+#   comment: Sodium per specified nutrient basis quantity.
+# gs1:starchPerNutrientBasis
+#   label: Starch Per Nutrient Basis Quantity
+#   comment: Starch per specified nutrient basis quantity.
+# gs1:sugarsPerNutrientBasis
+#   label: Sugars Per Nutrient Basis Quantity
+#   comment: Sugars per specified nutrient basis quantity.
+# gs1:transFatPerNutrientBasis
+#   label: Trans Fat Per Nutrient Basis Quantity
+#   comment: Trans Fat per specified nutrient basis quantity.
+# gs1:vitaminAPerNutrientBasis
+#   label: Vitamin A Per Nutrient Basis Quantity
+#   comment: Vitamin A per specified nutrient basis quantity.
+# gs1:vitaminCPerNutrientBasis
+#   label: Vitamin C Per Nutrient Basis Quantity
+#   comment: Vitamin C per specified nutrient basis quantity.
+# gs1:vitaminDPerNutrientBasis
+#   label: Vitamin D Per Nutrient Basis Quantity
+#   comment: Vitamin D per specified nutrient basis quantity.
+# gs1:vitaminEPerNutrientBasis
+#   label: Vitamin E Per Nutrient Basis Quantity
+#   comment: Vitamin E per specified nutrient basis quantity.
+# gs1:vitaminKPerNutrientBasis
+#   label: Vitamin K Per Nutrient Basis Quantity
+#   comment: Vitamin K per specified nutrient basis quantity.
+# gs1:zincPerNutrientBasis
+#   label: Zinc Per Nutrient Basis Quantity
+#   comment: Zinc per specified nutrient basis quantity.
+# offext:containsIngredient
+#   label: contains ingredient
+#   comment: Ingredient from the Open Food Facts ingredient taxonomy.
+# offext:hasAgribalyseReference
+#   label: has Agribalyse reference
+#   comment: The Agribalyse reference product whose life cycle inventory is used for this product, identified by its Agribalyse code as supplied by the source.
+# offext:hasCategory
+#   label: has category
+#   comment: Category from the Open Food Facts category taxonomy, which is crowdsourced and distinct from the GS1 GPC classification.
+# offext:hasIngredientOrigin
+#   label: has ingredient origin
+#   comment: Stated origin of ingredients. Distinct from gs1:countryOfOrigin, whose range is a gs1:Country: OFF origins are free taxonomy entries that may be regions, countries or vague terms.
+# offext:hasLCIAResult
+#   label: has LCIA result
+#   comment: Links a product to an impact assessment result. ORIONT's oriont:hasLCIAResult has domain oriont:Activity; this property carries the product-level shortcut, which the source data provides directly.
+# offext:hasNutrientMeasurement
+#   label: has nutrient measurement
+#   comment: Links a product to the amount of one nutrient per 100 g or 100 ml of the product (see offext:hasNutritionBasis).
+# offext:isSoldInCountry
+#   label: is sold in country
+#   comment: Country where the product was observed on sale. This is a market-presence statement, not an origin statement.

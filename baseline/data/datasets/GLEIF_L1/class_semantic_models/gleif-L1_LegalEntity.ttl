@@ -1,0 +1,223 @@
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-elf: <https://www.gleif.org/ontology/EntityLegalForm/> .
+@prefix gleif-ext: <https://www.gleif.org/ontology/L1-ext/> .
+@prefix gleif-ra: <https://www.gleif.org/ontology/RegistrationAuthority/> .
+@prefix lcc-cr: <https://www.omg.org/spec/LCC/Countries/CountryRepresentation/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: legal entity
+# comment: LEI-registered entities that are legally or financially responsible for the performance of financial transactions or have the legal right in their jurisdiction to enter independently into legal contracts, regardless of whether they are incorporated or constituted in some other way (e.g. trust, partnership, contractual). It excludes natural persons, but includes governmental organizations and supranationals.
+# every gleif-L1:LegalEntity is also a: gleif-L1:RegisteredEntity, gleif-base:Entity, gleif-base:LegalPerson
+gleif-L1:LegalEntity a owl:Class ;
+    gleif-L1:LEI xsd:string ;
+    gleif-L1:hasAlternativeLanguageLegalName xsd:string ;
+    gleif-L1:hasAutoASCIITransliteratedLegalName xsd:string ;
+    gleif-L1:hasLegalFormText xsd:string ;
+    gleif-L1:hasLegalName xsd:string ;
+    gleif-L1:hasOtherEntityNames xsd:string ;
+    gleif-L1:hasPreferredASCIITransliteratedLegalName xsd:string ;
+    gleif-L1:hasPreviousLegalName xsd:string ;
+    gleif-L1:hasTradingOrOperatingName xsd:string ;
+    gleif-L1:hasTransliteratedOtherEntityNames xsd:string ;
+    gleif-base:hasName xsd:string ;
+    gleif-base:hasNameASCII xsd:string ;
+    gleif-base:hasNameASCIIAutomatic xsd:string ;
+    gleif-base:hasNameASCIIPreferred xsd:string ;
+    gleif-base:hasNameAdditional xsd:string ;
+    gleif-base:hasNameAdditionalLocal xsd:string ;
+    gleif-base:hasNameLegal xsd:string ;
+    gleif-base:hasNameLegalLocal xsd:string ;
+    gleif-base:hasNameLocal xsd:string ;
+    gleif-base:hasNamePreviousLegal xsd:string ;
+    gleif-base:hasNameTradingOrOperating xsd:string ;
+    gleif-base:hasNameTransliterated xsd:string ;
+    gleif-base:hasSuccessorName xsd:string ;
+    gleif-base:hasTag xsd:string ;
+    gleif-ext:hasConformityFlag xsd:string ;
+    gleif-ext:hasEntityCategory xsd:string ;
+    gleif-ext:hasEntityCreationDate xsd:dateTime ;
+    gleif-ext:hasEntitySubCategory xsd:string ;
+    gleif-ext:hasLegalNameLanguage xsd:string ;
+    rdfs:label xsd:string ;
+    skos:altLabel xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string ;
+    gleif-L1:hasAlternativeLanguageHeadquartersAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasAlternativeLanguageLegalAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasAutoASCIITransliteratedHeadquartersAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasAutoASCIITransliteratedLegalAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasHeadquartersAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasLegalAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasLegalForm gleif-elf:EntityLegalForm ;
+    gleif-L1:hasOtherAddresses gleif-base:PhysicalAddress ;
+    gleif-L1:hasPreferredASCIITransliteratedHeadquartersAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasPreferredASCIITransliteratedLegalAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasRegistrationIdentifier gleif-base:Identifier, gleif-ra:BusinessRegistryIdentifier ;
+    gleif-L1:hasTransliteratedHeadquartersAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasTransliteratedLegalAddress gleif-base:PhysicalAddress ;
+    gleif-L1:hasTransliteratedOtherAddresses gleif-base:PhysicalAddress ;
+    gleif-base:hasAddress gleif-base:PhysicalAddress ;
+    gleif-base:hasAddressHeadquarters gleif-base:PhysicalAddress ;
+    gleif-base:hasAddressLegal gleif-base:PhysicalAddress ;
+    gleif-base:hasAddressTransliterated gleif-base:PhysicalAddress ;
+    gleif-base:hasEntityStatus gleif-base:EntityStatus ;
+    gleif-base:hasLegalJurisdiction lcc-cr:GeographicRegion ;
+    gleif-base:hasSuccessor gleif-base:Entity ;
+    gleif-ext:hasLegalEntityEvent gleif-ext:LegalEntityEvent .
+
+# gleif-L1:LEI
+#   label: LEI
+#   comment: The ISO 17442 compatible identifier for the legal entity recorded.
+# gleif-L1:hasAlternativeLanguageLegalName
+#   label: has other entity names
+#   comment: Registered name of the entity in an alternative language in the legal jurisdiction in which the entity is registered.
+# gleif-L1:hasAutoASCIITransliteratedLegalName
+#   label: has auto ASCII transliterated legal name
+#   comment: Legal name of the entity transliterated to ASCII characters, auto-transliterated by the managing LOU.
+# gleif-L1:hasLegalFormText
+#   label: has legal form
+#   comment: A legacy code or textual description for the legal entity's legal form, used until a current code from the GLEIF-maintained list can be used.
+# gleif-L1:hasLegalName
+#   label: has legal name
+#   comment: The legal name of the entity.
+# gleif-L1:hasOtherEntityNames
+#   label: has other entity names
+#   comment: An optional list of other names (excluding transliterations) for the legal entity.
+# gleif-L1:hasPreferredASCIITransliteratedLegalName
+#   label: has preferred ASCII transliterated legal name
+#   comment: Legal name of the entity transliterated to ASCII characters, provided by the entity for this purpose.
+# gleif-L1:hasPreviousLegalName
+#   label: has previous legal name
+#   comment: A primary legal name previously used by this entity.
+# gleif-L1:hasTradingOrOperatingName
+#   label: has trading or operating name
+#   comment: A 'trading as', 'brand name' or 'operating under' name currently used by this entity in addition to, but not replacing, the (primary) legal, official registered name
+# gleif-L1:hasTransliteratedOtherEntityNames
+#   label: has transliterated other entity names
+#   comment: An optional list of ASCII-transliterated (i.e. Latin- or Romanized) representations of names for the legal entity.
+# gleif-base:hasName
+#   label: has name
+#   comment: Associates a name, reference name, or appellation with an individual resource.
+# gleif-base:hasNameASCII
+#   label: has name ASCII
+#   comment: The name used to refer to a person or organization in 7 bit ASCII text (ISO 646); also valid UNICODE (ISO 10646).
+# gleif-base:hasNameASCIIAutomatic
+#   label: has name ASCII automatic
+#   comment: Legal name of the entity transliterated to ASCII characters, auto-transliterated by the managing LOU.
+# gleif-base:hasNameASCIIPreferred
+#   label: has name ASCII preferred
+#   comment: Legal name of the entity transliterated to ASCII characters, provided by the entity for this purpose.
+# gleif-base:hasNameAdditional
+#   label: has name additional
+#   comment: The name used to refer to an person or organization informally.
+# gleif-base:hasNameAdditionalLocal
+#   label: has name additional local
+#   comment: Registered name of the entity in an alternative language in the legal jurisdiction in which the entity is registered.
+# gleif-base:hasNameLegal
+#   label: has name legal
+#   comment: The name used to refer to an person or organization in legal communications.
+# gleif-base:hasNameLegalLocal
+#   label: has name legal local
+#   comment: The name used to refer to an person or organization in legal communications in local alphabet, which may be English.
+# gleif-base:hasNameLocal
+#   label: has name local
+#   comment: A name in a language local to the entity identified; may be English.
+# gleif-base:hasNamePreviousLegal
+#   label: has name previous legal
+#   comment: A primary legal name previously used by this entity.
+# gleif-base:hasNameTradingOrOperating
+#   label: has name trading or operating
+#   comment: A 'trading as', 'brand name' or 'operating under' name currently used by this entity in addition to, but not replacing, the (primary) legal, official registered name
+# gleif-base:hasNameTransliterated
+#   label: has name transliterated
+#   comment: The name used to refer to a person or organization, converted from original to western text. Not generally the legal name.
+# gleif-base:hasSuccessorName
+#   label: has successor name
+#   comment: The name of the successor entity.
+# gleif-base:hasTag
+#   label: has tag
+#   comment: Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies.
+# gleif-ext:hasConformityFlag
+#   label: has conformity flag
+#   comment: Indicates whether the LEI record conforms to the GLEIF conformity rules. Allowed values: CONFORMING, NON_CONFORMING, NOT_APPLICABLE. New in LEI-CDF 3.1.
+# gleif-ext:hasEntityCategory
+#   label: has entity category
+#   comment: Raw value of the CDF category: GENERAL, FUND, SOLE_PROPRIETOR, BRANCH, RESIDENT_GOVERNMENT_ENTITY, INTERNATIONAL_ORGANIZATION; complements the class modelling (gleif-L1:Fund, gleif-L1:Branch, ...) of the official ontology.
+# gleif-ext:hasEntityCreationDate
+#   label: has entity creation date
+#   comment: Founding date of the legal entity as given in the register.
+# gleif-ext:hasEntitySubCategory
+#   label: has entity sub category
+#   comment: e.g. CENTRAL_GOVERNMENT, LOCAL_GOVERNMENT, SOCIAL_SECURITY.
+# gleif-ext:hasLegalNameLanguage
+#   label: has legal name language
+#   comment: Language of the legal name as an IETF language tag (Entity.LegalName/@xml:lang).
+# gleif-L1:hasAlternativeLanguageHeadquartersAddress
+#   label: has alternative language headquarters address
+#   comment: Address of the headquarters of the entity, in an alternative language used in the legal jurisdiction.
+# gleif-L1:hasAlternativeLanguageLegalAddress
+#   label: has alternative language legal address
+#   comment: Registered address of the entity in the legal jurisdiction, in analternative language used in the legal jurisdiction.
+# gleif-L1:hasAutoASCIITransliteratedHeadquartersAddress
+#   label: has auto ASCII transliterated headquarters address
+#   comment: Auto transliterated headquarters address for the legal entity.
+# gleif-L1:hasAutoASCIITransliteratedLegalAddress
+#   label: has auto ASCII transliterated legal address
+#   comment: Auto transliterated legal address for the legal entity.
+# gleif-L1:hasHeadquartersAddress
+#   label: has headquarters address
+#   comment: The primary address of the headquarters of the Entity.
+# gleif-L1:hasLegalAddress
+#   label: has legal address
+#   comment: The primary legal address of the entity as recorded in the registration of the entity in its legal jurisdiction.
+# gleif-L1:hasLegalForm
+#   label: has legal form
+#   comment: The legal form of the entity, taken from the ISO 20275 Entity Legal Form (ELF) data set maintained by GLEIF.
+# gleif-L1:hasOtherAddresses
+#   label: has other addresses
+#   comment: An optional list of other addresses for the legal entity, excluding transliterations.
+# gleif-L1:hasPreferredASCIITransliteratedHeadquartersAddress
+#   label: has preferred ASCII transliterated headquarters address
+#   comment: Preferred transliterated headquarters address for the legal entity.
+# gleif-L1:hasPreferredASCIITransliteratedLegalAddress
+#   label: has preferred ASCII transliterated legal address
+#   comment: Preferred transliterated legal address for the legal entity.
+# gleif-L1:hasRegistrationIdentifier
+#   label: has registration identifier
+#   comment: An identifier for the legal entity in a business registry in the jurisdiction of legal registration, or in the appropriate registration authority.
+# gleif-L1:hasTransliteratedHeadquartersAddress
+#   label: has transliterated headquarters address
+#   comment: A transliterated headquarters address for the legal entity.
+# gleif-L1:hasTransliteratedLegalAddress
+#   label: has transliterated legal address
+#   comment: A transliterated legal address for the legal entity.
+# gleif-L1:hasTransliteratedOtherAddresses
+#   label: has transliterated other addresses
+#   comment: An optional list of transliterated addresses for the legal entity.
+# gleif-base:hasAddress
+#   label: has address
+#   comment: Has a means by which the entity may be located or contacted or may receive correspondence.
+# gleif-base:hasAddressHeadquarters
+#   label: has address headquarters
+#   comment: An address of the headquarters of the Entity.
+# gleif-base:hasAddressLegal
+#   label: has address legal
+#   comment: An address of the entity as recorded in the registration of the entity in its legal jurisdiction.
+# gleif-base:hasAddressTransliterated
+#   label: has address transliterated
+#   comment: An address which has been converted from original to western text.
+# gleif-base:hasEntityStatus
+#   label: has entity status
+#   comment: Indicates the status of the entity (i.e., active, inactive).
+# gleif-base:hasLegalJurisdiction
+#   label: has legal jurisdiction
+#   comment: The jurisdiction of legal formation and registration of the entity (and upon which the LegalForm data element is also dependent).
+# gleif-base:hasSuccessor
+#   label: has successor
+#   comment: The surviving/new entity which continues/replaces this registration.
+# gleif-ext:hasLegalEntityEvent
+#   label: has legal entity event

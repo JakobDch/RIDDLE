@@ -1,0 +1,21 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema1: <http://schema.org/> .
+
+# label: Fare Rule
+# comment: A rule which binds a gtfs:FareClass to a part of the network.
+gtfs:FareRule a owl:Class ;
+    gtfs:containsZone gtfs:Location ;
+    gtfs:fare schema1:PriceSpecification ;
+    gtfsx:fareRoute gtfs:Route .
+
+# gtfs:containsZone
+#   label: Contains Zone
+#   comment: Identifies the zones that a rider will enter while using a given fare class. Used in some systems to calculate correct fare class.
+# gtfs:fare
+#   label: Fare
+#   comment: Identifies a fare class.
+# gtfsx:fareRoute
+#   label: route of a fare rule
+#   comment: Route to which a fare rule applies (fare_rules.txt route_id).

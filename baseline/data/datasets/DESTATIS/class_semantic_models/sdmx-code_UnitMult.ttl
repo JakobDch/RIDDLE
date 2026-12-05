@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: code list for the Unit Multiplier (UNIT_MULT) - codelist class
+# comment: it provides code values for indicating the magnitude in the units of measurements.
+# every sdmx-code:UnitMult is also a: skos:Concept
+sdmx-code:UnitMult a owl:Class .

@@ -1,0 +1,415 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ecfo: <https://w3id.org/ecfo#> .
+@prefix ecfox: <https://w3id.org/ecfo-ext#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ns1: <http://purl.org/ontology/bibo/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dc:description a owl:AnnotationProperty .
+
+dc:publisher a owl:ObjectProperty ;
+    rdfs:label "publisher"@en ;
+    rdfs:comment "An entity responsible for making the resource available."@en ;
+    rdfs:isDefinedBy dc: .
+
+dc:title a owl:AnnotationProperty .
+
+dcterms:abstract a owl:AnnotationProperty .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:issued a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:publisher a owl:AnnotationProperty .
+
+ns1:status a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+<http://qudt.org/schema/qudt/abbreviation> a owl:DatatypeProperty ;
+    rdfs:label "abbreviation"@en ;
+    rdfs:comment "An abbreviation for a unit is a short ASCII string that is used in place of the full name for the unit in contexts where non-ASCII characters would be problematic, or where using the abbreviation will enhance readability. When a power of abase unit needs to be expressed, such as squares this can be done using abbreviations rather than symbols. For example, sq ft means square foot, and cu ft means cubic foot."@en ;
+    rdfs:isDefinedBy <https://qudt.org/schema/qudt/> ;
+    rdfs:range xsd:string .
+
+rdf:HTML a rdfs:Datatype .
+
+rdf:value a owl:DatatypeProperty ;
+    rdfs:label "value"@en ;
+    rdfs:comment "Idiomatic property used for structured values"@en ;
+    rdfs:isDefinedBy rdf: .
+
+time:hasBeginning a owl:ObjectProperty ;
+    rdfs:label "has beginning"^^xsd:anyURI ;
+    rdfs:comment "Beginning of a temporal entity."^^xsd:anyURI ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:range time:Instant .
+
+time:hasEnd a owl:ObjectProperty ;
+    rdfs:label "has end"@en ;
+    rdfs:comment "End of a temporal entity."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> ;
+    rdfs:range time:Instant .
+
+time:inXSDDate a owl:DatatypeProperty ;
+    rdfs:label "in XSD date" ;
+    rdfs:comment "Position of an instant, expressed using xsd:date" ;
+    rdfs:domain time:Instant ;
+    rdfs:isDefinedBy "http://www.w3.org/2006/time" ;
+    rdfs:range xsd:date .
+
+<http://www.w3.org/2008/05/skos#prefLabel> a owl:AnnotationProperty ;
+    rdfs:subPropertyOf rdfs:label .
+
+org:memberOf a owl:AnnotationProperty .
+
+prov:Agent a owl:Class ;
+    rdfs:label "Agent" ;
+    rdfs:comment "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity." ;
+    rdfs:isDefinedBy <https://www.w3.org/ns/prov-o> .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "was derived from"@en ;
+    rdfs:comment "A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:isDefinedBy prov: ;
+    rdfs:range prov:Entity .
+
+foaf:homepage a owl:AnnotationProperty .
+
+foaf:name a owl:AnnotationProperty .
+
+schema:image a owl:AnnotationProperty .
+
+schema:includedInDataCatalog a owl:AnnotationProperty .
+
+schema:logo a owl:AnnotationProperty .
+
+schema:molecularFormula a owl:DatatypeProperty ;
+    rdfs:label "molecular formula"@en ;
+    rdfs:comment "The empirical formula is the simplest whole number ratio of all the atoms in a molecule."@en ;
+    rdfs:isDefinedBy schema: .
+
+<https://w3id.org/ecfo> a owl:Ontology ;
+    dc:description "This ontology defines a vocabulary for describing carbon emission conversion factors (CF). These are values typically used to calculate carbon emissions where the CF multiplies a quantified estimate of the energy (e.g., kWh of electricity, litters of fuel, etc.) used by a particular activity."@en ;
+    dc:title "The Emission Conversion Factor Ontology"@en ;
+    dcterms:abstract "With the Net Zero agenda gaining significant traction across the world, organisations are often required to report carbon emissions associated with their operation. However, calculating emissions is a non-trivial task and reported scores can differ depending on the choices made by those performing the calculations or the software used to assist with this task. Emission conversion factors are used to calculate greenhouse emissions for different business operations. This ontology aims to describe these conversion factors and their associated properties (e.g., origin, applicable location, etc.) to enhance the transparency of the carbon footprint calculations."@en ;
+    dcterms:created "April 20th, 2023"@en ;
+    dcterms:creator <https://orcid.org/0000-0001-6634-3266>,
+        <https://orcid.org/0000-0001-6993-0618>,
+        <https://orcid.org/0000-0002-5477-287X>,
+        <https://orcid.org/0000-0003-0454-7145> ;
+    dcterms:issued "May 8th, 2023"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "May 8th, 2023"@en ;
+    dcterms:publisher "TEC-Toolkit on Github"@en ;
+    ns1:status "TEC Toolkit specification (stable)"@en ;
+    vann:preferredNamespacePrefix "ecfo"@en ;
+    vann:preferredNamespaceUri "https://w3id.org/ecfo#" ;
+    rdfs:comment "1.0.0 release of the Emission Conversion Factor Ontology"@en ;
+    owl:priorVersion <https://w3id.org/ecfo/0.0.2> ;
+    owl:versionIRI <https://w3id.org/ecfo/1.0.0> ;
+    owl:versionInfo "1.0.0"@en ;
+    schema:image <https://raw.githubusercontent.com/TEC-Toolkit/ECFO/21b4380e1f84f85f7cbc59f724157498e9d72094/Logo%20ECFO.svg> ;
+    schema:includedInDataCatalog <https://lov.linkeddata.es/dataset/lov/vocabs/ecfo> ;
+    schema:logo <https://raw.githubusercontent.com/TEC-Toolkit/ECFO/21b4380e1f84f85f7cbc59f724157498e9d72094/Logo%20ECFO.svg> .
+
+ecfo:Scope1 a owl:NamedIndividual,
+        ecfo:Scope ;
+    rdfs:label "scope 1" ;
+    rdfs:comment "Scope 1 (direct emissions) emissions are those from activities owned or controlled by your organisation. Examples of Scope 1 emissions include emissions from combustion in owned or controlled boilers, furnaces and vehicles; and emissions from chemical production in owned or controlled process equipment." .
+
+ecfo:Scope2 a owl:NamedIndividual,
+        ecfo:Scope ;
+    rdfs:label "scope 2" ;
+    rdfs:comment "Scope 2 (energy indirect) emissions are those released into the atmosphere that are associated with your consumption of purchased electricity, heat, steam and cooling. These indirect emissions are a consequence of your organisation’s energy use, but occur at sources you do not own or control." .
+
+ecfo:Scope3 a owl:NamedIndividual,
+        ecfo:Scope ;
+    rdfs:label "scope 3" ;
+    rdfs:comment "Scope 3 (other indirect) emissions are a consequence of your actions that occur at sources you do not own or control and are not classed as Scope 2 emissions. Examples of Scope 3 emissions are business travel by means not owned or controlled by your organisation, waste disposal, materials or fuels your organisation purchases. Deciding if emissions from a vehicle, office or factory that you use are Scope 1 or Scope 3 may depend on how you define your operational boundaries. Scope 3 emissions can be from activities that are upstream or downstream of your organisation. More information on Scope 3 and other aspects of reporting can be found in the Greenhouse Gas Protocol Corporate Standard." .
+
+ecfo:hasAdditionalContext a owl:DatatypeProperty ;
+    rdfs:label "has additional context"@en ;
+    rdfs:comment """Conversion factors often have subtelties that contextualize the emission source. For example the emission source may be a transportation method (car), but additional context may indicate that the CF is for "large cars", or lars with more than 120 horse power.
+These subteltlies are captured in the "hasAdditionalContext" property"""@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfo:hasApplicableLocation a owl:ObjectProperty ;
+    rdfs:label "has applicable location"@en ;
+    rdfs:comment "A geographic area (e.g., a country) or a physical location (e.g., a farm) to which a specific ecfo:ConversionFactor may be applied."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:subPropertyOf prov:atLocation .
+
+ecfo:hasApplicablePeriod a owl:ObjectProperty ;
+    rdfs:label "has applicable period"@en ;
+    rdfs:comment "A time period for which the emission conversion factor is considered to be most relevant."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range time:TemporalEntity .
+
+ecfo:hasEmissionSource a owl:ObjectProperty ;
+    rdfs:label "has emission source"@en ;
+    rdfs:comment "Source of the emission in a conversion factor (e.g., butane, refrigerator, herd of animals, etc.)."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range owl:Thing .
+
+ecfo:hasEmissionTarget a owl:ObjectProperty ;
+    rdfs:label "has emission target"@en ;
+    rdfs:comment "Target chemical compound of a conversion factor (e.g., CO2e). The target compund is associated with the target unit"@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range ecfo:ChemicalCompound .
+
+ecfo:hasScope a owl:ObjectProperty ;
+    rdfs:label "has scope"@en ;
+    rdfs:comment "A property linking conversion factor to the description of the emission scope."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range ecfo:Scope .
+
+ecfo:hasSourceUnit a owl:ObjectProperty ;
+    rdfs:label "has source unit"@en ;
+    rdfs:comment "The unit corresponding to the source data that is multiplied by the ecfo:ConversionFactor"@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range <http://qudt.org/schema/qudt/Unit> .
+
+ecfo:hasTag a owl:ObjectProperty ;
+    rdfs:label "has tag"@en ;
+    rdfs:comment "A property to assign a specific category/tag to ecfo:ConversionFactor."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range ecfo:Tag .
+
+ecfo:hasTargetUnit a owl:ObjectProperty ;
+    rdfs:label "has target unit"@en ;
+    rdfs:comment "The unit corresponding to the result of multiplying input data by the ecfo:ConversionFactor"@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range <http://qudt.org/schema/qudt/Unit> .
+
+ecfo:hasUsageNotes a owl:DatatypeProperty ;
+    rdfs:label "has usage notes"@en ;
+    rdfs:comment "Property used to describe any limitations, disclaimers or usage notes associated with a CF. For example \"This CF is an estimation based on local data and should be superseeded by governmental sources\""@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox: a owl:Ontology ;
+    rdfs:label "ECFO Registry Extension"@en ;
+    rdfs:comment """Extends the Emission Conversion Factor Ontology for a
+multi-registry setting: the publishing registry as an object, hierarchical
+category paths and global warming potentials."""@en .
+
+ecfox:gwpPublishedIn a owl:ObjectProperty ;
+    rdfs:label "GWP published in"@en ;
+    rdfs:domain ecfox:GlobalWarmingPotential ;
+    rdfs:range ecfox:Registry .
+
+ecfox:hasCategoryLevel1 a owl:DatatypeProperty ;
+    rdfs:label "has category level 1"@en ;
+    rdfs:comment "DEFRA 'Level 1'; EPA table title."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox:hasCategoryLevel2 a owl:DatatypeProperty ;
+    rdfs:label "has category level 2"@en ;
+    rdfs:comment "DEFRA 'Level 2'; for EPA the fuel group (Table 1), the vehicle type (Tables 3-5) or the emission factor set, total output or non-baseload (Table 6)."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox:hasCategoryLevel3 a owl:DatatypeProperty ;
+    rdfs:label "has category level 3"@en ;
+    rdfs:comment "DEFRA 'Level 3'; for EPA the row label: fuel, material, vehicle type, eGRID subregion, or the model year (Table 3)."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox:hasCategoryLevel4 a owl:DatatypeProperty ;
+    rdfs:label "has category level 4"@en ;
+    rdfs:comment "DEFRA 'Level 4'; for EPA the column heading (e.g. CO2 Factor, or the waste treatment method in Table 9)."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox:hasColumnText a owl:DatatypeProperty ;
+    rdfs:label "has column text"@en ;
+    rdfs:comment "Further qualifier: DEFRA 'Column Text' (e.g. a vehicle size class); for EPA the model year range (Table 4) or the eGRID subregion name (Table 6)."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox:hasGas a owl:DatatypeProperty ;
+    rdfs:label "has gas"@en ;
+    rdfs:domain ecfox:GlobalWarmingPotential ;
+    rdfs:range xsd:string .
+
+ecfox:hasGridGrossLossFraction a owl:DatatypeProperty ;
+    rdfs:label "has grid gross loss fraction"@en ;
+    rdfs:comment "Share of electricity lost in transmission and distribution in an eGRID subregion, as a fraction (0.042 = 4.2 %); EPA Emission Factors Hub, Table 6, column 'Grid Gross Loss (%)'."@en ;
+    rdfs:range xsd:double .
+
+ecfox:hasGwpValue a owl:DatatypeProperty ;
+    rdfs:label "has GWP value"@en ;
+    rdfs:domain ecfox:GlobalWarmingPotential ;
+    rdfs:range xsd:double .
+
+ecfox:hasLicence a owl:DatatypeProperty ;
+    rdfs:label "has licence"@en ;
+    rdfs:domain ecfox:Registry ;
+    rdfs:range xsd:string .
+
+ecfox:hasPublisherName a owl:DatatypeProperty ;
+    rdfs:label "has publisher name"@en ;
+    rdfs:domain ecfox:Registry ;
+    rdfs:range xsd:string .
+
+ecfox:hasRegistryName a owl:DatatypeProperty ;
+    rdfs:label "has registry name"@en ;
+    rdfs:domain ecfox:Registry ;
+    rdfs:range xsd:string .
+
+ecfox:hasReportingYear a owl:DatatypeProperty ;
+    rdfs:label "has reporting year"@en ;
+    rdfs:comment """Factors are revised annually; the year is essential for
+reproducibility of a carbon accounting figure."""@en ;
+    rdfs:domain ecfox:Registry ;
+    rdfs:range xsd:integer .
+
+ecfox:hasSourceReference a owl:DatatypeProperty ;
+    rdfs:label "has source reference"@en ;
+    rdfs:comment "Original identifier in the registry, e.g. DEFRA '1_100_1000_15_1'."@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range xsd:string .
+
+ecfox:hasSourceUrl a owl:DatatypeProperty ;
+    rdfs:label "has source URL"@en ;
+    rdfs:domain ecfox:Registry ;
+    rdfs:range xsd:string .
+
+ecfox:publishedIn a owl:ObjectProperty ;
+    rdfs:label "published in"@en ;
+    rdfs:domain ecfo:EmissionConversionFactor ;
+    rdfs:range ecfox:Registry .
+
+xsd:date a rdfs:Datatype .
+
+<http://www.w3.org/2008/05/skos#Concept> a owl:Class ;
+    rdfs:label "Concept" ;
+    rdfs:comment "An abstract idea or notion; a unit of thought." ;
+    rdfs:isDefinedBy <http://www.w3.org/2008/05/skos> .
+
+prov:Location a owl:Class ;
+    rdfs:label "Location" ;
+    rdfs:comment "A location can be an identifiable geographic place (ISO 19112), but it can also be a non-geographic place such as a directory, row, or column. As such, there are numerous ways in which location can be expressed, such as by a coordinate, address, landmark, and so forth." ;
+    rdfs:isDefinedBy <https://www.w3.org/ns/prov-o> .
+
+prov:atLocation a owl:ObjectProperty ;
+    rdfs:label "atLocation"@en ;
+    rdfs:comment "A location can be an identifiable geographic place (ISO 19112), but it can also be a non-geographic place such as a directory, row, or column. As such, there are numerous ways in which location can be expressed, such as by a coordinate, address, landmark, and so forth."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:isDefinedBy <https://www.w3.org/ns/prov-o> ;
+    rdfs:range prov:Location .
+
+<https://orcid.org/0000-0001-6634-3266> org:memberOf <https://www.open.ac.uk#this> ;
+    foaf:name "Iman Naja"@en .
+
+<https://orcid.org/0000-0001-6993-0618> org:memberOf <https://www.ox.ac.uk#this> ;
+    foaf:name "Stefano Germano"@en .
+
+<https://orcid.org/0000-0002-5477-287X> org:memberOf <https://www.abdn.ac.uk#this> ;
+    foaf:name "Milan Markovic"@en .
+
+<https://orcid.org/0000-0003-0454-7145> org:memberOf <https://www.upm.es#this> ;
+    foaf:name "Daniel Garijo"@en .
+
+ecfo:ChemicalCompound a owl:Class ;
+    rdfs:label "Chemical compound"@en ;
+    rdfs:comment "Pure chemical substance consisting of two or more different chemical elements (source: https://www.wikidata.org/wiki/Q11173)"@en .
+
+ecfo:Tag a owl:Class ;
+    rdfs:label "Tag" ;
+    rdfs:comment "A generic class to describe a category/tag that ecfo:EmissionFactor. Use ecfo:hasTag to link the category/tag and rdf:value to provide the name of the category. A single ecfo:EmissionFactor may refer to multiple tags. To identify individual conversion factors a union of tags should be considered." ;
+    rdfs:subClassOf <http://www.w3.org/2008/05/skos#Concept> .
+
+<https://www.abdn.ac.uk#this> a owl:NamedIndividual,
+        foaf:Organization ;
+    foaf:homepage "https://www.abdn.ac.uk/" ;
+    foaf:name "University of Aberdeen" .
+
+<https://www.open.ac.uk#this> a owl:NamedIndividual,
+        foaf:Organization ;
+    foaf:homepage "https://www.open.ac.uk" ;
+    foaf:name "The Open University" .
+
+<https://www.ox.ac.uk#this> a owl:NamedIndividual,
+        foaf:Organization ;
+    foaf:homepage "https://www.ox.ac.uk/" ;
+    foaf:name "University of Oxford" .
+
+<https://www.upm.es#this> a owl:NamedIndividual,
+        foaf:Organization ;
+    foaf:homepage "https://www.upm.es" ;
+    foaf:name "Universidad Politécnica de Madrid" .
+
+<http://qudt.org/schema/qudt/Unit> a owl:Class ;
+    rdfs:label "Unit" ;
+    rdfs:comment "A unit of measure, or unit, is a particular quantity value that has been chosen as a scale for measuring other quantities the same kind (more generally of equivalent dimension). For example, the meter is a quantity of length that has been rigorously defined and standardized by the BIPM (International Board of Weights and Measures). Any measurement of the length can be expressed as a number multiplied by the unit meter. More formally, the value of a physical quantity Q with respect to a unit (U) is expressed as the scalar multiple of a real number (n) and U, as  \\\\(Q = nU\\\\)." ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt/> .
+
+time:Instant a owl:Class ;
+    rdfs:label "Time instant" ;
+    rdfs:comment "A temporal entity with zero extent or duration" ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"^^xsd:anyURI ;
+    rdfs:comment "A temporal interval or instant."^^xsd:anyURI ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+ecfox:GlobalWarmingPotential a owl:Class ;
+    rdfs:label "Global warming potential"@en ;
+    rdfs:comment """The 100-year GWP of a greenhouse gas as published by a
+registry. Needed to convert gas-specific factors into CO2 equivalents.
+
+Note: registries differ. The EPA hub cites IPCC AR5 (CH4 = 28), while the TRACI
+method in ../traci uses AR4 values (CH4 = 25). Comparing figures across sources
+without checking the GWP vintage is a classic error — and a good benchmark
+question."""@en .
+
+prov:Entity a owl:Class ;
+    rdfs:label "Entity" ;
+    rdfs:comment "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary." ;
+    rdfs:isDefinedBy <https://www.w3.org/ns/prov-o> .
+
+foaf:Organization a owl:Class .
+
+ecfo:Scope a owl:Class ;
+    rdfs:label "Scope" ;
+    rdfs:comment "Type of emissions a company creates in its own operations and in its wider 'value chain'. Typically emissions fall under three categories - Scope 1, Scope 2 and Scope 3." .
+
+ecfox:Registry a owl:Class ;
+    rdfs:label "Emission factor registry"@en ;
+    rdfs:comment """A published collection of emission conversion factors, e.g.
+the UK DEFRA/DESNZ conversion factors or the US EPA Emission Factors Hub. Made a
+first-class entity so that factors from different registries can be compared and
+attributed."""@en .
+
+ecfo:EmissionConversionFactor a owl:Class ;
+    rdfs:label "Emission Conversion Factor" ;
+    rdfs:comment "A concept representing the coefficient value used in greenhouse gas (GHG) emission calculations (activity data x emission conversion factor = GHG emissions)  and additional metadata (e.g., applicable location, publisher, etc.)." ;
+    rdfs:subClassOf prov:Entity .
+

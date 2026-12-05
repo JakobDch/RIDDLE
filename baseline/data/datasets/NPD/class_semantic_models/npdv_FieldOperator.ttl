@@ -1,0 +1,14 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:FieldOperator is also a: n11:Entity, npdv:Agent, npdv:Operator, snap:Continuant, snap:DependentContinuant
+npdv:FieldOperator a owl:Class ;
+    npdv:dateFieldOperatorFrom xsd:date ;
+    npdv:dateFieldOperatorTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:fieldOperator n11:Entity ;
+    npdv:operatorForField n11:Entity .

@@ -1,0 +1,20 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Shift
+# comment: A working shift with start and end time.
+aw:Shift a owl:Class ;
+    aw:hasEndTime xsd:time ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasStartTime xsd:time .
+
+# aw:hasEndTime
+#   label: has end time
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasStartTime
+#   label: has start time

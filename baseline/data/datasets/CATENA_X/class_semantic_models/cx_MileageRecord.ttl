@@ -1,0 +1,20 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Mileage record
+# comment: mileage of the vehicle
+cx:MileageRecord a owl:Class ;
+    cx:mileageDistance xsd:double ;
+    cx:mileagePhase xsd:string ;
+    cx:mileageTimestamp xsd:date .
+
+# cx:mileageDistance
+#   label: mileage distance
+#   comment: distance the vehicle has travelled
+# cx:mileagePhase
+#   label: mileage phase
+#   comment: Lifecycle phase in which the mileage was measured.
+# cx:mileageTimestamp
+#   label: mileage timestamp
+#   comment: timestamp when the mileage was measured

@@ -1,0 +1,43 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Product vendor offering
+# comment: A vendor's terms for a product: lead time, standard price, last receipt cost and date, minimum and maximum order quantity, quantity on order.
+aw:ProductVendor a owl:Class ;
+    aw:hasAverageLeadTime xsd:integer ;
+    aw:hasLastReceiptCost xsd:decimal ;
+    aw:hasLastReceiptDate xsd:dateTime ;
+    aw:hasMaxOrderQty xsd:integer ;
+    aw:hasMinOrderQty xsd:integer ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOnOrderQty xsd:integer ;
+    aw:hasStandardPrice xsd:decimal ;
+    aw:hasProduct aw:Product ;
+    aw:hasUnitMeasure aw:UnitMeasure ;
+    aw:hasVendor aw:BusinessEntity .
+
+# aw:hasAverageLeadTime
+#   label: has average lead time
+# aw:hasLastReceiptCost
+#   label: has last receipt cost
+# aw:hasLastReceiptDate
+#   label: has last receipt date
+# aw:hasMaxOrderQty
+#   label: has maximum order quantity
+# aw:hasMinOrderQty
+#   label: has minimum order quantity
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOnOrderQty
+#   label: has quantity on order
+# aw:hasStandardPrice
+#   label: has standard price
+#   comment: The vendor's usual selling price.
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.
+# aw:hasUnitMeasure
+#   label: has unit of measure
+# aw:hasVendor
+#   label: has vendor

@@ -1,0 +1,55 @@
+@prefix dwd: <https://opendata.dwd.de/ontology/cdc#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Platform
+# comment: A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms.
+sosa:Platform a owl:Class ;
+    dwd:dataAvailability xsd:string ;
+    dwd:stationAltitude xsd:decimal ;
+    dwd:stationId xsd:integer ;
+    dwd:stationName xsd:string ;
+    geo1:alt xsd:decimal ;
+    geo1:lat xsd:decimal ;
+    geo1:long xsd:decimal ;
+    rdfs:label rdf:langString ;
+    dwd:hasLocationPeriod dwd:StationLocation ;
+    dwd:hasOperatorPeriod dwd:OperatorPeriod ;
+    dwd:inFederalState skos:Concept ;
+    dwd:operationalPeriod time:TemporalEntity ;
+    sosa:hasFeatureOfInterest sosa:FeatureOfInterest ;
+    sosa:hosts sosa:FeatureOfInterest, ssn:System .
+
+# dwd:dataAvailability
+#   label: data availability
+#   comment: Whether the station's data are freely available ('Frei').
+# dwd:stationAltitude
+#   label: station altitude
+#   comment: Height of the station above sea level in metres (unit:M).
+# dwd:stationId
+#   label: station id
+#   comment: DWD station number. Maps source column 'STATIONS_ID'.
+# dwd:stationName
+#   label: station name
+# dwd:hasLocationPeriod
+#   label: has location period
+# dwd:hasOperatorPeriod
+#   label: has operator period
+# dwd:inFederalState
+#   label: in federal state
+# dwd:operationalPeriod
+#   label: operational period
+#   comment: The time:Interval during which a device was installed or a station, location or operator record was valid.
+# sosa:hasFeatureOfInterest
+#   label: has feature of interest
+#   comment: A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled.
+# sosa:hosts
+#   label: hosts
+#   comment: Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it.

@@ -1,0 +1,18 @@
+@prefix irs: <https://www.irs.gov/charities-non-profits/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: financial position
+# comment: A reporting line of Form 990 (Part I summary and balance sheet), named after its MeF element.
+# every irs:FinancialPosition is also a: skos:Concept
+irs:FinancialPosition a owl:Class ;
+    irs:positionGroup xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string .
+
+# irs:positionGroup
+#   label: position group
+#   comment: 'revenue', 'expense', 'assets', 'liabilities' or 'equity'.

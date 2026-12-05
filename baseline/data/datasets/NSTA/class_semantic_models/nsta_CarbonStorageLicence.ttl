@@ -1,0 +1,61 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: carbon storage licence
+# comment: A carbon dioxide storage licence issued by the NSTA.
+nsta:CarbonStorageLicence a owl:Class ;
+    npdv:dateLicenceGranted xsd:date ;
+    nsta:awardProcess xsd:string ;
+    nsta:explorationOperatorName xsd:string ;
+    nsta:licenceDocumentUrl xsd:anyURI ;
+    nsta:licenceReference xsd:string ;
+    nsta:licenceStatus xsd:string ;
+    nsta:licenceType xsd:string ;
+    nsta:licensingRoundNumber xsd:string ;
+    nsta:partnerName xsd:string ;
+    nsta:publicRegisterUrl xsd:anyURI ;
+    nsta:storageOperatorName xsd:string ;
+    nsta:storagePermitApproved xsd:string ;
+    nsta:storagePermitDocumentUrl xsd:anyURI ;
+    nsta:storagePermitStartDate xsd:date ;
+    rdfs:label xsd:string .
+
+# nsta:awardProcess
+#   label: award process
+#   comment: How the licence was awarded: LICENSING ROUND or OUT OF ROUND.
+# nsta:explorationOperatorName
+#   label: exploration operator
+#   comment: Operator of the carbon storage licence in the exploration phase.
+# nsta:licenceDocumentUrl
+#   label: licence document
+#   comment: Link to the licence document.
+# nsta:licenceReference
+#   label: licence reference
+# nsta:licenceStatus
+#   label: licence status
+# nsta:licenceType
+#   label: licence type
+# nsta:licensingRoundNumber
+#   label: licensing round number
+#   comment: Number of the licensing round in which the licence was awarded.
+# nsta:partnerName
+#   label: partner
+#   comment: Name of a partner company in the carbon storage licence (up to four).
+# nsta:publicRegisterUrl
+#   label: public register
+#   comment: Link to the public register entry.
+# nsta:storageOperatorName
+#   label: storage operator
+#   comment: Operator of the storage site under the storage permit.
+# nsta:storagePermitApproved
+#   label: storage permit approved
+#   comment: "Y" if a storage permit has been approved.
+# nsta:storagePermitDocumentUrl
+#   label: storage permit document
+#   comment: Link to the storage permit document.
+# nsta:storagePermitStartDate
+#   label: storage permit start date
+#   comment: Start date of the storage permit.

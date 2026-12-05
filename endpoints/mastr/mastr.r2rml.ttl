@@ -1,0 +1,4364 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+
+# R2RML: German Core Energy Market Data Register (MaStR) -> mastr: ontology
+# Source : mapping/schema.sql (1:1 from the Zenodo CSVs)
+# Target : ontology/mastr.ttl (technology classes aligned to OEO)
+# Engine : Ontop (PostgreSQL)
+#
+# Note: ontology terms are English, but the SQL columns referenced below keep
+# the original German identifiers, because the schema mirrors the source data.
+# This mapping is exactly the bridge between the two.
+#
+# IRI strategy
+#   Unit                .../data/unit/{technology}/{einheit_mastr_nummer}  (wind, solar, biomass, combustion, gsgk, hydro, storage, nuclear; deleted)
+#   MarketActor         .../data/actor/{mastr_nummer}     <- federation bridge
+#   Location            .../data/location/{mastr_nummer}
+#   Permit              .../data/permit/{gen_mastr_nummer}
+#   GridConnectionPoint .../data/gridconnection/{...}
+#   Grid                .../data/grid/{mastr_nummer}
+#
+# Bridge to gleif_l1: mastr_market_actors.registernummer + registergericht
+#   correspond to gleif_l1.ra_entity_id + ra_id. GLEIF stores German company
+#   register numbers verbatim, e.g. 'HRB 3832'. The mapping from register
+#   court to GLEIF RA code needs a separate bridge table; it is
+#   deliberately not part of this mapping.
+
+# wind  ->  mastr:WindUnit
+<#WindMap>
+    rr:logicalTable [ rr:tableName "mastr_wind" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/wind/{einheit_mastr_nummer}" ;
+        rr:class mastr:WindUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWindFarmName ;
+        rr:objectMap [ rr:column "name_windpark" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSiteCategory ;
+        rr:objectMap [ rr:column "lage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSeaArea ;
+        rr:objectMap [ rr:column "seelage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBalticSeaCluster ;
+        rr:objectMap [ rr:column "cluster_ostsee" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNorthSeaCluster ;
+        rr:objectMap [ rr:column "cluster_nordsee" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasManufacturer ;
+        rr:objectMap [ rr:column "hersteller" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnology ;
+        rr:objectMap [ rr:column "technologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTypeDesignation ;
+        rr:objectMap [ rr:column "typenbezeichnung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHubHeight ;
+        rr:objectMap [ rr:column "nabenhoehe" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRotorDiameter ;
+        rr:objectMap [ rr:column "rotordurchmesser" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRotorBladeDeIcingSystem ;
+        rr:objectMap [ rr:column "rotorblattenteisungssystem" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRestrictionShutdownPowerLimitation ;
+        rr:objectMap [ rr:column "auflage_abschaltung_leistungsbegrenzung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRestrictionsShutdownNoiseProtectionNight ;
+        rr:objectMap [ rr:column "auflagen_abschaltung_schallimmissionsschutz_nachts" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRequirementsCurtailmentNoiseImmissionControlDaytime ;
+        rr:objectMap [ rr:column "auflagen_abschaltung_schallimmissionsschutz_tagsueber" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRestrictionsShutdownShadowFlicker ;
+        rr:objectMap [ rr:column "auflagen_abschaltung_schattenwurf" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRestrictionsShutdownAnimalProtection ;
+        rr:objectMap [ rr:column "auflagen_abschaltung_tierschutz" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRestrictionsShutdownIceThrow ;
+        rr:objectMap [ rr:column "auflagen_abschaltung_eiswurf" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRestrictionsShutdownOther ;
+        rr:objectMap [ rr:column "auflagen_abschaltung_sonstige" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterDepth ;
+        rr:objectMap [ rr:column "wassertiefe" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistanceToCoast ;
+        rr:objectMap [ rr:column "kuestenentfernung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCitizenEnergyCompany ;
+        rr:objectMap [ rr:column "buergerenergie" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNightMarking ;
+        rr:objectMap [ rr:column "nachtkennzeichen" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumberextended ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPrototypePlant ;
+        rr:objectMap [ rr:column "prototyp_anlage" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPilotPlant ;
+        rr:objectMap [ rr:column "pilot_anlage" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasInstalledCapacity ;
+        rr:objectMap [ rr:column "installierte_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfYieldEstimateToReferenceYield ;
+        rr:objectMap [ rr:column "verhaeltnis_ertragsschaetzung_referenzertrag" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfReferenceYieldToYield5Years ;
+        rr:objectMap [ rr:column "verhaeltnis_referenzertrag_ertrag5_jahre" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfReferenceYieldToYield10Years ;
+        rr:objectMap [ rr:column "verhaeltnis_referenzertrag_ertrag10_jahre" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfReferenceYieldToYield15Years ;
+        rr:objectMap [ rr:column "verhaeltnis_referenzertrag_ertrag15_jahre" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAwardNumber ;
+        rr:objectMap [ rr:column "zuschlagsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantOperationalStatus ;
+        rr:objectMap [ rr:column "anlage_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfYieldEstimateToReferenceYieldNotAvailable ;
+        rr:objectMap [ rr:column "verhaeltnis_ertragsschaetzung_referenzertrag_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfReferenceYieldToYield5YearsNotAvailable ;
+        rr:objectMap [ rr:column "verhaeltnis_referenzertrag_ertrag5_jahre_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfReferenceYieldToYield10YearsNotAvailable ;
+        rr:objectMap [ rr:column "verhaeltnis_referenzertrag_ertrag10_jahre_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRatioOfReferenceYieldToYield15YearsNotAvailable ;
+        rr:objectMap [ rr:column "verhaeltnis_referenzertrag_ertrag15_jahre_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumbereeg ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateEeg ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_eeg" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegCommissioningDate ;
+        rr:objectMap [ rr:column "eeg_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantKey ;
+        rr:objectMap [ rr:column "anlagenschluessel_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAward ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifier ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifierNotAvailable ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# solar  ->  mastr:SolarUnit
+<#SolarMap>
+    rr:logicalTable [ rr:tableName "mastr_solar" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/solar/{einheit_mastr_nummer}" ;
+        rr:class mastr:SolarUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAssignedActivePowerOfInverter ;
+        rr:objectMap [ rr:column "zugeordnete_wirkleistung_wechselrichter" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNumberOfModules ;
+        rr:objectMap [ rr:column "anzahl_module" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSiteCategory ;
+        rr:objectMap [ rr:column "lage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerLimitation ;
+        rr:objectMap [ rr:column "leistungsbegrenzung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUniformOrientationAndTiltAngle ;
+        rr:objectMap [ rr:column "einheitliche_ausrichtung_und_neigungswinkel" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMainOrientation ;
+        rr:objectMap [ rr:column "hauptausrichtung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMainOrientationTiltAngle ;
+        rr:objectMap [ rr:column "hauptausrichtung_neigungswinkel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSecondaryOrientation ;
+        rr:objectMap [ rr:column "nebenausrichtung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSecondaryOrientationTiltAngle ;
+        rr:objectMap [ rr:column "nebenausrichtung_neigungswinkel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOccupiedArea ;
+        rr:objectMap [ rr:column "in_anspruch_genommene_flaeche" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAreaOfUse ;
+        rr:objectMap [ rr:column "nutzungsbereich" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCitizenEnergyCompany ;
+        rr:objectMap [ rr:column "buergerenergie" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumberextended ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAreaTypeIds ;
+        rr:objectMap [ rr:column "art_der_flaeche_ids" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasClaimingOfPaymentUnderEeg ;
+        rr:objectMap [ rr:column "inanspruchnahme_zahlung_nach_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasInstalledCapacity ;
+        rr:objectMap [ rr:column "installierte_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPvReportingPortalRegistrationNumber ;
+        rr:objectMap [ rr:column "registrierungsnummer_pv_meldeportal" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenantElectricityAssigned ;
+        rr:objectMap [ rr:column "mieterstrom_zugeordnet" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenantElectricityNotificationDate ;
+        rr:objectMap [ rr:column "mieterstrom_meldedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenantElectricityFirstAssignmentAward ;
+        rr:objectMap [ rr:column "mieterstrom_erste_zuordnung_zuschlag" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAssignedBidVolume ;
+        rr:objectMap [ rr:column "zugeordnete_gebotsmenge" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAwardNumber ;
+        rr:objectMap [ rr:column "zuschlagsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantOperationalStatus ;
+        rr:objectMap [ rr:column "anlage_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPvReportingPortalRegistrationNumberNotAvailable ;
+        rr:objectMap [ rr:column "registrierungsnummer_pv_meldeportal_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumbereeg ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateEeg ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_eeg" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegCommissioningDate ;
+        rr:objectMap [ rr:column "eeg_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantKey ;
+        rr:objectMap [ rr:column "anlagenschluessel_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAward ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifier ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifierNotAvailable ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# biomass  ->  mastr:BiomassUnit
+<#BiomassMap>
+    rr:logicalTable [ rr:tableName "mastr_biomass" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/biomass/{einheit_mastr_nummer}" ;
+        rr:class mastr:BiomassUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMainFuel ;
+        rr:objectMap [ rr:column "hauptbrennstoff" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiomassType ;
+        rr:objectMap [ rr:column "biomasseart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnology ;
+        rr:objectMap [ rr:column "technologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumberextended ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumberExtended ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasInstalledCapacity ;
+        rr:objectMap [ rr:column "installierte_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasExclusiveUseOfBiomass ;
+        rr:objectMap [ rr:column "ausschliessliche_verwendung_biomasse" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAwardNumber ;
+        rr:objectMap [ rr:column "zuschlagsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasClaimingOfFlexibilityPremium ;
+        rr:objectMap [ rr:column "biogas_inanspruchnahme_flexi_praemie" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasDateOfClaimingFlexibilityPremium ;
+        rr:objectMap [ rr:column "biogas_datum_inanspruchnahme_flexi_praemie" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasCapacityIncrease ;
+        rr:objectMap [ rr:column "biogas_leistungserhoehung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasDateCapacityIncrease ;
+        rr:objectMap [ rr:column "biogas_datum_leistungserhoehung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasCapacityIncreaseAmount ;
+        rr:objectMap [ rr:column "biogas_umfang_leistungserhoehung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasGasProductionCapacity ;
+        rr:objectMap [ rr:column "biogas_gaserzeugungskapazitaet" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMaximumRatedCapacity ;
+        rr:objectMap [ rr:column "hoechstbemessungsleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiomethaneFirstUse ;
+        rr:objectMap [ rr:column "biomethan_erstmaliger_einsatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantOperationalStatus ;
+        rr:objectMap [ rr:column "anlage_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiogasGasProductionCapacityNotAvailable ;
+        rr:objectMap [ rr:column "biogas_gaserzeugungskapazitaet_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBiomethaneFirstUseNotAvailable ;
+        rr:objectMap [ rr:column "biomethan_erstmaliger_einsatz_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumbereeg ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateEeg ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_eeg" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegCommissioningDate ;
+        rr:objectMap [ rr:column "eeg_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantKey ;
+        rr:objectMap [ rr:column "anlagenschluessel_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAward ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifier ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifierNotAvailable ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumberChp ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer_kwk" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAwardNumberAlternative ;
+        rr:objectMap [ rr:column "zuschlagnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateChp ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_kwk" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDateChp ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum_kwk" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUsefulThermalCapacity ;
+        rr:objectMap [ rr:column "thermische_nutzleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasElectricChpCapacity ;
+        rr:objectMap [ rr:column "elektrische_kwk_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAwardChp ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag_kwk" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate3 ;
+        rr:objectMap [ rr:column "registrierungsdatum_3" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource3 ;
+        rr:objectMap [ rr:column "daten_quelle_3" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload3 ;
+        rr:objectMap [ rr:column "datum_download_3" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# combustion  ->  mastr:CombustionUnit
+<#CombustionMap>
+    rr:logicalTable [ rr:tableName "mastr_combustion" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/combustion/{einheit_mastr_nummer}" ;
+        rr:class mastr:CombustionUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantName ;
+        rr:objectMap [ rr:column "name_kraftwerk" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantBlockName ;
+        rr:objectMap [ rr:column "name_kraftwerksblock" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConstructionStartDate ;
+        rr:objectMap [ rr:column "datum_baubeginn" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasIncreaseOfNetNominalCapacityCombinedOperation ;
+        rr:objectMap [ rr:column "steigerung_nettonennleistung_kombibetrieb" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantInCombinedOperation ;
+        rr:objectMap [ rr:column "anlage_ist_im_kombibetrieb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCombinedOperationMastrNumbers ;
+        rr:objectMap [ rr:column "mastr_nummern_kombibetrieb" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridReserveFromDate ;
+        rr:objectMap [ rr:column "netzreserve_ab_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSecurityStandbyFromDate ;
+        rr:objectMap [ rr:column "sicherheitsbereitschaft_ab_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMainFuel ;
+        rr:objectMap [ rr:column "hauptbrennstoff" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAdditionalMainFuel ;
+        rr:objectMap [ rr:column "weiterer_hauptbrennstoff" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAdditionalFuels ;
+        rr:objectMap [ rr:column "weitere_brennstoffe" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPartOfBorderPowerPlant ;
+        rr:objectMap [ rr:column "bestandteil_grenzkraftwerk" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacityGermany ;
+        rr:objectMap [ rr:column "nettonennleistung_deutschland" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEmergencyGenerator ;
+        rr:objectMap [ rr:column "notstromaggregat" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSiteOfOperation ;
+        rr:objectMap [ rr:column "einsatzort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumberExtended ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnology ;
+        rr:objectMap [ rr:column "technologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasExclusiveUseInCombinedOperation ;
+        rr:objectMap [ rr:column "ausschliessliche_verwendung_im_kombibetrieb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumberChp ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer_kwk" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAwardNumberAlternative ;
+        rr:objectMap [ rr:column "zuschlagnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateChp ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_kwk" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDateChp ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum_kwk" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUsefulThermalCapacity ;
+        rr:objectMap [ rr:column "thermische_nutzleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasElectricChpCapacity ;
+        rr:objectMap [ rr:column "elektrische_kwk_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAwardChp ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag_kwk" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# gsgk  ->  mastr:GeothermalMineGasUnit
+<#GsgkMap>
+    rr:logicalTable [ rr:tableName "mastr_gsgk" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/gsgk/{einheit_mastr_nummer}" ;
+        rr:class mastr:GeothermalMineGasUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnology ;
+        rr:objectMap [ rr:column "technologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumberExtended ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumberextended ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasInstalledCapacity ;
+        rr:objectMap [ rr:column "installierte_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantOperationalStatus ;
+        rr:objectMap [ rr:column "anlage_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumbereeg ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateEeg ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_eeg" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegCommissioningDate ;
+        rr:objectMap [ rr:column "eeg_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantKey ;
+        rr:objectMap [ rr:column "anlagenschluessel_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAward ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifier ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifierNotAvailable ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumberChp ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer_kwk" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAwardNumberAlternative ;
+        rr:objectMap [ rr:column "zuschlagnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateChp ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_kwk" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDateChp ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum_kwk" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUsefulThermalCapacity ;
+        rr:objectMap [ rr:column "thermische_nutzleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasElectricChpCapacity ;
+        rr:objectMap [ rr:column "elektrische_kwk_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAwardChp ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag_kwk" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate3 ;
+        rr:objectMap [ rr:column "registrierungsdatum_3" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource3 ;
+        rr:objectMap [ rr:column "daten_quelle_3" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload3 ;
+        rr:objectMap [ rr:column "datum_download_3" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# hydro  ->  mastr:HydroUnit
+<#HydroMap>
+    rr:logicalTable [ rr:tableName "mastr_hydro" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/hydro/{einheit_mastr_nummer}" ;
+        rr:class mastr:HydroUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantName ;
+        rr:objectMap [ rr:column "name_kraftwerk" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHydroPowerPlantType ;
+        rr:objectMap [ rr:column "art_der_wasserkraftanlage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReductionOfElectricityGeneration ;
+        rr:objectMap [ rr:column "minderung_stromerzeugung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPartOfBorderPowerPlant ;
+        rr:objectMap [ rr:column "bestandteil_grenzkraftwerk" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacityGermany ;
+        rr:objectMap [ rr:column "nettonennleistung_deutschland" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasInflowType ;
+        rr:objectMap [ rr:column "art_des_zuflusses" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumberextended ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasInstalledCapacity ;
+        rr:objectMap [ rr:column "installierte_leistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantOperationalStatus ;
+        rr:objectMap [ rr:column "anlage_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUpgradeIds ;
+        rr:objectMap [ rr:column "ertuechtigung_ids" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumbereeg ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateEeg ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_eeg" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegCommissioningDate ;
+        rr:objectMap [ rr:column "eeg_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantKey ;
+        rr:objectMap [ rr:column "anlagenschluessel_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAward ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifier ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifierNotAvailable ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# storage  ->  mastr:StorageUnit
+<#StorageMap>
+    rr:logicalTable [ rr:tableName "mastr_storage" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/storage/{einheit_mastr_nummer}" ;
+        rr:class mastr:StorageUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSiteOfOperation ;
+        rr:objectMap [ rr:column "einsatzort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAcDcCoupling ;
+        rr:objectMap [ rr:column "ac_dc_koppelung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBatteryTechnology ;
+        rr:objectMap [ rr:column "batterietechnologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPumpModePowerConsumption ;
+        rr:objectMap [ rr:column "pumpbetrieb_leistungsaufnahme" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPumpOperationContinuouslyAdjustable ;
+        rr:objectMap [ rr:column "pumpbetrieb_kontinuierlich_regelbar" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPumpedStorageTechnology ;
+        rr:objectMap [ rr:column "pumpspeichertechnologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEmergencyGenerator ;
+        rr:objectMap [ rr:column "notstromaggregat" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPartOfBorderPowerPlant ;
+        rr:objectMap [ rr:column "bestandteil_grenzkraftwerk" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacityGermany ;
+        rr:objectMap [ rr:column "nettonennleistung_deutschland" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAssignedActivePowerOfInverter ;
+        rr:objectMap [ rr:column "zugeordnete_wirkleistung_wechselrichter" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUsableStorageCapacity ;
+        rr:objectMap [ rr:column "nutzbare_speicherkapazitaet" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumberExtended ;
+        rr:objectMap [ rr:column "spe_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumberextended ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantType ;
+        rr:objectMap [ rr:column "eeg_anlagentyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnology ;
+        rr:objectMap [ rr:column "technologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegAwardNumber ;
+        rr:objectMap [ rr:column "eeg_zuschlagsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumbereeg ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDateEeg ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_eeg" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegCommissioningDate ;
+        rr:objectMap [ rr:column "eeg_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegPlantKey ;
+        rr:objectMap [ rr:column "anlagenschluessel_eeg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTenderAward ;
+        rr:objectMap [ rr:column "ausschreibung_zuschlag" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifier ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantRegisterIdentifierNotAvailable ;
+        rr:objectMap [ rr:column "anlagenkennziffer_anlagenregister_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate2 ;
+        rr:objectMap [ rr:column "registrierungsdatum_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource2 ;
+        rr:objectMap [ rr:column "daten_quelle_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload2 ;
+        rr:objectMap [ rr:column "datum_download_2" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# nuclear  ->  mastr:NuclearUnit
+<#NuclearMap>
+    rr:logicalTable [ rr:tableName "mastr_nuclear" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/nuclear/{einheit_mastr_nummer}" ;
+        rr:class mastr:NuclearUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacity ;
+        rr:objectMap [ rr:column "bruttoleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasChpMastrNumber ;
+        rr:objectMap [ rr:column "kwk_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStorageMastrNumber ;
+        rr:objectMap [ rr:column "spe_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnits ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantName ;
+        rr:objectMap [ rr:column "name_kraftwerk" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantBlockName ;
+        rr:objectMap [ rr:column "name_kraftwerksblock" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnology ;
+        rr:objectMap [ rr:column "technologie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumberextended ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate1 ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewStatus ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorReviewDate ;
+        rr:objectMap [ rr:column "netzbetreiberpruefung_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:operatedBy ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{anlagenbetreiber_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDistrict ;
+        rr:objectMap [ rr:column "landkreis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipality ;
+        rr:objectMap [ rr:column "gemeinde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMunicipalityKey ;
+        rr:objectMap [ rr:column "gemeindeschluessel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralDistrict ;
+        rr:objectMap [ rr:column "gemarkung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCadastralParcelNumbers ;
+        rr:objectMap [ rr:column "flur_flurstuecknummern" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetNotFound ;
+        rr:objectMap [ rr:column "strasse_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotFound ;
+        rr:objectMap [ rr:column "hausnummer_nicht_gefunden" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLongitude ;
+        rr:objectMap [ rr:column "laengengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLatitude ;
+        rr:objectMap [ rr:column "breitengrad" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlannedCommissioningDate ;
+        rr:objectMap [ rr:column "geplantes_inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCommissioningDate ;
+        rr:objectMap [ rr:column "inbetriebnahmedatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFinalShutdownDate ;
+        rr:objectMap [ rr:column "datum_endgueltige_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTemporaryShutdownStartDate ;
+        rr:objectMap [ rr:column "datum_beginn_voruebergehende_stilllegung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationResumptionDate ;
+        rr:objectMap [ rr:column "datum_wiederaufnahme_betrieb" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus1 ;
+        rr:objectMap [ rr:column "einheit_systemstatus_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatusextended ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNotPresentInMigratedUnitsExtended ;
+        rr:objectMap [ rr:column "nicht_vorhanden_in_migrierten_einheiten_extended" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeDate ;
+        rr:objectMap [ rr:column "datum_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperatorChangeRegistrationDate ;
+        rr:objectMap [ rr:column "datum_registrierung_des_betreiberwechsels" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNameOfElectricityGenerationUnit ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeic ;
+        rr:objectMap [ rr:column "weic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicDisplayName ;
+        rr:objectMap [ rr:column "weic_display_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumber ;
+        rr:objectMap [ rr:column "kraftwerksnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEnergyCarrier ;
+        rr:objectMap [ rr:column "energietraeger" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrossCapacityExtended ;
+        rr:objectMap [ rr:column "bruttoleistung_extended" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetNominalCapacity ;
+        rr:objectMap [ rr:column "nettonennleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasConnectionToExtraHighOrHighVoltage ;
+        rr:objectMap [ rr:column "anschluss_an_hoechst_oder_hoch_spannung" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOperationsManager ;
+        rr:objectMap [ rr:column "einsatzverantwortlicher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityNb ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_nb" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRemoteControllabilityDv ;
+        rr:objectMap [ rr:column "fernsteuerbarkeit_dv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFeedInType ;
+        rr:objectMap [ rr:column "einspeisungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberExtended ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_extended" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasReserveTypeUnderEnWG ;
+        rr:objectMap [ rr:column "reserveart_nach_dem_en_w_g" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWeicNotAvailable ;
+        rr:objectMap [ rr:column "weic_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPowerPlantNumberNotAvailable ;
+        rr:objectMap [ rr:column "kraftwerksnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate1 ;
+        rr:objectMap [ rr:column "registrierungsdatum_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumberPermit ;
+        rr:objectMap [ rr:column "gen_mastr_nummer_permit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDatePermit ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung_permit" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource1 ;
+        rr:objectMap [ rr:column "daten_quelle_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDateDownload1 ;
+        rr:objectMap [ rr:column "datum_download_1" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_stromerzeugungseinheit" ; rr:datatype xsd:string ]
+    ] .
+
+# market_actors  ->  mastr:MarketActor
+<#MarketActorsMap>
+    rr:logicalTable [ rr:tableName "mastr_market_actors" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/actor/{mastr_nummer}" ;
+        rr:class mastr:MarketActor
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMastrNumber ;
+        rr:objectMap [ rr:column "mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPersonType ;
+        rr:objectMap [ rr:column "personenart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketFunction ;
+        rr:objectMap [ rr:column "marktfunktion" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasForeignRegisterCourt ;
+        rr:objectMap [ rr:column "registergericht_ausland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegisterNumber ;
+        rr:objectMap [ rr:column "registernummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letze_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCompanyName ;
+        rr:objectMap [ rr:column "firmenname" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLegalForm ;
+        rr:objectMap [ rr:column "rechtsform" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountry ;
+        rr:objectMap [ rr:column "land" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreet ;
+        rr:objectMap [ rr:column "strasse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumber ;
+        rr:objectMap [ rr:column "hausnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCode ;
+        rr:objectMap [ rr:column "postleitzahl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCity ;
+        rr:objectMap [ rr:column "ort" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNuts2 ;
+        rr:objectMap [ rr:column "nuts2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFaxNotAvailable ;
+        rr:objectMap [ rr:column "fax_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWebsiteNotAvailable ;
+        rr:objectMap [ rr:column "webseite_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStartOfActivity ;
+        rr:objectMap [ rr:column "taetigkeitsbeginn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAcerCodeNotAvailable ;
+        rr:objectMap [ rr:column "acer_code_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasValueAddedTaxIdentificationNumberNotAvailable ;
+        rr:objectMap [ rr:column "umsatzsteueridentifikationsnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBnetzaOperatingNumber ;
+        rr:objectMap [ rr:column "bundesnetzagentur_betriebsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBnetzaOperatingNumberNotAvailable ;
+        rr:objectMap [ rr:column "bundesnetzagentur_betriebsnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberOfDeliveryAddressNotAvailable ;
+        rr:objectMap [ rr:column "hausnummer_an_zustelladresse_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSmallOrMediumEnterprise ;
+        rr:objectMap [ rr:column "kmu" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketActorRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum_marktakteur" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPrincipalEconomicActivityDivision ;
+        rr:objectMap [ rr:column "hauptwirtdschaftszweig_abteilung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPrincipalEconomicActivityGroup ;
+        rr:objectMap [ rr:column "hauptwirtdschaftszweig_gruppe" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPrincipalEconomicActivitySection ;
+        rr:objectMap [ rr:column "hauptwirtdschaftszweig_abschnitt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasValueAddedTaxIdentificationNumber ;
+        rr:objectMap [ rr:column "umsatzsteueridentifikationsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegisterCourt ;
+        rr:objectMap [ rr:column "registergericht" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplement ;
+        rr:objectMap [ rr:column "adresszusatz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCountryOfDeliveryAddress ;
+        rr:objectMap [ rr:column "land_an_zustelladresse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPostalCodeOfDeliveryAddress ;
+        rr:objectMap [ rr:column "postleitzahl_an_zustelladresse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCityOfDeliveryAddress ;
+        rr:objectMap [ rr:column "ort_an_zustelladresse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStreetOfDeliveryAddress ;
+        rr:objectMap [ rr:column "strasse_an_zustelladresse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasHouseNumberOfDeliveryAddress ;
+        rr:objectMap [ rr:column "hausnummer_an_zustelladresse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasForeignRegisterNumber ;
+        rr:objectMap [ rr:column "registernummer_ausland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasOtherLegalForm ;
+        rr:objectMap [ rr:column "sonstige_rechtsform" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAcerCode ;
+        rr:objectMap [ rr:column "acer_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAddressSupplementOfDeliveryAddress ;
+        rr:objectMap [ rr:column "adresszusatz_an_zustelladresse" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEndOfActivity ;
+        rr:objectMap [ rr:column "taetigkeitsende" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegion ;
+        rr:objectMap [ rr:column "region" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketRoles ;
+        rr:objectMap [ rr:column "marktrollen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGasWholesaler ;
+        rr:objectMap [ rr:column "gasgrosshaendler" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSupplyOfFinalCustomersGas ;
+        rr:objectMap [ rr:column "belieferung_von_letztverbrauchern_gas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSupplyOfHouseholdCustomersGas ;
+        rr:objectMap [ rr:column "belieferung_haushaltskunden_gas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGrid ;
+        rr:objectMap [ rr:column "netz" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDirectMarketingCompany ;
+        rr:objectMap [ rr:column "direktvermarktungsunternehmen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSupplyOfFinalCustomersElectricity ;
+        rr:objectMap [ rr:column "belieferung_von_letztverbrauchern_strom" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSupplyOfHouseholdCustomersElectricity ;
+        rr:objectMap [ rr:column "belieferung_haushaltskunden_strom" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasElectricityWholesaler ;
+        rr:objectMap [ rr:column "stromgrosshaendler" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorWebPortal ;
+        rr:objectMap [ rr:column "webportal_des_netzbetreibers" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegisterNumberPrefix ;
+        rr:objectMap [ rr:column "registernummer_praefix" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "firmenname" ; rr:datatype xsd:string ]
+    ] .
+
+# market_roles  ->  mastr:MarketRole
+<#MarketRolesMap>
+    rr:logicalTable [ rr:tableName "mastr_market_roles" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/marketrole/{mastr_nummer}" ;
+        rr:class mastr:MarketRole
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMastrNumber ;
+        rr:objectMap [ rr:column "mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:belongsToMarketActor ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{marktakteur_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketRole ;
+        rr:objectMap [ rr:column "marktrolle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketPartnerIdentificationNumberNotAvailable ;
+        rr:objectMap [ rr:column "marktpartneridentifikationsnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBnetzaOperatingNumber ;
+        rr:objectMap [ rr:column "bundesnetzagentur_betriebsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBnetzaOperatingNumberNotAvailable ;
+        rr:objectMap [ rr:column "bundesnetzagentur_betriebsnummer_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketPartnerIdentificationNumber ;
+        rr:objectMap [ rr:column "marktpartneridentifikationsnummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# permit  ->  mastr:Permit
+<#PermitMap>
+    rr:logicalTable [ rr:tableName "mastr_permit" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/permit/{gen_mastr_nummer}" ;
+        rr:class mastr:Permit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPermitMastrNumber ;
+        rr:objectMap [ rr:column "gen_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasKind ;
+        rr:objectMap [ rr:column "art" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDate ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasAuthority ;
+        rr:objectMap [ rr:column "behoerde" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFileReference ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadline ;
+        rr:objectMap [ rr:column "frist" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightNumber ;
+        rr:objectMap [ rr:column "wasserrechts_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDate ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDeadlineNotAvailable ;
+        rr:objectMap [ rr:column "frist_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasWaterRightExpiryDateNotAvailable ;
+        rr:objectMap [ rr:column "wasserrecht_ablaufdatum_nv" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "aktenzeichen" ; rr:datatype xsd:string ]
+    ] .
+
+# grid_connections  ->  mastr:GridConnectionPoint
+<#GridConnectionsMap>
+    rr:logicalTable [ rr:tableName "mastr_grid_connections" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/gridconnection/{netzanschlusspunkt_mastr_nummer}" ;
+        rr:class mastr:GridConnectionPoint
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridConnectionPointMastrNumber ;
+        rr:objectMap [ rr:column "netzanschlusspunkt_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridConnectionPointLabel ;
+        rr:objectMap [ rr:column "netzanschlusspunkt_bezeichnung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastChange ;
+        rr:objectMap [ rr:column "letzte_aenderung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:gridConnectionPointLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocationType ;
+        rr:objectMap [ rr:column "lokationtyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMaximumFeedInCapacity ;
+        rr:objectMap [ rr:column "maximale_einspeiseleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGasQuality ;
+        rr:objectMap [ rr:column "gasqualitaet" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:belongsToGrid ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/grid/{netz_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasStillInPlanning ;
+        rr:objectMap [ rr:column "noch_in_planung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnicalLocationName ;
+        rr:objectMap [ rr:column "name_der_technischen_lokation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMaximumWithdrawalCapacity ;
+        rr:objectMap [ rr:column "maximale_ausspeiseleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMeteringLocation ;
+        rr:objectMap [ rr:column "messlokation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasVoltageLevel ;
+        rr:objectMap [ rr:column "spannungsebene" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBalancingAreaOfGridConnectionPointId ;
+        rr:objectMap [ rr:column "bilanzierungsgebiet_netzanschlusspunkt_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNetBottleneckCapacity ;
+        rr:objectMap [ rr:column "nettoengpassleistung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridConnectionCapacity ;
+        rr:objectMap [ rr:column "netzanschlusskapazitaet" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_der_technischen_lokation" ; rr:datatype xsd:string ]
+    ] .
+
+# grids  ->  mastr:Grid
+<#GridsMap>
+    rr:logicalTable [ rr:tableName "mastr_grids" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/grid/{mastr_nummer}" ;
+        rr:class mastr:Grid
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMastrNumber ;
+        rr:objectMap [ rr:column "mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasSector ;
+        rr:objectMap [ rr:column "sparte" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCustomersConnected ;
+        rr:objectMap [ rr:column "kunden_angeschlossen" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasClosedDistributionGrid ;
+        rr:objectMap [ rr:column "geschlossenes_verteilnetz" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLabel ;
+        rr:objectMap [ rr:column "bezeichnung" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketArea ;
+        rr:objectMap [ rr:column "marktgebiet" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFederalState ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "bezeichnung" ; rr:datatype xsd:string ]
+    ] .
+
+# locations_extended  ->  mastr:Location
+<#LocationsExtendedMap>
+    rr:logicalTable [ rr:tableName "mastr_locations_extended" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/location/{mastr_nummer}" ;
+        rr:class mastr:Location
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMastrNumber ;
+        rr:objectMap [ rr:column "mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasTechnicalLocationName ;
+        rr:objectMap [ rr:column "name_der_technischen_lokation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnits ;
+        rr:objectMap [ rr:column "verknuepfte_einheiten" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridConnectionPoints ;
+        rr:objectMap [ rr:column "netzanschlusspunkte" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLocationType ;
+        rr:objectMap [ rr:column "lokationtyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_der_technischen_lokation" ; rr:datatype xsd:string ]
+    ] .
+
+# balancing_area  ->  mastr:BalancingArea
+<#BalancingAreaMap>
+    rr:logicalTable [ rr:tableName "mastr_balancing_area" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/balancingarea/{id}" ;
+        rr:class mastr:BalancingArea
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasId ;
+        rr:objectMap [ rr:column "id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasYeic ;
+        rr:objectMap [ rr:column "yeic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasControlAreaOfGridConnectionPoint ;
+        rr:objectMap [ rr:column "regelzone_netzanschlusspunkt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasBalancingAreaOfGridConnectionPoint ;
+        rr:objectMap [ rr:column "bilanzierungsgebiet_netzanschlusspunkt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# storage_units  ->  mastr:StoragePlant
+<#StorageUnitsMap>
+    rr:logicalTable [ rr:tableName "mastr_storage_units" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/storageplant/{mastr_nummer}" ;
+        rr:class mastr:StoragePlant
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMastrNumber ;
+        rr:objectMap [ rr:column "mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUsableStorageCapacity ;
+        rr:objectMap [ rr:column "nutzbare_speicherkapazitaet" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLinkedUnit ;
+        rr:objectMap [ rr:column "verknuepfte_einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasPlantOperationalStatus ;
+        rr:objectMap [ rr:column "anlage_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# retrofit_units  ->  mastr:Retrofit
+<#RetrofitUnitsMap>
+    rr:logicalTable [ rr:tableName "mastr_retrofit_units" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/retrofit/{id}" ;
+        rr:class mastr:Retrofit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasId ;
+        rr:objectMap [ rr:column "id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasEegMastrNumber ;
+        rr:objectMap [ rr:column "eeg_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasCapacityIncrease ;
+        rr:objectMap [ rr:column "leistungserhoehung" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRecommissioningDate ;
+        rr:objectMap [ rr:column "wiederinbetriebnahme_datum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasRetrofitType ;
+        rr:objectMap [ rr:column "ertuechtigungsart" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUpgradeRequiresApproval ;
+        rr:objectMap [ rr:column "ertuechtigung_ist_zulassungspflichtig" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# deleted_units  ->  mastr:DeletedUnit
+<#DeletedUnitsMap>
+    rr:logicalTable [ rr:tableName "mastr_deleted_units" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/unit/deleted/{einheit_mastr_nummer}" ;
+        rr:class mastr:DeletedUnit
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitType ;
+        rr:objectMap [ rr:column "einheittyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitSystemStatus ;
+        rr:objectMap [ rr:column "einheit_systemstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitOperationalStatus ;
+        rr:objectMap [ rr:column "einheit_betriebsstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# deleted_market_actors  ->  mastr:DeletedMarketActor
+<#DeletedMarketActorsMap>
+    rr:logicalTable [ rr:tableName "mastr_deleted_market_actors" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/actor/{marktakteur_mastr_nummer}" ;
+        rr:class mastr:DeletedMarketActor
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketActorMastrNumber ;
+        rr:objectMap [ rr:column "marktakteur_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasMarketActorStatus ;
+        rr:objectMap [ rr:column "marktakteur_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "datum_letzte_aktualisierung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# changed_dso_assignment  ->  mastr:GridOperatorReassignment
+# (the table has no key column of its own, the unit number
+#  is unique in it and serves as the record key). mastr:hasLocation is not
+#  used here: its inverse mastr:hasUnit has rdfs:range mastr:Unit, which would
+#  type every reassignment record as a unit.
+<#ChangedDsoAssignmentMap>
+    rr:logicalTable [ rr:tableName "mastr_changed_dso_assignment" ] ;
+
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/gridoperatorreassignment/{einheit_mastr_nummer}" ;
+        rr:class mastr:GridOperatorReassignment
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasUnitMastrNumber ;
+        rr:objectMap [ rr:column "einheit_mastr_nummer" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:reassignmentLocation ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/location/{lokation_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridConnectionPoint ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/gridconnection/{netzanschlusspunkt_mastr_nummer}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasNewGridOperatorMastrNumber ;
+        rr:objectMap [ rr:column "netzbetreiber_mastr_nummer_neu" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:newGridOperator ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{netzbetreiber_mastr_nummer_neu}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasFormerGridOperatorMastrNumber ;
+        rr:objectMap [ rr:column "netzbetreiber_mastr_nummer_alt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:formerGridOperator ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/actor/{netzbetreiber_mastr_nummer_alt}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorAssignmentChangeRegistrationDate ;
+        rr:objectMap [ rr:column "registrierungsdatum_netzbetreiberzuordnungsaenderung" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasGridOperatorAssignmentChangeDate ;
+        rr:objectMap [ rr:column "netzbetreiberzuordnungsaenderungsdatum" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDataSource ;
+        rr:objectMap [ rr:column "daten_quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:hasDownloadDate ;
+        rr:objectMap [ rr:column "datum_download" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# mastr:reassignedUnit on its own map: the unit IRI carries the technology
+# (data/unit/<kind>/<number>), looked up in the view mastr_reassigned_unit
+# (registered unit -> its technology table; deletion list -> "deleted"; else "unknown").
+<#ChangedDsoAssignmentUnitMap>
+    rr:logicalTable [ rr:tableName "mastr_reassigned_unit" ] ;
+    rr:subjectMap [ rr:template "https://marktstammdatenregister.de/data/gridoperatorreassignment/{einheit_mastr_nummer}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:reassignedUnit ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/unit/{unit_kind}/{einheit_mastr_nummer}" ]
+    ] .
+
+# market actor -> market role (inverse direction of belongsToMarketActor)
+<#ActorMarketRoleMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT mastr_nummer, marktakteur_mastr_nummer FROM mastr_market_roles
+        WHERE marktakteur_mastr_nummer IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://marktstammdatenregister.de/data/actor/{marktakteur_mastr_nummer}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate mastr:performsMarketRole ;
+        rr:objectMap [ rr:template "https://marktstammdatenregister.de/data/marketrole/{mastr_nummer}" ]
+    ] .

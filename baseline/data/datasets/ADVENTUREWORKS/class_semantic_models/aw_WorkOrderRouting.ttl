@@ -1,0 +1,47 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Work order routing
+# comment: One operation of a work order at a location, with cost and hours.
+aw:WorkOrderRouting a owl:Class ;
+    aw:hasActualCost xsd:decimal ;
+    aw:hasActualEndDate xsd:dateTime ;
+    aw:hasActualResourceHrs xsd:decimal ;
+    aw:hasActualStartDate xsd:dateTime ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOperationSequence xsd:integer ;
+    aw:hasPlannedCost xsd:decimal ;
+    aw:hasScheduledEndDate xsd:dateTime ;
+    aw:hasScheduledStartDate xsd:dateTime ;
+    aw:belongsToWorkOrder aw:WorkOrder ;
+    aw:hasLocation org:Site ;
+    aw:hasProduct aw:Product .
+
+# aw:hasActualCost
+#   label: has actual cost
+#   comment: Actual cost of a work order operation or of an inventory transaction.
+# aw:hasActualEndDate
+#   label: has actual end date
+# aw:hasActualResourceHrs
+#   label: has actual resource hours
+# aw:hasActualStartDate
+#   label: has actual start date
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOperationSequence
+#   label: has operation sequence
+# aw:hasPlannedCost
+#   label: has planned cost
+# aw:hasScheduledEndDate
+#   label: has scheduled end date
+# aw:hasScheduledStartDate
+#   label: has scheduled start date
+# aw:belongsToWorkOrder
+#   label: belongs to work order
+# aw:hasLocation
+#   label: has location
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.

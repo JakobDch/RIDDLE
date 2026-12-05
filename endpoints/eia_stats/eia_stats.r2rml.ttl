@@ -1,0 +1,443 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix qb:      <http://purl.org/linked-data/cube#> .
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
+@prefix sdmx-measure:   <http://purl.org/linked-data/sdmx/2009/measure#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix eiastat: <https://www.eia.gov/ontology/eia-stats#> .
+@prefix eia:     <https://www.eia.gov/ontology/eia860#> .
+
+# R2RML: eia_stats  ->  RDF Data Cube (qb:) + SDMX-RDF
+# IRI strategy
+#   Observation (capability)  .../data/obs/capability/{obs_id}
+#   Observation (EIA-923)     .../data/obs/epod/{obs_id}
+#   Observation (facility)    .../data/obs/facility-fuel/{obs_id}
+#   Observation (facility, monthly)  .../data/obs/facility-fuel-monthly/{obs_id}
+#   Code list concept         .../code/{scheme}/{code}
+#   State/region              .../code/state/{code}       (= refArea value)
+#   Plant                     https://www.eia.gov/data/plant/{plantcode}
+#                             ^^^ exactly the template from eia860.r2rml.ttl
+#                                 (<#PlantMap>) — not newly invented but
+#                                 adopted. This is the hard
+#                                 federation join between macro and micro.
+#
+# rr:datatype is explicit everywhere (Ontop raises
+# UnknownDatatypeException without it).
+#
+# obsValue is xsd:decimal throughout — the values are measured quantities, not
+# floating-point approximations; xsd:decimal preserves the delivered precision and
+# is the type expected by SDMX/qb.
+#
+# PG lowercase: all table and column names are written in lowercase
+#    without quotes.
+#
+# Set semantics: `obs_id` (BIGSERIAL) is deliberately part of the observation IRI.
+#    Without it, observations with the same dimension combination but
+#    a different measure would merge into one node. Aggregate checks in
+#    verify_sparql.py therefore use COUNT(DISTINCT ?obs) in the same
+#    projection block (otherwise Ontop sums distinct values).
+
+
+# 1. Capability — State x ProducerType x EnergySource x Year
+<#CapabilityObsMap>
+    rr:logicalTable [ rr:tableName "eia_stats_capability" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/obs/capability/{obs_id}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:objectMap [ rr:constant eiastat:datasetCapability ]
+    ] ;
+    # State as IRI of our own SKOS list (sdmx-dimension:refArea)
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/state/{stateid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refPeriod ;
+        rr:objectMap [ rr:template "https://www.eia.gov/period/{period}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:refYear ;
+        rr:objectMap [ rr:column "period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:producerType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/producertype/{producertypeid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:energySource ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/energysource/{energysourceid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:measureType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/measure/{measure}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:column "units" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Electric power operational data (Form EIA-923, annual)
+# `location` mixes states, census regions and the national total. It
+# is nevertheless mapped indiscriminately to sdmx-dimension:refArea — exactly
+# as the source delivers it. The distinction lies in eiastat:isAggregate
+# on the respective code (see CodelistMap) and is thus queryable instead of being
+# silently modelled away.
+<#EpodObsMap>
+    rr:logicalTable [ rr:tableName "eia_stats_epod" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/obs/epod/{obs_id}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:objectMap [ rr:constant eiastat:datasetOperationalData ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/state/{location}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refPeriod ;
+        rr:objectMap [ rr:template "https://www.eia.gov/period/{period}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:refYear ;
+        rr:objectMap [ rr:column "period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:sector ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/sector/{sectorid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:fuelType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/fueltype/{fueltypeid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:measureType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/measure/{measure}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:column "units" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Facility fuel — the federation JOIN to eia860
+# eiastat:plant points to
+#     https://www.eia.gov/data/plant/{plantcode}
+# and thus to the same node that eia860.r2rml.ttl <#PlantMap> creates as subject
+# (there: "https://www.eia.gov/data/plant/{plant_code}"). A
+# federated query can connect the annual generation from the statistics with name,
+# state, coordinates and generators from the register via one
+# shared IRI — without string matching.
+<#FacilityFuelObsMap>
+    rr:logicalTable [ rr:tableName "eia_stats_facility_fuel" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/obs/facility-fuel/{obs_id}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:objectMap [ rr:constant eiastat:datasetFacilityFuel ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:plant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plantcode}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refPeriod ;
+        rr:objectMap [ rr:template "https://www.eia.gov/period/{period}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:refYear ;
+        rr:objectMap [ rr:column "period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:fuelType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/fueltype/{fueltypeid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:primeMover ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/primemover/{primemover}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:measureType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/measure/{measure}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:column "units" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3b. Facility fuel, monthly
+# Same route and cut as section 3, frequency monthly, 2001-01 to 2025-12.
+# Own table, own observation IRIs (.../facility-fuel-monthly/{obs_id}) and
+# own qb:DataSet. The month is given as eiastat:refMonth (xsd:gYearMonth,
+# column `period` holds 'YYYY-MM') and as the refPeriod IRI .../period/YYYY-MM.
+# Deliberately no eiastat:refYear here: every query that selects facility
+# observations by eiastat:refYear keeps returning the annual value only.
+# With refYear on the months, SUM over a plant-year would add the annual
+# value and its twelve months.
+<#FacilityFuelMonthlyObsMap>
+    rr:logicalTable [ rr:tableName "eia_stats_facility_fuel_monthly" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/data/obs/facility-fuel-monthly/{obs_id}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:objectMap [ rr:constant eiastat:datasetFacilityFuelMonthly ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:plant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{plantcode}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refPeriod ;
+        rr:objectMap [ rr:template "https://www.eia.gov/period/{period}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:refMonth ;
+        rr:objectMap [ rr:column "period" ; rr:datatype xsd:gYearMonth ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:fuelType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/fueltype/{fueltypeid}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:primeMover ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/primemover/{primemover}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:measureType ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/measure/{measure}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:column "units" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. Code lists — skos:Concept per scheme
+# One TriplesMap for all schemes; the scheme is part of the IRI template.
+<#CodelistMap>
+    rr:logicalTable [ rr:tableName "eia_stats_codelist" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eia.gov/code/{scheme}/{code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:datatype xsd:string ]
+    ] ;
+    # The double-counting warning, machine-readable.
+    rr:predicateObjectMap [
+        rr:predicate eiastat:isAggregate ;
+        rr:objectMap [ rr:column "is_aggregate" ; rr:datatype xsd:boolean ]
+    ] .
+
+# Assignment concept -> ConceptScheme (one small map per scheme, so that the
+# scheme IRI can be constant).
+<#CodelistStateSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='state'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:stateScheme ]
+    ] .
+
+<#CodelistProducerTypeSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='producertype'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:producerTypeScheme ]
+    ] .
+
+<#CodelistEnergySourceSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='energysource'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:energySourceScheme ]
+    ] .
+
+<#CodelistSectorSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='sector'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:sectorScheme ]
+    ] .
+
+<#CodelistFuelTypeSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='fueltype'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:fuelTypeScheme ]
+    ] .
+
+<#CodelistMeasureSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='measure'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:measureScheme ]
+    ] .
+
+<#CodelistPrimeMoverSchemeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT scheme, code FROM eia_stats_codelist WHERE scheme='primemover'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{scheme}/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant eiastat:primeMoverScheme ]
+    ] .
+
+
+# 5. Fuel crosswalk to the eia860 register — skos:closeMatch etc.
+# Separate maps, because the SKOS predicate depends on `match_type` and
+# R2RML has no case distinction in the predicate. Rows without a register code
+# (DPV, and the coal and petroleum groups) deliberately produce no match triple: that there
+# is no counterpart is the finding — it appears as eiastat:eia860Code
+# NULL or as the absence of the edge in the statistics and is checked
+# separately in verify_sparql.py.
+<#CrosswalkCloseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stat_scheme, stat_code, eia860_code, note
+          FROM eia_stats_fuel_crosswalk
+         WHERE match_type='closeMatch' AND eia860_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{stat_scheme}/{stat_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:closeMatch ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/eia860-energysource/{eia860_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:eia860Code ;
+        rr:objectMap [ rr:column "eia860_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:scopeNote ;
+        rr:objectMap [ rr:column "note" ; rr:datatype xsd:string ]
+    ] .
+
+<#CrosswalkExactMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stat_scheme, stat_code, eia860_code, note
+          FROM eia_stats_fuel_crosswalk
+         WHERE match_type='exactMatch' AND eia860_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{stat_scheme}/{stat_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:exactMatch ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/eia860-energysource/{eia860_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:eia860Code ;
+        rr:objectMap [ rr:column "eia860_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:scopeNote ;
+        rr:objectMap [ rr:column "note" ; rr:datatype xsd:string ]
+    ] .
+
+<#CrosswalkBroadMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stat_scheme, stat_code, eia860_code, note
+          FROM eia_stats_fuel_crosswalk
+         WHERE match_type='broadMatch' AND eia860_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{stat_scheme}/{stat_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:broadMatch ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/eia860-energysource/{eia860_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:eia860Code ;
+        rr:objectMap [ rr:column "eia860_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:scopeNote ;
+        rr:objectMap [ rr:column "note" ; rr:datatype xsd:string ]
+    ] .
+
+<#CrosswalkNarrowMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stat_scheme, stat_code, eia860_code, note
+          FROM eia_stats_fuel_crosswalk
+         WHERE match_type='narrowMatch' AND eia860_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{stat_scheme}/{stat_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:narrowMatch ;
+        rr:objectMap [ rr:template "https://www.eia.gov/code/eia860-energysource/{eia860_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eiastat:eia860Code ;
+        rr:objectMap [ rr:column "eia860_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:scopeNote ;
+        rr:objectMap [ rr:column "note" ; rr:datatype xsd:string ]
+    ] .
+
+# Codes without a single register code (DPV, and the coal and petroleum
+# groups): a note without a match edge.
+<#CrosswalkNoMatchMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stat_scheme, stat_code, note
+          FROM eia_stats_fuel_crosswalk
+         WHERE eia860_code IS NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eia.gov/code/{stat_scheme}/{stat_code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:scopeNote ;
+        rr:objectMap [ rr:column "note" ; rr:datatype xsd:string ]
+    ] .

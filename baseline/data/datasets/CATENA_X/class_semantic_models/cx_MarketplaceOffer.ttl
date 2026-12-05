@@ -1,0 +1,121 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Marketplace Offer
+# comment: Description of all needed information to place a market place offer on the marketplace.
+cx:MarketplaceOffer a owl:Class ;
+    cx:availabilityDate xsd:date ;
+    cx:brand xsd:string ;
+    cx:bundleOffer xsd:boolean ;
+    cx:burned xsd:boolean ;
+    cx:catenaXId xsd:string ;
+    cx:condition xsd:string ;
+    cx:corroded xsd:boolean ;
+    cx:discolored xsd:boolean ;
+    cx:dismantled xsd:boolean ;
+    cx:imageLocation xsd:string ;
+    cx:imageName xsd:string ;
+    cx:incoterms xsd:string ;
+    cx:latitude xsd:double ;
+    cx:longitude xsd:double ;
+    cx:mainCategory xsd:string ;
+    cx:manufacturerPartNumber xsd:string ;
+    cx:mechanicalDamage xsd:boolean ;
+    cx:mileage xsd:double ;
+    cx:missingParts xsd:boolean ;
+    cx:oeNumber xsd:string ;
+    cx:originalManufacturer xsd:string ;
+    cx:priceCurrency xsd:string ;
+    cx:priceValue xsd:double ;
+    cx:productDescription xsd:string ;
+    cx:productLink xsd:string ;
+    cx:quantity xsd:double ;
+    cx:sku xsd:string ;
+    cx:subCategory xsd:string ;
+    cx:unitOfMeasure xsd:string ;
+    cx:hasAttachment cx:OfferAttachment ;
+    cx:hasTechnicalSpecification cx:TechnicalSpecification .
+
+# cx:availabilityDate
+#   label: availability date
+#   comment: The availability date when the product is in stock.
+# cx:brand
+#   label: brand
+#   comment: The brandname of the offered product.
+# cx:bundleOffer
+#   label: Bundle Offer
+#   comment: If this is a single product or a lot of products (group) not being necessarly of the same part number.
+# cx:burned
+#   label: burned
+#   comment: Information on whether the product has been fired and suffered damage from heat.
+# cx:catenaXId
+#   label: Catena-X ID
+#   comment: The UUID URN as a literal, for direct matching.
+# cx:condition
+#   label: condition
+# cx:corroded
+#   label: corroded
+#   comment: Information on whether the product has corrosion.
+# cx:discolored
+#   label: discolored
+#   comment: Information on whether the product has been discoloured.
+# cx:dismantled
+#   label: dismantled
+#   comment: Information on whether the product has been dismantled.
+# cx:imageLocation
+#   label: image location
+# cx:imageName
+#   label: image name
+# cx:incoterms
+#   label: incoterms
+# cx:latitude
+#   label: latitude
+#   comment: The latitude of the 2D sphere coordinates.
+# cx:longitude
+#   label: longitude
+#   comment: The longitude of the 2D sphere coordinates.
+# cx:mainCategory
+#   label: main category
+# cx:manufacturerPartNumber
+#   label: manufacturer part number
+#   comment: The unique identifier of the product from the manufacturer.
+# cx:mechanicalDamage
+#   label: mechanical damage
+#   comment: Information on mechanical damage to the part, e.g. two broken ribs or part deformation indicate mechanical damage.
+# cx:mileage
+#   label: mileage
+#   comment: The mileage the item was ins use.
+# cx:missingParts
+#   label: missing parts
+#   comment: Completeness of the product, e.g. missing parts are not acceptable.
+# cx:oeNumber
+#   label: original equipment number
+#   comment: The original equipment number.
+# cx:originalManufacturer
+#   label: original manufacturer
+#   comment: The original manufacturer of a product.
+# cx:priceCurrency
+#   label: price currency
+# cx:priceValue
+#   label: price value
+# cx:productDescription
+#   label: product description
+#   comment: The description of the product on the marketplace.
+# cx:productLink
+#   label: product link
+#   comment: A link to either the product on the original marketplace/webshop or a link to the product specifications document.
+# cx:quantity
+#   label: quantity
+# cx:sku
+#   label: sku
+# cx:subCategory
+#   label: sub category
+# cx:unitOfMeasure
+#   label: unit of measure
+# cx:hasAttachment
+#   label: has attachment
+#   comment: Attachments related to the product.
+# cx:hasTechnicalSpecification
+#   label: has technical specification
+#   comment: Further technical specifications.

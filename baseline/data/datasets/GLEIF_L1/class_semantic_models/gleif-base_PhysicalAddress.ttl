@@ -1,0 +1,60 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-ext: <https://www.gleif.org/ontology/L1-ext/> .
+@prefix lcc-cr: <https://www.omg.org/spec/LCC/Countries/CountryRepresentation/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: physical address
+# comment: a physical address where communications can be addressed, papers served or representatives located for any kind of organization or person
+gleif-base:PhysicalAddress a owl:Class ;
+    gleif-base:hasAdditionalAddressLine xsd:string ;
+    gleif-base:hasAddressLine1 xsd:string ;
+    gleif-base:hasAddressNumber xsd:string ;
+    gleif-base:hasAddressNumberWithinBuilding xsd:string ;
+    gleif-base:hasCity xsd:string ;
+    gleif-base:hasFirstAddressLine xsd:string ;
+    gleif-base:hasMailRouting xsd:string ;
+    gleif-base:hasPostalCode xsd:string ;
+    gleif-ext:hasAddressLanguage xsd:string ;
+    rdfs:label xsd:string ;
+    gleif-base:hasCountry lcc-cr:Country, lcc-cr:GeographicRegion ;
+    gleif-base:hasGeographicRegion lcc-cr:Country, lcc-cr:CountrySubdivision, lcc-cr:GeographicRegion ;
+    gleif-base:hasRegion lcc-cr:CountrySubdivision, lcc-cr:GeographicRegion .
+
+# gleif-base:hasAdditionalAddressLine
+#   label: has additional address line
+#   comment: Means to collect the one to three specifically-named optional additional address line elements.
+# gleif-base:hasAddressLine1
+#   label: has address line 1
+#   comment: The mandatory first address line element.
+# gleif-base:hasAddressNumber
+#   label: has address number
+#   comment: Optional, additional structured version of an external house number, or range of numbers, contained in one of the address line elements.
+# gleif-base:hasAddressNumberWithinBuilding
+#   label: has address number within building
+#   comment: Optional, additional structured version of an internal location number, or range of numbers, contained in one of the address line elements.
+# gleif-base:hasCity
+#   label: has city
+#   comment: The mandatory name of the city.
+# gleif-base:hasFirstAddressLine
+#   label: has first address line
+#   comment: The mandatory first address line element.
+# gleif-base:hasMailRouting
+#   label: mail routing
+#   comment: Optional free text address line to hold content from other address lines containing explicit routing information (this element's presence indicates that this address is a routing / 'care of' address).
+# gleif-base:hasPostalCode
+#   label: has postal code
+#   comment: The (optional) postal code of this address as specified by the local postal service.
+# gleif-ext:hasAddressLanguage
+#   label: has address language
+#   comment: Language of an address as an IETF language tag (@xml:lang of the address element).
+# gleif-base:hasCountry
+#   label: has country
+#   comment: The country, based on the 2-character ISO 3166-1 country code.
+# gleif-base:hasGeographicRegion
+#   label: has geographic region
+#   comment: The country or region where something is located.
+# gleif-base:hasRegion
+#   label: has region
+#   comment: The (optional) region or subdivision (state, province, region, etc.) based on the 4- to 6-character ISO 3166-2 region code

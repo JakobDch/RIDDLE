@@ -1,0 +1,1218 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix cext:  <http://data.europa.eu/s66/ontology-ext#> .
+
+# R2RML: cordis (CORDIS Horizon Europe)  ->  EURIO v2.4 (+ lean extension)
+# EURIO is the ontology with which the EU Publications Office itself publishes
+# CORDIS as RDF (EURIO Knowledge Graph). It is therefore reused
+# unchanged; ontology/cordis-ext.ttl only adds 9 terms for genuine gaps.
+#
+# IRI strategy
+# The official EURIO KG assigns opaque UUID IRIs
+# (.../resource/projects/1d8de6ac-...) that cannot be reproduced from the
+# CSV bulk. This VKG therefore maps the entities via the
+# domain keys of the source — stable, traceable, derivable from the
+# data:
+#   Project        .../resource/project/{id}              (grant agreement no.)
+#   Organisation   .../resource/organisation/{pic}        (PIC, across projects)
+#   Role           .../resource/organisationrole/{projectid}_{pic}_{role}
+#   Grant          .../resource/grant/{id}
+#   Amount         .../resource/amount/{...}              (MonetaryAmount node)
+#   Site/address   .../resource/site|address/{pic}
+#   Publication    .../resource/publication/{id}
+#   FundingScheme  .../resource/fundingscheme/{code}
+#   Deliverable    .../resource/deliverable/{rcn}
+#   Deliv. type    .../resource/deliverabletype/{code}    (skos:Concept)
+#
+# Real external IRIs (federation anchors) — nothing is invented here:
+#   euroSciVoc  column conceptiri = official IRI
+#               http://data.europa.eu/8mn/euroscivoc/<uuid>, resolved via
+#               skos:notation against the EURIO KG (all 1,013 concepts)
+#   NUTS        http://data.europa.eu/nuts/code/{nutscode}  — identical to
+#               ../eurostat
+#   DOI         https://doi.org/{doi}  (publications) or the grant DOI
+#   Country     http://publications.europa.eu/resource/authority/country/...
+#               is not set: the source delivers ISO-2 ("ES"), the
+#               authority table uses ISO-3 ("ESP") — without a mapping table
+#               the IRI would be guessed. The country is given as a literal.
+#
+# R2RML pitfalls (observed with Ontop 5.4 on this mapping)
+# 1. rr:datatype is set on every literal (otherwise UnknownDatatypeException).
+# 2. Language tags via rr:language (rr:languageColumn would be RML, not R2RML).
+# 3. PG folds identifiers to lowercase -> all rr:column in lowercase.
+# 4. CASE aliases are never in the same SELECT as a CROSS JOIN LATERAL —
+#    Ontop loses them then. Where both would be needed, the CASE sits in an
+#    INNER subquery (see #OrgClass*Map).
+# 5. Reused vocabularies bring their own instances: always restrict counting
+#    questions to our own IRI space (verify_sparql.py does this).
+# 6. The organisation entity is created via GROUP BY over the PIC — a
+#    row in `organization` is a participation, not an organisation.
+#    MAX() is admissible here because per PIC there is demonstrably only one name, one
+#    VAT no., one NUTS code and one activityType (0 conflicts
+#    measured); only `sme` varies for 218 PICs (status changes over
+#    time) -> there MAX = "was ever registered as an SME".
+
+
+# 1. Project
+<#ProjectMap>
+    rr:logicalTable [ rr:tableName "project" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{id}" ;
+        rr:class eurio:Project
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:identifier ;
+        rr:objectMap [ rr:column "id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:title ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:projectStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:startDate ;
+        rr:objectMap [ rr:column "startdate" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:endDate ;
+        rr:objectMap [ rr:column "enddate" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:signatureDate ;
+        rr:objectMap [ rr:column "ecsignaturedate" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:rcn ;
+        rr:objectMap [ rr:column "rcn" ; rr:datatype xsd:nonNegativeInteger ]
+    ] .
+
+# Acronym as a separate node — this is how EURIO models it (eurio:Acronym with
+# shortForm), not as a literal on the project.
+<#ProjectAcronymMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, acronym FROM project WHERE acronym IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/acronym/{id}" ;
+        rr:class eurio:TitleAcronym
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:shortForm ;
+        rr:objectMap [ rr:column "acronym" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isAcronymOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/project/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProjectHasAcronymMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, acronym FROM project WHERE acronym IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasAcronym ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/acronym/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Keywords: the source delivers a list in one field (sometimes comma-, sometimes
+# semicolon-separated). It is not split — that would be guesswork;
+# eurio:keyword carries the original string.
+<#ProjectKeywordMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, keywords FROM project WHERE keywords IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:keyword ;
+        rr:objectMap [ rr:column "keywords" ; rr:datatype xsd:string ]
+    ] .
+
+# Total cost of the project as a MonetaryAmount node (EURIO pattern)
+<#ProjectTotalCostMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, totalcost FROM project WHERE totalcost IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/amount/totalcost_{id}" ;
+        rr:class eurio:MonetaryAmount
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:value ;
+        rr:objectMap [ rr:column "totalcost" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:currency ;
+        rr:objectMap [ rr:constant "EUR" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProjectHasTotalCostMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project WHERE totalcost IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasTotalCost ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/amount/totalcost_{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 2. Grant — the EU contribution; carries funding amount, topic/call/programme and DOI
+<#GrantMap>
+    rr:logicalTable [ rr:tableName "project" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{id}" ;
+        rr:class eurio:Grant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:funds ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/project/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProjectIsFundedByMap>
+    rr:logicalTable [ rr:tableName "project" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isFundedBy ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/grant/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Grant DOI: CORDIS assigns citable DOIs per project (10.3030/<id>).
+# As a literal (eurio:doi, xsd:anyURI range) and as a resolvable doi.org IRI.
+<#GrantDoiMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, grantdoi FROM project WHERE grantdoi IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:doi ;
+        rr:objectMap [ rr:column "grantdoi" ; rr:datatype xsd:anyURI ]
+    ] ;
+    # PITFALL: eurio:url is a DATATYPE property (range xsd:anyURI).
+    # The resolvable doi.org IRI must therefore hang on an OBJECT property,
+    # otherwise Ontop aborts with MappingOntologyMismatchException.
+    # rdfs:seeAlso is the neutral standard term for this.
+    rr:predicateObjectMap [
+        rr:predicate rdfs:seeAlso ;
+        rr:objectMap [
+            rr:template "https://doi.org/{grantdoi}" ; rr:termType rr:IRI
+        ]
+    ] .
+
+# Maximum EU contribution as MonetaryAmount on the grant
+<#GrantAmountMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, ecmaxcontribution FROM project
+        WHERE ecmaxcontribution IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/amount/ecmax_{id}" ;
+        rr:class eurio:MonetaryAmount
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:value ;
+        rr:objectMap [ rr:column "ecmaxcontribution" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:currency ;
+        rr:objectMap [ rr:constant "EUR" ; rr:datatype xsd:string ]
+    ] .
+
+<#GrantHasAmountMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project WHERE ecmaxcontribution IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasFundingAmount ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/amount/ecmax_{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 3. Funding scheme — type (HORIZON-RIA), call, topic, programme part
+#    EURIO has a separate subproperty of hasFundingScheme for each.
+<#FundingSchemeTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT fundingscheme FROM project WHERE fundingscheme IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/fundingscheme/{fundingscheme}" ;
+        rr:class eurio:FundingScheme
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:code ;
+        rr:objectMap [ rr:column "fundingscheme" ; rr:datatype xsd:string ]
+    ] .
+
+<#GrantHasSchemeTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, fundingscheme FROM project WHERE fundingscheme IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasFundingSchemeType ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/fundingscheme/{fundingscheme}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Call (masterCall)
+<#FundingSchemeCallMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT mastercall FROM project WHERE mastercall IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/fundingscheme/{mastercall}" ;
+        rr:class eurio:FundingScheme
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:code ;
+        rr:objectMap [ rr:column "mastercall" ; rr:datatype xsd:string ]
+    ] .
+
+<#GrantHasSchemeCallMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, mastercall FROM project WHERE mastercall IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasFundingSchemeCall ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/fundingscheme/{mastercall}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Topic — from topic.csv, with title
+<#FundingSchemeTopicMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT topic, MAX(title) AS title FROM topic GROUP BY topic
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/fundingscheme/{topic}" ;
+        rr:class eurio:FundingScheme
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:code ;
+        rr:objectMap [ rr:column "topic" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:title ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] .
+
+<#GrantHasSchemeTopicMap>
+    rr:logicalTable [ rr:tableName "topic" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasFundingSchemeTopic ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/fundingscheme/{topic}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Programme part / legal basis (HORIZON.2.5) — EURIO:
+# hasFundingSchemeProgramme = "indicates the legal basis under which a project
+# has been funded".
+<#FundingSchemeProgrammeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT legalbasis, MAX(title) AS title,
+               BOOL_OR(uniqueprogrammepart) AS uniquepart
+        FROM legal_basis GROUP BY legalbasis
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/fundingscheme/{legalbasis}" ;
+        rr:class eurio:FundingScheme
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:code ;
+        rr:objectMap [ rr:column "legalbasis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:title ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:uniqueProgrammePart ;
+        rr:objectMap [ rr:column "uniquepart" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#GrantHasSchemeProgrammeMap>
+    rr:logicalTable [ rr:tableName "legal_basis" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasFundingSchemeProgramme ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/fundingscheme/{legalbasis}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 4. Organisation — entity via the PIC (across projects)
+#    A row in `organization` is a participation; the organisation
+#    is created via GROUP BY organisationid (see pitfall 6 in the header).
+<#OrganisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid,
+               MAX(name)         AS name,
+               MAX(shortname)    AS shortname,
+               MAX(vatnumber)    AS vatnumber,
+               MAX(activitytype) AS activitytype,
+               MAX(rcn)          AS rcn,
+               MAX(organizationurl) AS url
+        FROM organization
+        GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+        rr:class eurio:Organisation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:pic ;
+        rr:objectMap [ rr:column "organisationid" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:legalName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:additionalName ;
+        rr:objectMap [ rr:column "shortname" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:vatNumber ;
+        rr:objectMap [ rr:column "vatnumber" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:activityType ;
+        rr:objectMap [ rr:column "activitytype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:rcn ;
+        rr:objectMap [ rr:column "rcn" ; rr:datatype xsd:nonNegativeInteger ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:url ;
+        rr:objectMap [ rr:column "url" ; rr:datatype xsd:anyURI ]
+    ] .
+
+# Fine-grained typing of the organisation by CORDA activityType
+# EURIO has its own subclasses; OTH deliberately stays without a subclass (there
+# is none, see ontology/cordis-ext.ttl) and carries only cext:activityType.
+# Pitfall 4: the CASE expression sits in an INNER subquery so that
+# Ontop does not lose the alias.
+<#OrgClassResearchMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM (
+            SELECT organisationid, MAX(activitytype) AS at
+            FROM organization GROUP BY organisationid
+        ) t WHERE at = 'REC'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+        rr:class eurio:ResearchOrganisation
+    ] .
+
+<#OrgClassEducationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM (
+            SELECT organisationid, MAX(activitytype) AS at
+            FROM organization GROUP BY organisationid
+        ) t WHERE at = 'HES'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+        rr:class eurio:HigherOrSecondaryEducation
+    ] .
+
+<#OrgClassForProfitMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM (
+            SELECT organisationid, MAX(activitytype) AS at
+            FROM organization GROUP BY organisationid
+        ) t WHERE at = 'PRC'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+        rr:class eurio:ForProfitOrganisation
+    ] .
+
+<#OrgClassPublicBodyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM (
+            SELECT organisationid, MAX(activitytype) AS at
+            FROM organization GROUP BY organisationid
+        ) t WHERE at = 'PUB'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+        rr:class eurio:PublicBody
+    ] .
+
+# SME status: eurio:SME is a class, not a flag. 218 PICs vary over
+# time -> MAX(sme) = "was ever registered as an SME" (noted in the README).
+<#OrgClassSmeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM (
+            SELECT organisationid, MAX(CASE WHEN sme THEN 1 ELSE 0 END) AS issme
+            FROM organization GROUP BY organisationid
+        ) t WHERE issme = 1
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+        rr:class eurio:SME
+    ] .
+
+
+# 5. Site / address / NUTS — EURIO separates Organisation -> Site -> Address,
+#    and according to EURIO the NUTS code hangs on an AdministrativeArea
+#    (rdfs:domain eurio:AdministrativeArea), not on the organisation.
+<#SiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM organization GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/site/{organisationid}" ;
+        rr:class eurio:Site
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isSiteOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#OrgHasSiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM organization GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasSite ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/site/{organisationid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#PostalAddressMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid,
+               MAX(street)   AS street,
+               MAX(postcode) AS postcode,
+               MAX(city)     AS city,
+               MAX(country)  AS country
+        FROM organization GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/address/{organisationid}" ;
+        rr:class eurio:PostalAddress
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:streetAddress ;
+        rr:objectMap [ rr:column "street" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:postalCode ;
+        rr:objectMap [ rr:column "postcode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:addressLocality ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:addressCountry ;
+        rr:objectMap [ rr:column "country" ; rr:datatype xsd:string ]
+    ] .
+
+<#SiteHasAddressMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM organization GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/site/{organisationid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasAddress ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/address/{organisationid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Coordinates (WGS 84) as a separate node, as in EURIO
+<#CoordinatesMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid,
+               MAX(latitude)  AS latitude,
+               MAX(longitude) AS longitude
+        FROM organization
+        WHERE latitude IS NOT NULL AND longitude IS NOT NULL
+        GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/coordinates/{organisationid}" ;
+        rr:class eurio:Coordinates
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:latitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:longitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#SiteHasCoordinatesMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid FROM organization
+        WHERE latitude IS NOT NULL AND longitude IS NOT NULL
+        GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/site/{organisationid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasCoordinates ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/coordinates/{organisationid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# NUTS: federation anchor
+# The AdministrativeArea is the NUTS region; its IRI is the official
+# NUTS IRI, identical to ../eurostat. In addition,
+# eurio:hasNUTSCode points to the same skos:Concept (EURIO range).
+# 17 rows carry two codes ("DE217;HU312"); only the first one is
+# taken there (split_part), so that no phantom region is created.
+<#AdministrativeAreaMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT split_part(nutscode, ';', 1) AS nuts
+        FROM organization WHERE nutscode IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/nuts/code/{nuts}" ;
+        rr:class eurio:AdministrativeArea
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasNUTSCode ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/nuts/code/{nuts}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#SiteHasLocationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT organisationid, split_part(MAX(nutscode), ';', 1) AS nuts
+        FROM organization WHERE nutscode IS NOT NULL
+        GROUP BY organisationid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/site/{organisationid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasGeographicalLocation ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/nuts/code/{nuts}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 6. Organisation role — the reified participation (core of the dataset)
+#    This is exactly how the official EURIO KG models it too.
+<#OrganisationRoleMap>
+    rr:logicalTable [ rr:tableName "organization" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}" ;
+        rr:class eurio:OrganisationRole
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:roleLabel ;
+        rr:objectMap [ rr:column "role" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:order ;
+        rr:objectMap [ rr:column "order" ; rr:datatype xsd:nonNegativeInteger ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:endOfParticipation ;
+        rr:objectMap [ rr:column "endofparticipation" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isRoleOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isInvolvedIn ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/project/{projectid}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isBeneficiaryOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/grant/{projectid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProjectHasInvolvedPartyMap>
+    rr:logicalTable [ rr:tableName "organization" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasInvolvedParty ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#OrgHasRoleMap>
+    rr:logicalTable [ rr:tableName "organization" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisation/{organisationid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasRole ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#GrantHasBeneficiaryMap>
+    rr:logicalTable [ rr:tableName "organization" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasBeneficiary ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# The EU contribution to this participation: in EURIO a GrantPayment with
+# hasPaymentAmount -> MonetaryAmount. netEcContribution is the same amount
+# after deduction -> isNet true.
+<#GrantPaymentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT projectid, organisationid, role FROM organization
+        WHERE eccontribution IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grantpayment/{projectid}_{organisationid}_{role}" ;
+        rr:class eurio:GrantPayment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasRecipient ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isPaymentOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/grant/{projectid}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasPaymentAmount ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/amount/ec_{projectid}_{organisationid}_{role}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#GrantPaymentAmountMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT projectid, organisationid, role, eccontribution
+        FROM organization WHERE eccontribution IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/amount/ec_{projectid}_{organisationid}_{role}" ;
+        rr:class eurio:MonetaryAmount
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:value ;
+        rr:objectMap [ rr:column "eccontribution" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:currency ;
+        rr:objectMap [ rr:constant "EUR" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isNet ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#GrantHasPaymentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT projectid, organisationid, role FROM organization
+        WHERE eccontribution IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/grant/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasPayment ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/grantpayment/{projectid}_{organisationid}_{role}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# Net EU contribution and total cost of the participation.
+# Literals on the organisation role, not further GrantPayment amounts, so that
+# eurio:hasPaymentAmount keeps exactly one amount per payment.
+<#OrgRoleNetContributionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT projectid, organisationid, role, netecontribution FROM organization
+        WHERE netecontribution IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:netEcContribution ;
+        rr:objectMap [ rr:column "netecontribution" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#OrgRoleTotalCostMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT projectid, organisationid, role, totalcost FROM organization
+        WHERE totalcost IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/organisationrole/{projectid}_{organisationid}_{role}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:participationTotalCost ;
+        rr:objectMap [ rr:column "totalcost" ; rr:datatype xsd:decimal ]
+    ] .
+
+# Deliberately unmapped: project.subcall (identical to
+# mastercall in every row), project.frameworkprogramme (always HORIZON),
+# project.topics (same as the topic table), euroscivoc_concept.depth (follows
+# from skos:broader), web_link.source / status / availablelanguages (CORDIS
+# workflow metadata: source corda/editorial/rtd, status set for 35 links,
+# languages 'en' for all but 23).
+
+
+# 7. euroSciVoc — SKOS hierarchy on the official concept IRIs
+<#EuroSciVocConceptMap>
+    rr:logicalTable [ rr:tableName "euroscivoc_concept" ] ;
+    rr:subjectMap [
+        rr:column "conceptiri" ; rr:termType rr:IRI ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [
+            rr:constant <http://data.europa.eu/8mn/euroscivoc/40c0f173-baa3-48a3-9fe6-d6e8fb366a00> ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# broader via the materialized path; JOIN on the parent codes so that here, too,
+# the official IRI (and not the code) is in the object.
+<#EuroSciVocBroaderMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.conceptiri AS child_iri, p.conceptiri AS parent_iri
+        FROM euroscivoc_concept c
+        JOIN euroscivoc_concept p ON p.euroscivoccode = c.broadercode
+        WHERE c.broadercode IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:column "child_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:broader ;
+        rr:objectMap [ rr:column "parent_iri" ; rr:termType rr:IRI ]
+    ] .
+
+# The 6 roots as topConcept of the scheme
+<#EuroSciVocTopConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT conceptiri FROM euroscivoc_concept WHERE broadercode IS NULL
+    """ ] ;
+    rr:subjectMap [ rr:column "conceptiri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:topConceptOf ;
+        rr:objectMap [
+            rr:constant <http://data.europa.eu/8mn/euroscivoc/40c0f173-baa3-48a3-9fe6-d6e8fb366a00> ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProjectEuroSciVocMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT pe.projectid, c.conceptiri
+        FROM project_euroscivoc pe
+        JOIN euroscivoc_concept c ON c.euroscivoccode = pe.euroscivoccode
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasEuroSciVocClassification ;
+        rr:objectMap [ rr:column "conceptiri" ; rr:termType rr:IRI ]
+    ] .
+
+
+# 8. Publications — results of the project; DOI as a hard external bridge
+<#PublicationMap>
+    rr:logicalTable [ rr:tableName "project_publication" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:ProjectPublication
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:title ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:authorList ;
+        rr:objectMap [ rr:column "authors" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:journalTitle ;
+        rr:objectMap [ rr:column "journaltitle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:journalNumber ;
+        rr:objectMap [ rr:column "journalnumber" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:publishedPages ;
+        rr:objectMap [ rr:column "publishedpages" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:publishedYear ;
+        rr:objectMap [ rr:column "publishedyear" ; rr:datatype xsd:nonNegativeInteger ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:publisher ;
+        rr:objectMap [ rr:column "publisher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:issn ;
+        rr:objectMap [ rr:column "issn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isbn ;
+        rr:objectMap [ rr:column "isbn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:rcn ;
+        rr:objectMap [ rr:column "rcn" ; rr:datatype xsd:nonNegativeInteger ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isResultOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/project/{projectid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProjectHasResultMap>
+    rr:logicalTable [ rr:tableName "project_publication" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasResult ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# DOI: federation anchor (Crossref/OpenAIRE)
+# As a literal (eurio:doi) and as a resolvable IRI https://doi.org/{doi}.
+<#PublicationDoiMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, doi FROM project_publication WHERE doi IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:doi ;
+        rr:objectMap [ rr:column "doi" ; rr:datatype xsd:anyURI ]
+    ] ;
+    # see comment at <#GrantDoiMap>: eurio:url is a datatype property,
+    # so the resolvable IRI hangs on rdfs:seeAlso.
+    rr:predicateObjectMap [
+        rr:predicate rdfs:seeAlso ;
+        rr:objectMap [
+            rr:template "https://doi.org/{doi}" ; rr:termType rr:IRI
+        ]
+    ] .
+
+# Publication type -> EURIO subclasses
+# The source values are plain text ("Peer reviewed articles"); EURIO has
+# its own classes for them. "Other" deliberately stays without a subclass.
+<#PubClassJournalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project_publication
+        WHERE ispublishedas IN ('Peer reviewed articles')
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:JournalPaper
+    ] .
+
+<#PubClassConferenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project_publication
+        WHERE ispublishedas = 'Conference proceedings'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:ConferencePaper
+    ] .
+
+<#PubClassBookMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project_publication
+        WHERE ispublishedas = 'Monographic books'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:Book
+    ] .
+
+<#PubClassChapterMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project_publication
+        WHERE ispublishedas = 'Book chapters'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:BookChapter
+    ] .
+
+<#PubClassThesisMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project_publication
+        WHERE ispublishedas = 'Thesis and dissertations'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:ThesisDissertation
+    ] .
+
+<#PubClassNonPeerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id FROM project_publication
+        WHERE ispublishedas = 'Non-peer reviewed articles'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/publication/{id}" ;
+        rr:class eurio:NonPeerReviewedPublication
+    ] .
+
+
+# 9. Web links — own extension class (rationale see cordis-ext.ttl)
+<#WebLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, projectid, physurl, type FROM web_link
+        WHERE physurl IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/weblink/{id}" ;
+        rr:class cext:WebLink
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:url ;
+        rr:objectMap [ rr:column "physurl" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:linkType ;
+        rr:objectMap [ rr:column "type" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProjectHasWebLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id, projectid FROM web_link WHERE physurl IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cext:hasWebLink ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/weblink/{id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 10. Deliverables — from the separate deliverables file
+#     eurio:ProjectDeliverable is a eurio:Result of the project, typed via
+#     eurio:hasResultType (range skos:Concept). The source has no title and no
+#     id column; the CORDIS record number (rcn) is unique and is the key. The
+#     column `description` is beneficiary text and is not loaded.
+#     The download URL of most deliverables also appears as a cext:WebLink of
+#     type projectDeliverable (other subject IRI, same eurio:url literal);
+#     the two are not merged because the link list is the older vintage.
+<#DeliverableMap>
+    rr:logicalTable [ rr:tableName "deliverable" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/deliverable/{rcn}" ;
+        rr:class eurio:ProjectDeliverable
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:rcn ;
+        rr:objectMap [ rr:column "rcn" ; rr:datatype xsd:nonNegativeInteger ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:url ;
+        rr:objectMap [ rr:column "url" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:isResultOf ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/project/{projectid}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#ProjectHasDeliverableMap>
+    rr:logicalTable [ rr:tableName "deliverable" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/project/{projectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasResult ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/deliverable/{rcn}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+<#DeliverableHasTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT d.rcn, t.code
+        FROM deliverable d
+        JOIN deliverable_type t ON t.label = d.deliverabletype
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/deliverable/{rcn}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eurio:hasResultType ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/s66/resource/deliverabletype/{code}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# The deliverable types as concepts: code from the CORDIS field documentation
+# (skos:notation), label as written in the source (skos:prefLabel). Only types
+# that occur in the data.
+<#DeliverableTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.code, t.label
+        FROM deliverable_type t
+        WHERE EXISTS (SELECT 1 FROM deliverable d
+                      WHERE d.deliverabletype = t.label)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/s66/resource/deliverabletype/{code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] .

@@ -1,0 +1,28 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Deleted market actor
+# comment: Market actor deleted from the register (MaStR source table 'deleted_market_actors', 5 columns).
+mastr:DeletedMarketActor a owl:Class ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasLastUpdateDate xsd:dateTime ;
+    mastr:hasMarketActorMastrNumber xsd:string ;
+    mastr:hasMarketActorStatus xsd:string .
+
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasLastUpdateDate
+#   label: has last update date
+#   comment: Maps MaStR source column 'DatumLetzeAktualisierung'.
+# mastr:hasMarketActorMastrNumber
+#   label: has market actor MaStR number
+#   comment: Maps MaStR source column 'MarktakteurMastrNummer'.
+# mastr:hasMarketActorStatus
+#   label: has market actor status
+#   comment: Maps MaStR source column 'MarktakteurStatus'.

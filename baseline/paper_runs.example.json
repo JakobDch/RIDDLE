@@ -1,0 +1,12 @@
+{
+  "models": [
+    {"name": "DeepSeek-V4.1-Flash", "key": "Deepseek", "short": "DeepSeek",
+     "runs": ["deepseek_r1", "deepseek_r2", "deepseek_r3"]},
+    {"name": "Qwen3.8-27B", "key": "Qwen", "short": "Qwen",
+     "runs": ["qwen_r1", "qwen_r2", "qwen_r3"]},
+    {"name": "GPT-6.2 Sol", "key": "Sol", "short": "Sol",
+     "runs": ["sol_r1", "sol_r2", "sol_r3"]}
+  ],
+  "ratings": "ratings/analysis.json",
+  "paper": "paper"
+}

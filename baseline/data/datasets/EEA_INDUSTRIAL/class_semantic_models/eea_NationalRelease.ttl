@@ -1,0 +1,32 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: national aggregate release
+# comment: Pre-computed national total per pollutant, medium and year, as published by the EEA itself; kept alongside the facility-level records, and because of confidentiality thresholds the two need not agree with a sum over the facilities.
+eea:NationalRelease a owl:Class ;
+    eea:countryName xsd:string ;
+    eea:quantity xsd:decimal ;
+    eea:quantityKg xsd:decimal ;
+    eea:reportingYear xsd:integer ;
+    eea:medium rdfs:Resource ;
+    eea:pollutant rdfs:Resource .
+
+# eea:countryName
+#   label: country name
+#   comment: Country name as printed in the published CSVs.
+# eea:quantity
+#   label: reported quantity
+#   comment: Umbrella property of eea:quantityKg and eea:quantityTonnes, which differ in unit.
+# eea:quantityKg
+#   label: quantity (kg/year)
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:medium
+#   label: receiving medium
+#   comment: Eionet MediumCodeValue (AIR / WATER / LAND).
+# eea:pollutant
+#   label: pollutant
+#   comment: Pollutant of a release or transfer, as an Eionet SKOS concept dd:EPRTRandLCP/EPRTRPollutantCodeValue/{code}.

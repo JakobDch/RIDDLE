@@ -1,0 +1,6 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Flow direction
+# comment: Direction of Input or Output flow. (eILCD)
+oriont:FlowDirection a owl:Class .

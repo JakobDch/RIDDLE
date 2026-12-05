@@ -1,0 +1,54 @@
+@prefix dwd: <https://opendata.dwd.de/ontology/cdc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: weather observation
+# comment: One measured value of one observable property for one station and one hour (UTC). The source row carries both TT_TU and RF_TU; it is split into two observations, because one sosa:Observation has exactly one sosa:observedProperty.
+# every dwd:WeatherObservation is also a: sosa:Observation
+dwd:WeatherObservation a owl:Class ;
+    dwd:datasetPart xsd:string ;
+    dwd:qualityLevelCode xsd:integer ;
+    dwd:stationId xsd:integer ;
+    sosa:hasSimpleResult xsd:decimal ;
+    sosa:resultTime xsd:dateTime ;
+    dwd:hasQualityLevel skos:Concept ;
+    qudt:hasUnit rdfs:Resource ;
+    sosa:hasFeatureOfInterest sosa:FeatureOfInterest ;
+    sosa:madeBySensor ssn:System ;
+    sosa:observedProperty ssn:Property ;
+    sosa:phenomenonTime time:TemporalEntity .
+
+# dwd:datasetPart
+#   label: dataset part
+#   comment: Which part of the CDC archive the row came from. The 'historical' part is version-controlled and fully quality-checked (values are stable), the 'recent' part is not yet fully checked and its values may still change.
+# dwd:qualityLevelCode
+#   label: quality level code
+# dwd:stationId
+#   label: station id
+#   comment: DWD station number. Maps source column 'STATIONS_ID'.
+# sosa:hasSimpleResult
+#   label: has simple result
+#   comment: The simple value of an Observation or Actuation or act of Sampling.
+# sosa:resultTime
+#   label: result time
+#   comment: The result time is the instant of time when the Observation, Actuation or Sampling activity was completed.
+# dwd:hasQualityLevel
+#   label: has quality level
+# sosa:hasFeatureOfInterest
+#   label: has feature of interest
+#   comment: A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled.
+# sosa:madeBySensor
+#   label: made by sensor
+#   comment: Relation between an Observation and the Sensor which made the Observation.
+# sosa:observedProperty
+#   label: observed property
+#   comment: Relation linking an Observation to the property that was observed. The ObservableProperty should be a property of the FeatureOfInterest (linked by hasFeatureOfInterest) of this Observation.
+# sosa:phenomenonTime
+#   label: phenomenon time
+#   comment: The time that the Result of an Observation, Actuation or Sampling applies to the FeatureOfInterest. Not necessarily the same as the resultTime. May be an Interval or an Instant, or some other compound TemporalEntity.

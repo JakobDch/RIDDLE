@@ -1,0 +1,27 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Currency rate
+aw:CurrencyRate a owl:Class ;
+    aw:hasCurrencyRateDate xsd:dateTime ;
+    aw:hasEndOfDayRate xsd:decimal ;
+    aw:hasExchangeRate xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasCurrency aw:Currency ;
+    aw:hasToCurrency aw:Currency .
+
+# aw:hasCurrencyRateDate
+#   label: has currency rate date
+# aw:hasEndOfDayRate
+#   label: has end-of-day rate
+# aw:hasExchangeRate
+#   label: has exchange rate
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasCurrency
+#   label: has currency
+#   comment: On a currency rate: the currency converted from. On a country or region: a currency used there.
+# aw:hasToCurrency
+#   label: has target currency
+#   comment: The currency converted to.

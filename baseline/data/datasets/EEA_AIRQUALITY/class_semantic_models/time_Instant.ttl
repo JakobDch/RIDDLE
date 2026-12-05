@@ -1,0 +1,13 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Time instant
+# comment: A temporal entity with zero extent or duration
+# every time:Instant is also a: time:TemporalEntity
+time:Instant a owl:Class ;
+    time:inXSDDateTime xsd:dateTime .
+
+# time:inXSDDateTime
+#   label: in XSD Date-Time
+#   comment: Position of an instant, expressed using xsd:dateTime

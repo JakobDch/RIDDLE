@@ -1,0 +1,390 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ais:  <https://marinecadastre.gov/ontology/ais#> .
+@prefix vt:   <https://marinecadastre.gov/codelist/vesseltype/> .
+@prefix vtg:  <https://marinecadastre.gov/codelist/vesseltypegroup/> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+# R2RML: ais_gom  ->  AIS movement ontology
+# IRI strategy
+#   Vessel        .../resource/vessel/{mmsi}          <- MMSI, genuine key
+#   Pos. report   .../resource/position/{report_id}   <- synthetic, see below
+#   Geometry      .../resource/geometry/{report_id}   <- own IRI, GeoSPARQL
+#   Trajectory    .../resource/trajectory/{mmsi}_{yyyymmdd}
+#   Interval      .../resource/interval/{traj_id}
+#   Vessel type   codelist/vesseltype/{vessel_type}   <- ITU code as IRI
+#
+# Why report_id is synthetic
+# The source has no report key. The natural pair
+# (mmsi, base_date_time) would be unique after the 5-minute resampling,
+# but would yield IRIs with a timestamp literal inside -- and, more importantly, a
+# two-column rr:template. Composite template IRIs make aggregates
+# expensive in Ontop (6-11 minutes on epa_tri), because Ontop builds the string
+# at runtime and cannot use the index. A BIGINT column with a
+# primary-key index is orders of magnitude cheaper.
+#
+# Geometry without POSTGIS
+# The database has no PostGIS. The WKT
+# string is therefore materialised at load time (column ais_position.wkt) instead of
+# being built in the mapping via CONCAT. This keeps geo:asWKT a pure column
+# projection -- no expression, no runtime string building. The datatype
+# geo:wktLiteral is mandatory here, otherwise Ontop throws UnknownDatatypeException.
+#
+# rr:datatype is set explicitly everywhere. No rr:languageColumn (that is
+# RML, not R2RML). All column names lower-case (Postgres).
+
+
+# 1. Vessel type code list
+<#VesselTypeMap>
+    rr:logicalTable [ rr:tableName "ais_vessel_type" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/codelist/vesseltype/{vessel_type}" ;
+        rr:class ais:VesselTypeCode ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:typeCode ;
+        rr:objectMap [ rr:column "vessel_type" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "vessel_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "type_label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "type_label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:object <https://marinecadastre.gov/codelist/vesseltype>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:broader ;
+        rr:objectMap [
+            rr:template "https://marinecadastre.gov/codelist/vesseltypegroup/{group_slug}"
+        ]
+    ] .
+
+# The groups themselves -- DISTINCT, so that each group is created exactly once.
+<#VesselTypeGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT group_slug, type_group
+          FROM ais_vessel_type
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/codelist/vesseltypegroup/{group_slug}" ;
+        rr:class ais:VesselTypeGroup ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "type_group" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "type_group" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:object <https://marinecadastre.gov/codelist/vesseltype>
+    ] .
+
+
+# 2. Vessels
+<#VesselMap>
+    rr:logicalTable [ rr:tableName "ais_vessel" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/vessel/{mmsi}" ;
+        rr:class ais:Vessel
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:mmsi ;
+        rr:objectMap [ rr:column "mmsi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:vesselName ;
+        rr:objectMap [ rr:column "vessel_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "vessel_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:imoNumber ;
+        rr:objectMap [ rr:column "imo" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:callSign ;
+        rr:objectMap [ rr:column "call_sign" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:length ;
+        rr:objectMap [ rr:column "length" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:width ;
+        rr:objectMap [ rr:column "width" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:draft ;
+        rr:objectMap [ rr:column "draft" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:cargoCode ;
+        rr:objectMap [ rr:column "cargo" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:transceiverClass ;
+        rr:objectMap [ rr:column "transceiver_class" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:observationCount ;
+        rr:objectMap [ rr:column "n_obs" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:vesselType ;
+        rr:objectMap [
+            rr:template "https://marinecadastre.gov/codelist/vesseltype/{vessel_type}"
+        ]
+    ] .
+
+
+# Vessel -> flag state
+# The source carries no flag; it is in the first three digits of the MMSI (the
+# Maritime Identification Digits). ais_vessel_flag (sources/ais_gom/mapping/flag_state.sql) resolves them
+# with the ITU table, so that a question about the flag needs nothing from outside
+# the data.
+<#VesselFlagStateMap>
+    rr:logicalTable [ rr:tableName "ais_vessel_flag" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/vessel/{mmsi}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:flagState ;
+        rr:objectMap [ rr:column "flag_state" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Position reports  -- sosa:Observation + geo:Feature
+<#PositionReportMap>
+    rr:logicalTable [ rr:tableName "ais_position" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/position/{report_id}" ;
+        rr:class ais:PositionReport
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:baseDateTime ;
+        rr:objectMap [ rr:column "base_date_time" ; rr:datatype xsd:dateTime ]
+    ] ;
+    # sosa:resultTime redundant with ais:baseDateTime -- deliberately both, so that
+    # generic SOSA queries work without knowledge of the ais vocabulary.
+    rr:predicateObjectMap [
+        rr:predicate sosa:resultTime ;
+        rr:objectMap [ rr:column "base_date_time" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:latitude ;
+        rr:objectMap [ rr:column "lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:longitude ;
+        rr:objectMap [ rr:column "lon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:speedOverGround ;
+        rr:objectMap [ rr:column "sog" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:courseOverGround ;
+        rr:objectMap [ rr:column "cog" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:heading ;
+        rr:objectMap [ rr:column "heading" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:navigationalStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:reportOf ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/vessel/{mmsi}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasFeatureOfInterest ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/vessel/{mmsi}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:hasGeometry ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/geometry/{report_id}" ]
+    ] .
+
+# Geometry as a separate subject -- as GeoSPARQL requires: the feature carries
+# geo:hasGeometry to a geo:Geometry, and only that carries geo:asWKT.
+# geo:asWKT directly on the feature would violate GeoSPARQL.
+<#PositionGeometryMap>
+    rr:logicalTable [ rr:tableName "ais_position" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/geometry/{report_id}" ;
+        rr:class geo:Geometry ;
+        rr:class geo:Point
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:asWKT ;
+        rr:objectMap [ rr:column "wkt" ; rr:datatype geo:wktLiteral ]
+    ] .
+
+
+# 4. Daily trajectories
+<#TrajectoryMap>
+    rr:logicalTable [ rr:tableName "ais_trajectory" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/trajectory/{traj_id}" ;
+        rr:class ais:Trajectory
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:trajectoryOf ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/vessel/{mmsi}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:trajectoryDate ;
+        rr:objectMap [ rr:column "traj_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:startTime ;
+        rr:objectMap [ rr:column "start_time" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:endTime ;
+        rr:objectMap [ rr:column "end_time" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:reportCount ;
+        rr:objectMap [ rr:column "report_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:maxSpeed ;
+        rr:objectMap [ rr:column "max_sog" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:avgSpeed ;
+        rr:objectMap [ rr:column "avg_sog" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:stationaryShare ;
+        rr:objectMap [ rr:column "stationary_share" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:hasTemporalExtent ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/interval/{traj_id}" ]
+    ] .
+
+# OWL-Time interval of the trajectory. time:hasBeginning/hasEnd require
+# time:Instant nodes; the timestamps are attached to them as time:inXSDDateTime.
+<#TrajectoryIntervalMap>
+    rr:logicalTable [ rr:tableName "ais_trajectory" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/interval/{traj_id}" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/instant/{traj_id}/start" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/instant/{traj_id}/end" ]
+    ] .
+
+<#TrajectoryStartInstantMap>
+    rr:logicalTable [ rr:tableName "ais_trajectory" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/instant/{traj_id}/start" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDateTime ;
+        rr:objectMap [ rr:column "start_time" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#TrajectoryEndInstantMap>
+    rr:logicalTable [ rr:tableName "ais_trajectory" ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/instant/{traj_id}/end" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDateTime ;
+        rr:objectMap [ rr:column "end_time" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# Assignment position report -> trajectory. The trajectory key is
+# {mmsi}_{yyyymmdd}; report_date is already a DATE in ais_position,
+# so the string is composed from two columns -- report_date must
+# appear in the SELECT as a compact digit sequence for this.
+# Caution: in Ontop 5.4, a CASE alias and CROSS JOIN LATERAL must
+# not appear in the same SELECT; neither is needed here, a simple
+# to_char suffices.
+# The explicit ::text cast gives Ontop the column type of traj_id: without it,
+# Ontop 5.4 rejects every query with an unbound trajectory
+# (?s ais:hasPositionReport ?o) with MinorOntopInternalBugException
+# "unique and known DB term type".
+<#TrajectoryHasReportMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT report_id,
+               (mmsi || '_' || to_char(report_date, 'YYYYMMDD'))::text AS traj_id
+          FROM ais_position
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://marinecadastre.gov/resource/trajectory/{traj_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:hasPositionReport ;
+        rr:objectMap [ rr:template "https://marinecadastre.gov/resource/position/{report_id}" ]
+    ] .
+
+
+# Further source columns
+# Deliberately unmapped: ais_position.vessel_type (the vessel's type is on the
+# vessel; every vessel has one type in the extract, ais_vessel.type_variants = 1
+# throughout), ais_vessel.type_variants (load diagnostic), table plat_ref (a
+# working copy of the bsee platform coordinates, served by the bsee endpoint).
+<#VesselSeenMap>
+    rr:logicalTable [ rr:tableName "ais_vessel" ] ;
+    rr:subjectMap [ rr:template "https://marinecadastre.gov/resource/vessel/{mmsi}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:firstSeen ;
+        rr:objectMap [ rr:column "first_seen" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:lastSeen ;
+        rr:objectMap [ rr:column "last_seen" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#TrajectoryBoundsMap>
+    rr:logicalTable [ rr:tableName "ais_trajectory" ] ;
+    rr:subjectMap [ rr:template "https://marinecadastre.gov/resource/trajectory/{traj_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:minLatitude ;
+        rr:objectMap [ rr:column "min_lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:maxLatitude ;
+        rr:objectMap [ rr:column "max_lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:minLongitude ;
+        rr:objectMap [ rr:column "min_lon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ais:maxLongitude ;
+        rr:objectMap [ rr:column "max_lon" ; rr:datatype xsd:double ]
+    ] .

@@ -1,0 +1,20 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pv: <https://data.uspto.gov/ontology/patentsview#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: individual assignee
+# comment: A natural person recorded as assignee (assignee_type 4 = US individual, 5 = foreign individual).
+# every pv:IndividualAssignee is also a: foaf:Person
+pv:IndividualAssignee a owl:Class ;
+    org:identifier xsd:string ;
+    pv:assigneeId xsd:string ;
+    skos:notation xsd:string .
+
+# org:identifier
+#   label: identifier
+#   comment: Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.
+# pv:assigneeId
+#   label: disambiguated assignee id

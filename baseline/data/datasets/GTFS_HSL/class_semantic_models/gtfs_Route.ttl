@@ -1,0 +1,37 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Route
+# comment: A gtfs:Route is a commercial route followed entirely or partly by gtfs:Trips
+gtfs:Route a owl:Class ;
+    dct:identifier xsd:string ;
+    gtfs:longName xsd:string ;
+    gtfs:shortName xsd:string ;
+    rdfs:label rdf:langString ;
+    gtfs:agency foaf:Agent ;
+    gtfs:routeType rdfs:Resource ;
+    gtfs:routeUrl rdfs:Resource ;
+    gtfsx:hasEmissionProfile gtfsx:EmissionProfile .
+
+# gtfs:longName
+#   label: Long name
+#   comment: Long name given to a route. This name is generally more descriptive than the gtfs:shortName and often includes the route's destination or stop.
+# gtfs:shortName
+#   label: Short name
+#   comment: Short name given to a route or a trip
+# gtfs:agency
+#   label: agency
+#   comment: links to an agency that this is part of.
+# gtfs:routeType
+#   label: Route type
+#   comment: Indicates the type of transportation used on a route.
+# gtfs:routeUrl
+#   label: route URL
+# gtfsx:hasEmissionProfile
+#   label: has emission profile

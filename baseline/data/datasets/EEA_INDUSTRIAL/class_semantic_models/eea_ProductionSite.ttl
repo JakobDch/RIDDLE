@@ -1,0 +1,28 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: production site
+# comment: Outermost level: the geographic site. Groups facilities that share a location.
+eea:ProductionSite a owl:Class ;
+    eea:countryCode xsd:string ;
+    eea:inspireId xsd:string ;
+    eea:thematicId xsd:string ;
+    eea:thematicIdScheme xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string .
+
+# eea:countryCode
+#   label: ISO 3166-1 alpha-2 country code
+# eea:inspireId
+#   label: INSPIRE identifier
+#   comment: The key used at every level; not always a real national identifier, since unmatched pre-2017 records were given dummy IDs in the namespace <CC>.EEA during the historical mapping exercise.
+# eea:thematicId
+#   label: thematic identifier
+#   comment: National identifier of the site or facility in the reporting country's own register (thematicId).
+# eea:thematicIdScheme
+#   label: thematic identifier scheme
+#   comment: Scheme of the thematic identifier, e.g. NATIONAL IDENTIFIER.

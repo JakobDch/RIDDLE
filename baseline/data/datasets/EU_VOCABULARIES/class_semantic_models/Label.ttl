@@ -1,0 +1,47 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix euvoc: <http://publications.europa.eu/ontology/euvoc#> .
+@prefix lexinfo: <http://www.lexinfo.net/ontology/2.0/lexinfo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Label
+# definition: A special class of lexical entities.
+skosxl:Label
+    dct:created xsd:date ;
+    dct:modified xsd:date ;
+    lexinfo:romanization xsd:string ;
+    lexinfo:transliteration xsd:string ;
+    rdfs:comment xsd:string ;
+    owl:versionInfo xsd:string ;
+    skosxl:literalForm rdf:langString ;
+    skosxl:literalForm xsd:string ;
+    euvoc:status owl:Thing ;
+    dct:type owl:Thing .
+
+# euvoc:status
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# dct:created
+#   label: Date Created
+#   comment: Date of creation of the resource.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:modified
+#   label: Date Modified
+#   comment: Date on which the resource was changed.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:type
+#   label: Type
+#   comment: The nature or genre of the resource.
+#   description: Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [[DCMI-TYPE](http://dublincore.org/documents/dcmi-type-vocabulary/)]. To describe the file format, physical medium, or dimensions of the resource, use the property Format.
+# lexinfo:romanization
+#   label: romanization
+#   comment: Transcription or transliteration from non-Latin script into Latin script.
+# lexinfo:transliteration
+#   label: transliteration
+#   comment: Form resulting from the conversion of one writing system into another
+# skosxl:literalForm
+#   label: literal form
+#   comment: If two instances of the class skosxl:Label have the same literal form, they are not necessarily the same resource.
+#   definition: The property skosxl:literalForm is used to give the literal form of an skosxl:Label.

@@ -1,0 +1,31 @@
+@prefix fts: <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Site
+# comment: An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physical location. However, we don't exclude the possibility of non-physical sites such as a virtual office with an associated post box and phone reception service. Extensions may provide subclasses to denote particular types of site.
+org:Site a owl:Class ;
+    fts:beneficiaryCountry xsd:string ;
+    fts:city xsd:string ;
+    fts:nuts2Label xsd:string ;
+    fts:postalCode xsd:string ;
+    fts:streetAddress xsd:string ;
+    fts:nuts2Region skos:Concept .
+
+# fts:beneficiaryCountry
+#   label: beneficiary country
+# fts:city
+#   label: city
+# fts:nuts2Label
+#   label: NUTS 2 region label as published
+#   comment: Region name exactly as published in the NUTS2 column of the FTS file. The spelling varies between annual files.
+# fts:postalCode
+#   label: postal code
+# fts:streetAddress
+#   label: street address
+#   comment: Street address of the beneficiary as published (Address column).
+# fts:nuts2Region
+#   label: NUTS 2 region
+#   comment: Official NUTS region IRI from the EU vocabulary (http://data.europa.eu/nuts/code/...) resolved from the published region name. Where the published name designates a whole country or a NUTS 1 region, the IRI is that of the country (level 0) or NUTS 1 region; see fts:nutsLevel.

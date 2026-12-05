@@ -1,0 +1,58 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Gathering class for critical/central elements in the Procurement Process. TODO: add definition Additional information: Alias: ProcurementComponent
+epo:ProcurementElement a owl:Class ;
+    epox:hasCountryCodeIso3 xsd:string ;
+    epox:hasDescription xsd:string ;
+    epox:hasNoticeLocalId xsd:string ;
+    epox:hasNutsCode xsd:string ;
+    epox:hasPlannedEndDate xsd:date ;
+    epox:hasPlannedStartDate xsd:date ;
+    epox:hasProcedureIdentifier xsd:string ;
+    epox:hasProcurementTypeCode xsd:string ;
+    rdfs:label xsd:string ;
+    epo:hasCountryCode rdfs:Resource ;
+    epo:hasEstimatedValue epo:MaskableObject ;
+    epo:hasNutsCode rdfs:Resource ;
+    epo:hasPurpose epo:Purpose ;
+    epox:appearsInNotice epo:Notice .
+
+# epox:hasCountryCodeIso3
+#   label: has country code (ISO 3166-1 alpha-3)
+#   comment: Three-letter ISO 3166-1 country code as printed in the notice (POL, FRA, HRV).
+# epox:hasDescription
+#   label: has description
+#   comment: Free-text description of the lot (BT-24).
+# epox:hasNoticeLocalId
+#   label: has notice-local id
+#   comment: Identifier valid only within one notice (ORG-0001, LOT-0001, TEN-0001, RES-0001, CON-0001). The same identifier in another notice denotes a different resource.
+# epox:hasNutsCode
+#   label: has NUTS code
+#   comment: NUTS region code: of the address for an organisation, of the place of performance for a lot. The region as IRI (http://data.europa.eu/nuts/code/{code}) is given by epo:hasNutsCode.
+# epox:hasPlannedEndDate
+#   label: has planned end date
+#   comment: Planned end of the contract duration of the lot (BT-537).
+# epox:hasPlannedStartDate
+#   label: has planned start date
+#   comment: Planned start of the contract duration of the lot (BT-536).
+# epox:hasProcedureIdentifier
+#   label: has procedure identifier
+#   comment: Identifier of the procurement procedure (cbc:ContractFolderID, BT-04). All notices published for the same procedure carry the same identifier.
+# epox:hasProcurementTypeCode
+#   label: has procurement type code
+#   comment: works | supplies | services
+# epo:hasCountryCode
+#   comment: Relation indicating the Country code.
+# epo:hasEstimatedValue
+#   comment: A forecast of the value of the procurement before competition. Additional Information: Different cases of estimated values may refer to a lot, the global value of the procedure, or of a combinatorial value of a group of lots. The forecast is calculated by the buyer and covers all revenues whether coming from the buyer or third parties. See for example recital (19), Article 5 of Directive 2014/24/EU and other articles from the rest of Directives about procurement. In the case of framework agreements and dynamic purchasing systems this refers to the maximum estimated value.
+# epo:hasNutsCode
+#   comment: Relation indicating the Nomenclature of Territorial Units for Statistics code.
+# epo:hasPurpose
+#   comment: Relation indicating the Purpose of a concept.
+# epox:appearsInNotice
+#   label: appears in notice
+#   comment: The notice in which this organisation, lot, tender, lot result or contract occurs.

@@ -1,0 +1,30 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tri: <https://www.epa.gov/tri/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: release to land
+# comment: Landfills (5.5.1A/B), land treatment (5.5.2), surface impoundments (5.5.3A/B), other disposal (5.5.4).
+# every tri:LandRelease is also a: tri:ChemicalRelease
+tri:LandRelease a owl:Class ;
+    tri:amount xsd:double ;
+    tri:mediumCode xsd:string ;
+    tri:sectionCode xsd:string ;
+    tri:reportedOn tri:ReportingForm ;
+    tri:unit rdfs:Resource .
+
+# tri:amount
+#   label: amount
+#   comment: Reported quantity in the form's unit of measure (pounds or grams — see tri:unit). Used by ChemicalRelease, OffsiteTransfer and WasteManagementQuantity, hence no domain.
+# tri:mediumCode
+#   label: release medium code
+#   comment: FUGITIVE_AIR | STACK_AIR | WATER | UNDERGROUND_CLASS_I | UNDERGROUND_CLASS_II_V | RCRA_C_LANDFILL | OTHER_LANDFILL | LAND_TREATMENT | RCRA_SURFACE_IMPOUNDMENT | OTHER_SURFACE_IMPOUNDMENT | OTHER_DISPOSAL.
+# tri:sectionCode
+#   label: Form R section code
+#   comment: The source column's section number ("5.1", "6.2 M24", "8.4", ...) — preserves the original wide-column identity of each unpivoted value.
+# tri:reportedOn
+#   label: reported on form
+#   comment: Links a release, transfer or waste-management quantity to its reporting form; facility and chemical are reached through the form.
+# tri:unit
+#   label: unit of measure (QUDT)
+#   comment: QUDT unit IRI of a reported quantity: unit:LB for pounds, unit:GM for grams (dioxin-like chemicals). Values are not converted.

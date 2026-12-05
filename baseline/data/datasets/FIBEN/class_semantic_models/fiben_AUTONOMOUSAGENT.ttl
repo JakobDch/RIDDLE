@@ -1,0 +1,5 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: AUTONOMOUSAGENT
+fiben:AUTONOMOUSAGENT a owl:Class .

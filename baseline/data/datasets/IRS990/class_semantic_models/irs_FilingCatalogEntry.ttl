@@ -1,0 +1,40 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix irs: <https://www.irs.gov/charities-non-profits/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: filing catalog entry
+# comment: An entry of the IRS annual index listing a published filing.
+irs:FilingCatalogEntry a owl:Class ;
+    irs:catalogObjectId xsd:string ;
+    irs:documentLocatorNumber xsd:string ;
+    irs:submissionDate xsd:string ;
+    irs:taxPeriod xsd:string ;
+    irs:taxpayerName xsd:string ;
+    rdfs:label xsd:string ;
+    irs:catalogEntryFor foaf:Agent ;
+    irs:catalogReturnType skos:Concept ;
+    irs:hasXmlFiling irs:Form990Filing .
+
+# irs:catalogObjectId
+#   label: catalog object identifier
+#   comment: The IRS object ID of the filing listed in this entry of the annual index.
+# irs:documentLocatorNumber
+#   label: document locator number
+#   comment: IRS document locator number (DLN) of the filing listed in the annual index.
+# irs:submissionDate
+#   label: submission date
+# irs:taxPeriod
+#   label: tax period
+# irs:taxpayerName
+#   label: taxpayer name
+# irs:catalogEntryFor
+#   label: catalog entry for
+# irs:catalogReturnType
+#   label: catalog return type
+#   comment: Form type of the filing listed in the annual index (990, 990EZ, 990PF, 990T).
+# irs:hasXmlFiling
+#   label: has XML filing
+#   comment: Present only where the filing's XML is part of the loaded extract.

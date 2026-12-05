@@ -1,0 +1,1619 @@
+@prefix rr:  <http://www.w3.org/ns/r2rml#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix cx:  <https://catenax.example.org/ontology/ext#> .
+
+# Catena-X R2RML
+# Maps the normalised schema (see sources/catena_x/mapping/schema.sql) onto the extension ontology.
+#
+# IRI templates: catenax_id is already a URN (urn:uuid:...). It is not
+# adopted as the IRI but embedded into an HTTP IRI -- URNs are
+# valid IRIs, but not dereferenceable, and the dual role as a literal
+# (cx:catenaXId) thus stays cleanly separated.
+#
+# All IRI segments are separated by /id/: Ontop matches subject templates by
+# prefix, so .../address/{id} would also capture .../addresstype/1.
+#
+# rr:datatype is set everywhere -- otherwise UnknownDatatypeException.
+
+# Digital twin
+<#Twin> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_twin" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ;
+                  rr:class cx:DigitalTwin ] ;
+  rr:predicateObjectMap [ rr:predicate cx:catenaXId ;
+      rr:objectMap [ rr:column "catenax_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:bpnl ;
+      rr:objectMap [ rr:column "bpnl" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ownedBy ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partner/id/{bpnl}" ] ] .
+
+<#Partner> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_business_partner" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/partner/id/{bpnl}" ;
+                  rr:class cx:BusinessPartner ] ;
+  rr:predicateObjectMap [ rr:predicate cx:bpnl ;
+      rr:objectMap [ rr:column "bpnl" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:twinCount ;
+      rr:objectMap [ rr:column "twin_count" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:isSupplier ;
+      rr:objectMap [ rr:column "is_supplier" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:isCustomer ;
+      rr:objectMap [ rr:column "is_customer" ; rr:datatype xsd:boolean ] ] .
+
+# Part kinds — SerialPart, Batch, PartAsSpecified, PartAsPlanned on the same
+# twin IRI (no twin carries two of them with overlapping properties);
+# JustInSequencePart on a resource of its own (see <#JisPart>)
+# Important: same subject template as <#Twin>. Otherwise a SerialPart would be
+# a different resource from its twin (in adventureworks, separate IRIs for
+# person/vendor/store would give 41,861 instead of 20,777 BusinessEntities).
+<#SerialPart> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_serial_part" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ;
+                  rr:class cx:SerialPart ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemVersion ;
+      rr:objectMap [ rr:column "item_version" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingDate ;
+      rr:objectMap [ rr:column "manufacturing_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingCountry ;
+      rr:objectMap [ rr:column "manufacturing_country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerPartId ;
+      rr:objectMap [ rr:column "manufacturer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:customerPartId ;
+      rr:objectMap [ rr:column "customer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtManufacturer ;
+      rr:objectMap [ rr:column "name_at_manufacturer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtCustomer ;
+      rr:objectMap [ rr:column "name_at_customer" ; rr:datatype xsd:string ] ] .
+
+<#Batch> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_batch" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ;
+                  rr:class cx:Batch ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemVersion ;
+      rr:objectMap [ rr:column "item_version" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingDate ;
+      rr:objectMap [ rr:column "manufacturing_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingCountry ;
+      rr:objectMap [ rr:column "manufacturing_country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerPartId ;
+      rr:objectMap [ rr:column "manufacturer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtManufacturer ;
+      rr:objectMap [ rr:column "name_at_manufacturer" ; rr:datatype xsd:string ] ] .
+
+# JustInSequencePart: the payload is a resource of its own, linked from the
+# twin. All 10 JIS twins are also SerialParts with different values for the
+# same properties; on a shared twin IRI the two aspects would collide, and
+# Ontop's untyped COUNT would drop 10 values per property.
+<#JisPart> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_jis_part" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/jis/id/{catenax_id}" ;
+                  rr:class cx:JustInSequencePart ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtCustomer ;
+      rr:objectMap [ rr:column "name_at_customer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingDate ;
+      rr:objectMap [ rr:column "manufacturing_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingCountry ;
+      rr:objectMap [ rr:column "manufacturing_country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerPartId ;
+      rr:objectMap [ rr:column "manufacturer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:customerPartId ;
+      rr:objectMap [ rr:column "customer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtManufacturer ;
+      rr:objectMap [ rr:column "name_at_manufacturer" ; rr:datatype xsd:string ] ] .
+
+<#TwinJisPart> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_jis_part" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasJustInSequencePart ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/jis/id/{catenax_id}" ] ] .
+
+<#PartAsSpecified> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_as_specified" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ;
+                  rr:class cx:PartAsSpecified ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ownerPartId ;
+      rr:objectMap [ rr:column "owner_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:partVersion ;
+      rr:objectMap [ rr:column "part_version" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemCategory ;
+      rr:objectMap [ rr:column "item_category" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtOwner ;
+      rr:objectMap [ rr:column "name_at_owner" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:partDescription ;
+      rr:objectMap [ rr:column "part_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validFrom ;
+      rr:objectMap [ rr:column "valid_from" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validTo ;
+      rr:objectMap [ rr:column "valid_to" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:partFamily ;
+      rr:objectMap [ rr:column "part_family" ; rr:datatype xsd:string ] ] .
+
+# Part-type view (PartType test data file). cx_part_as_planned.classification
+# is "product" in every row and is not mapped.
+<#PartAsPlanned> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_as_planned" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ;
+                  rr:class cx:PartAsPlanned ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerPartId ;
+      rr:objectMap [ rr:column "manufacturer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtManufacturer ;
+      rr:objectMap [ rr:column "name_at_manufacturer" ; rr:datatype xsd:string ] ] .
+
+# Bill of materials — the federation edge
+<#BomEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_bom_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/bomedge/id/{parent_id}/{child_id}" ;
+                  rr:class cx:BomEdge ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasParent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{parent_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasChild ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{child_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:suppliedBy ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partner/id/{business_partner}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityValue ;
+      rr:objectMap [ rr:column "quantity_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityUnit ;
+      rr:objectMap [ rr:column "quantity_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasAlternatives ;
+      rr:objectMap [ rr:column "has_alternatives" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:createdOn ;
+      rr:objectMap [ rr:column "created_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lastModifiedOn ;
+      rr:objectMap [ rr:column "last_modified_on" ; rr:datatype xsd:dateTime ] ] .
+
+# The twin points to its edges (navigation direction for SPARQL)
+<#TwinBomEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_bom_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{parent_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasBomEdge ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/bomedge/id/{parent_id}/{child_id}" ] ] .
+
+<#UsageEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_usage_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/usageedge/id/{child_id}/{parent_id}" ;
+                  rr:class cx:UsageEdge ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasChild ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{child_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasParent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{parent_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:suppliedBy ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partner/id/{business_partner}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityValue ;
+      rr:objectMap [ rr:column "quantity_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityUnit ;
+      rr:objectMap [ rr:column "quantity_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:isOnlyPotentialParent ;
+      rr:objectMap [ rr:column "is_only_potential" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:createdOn ;
+      rr:objectMap [ rr:column "created_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lastModifiedOn ;
+      rr:objectMap [ rr:column "last_modified_on" ; rr:datatype xsd:dateTime ] ] .
+
+<#TwinUsageEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_usage_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{child_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasUsageEdge ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/usageedge/id/{child_id}/{parent_id}" ] ] .
+
+# Collections from SAMM
+<#LocalIdentifier> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_local_identifier" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/localid/id/{catenax_id}/{id_key}" ;
+                  rr:class cx:LocalIdentifier ] ;
+  rr:predicateObjectMap [ rr:predicate cx:identifierKey ;
+      rr:objectMap [ rr:column "id_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:identifierValue ;
+      rr:objectMap [ rr:column "id_value" ; rr:datatype xsd:string ] ] .
+
+<#TwinLocalIdentifier> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_local_identifier" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasLocalIdentifier ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/localid/id/{catenax_id}/{id_key}" ] ] .
+
+<#Site> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_manufacturing_site" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/site/id/{catenax_id}/{site_id}" ;
+                  rr:class cx:ManufacturingSite ] ;
+  rr:predicateObjectMap [ rr:predicate cx:siteId ;
+      rr:objectMap [ rr:column "site_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:siteFunction ;
+      rr:objectMap [ rr:column "site_function" ; rr:datatype xsd:string ] ] .
+
+<#TwinSite> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_manufacturing_site" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasManufacturingSite ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/site/id/{catenax_id}/{site_id}" ] ] .
+
+# Note: partClassification has no unique key (the test data
+# contain entries without classification_id). The IRI is therefore formed from all
+# three fields.
+<#PartClassification> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+      SELECT catenax_id, classification_standard, classification_id,
+             classification_description,
+             ROW_NUMBER() OVER (PARTITION BY catenax_id ORDER BY
+                 classification_standard, classification_id) AS seq
+      FROM cx_part_classification
+  """ ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/partclass/id/{catenax_id}/{seq}" ;
+                  rr:class cx:PartClassification ] ;
+  rr:predicateObjectMap [ rr:predicate cx:classificationStandard ;
+      rr:objectMap [ rr:column "classification_standard" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:classificationId ;
+      rr:objectMap [ rr:column "classification_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:classificationDescription ;
+      rr:objectMap [ rr:column "classification_description" ; rr:datatype xsd:string ] ] .
+
+<#TwinPartClassification> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+      SELECT catenax_id,
+             ROW_NUMBER() OVER (PARTITION BY catenax_id ORDER BY
+                 classification_standard, classification_id) AS seq
+      FROM cx_part_classification
+  """ ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPartClassification ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partclass/id/{catenax_id}/{seq}" ] ] .
+
+# >>> BEGIN GENERATED by sources/catena_x/mapping/build_aspects.py -- do not edit by hand
+<#BatteryPass> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass/id/{catenax_id}" ;
+                  rr:class cx:BatteryPass ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ratedCapacity ;
+      rr:objectMap [ rr:column "electrochemical_properties_rated_capacity" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:energyRoundtripEfficiencyChange ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_energy_energy_round_b52fe46a" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maximumAllowedBatteryEnergy ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_energy_maximum_allo_953be48c" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:energyRoundtripEfficiency ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_energy_energy_round_fb7031dd" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ratioMaximumAllowedBatteryPowerAndMaximumAllowedBatteryEnergy ;
+      rr:objectMap [ rr:column "electrochemical_properties_ratio_maximum_allowed_batte_42aa4b16" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nominalVoltage ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_voltage_nominal_voltage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maxVoltage ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_voltage_max_voltage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:minVoltage ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_voltage_min_voltage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:cellInternalResistance ;
+      rr:objectMap [ rr:column "electrochemical_properties_internal_resistance_cell_in_2f5967ca" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:packInternalResistance ;
+      rr:objectMap [ rr:column "electrochemical_properties_internal_resistance_pack_in_f45a834d" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:packInternalResistanceIncrease ;
+      rr:objectMap [ rr:column "electrochemical_properties_internal_resistance_pack_in_89be8e57" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:capacityThresholdExhaustion ;
+      rr:objectMap [ rr:column "electrochemical_properties_capacity_threshold_exhaustion" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:originalPowerCapability ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_power_original_powe_64d972ee" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:powerFade ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_power_power_fade" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:originalPowerCapabilityLimits ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_power_original_powe_a5d4c622" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maximumAllowedBatteryPower ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_power_maximum_allow_dfcfe3a2" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:powerCapabilityAt20Charge ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_power_power_capabil_b9cb96fd" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:powerCapabilityAt80Charge ;
+      rr:objectMap [ rr:column "electrochemical_properties_battery_power_power_capabil_9c6b3742" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:capacityFade ;
+      rr:objectMap [ rr:column "electrochemical_properties_capacity_fade" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:datePlacedOnMarket ;
+      rr:objectMap [ rr:column "date_placed_on_market" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:diameter ;
+      rr:objectMap [ rr:column "physical_dimensions_diameter" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:length ;
+      rr:objectMap [ rr:column "physical_dimensions_length" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:width ;
+      rr:objectMap [ rr:column "physical_dimensions_width" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:weight ;
+      rr:objectMap [ rr:column "physical_dimensions_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:height ;
+      rr:objectMap [ rr:column "physical_dimensions_height" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:temperatureRangeIdleStateUpperLimit ;
+      rr:objectMap [ rr:column "temperature_range_idle_state_temperature_range_idle_st_57f85f8d" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:temperatureRangeIdleStateLowerLimit ;
+      rr:objectMap [ rr:column "temperature_range_idle_state_temperature_range_idle_st_2655508e" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:cycleLifeTestCRate ;
+      rr:objectMap [ rr:column "battery_cycle_life_cycle_life_test_c_rate" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:expectedLifetime ;
+      rr:objectMap [ rr:column "battery_cycle_life_expected_lifetime" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:cycleLifeTestDepthOfDischarge ;
+      rr:objectMap [ rr:column "battery_cycle_life_cycle_life_test_depth_of_discharge" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressCountryShortName ;
+      rr:objectMap [ rr:column "manufacturer_address_country_short_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressPremiseTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturer_address_premise_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressPremiseValue ;
+      rr:objectMap [ rr:column "manufacturer_address_premise_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressPostalDeliveryPointTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturer_address_postal_delivery_point_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressPostalDeliveryPointValue ;
+      rr:objectMap [ rr:column "manufacturer_address_postal_delivery_point_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressLocalityTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturer_address_locality_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressLocalityValue ;
+      rr:objectMap [ rr:column "manufacturer_address_locality_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressPostCodeTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturer_address_post_code_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressPostCodeValue ;
+      rr:objectMap [ rr:column "manufacturer_address_post_code_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressThoroughfareNumber ;
+      rr:objectMap [ rr:column "manufacturer_address_thoroughfare_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressThoroughfareTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturer_address_thoroughfare_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerAddressThoroughfareValue ;
+      rr:objectMap [ rr:column "manufacturer_address_thoroughfare_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactWebsite ;
+      rr:objectMap [ rr:column "manufacturer_contact_website" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactPhoneNumber ;
+      rr:objectMap [ rr:column "manufacturer_contact_phone_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactFaxNumber ;
+      rr:objectMap [ rr:column "manufacturer_contact_fax_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactEmail ;
+      rr:objectMap [ rr:column "manufacturer_contact_email" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerName ;
+      rr:objectMap [ rr:column "manufacturer_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:warrantyPeriod ;
+      rr:objectMap [ rr:column "warranty_period" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:criticalRawMaterials ;
+      rr:objectMap [ rr:column "composition_critical_raw_materials" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressCountryShortName ;
+      rr:objectMap [ rr:column "manufacturing_address_country_short_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressPremiseTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturing_address_premise_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressPremiseValue ;
+      rr:objectMap [ rr:column "manufacturing_address_premise_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressPostalDeliveryPointTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturing_address_postal_delivery_point_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressPostalDeliveryPointValue ;
+      rr:objectMap [ rr:column "manufacturing_address_postal_delivery_point_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressLocalityTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturing_address_locality_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressLocalityValue ;
+      rr:objectMap [ rr:column "manufacturing_address_locality_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressPostCodeTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturing_address_post_code_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressPostCodeValue ;
+      rr:objectMap [ rr:column "manufacturing_address_post_code_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressThoroughfareNumber ;
+      rr:objectMap [ rr:column "manufacturing_address_thoroughfare_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressThoroughfareTechnicalKey ;
+      rr:objectMap [ rr:column "manufacturing_address_thoroughfare_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingAddressThoroughfareValue ;
+      rr:objectMap [ rr:column "manufacturing_address_thoroughfare_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:dateOfManufacturing ;
+      rr:objectMap [ rr:column "manufacturing_date_of_manufacturing" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:batteryIDDMCCode ;
+      rr:objectMap [ rr:column "battery_identification_battery_iddmc_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:batteryModel ;
+      rr:objectMap [ rr:column "battery_identification_battery_model" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:batteryType ;
+      rr:objectMap [ rr:column "battery_identification_battery_type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:stateOfCharge ;
+      rr:objectMap [ rr:column "state_of_battery_state_of_charge" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:stateOfHealth ;
+      rr:objectMap [ rr:column "state_of_battery_state_of_health" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:statusBattery ;
+      rr:objectMap [ rr:column "state_of_battery_status_battery" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:cO2FootprintTotal ;
+      rr:objectMap [ rr:column "c_o2_footprint_total" ; rr:datatype xsd:double ] ] .
+
+<#BatteryPassLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasBatteryPass ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/batterypass/id/{catenax_id}" ] ] .
+
+<#BatteryPassSupplier> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_supplier" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass-supplier/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:BatteryComponentSupplier ] ;
+  rr:predicateObjectMap [ rr:predicate cx:componentsSupplierName ;
+      rr:objectMap [ rr:column "components_supplier_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:premiseTechnicalKey ;
+      rr:objectMap [ rr:column "address_premise_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:premiseValue ;
+      rr:objectMap [ rr:column "address_premise_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postalDeliveryPointTechnicalKey ;
+      rr:objectMap [ rr:column "address_postal_delivery_point_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postalDeliveryPointValue ;
+      rr:objectMap [ rr:column "address_postal_delivery_point_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:localityTechnicalKey ;
+      rr:objectMap [ rr:column "address_locality_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:localityValue ;
+      rr:objectMap [ rr:column "address_locality_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postCodeTechnicalKey ;
+      rr:objectMap [ rr:column "address_post_code_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postCodeValue ;
+      rr:objectMap [ rr:column "address_post_code_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:thoroughfareNumber ;
+      rr:objectMap [ rr:column "address_thoroughfare_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:thoroughfareTechnicalKey ;
+      rr:objectMap [ rr:column "address_thoroughfare_technical_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:thoroughfareValue ;
+      rr:objectMap [ rr:column "address_thoroughfare_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactWebsite ;
+      rr:objectMap [ rr:column "contact_website" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactPhoneNumber ;
+      rr:objectMap [ rr:column "contact_phone_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactFaxNumber ;
+      rr:objectMap [ rr:column "contact_fax_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:contactEmail ;
+      rr:objectMap [ rr:column "contact_email" ; rr:datatype xsd:string ] ] .
+
+<#BatteryPassSupplierLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_supplier" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasComponentsSupplier ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/batterypass-supplier/id/{catenax_id}/{item_no}" ] ] .
+
+<#BatteryPassPartNumber> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_part_number" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:componentsPartNumber ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#BatteryPassDocument> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_document" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass-document/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:BatteryPassDocument ] ;
+  rr:predicateObjectMap [ rr:predicate cx:documentType ;
+      rr:objectMap [ rr:column "document_type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:fileLocation ;
+      rr:objectMap [ rr:column "file_location" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:title ;
+      rr:objectMap [ rr:column "title" ; rr:datatype xsd:string ] ] .
+
+<#BatteryPassDocumentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_document" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasBatteryPassDocument ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/batterypass-document/id/{catenax_id}/{item_no}" ] ] .
+
+<#BatteryPassMaterial> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_material" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass-material/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:BatteryMaterial ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialRole ;
+      rr:objectMap [ rr:column "material_role" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialName ;
+      rr:objectMap [ rr:column "material_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialWeight ;
+      rr:objectMap [ rr:column "material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialPercentageMassFraction ;
+      rr:objectMap [ rr:column "material_percentage_mass_fraction" ; rr:datatype xsd:double ] ] .
+
+<#BatteryPassMaterialLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_pass_material" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batterypass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasMaterial ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/batterypass-material/id/{catenax_id}/{item_no}" ] ] .
+
+<#BatteryProductDescription> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_product_description" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batteryproductdescription/id/{catenax_id}" ;
+                  rr:class cx:BatteryProductDescription ] ;
+  rr:predicateObjectMap [ rr:predicate cx:minimalStateOfHealthValue ;
+      rr:objectMap [ rr:column "minimal_state_of_health_minimal_state_of_health_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:specificatorId ;
+      rr:objectMap [ rr:column "minimal_state_of_health_specificator_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:minimalStateOfHealthPhase ;
+      rr:objectMap [ rr:column "minimal_state_of_health_minimal_state_of_health_phase" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:electrictiyCapacityMax ;
+      rr:objectMap [ rr:column "performance_indicator_electrictiy_capacity_max" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:electrictiyCapacityMin ;
+      rr:objectMap [ rr:column "performance_indicator_electrictiy_capacity_min" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productType ;
+      rr:objectMap [ rr:column "type" ; rr:datatype xsd:string ] ] .
+
+<#BatteryProductDescriptionLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_product_description" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasBatteryProductDescription ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/batteryproductdescription/id/{catenax_id}" ] ] .
+
+<#BatteryProductDescriptionStateOfHealth> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_product_description_state_of_health" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batteryproductdescription-stateofhealth/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:StateOfHealthRecord ] ;
+  rr:predicateObjectMap [ rr:predicate cx:currentStateOfHealthTimestamp ;
+      rr:objectMap [ rr:column "current_state_of_health_timestamp" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:currentStateOfHealthPhase ;
+      rr:objectMap [ rr:column "current_state_of_health_phase" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:currentStateOfHealthValue ;
+      rr:objectMap [ rr:column "current_state_of_health_value" ; rr:datatype xsd:double ] ] .
+
+<#BatteryProductDescriptionStateOfHealthLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_battery_product_description_state_of_health" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/batteryproductdescription/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasCurrentStateOfHealth ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/batteryproductdescription-stateofhealth/id/{catenax_id}/{item_no}" ] ] .
+
+<#Dpp> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ;
+                  rr:class cx:DigitalProductPassport ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingDate ;
+      rr:objectMap [ rr:column "serialization_manufacturing_information_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturingCountry ;
+      rr:objectMap [ rr:column "serialization_manufacturing_information_country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityUnit ;
+      rr:objectMap [ rr:column "serialization_quantity_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityValue ;
+      rr:objectMap [ rr:column "serialization_quantity_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:customerPartId ;
+      rr:objectMap [ rr:column "serialization_registration_customer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerPartId ;
+      rr:objectMap [ rr:column "serialization_registration_manufacturer_part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:typologyName ;
+      rr:objectMap [ rr:column "typology_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:typologyDescription ;
+      rr:objectMap [ rr:column "typology_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:typologyClassCode ;
+      rr:objectMap [ rr:column "typology_class_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:typologyClassDefinition ;
+      rr:objectMap [ rr:column "typology_class_definition" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtManufacturer ;
+      rr:objectMap [ rr:column "typology_name_at_manufacturer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nameAtCustomer ;
+      rr:objectMap [ rr:column "typology_name_at_customer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validityDate ;
+      rr:objectMap [ rr:column "metadata_validity_date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:economicOperatorId ;
+      rr:objectMap [ rr:column "metadata_economic_operator_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:eori ;
+      rr:objectMap [ rr:column "metadata_economic_operator_eori" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:issueDate ;
+      rr:objectMap [ rr:column "metadata_issue_date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:metadataVersion ;
+      rr:objectMap [ rr:column "metadata_version" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:metadataStatus ;
+      rr:objectMap [ rr:column "metadata_status" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:diameter ;
+      rr:objectMap [ rr:column "characteristics_physical_dimensions_property_diameter" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:width ;
+      rr:objectMap [ rr:column "characteristics_physical_dimensions_property_width" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:length ;
+      rr:objectMap [ rr:column "characteristics_physical_dimensions_property_length" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:weight ;
+      rr:objectMap [ rr:column "characteristics_physical_dimensions_property_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:height ;
+      rr:objectMap [ rr:column "characteristics_physical_dimensions_property_height" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lifespanUnit ;
+      rr:objectMap [ rr:column "characteristics_lifespan_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lifespanValue ;
+      rr:objectMap [ rr:column "characteristics_lifespan_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:placedOnMarket ;
+      rr:objectMap [ rr:column "commercial_placed_on_market" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:warranty ;
+      rr:objectMap [ rr:column "commercial_warranty" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:gtin ;
+      rr:objectMap [ rr:column "identification_gtin" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:reusablePackaging ;
+      rr:objectMap [ rr:column "handling_reusable_packaging" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:crossSectoralStandard ;
+      rr:objectMap [ rr:column "sustainability_carbon_footprint_cross_sectoral_standard" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:carbonContentTotal ;
+      rr:objectMap [ rr:column "sustainability_carbon_footprint_carbon_content_total" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sustainabilityState ;
+      rr:objectMap [ rr:column "sustainability_state" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:importer ;
+      rr:objectMap [ rr:column "operation_importer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:facilityId ;
+      rr:objectMap [ rr:column "operation_manufacturer_facility_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerId ;
+      rr:objectMap [ rr:column "operation_manufacturer_manufacturer_id" ; rr:datatype xsd:string ] ] .
+
+<#DppLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasDigitalProductPassport ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ] .
+
+<#DppLocalId> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_local_id" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-localid/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:PassportLocalIdentifier ] ;
+  rr:predicateObjectMap [ rr:predicate cx:identifierValue ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:identifierKey ;
+      rr:objectMap [ rr:column "key" ; rr:datatype xsd:string ] ] .
+
+<#DppLocalIdLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_local_id" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPassportLocalIdentifier ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-localid/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppAdditionalCode> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_additional_code" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-additionalcode/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:AdditionalCode ] ;
+  rr:predicateObjectMap [ rr:predicate cx:additionalCodeName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:additionalCodeValue ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#DppAdditionalCodeLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_additional_code" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasAdditionalCode ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-additionalcode/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppMaintenance> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_maintenance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-maintenance/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:MaintenanceRecord ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maintenanceDate ;
+      rr:objectMap [ rr:column "date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maintenanceActivity ;
+      rr:objectMap [ rr:column "activity" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maintenanceDescription ;
+      rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:maintenanceTitle ;
+      rr:objectMap [ rr:column "title" ; rr:datatype xsd:string ] ] .
+
+<#DppMaintenanceLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_maintenance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasMaintenanceRecord ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-maintenance/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppSparePart> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_spare_part" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-sparepart/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:SparePart ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sparePartId ;
+      rr:objectMap [ rr:column "part_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sparePartName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:producerId ;
+      rr:objectMap [ rr:column "producer_id" ; rr:datatype xsd:string ] ] .
+
+<#DppSparePartLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_spare_part" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSparePart ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-sparepart/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppSubstance> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_substance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-substance/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:SubstanceOfConcern ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substanceUnit ;
+      rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substanceName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substanceLocation ;
+      rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substanceId ;
+      rr:objectMap [ rr:column "id" ; rr:datatype xsd:string ] ] .
+
+<#DppSubstanceLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_substance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSubstanceOfConcern ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-substance/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppSubstanceConc> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_substance_conc" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-substance/id/{catenax_id}/{item_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:concentration ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ] ] .
+
+<#DppAdditionalData> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_additional_data" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-additionaldata/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:AdditionalData ] ;
+  rr:predicateObjectMap [ rr:predicate cx:additionalDataValue ;
+      rr:objectMap [ rr:column "data" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:dataType ;
+      rr:objectMap [ rr:column "type_data_type" ; rr:datatype xsd:string ] ] .
+
+<#DppAdditionalDataLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_additional_data" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasAdditionalData ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-additionaldata/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppAdditionalDataChild> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_additional_data_child" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-additionaldata-child/id/{catenax_id}/{item_no}/{sub_no}" ;
+                  rr:class cx:AdditionalDataChild ] ;
+  rr:predicateObjectMap [ rr:predicate cx:dataType ;
+      rr:objectMap [ rr:column "type_data_type" ; rr:datatype xsd:string ] ] .
+
+<#DppAdditionalDataChildLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_additional_data_child" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-additionaldata/id/{catenax_id}/{item_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasAdditionalDataChild ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-additionaldata-child/id/{catenax_id}/{item_no}/{sub_no}" ] ] .
+
+<#DppMaterial> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_material" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-material/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:PassportMaterial ] ;
+  rr:predicateObjectMap [ rr:predicate cx:recycled ;
+      rr:objectMap [ rr:column "recycled" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:renewable ;
+      rr:objectMap [ rr:column "renewable" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialPercentage ;
+      rr:objectMap [ rr:column "percentage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+<#DppMaterialLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_material" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPassportMaterial ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-material/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppCritical> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_critical" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:criticalRawMaterial ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#DppPcr> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_pcr" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-pcr/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:ProductOrSectorSpecificRule ] ;
+  rr:predicateObjectMap [ rr:predicate cx:extWBCSD_otherOperatorName ;
+      rr:objectMap [ rr:column "ext_wbcsd_other_operator_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:extWBCSD_operator ;
+      rr:objectMap [ rr:column "ext_wbcsd_operator" ; rr:datatype xsd:string ] ] .
+
+<#DppPcrLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_pcr" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasProductOrSectorSpecificRule ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-pcr/id/{catenax_id}/{item_no}" ] ] .
+
+<#DppPcrRule> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_pcr_rule" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-pcr-rule/id/{catenax_id}/{item_no}/{sub_no}" ;
+                  rr:class cx:RuleName ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ruleName ;
+      rr:objectMap [ rr:column "rule_name" ; rr:datatype xsd:string ] ] .
+
+<#DppPcrRuleLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_pcr_rule" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-pcr/id/{catenax_id}/{item_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasRuleName ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-pcr-rule/id/{catenax_id}/{item_no}/{sub_no}" ] ] .
+
+<#DppSource> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_source" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp-source/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:PassportSourceDocument ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceGroup ;
+      rr:objectMap [ rr:column "source_group" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceProperty ;
+      rr:objectMap [ rr:column "source_property" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceHeader ;
+      rr:objectMap [ rr:column "header" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceCategory ;
+      rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceType ;
+      rr:objectMap [ rr:column "type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceContent ;
+      rr:objectMap [ rr:column "content" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sourceName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+<#DppSourceLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_dpp_source" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/dpp/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSourceDocument ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/dpp-source/id/{catenax_id}/{item_no}" ] ] .
+
+<#MarketplaceOffer> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer/id/{catenax_id}" ;
+                  rr:class cx:MarketplaceOffer ] ;
+  rr:predicateObjectMap [ rr:predicate cx:incoterms ;
+      rr:objectMap [ rr:column "incoterms" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:imageName ;
+      rr:objectMap [ rr:column "image_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:imageLocation ;
+      rr:objectMap [ rr:column "image_location" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:catenaXId ;
+      rr:objectMap [ rr:column "catena_x_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantity ;
+      rr:objectMap [ rr:column "quantity" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:mechanicalDamage ;
+      rr:objectMap [ rr:column "mechanical_damage" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:unitOfMeasure ;
+      rr:objectMap [ rr:column "unit_of_measure" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:bundleOffer ;
+      rr:objectMap [ rr:column "bundle_offer" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:availabilityDate ;
+      rr:objectMap [ rr:column "availability_date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:corroded ;
+      rr:objectMap [ rr:column "corroded" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:latitude ;
+      rr:objectMap [ rr:column "pickup_location_latitude" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:longitude ;
+      rr:objectMap [ rr:column "pickup_location_longitude" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:burned ;
+      rr:objectMap [ rr:column "burned" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:condition ;
+      rr:objectMap [ rr:column "condition" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:discolored ;
+      rr:objectMap [ rr:column "discolored" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:priceCurrency ;
+      rr:objectMap [ rr:column "price_currency" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:priceValue ;
+      rr:objectMap [ rr:column "price_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:missingParts ;
+      rr:objectMap [ rr:column "missing_parts" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:dismantled ;
+      rr:objectMap [ rr:column "dismantled" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerPartNumber ;
+      rr:objectMap [ rr:column "marketplace_product_manufacturer_part_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productLink ;
+      rr:objectMap [ rr:column "marketplace_product_product_link" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:oeNumber ;
+      rr:objectMap [ rr:column "marketplace_product_oe_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:originalManufacturer ;
+      rr:objectMap [ rr:column "marketplace_product_original_manufacturer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:brand ;
+      rr:objectMap [ rr:column "marketplace_product_brand" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productDescription ;
+      rr:objectMap [ rr:column "marketplace_product_product_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sku ;
+      rr:objectMap [ rr:column "sku" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:mileage ;
+      rr:objectMap [ rr:column "mileage" ; rr:datatype xsd:double ] ] .
+
+<#MarketplaceOfferLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasMarketplaceOffer ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer/id/{catenax_id}" ] ] .
+
+<#MarketplaceOfferAttachment> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer_attachment" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer-attachment/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:OfferAttachment ] ;
+  rr:predicateObjectMap [ rr:predicate cx:attachmentName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:attachmentLocation ;
+      rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ] ] .
+
+<#MarketplaceOfferAttachmentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer_attachment" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasAttachment ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer-attachment/id/{catenax_id}/{item_no}" ] ] .
+
+<#MarketplaceOfferTechSpec> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer_tech_spec" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer-techspec/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:TechnicalSpecification ] ;
+  rr:predicateObjectMap [ rr:predicate cx:technicalValue ;
+      rr:objectMap [ rr:column "technical_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:technicalSpecificationKey ;
+      rr:objectMap [ rr:column "key" ; rr:datatype xsd:string ] ] .
+
+<#MarketplaceOfferTechSpecLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer_tech_spec" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasTechnicalSpecification ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer-techspec/id/{catenax_id}/{item_no}" ] ] .
+
+<#MarketplaceOfferSubCategory> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer_sub_category" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:subCategory ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#MarketplaceOfferMainCategory> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_marketplace_offer_main_category" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/marketplaceoffer/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:mainCategory ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#MaterialForRecycling> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_material_for_recycling" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/materialforrecycling/id/{catenax_id}/{payload_no}" ;
+                  rr:class cx:MaterialForRecycling ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialName ;
+      rr:objectMap [ rr:column "material_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialClass ;
+      rr:objectMap [ rr:column "material_class" ; rr:datatype xsd:string ] ] .
+
+<#MaterialForRecyclingLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_material_for_recycling" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasMaterialForRecycling ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/materialforrecycling/id/{catenax_id}/{payload_no}" ] ] .
+
+<#MaterialForRecyclingComponent> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_material_for_recycling_component" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/materialforrecycling-component/id/{catenax_id}/{payload_no}/{item_no}" ;
+                  rr:class cx:RecyclingMaterialComponent ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialName ;
+      rr:objectMap [ rr:column "material_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:recycledContent ;
+      rr:objectMap [ rr:column "recycled_content" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialClass ;
+      rr:objectMap [ rr:column "material_class" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityUnit ;
+      rr:objectMap [ rr:column "quantity_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityValue ;
+      rr:objectMap [ rr:column "quantity_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:aggregateState ;
+      rr:objectMap [ rr:column "aggregate_state" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialAbbreviation ;
+      rr:objectMap [ rr:column "material_abbreviation" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:componentWeight ;
+      rr:objectMap [ rr:column "weight" ; rr:datatype xsd:string ] ] .
+
+<#MaterialForRecyclingComponentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_material_for_recycling_component" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/materialforrecycling/id/{catenax_id}/{payload_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasMaterialComponent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/materialforrecycling-component/id/{catenax_id}/{payload_no}/{item_no}" ] ] .
+
+<#PhysicalDimension> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_physical_dimension" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/physicaldimension/id/{catenax_id}" ;
+                  rr:class cx:PhysicalDimension ] ;
+  rr:predicateObjectMap [ rr:predicate cx:diameter ;
+      rr:objectMap [ rr:column "physical_dimensions_property_diameter" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:width ;
+      rr:objectMap [ rr:column "physical_dimensions_property_width" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:length ;
+      rr:objectMap [ rr:column "physical_dimensions_property_length" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:weight ;
+      rr:objectMap [ rr:column "physical_dimensions_property_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:height ;
+      rr:objectMap [ rr:column "physical_dimensions_property_height" ; rr:datatype xsd:double ] ] .
+
+<#PhysicalDimensionLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_physical_dimension" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPhysicalDimension ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/physicaldimension/id/{catenax_id}" ] ] .
+
+<#ReturnRequest> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_return_request" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/returnrequest/id/{catenax_id}" ;
+                  rr:class cx:ReturnRequest ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productConditions ;
+      rr:objectMap [ rr:column "product_conditions" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:desiredPriceCost ;
+      rr:objectMap [ rr:column "desired_price_cost" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:desiredPriceCurrency ;
+      rr:objectMap [ rr:column "desired_price_currency" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:returnConditions ;
+      rr:objectMap [ rr:column "return_conditions" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:requestDate ;
+      rr:objectMap [ rr:column "request_date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:needsReturn ;
+      rr:objectMap [ rr:column "needs_return" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:latestReturnDate ;
+      rr:objectMap [ rr:column "latest_return_date" ; rr:datatype xsd:date ] ] .
+
+<#ReturnRequestLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_return_request" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasReturnRequest ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/returnrequest/id/{catenax_id}" ] ] .
+
+<#SmcVerifiable> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_verifiable" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smcverifiable/id/{catenax_id}" ;
+                  rr:class cx:SecondaryMaterialContentVerifiable ] ;
+  rr:predicateObjectMap [ rr:predicate cx:orderNumber ;
+      rr:objectMap [ rr:column "order_number" ; rr:datatype xsd:string ] ] .
+
+<#SmcVerifiableLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_verifiable" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSecondaryMaterialContentVerifiable ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/smcverifiable/id/{catenax_id}" ] ] .
+
+<#SmcVerifiableContent> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_verifiable_content" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smcverifiable-content/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:SecondaryMaterialContentEntry ] ;
+  rr:predicateObjectMap [ rr:predicate cx:primaryBioBasedPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "bio_based_primary_bio_based_percentage_of_material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:bioBasedClass ;
+      rr:objectMap [ rr:column "bio_based_bio_based_class" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:secondaryBioBasedIsMassBalanced ;
+      rr:objectMap [ rr:column "bio_based_secondary_bio_based_is_mass_balanced" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:secondaryBioBasedPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "bio_based_secondary_bio_based_percentage_of_material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:additionalInformation ;
+      rr:objectMap [ rr:column "additional_information" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialClass ;
+      rr:objectMap [ rr:column "material_class" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:unitOfMeasureKey ;
+      rr:objectMap [ rr:column "unit_of_measure_unit_of_measure_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:grossMaterialInputMass ;
+      rr:objectMap [ rr:column "unit_of_measure_gross_material_input_mass" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialNetMass ;
+      rr:objectMap [ rr:column "unit_of_measure_material_net_mass" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:referencedStandard ;
+      rr:objectMap [ rr:column "material_name_standardized_referenced_standard" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:referencedStandardID ;
+      rr:objectMap [ rr:column "material_name_standardized_referenced_standard_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialNameStandardizedValue ;
+      rr:objectMap [ rr:column "material_name_standardized_material_name_standardized_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:primaryInorganicPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_primary_inorganic_percentage_of_material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:isPreviousIndustryAutomotive ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_is_previou_81a31b72" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerChemicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_chemical_r_83c2ce13" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerChemicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_chemical_r_dee13b7b" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerMechanicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_mechanical_fea4f776" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerMechanicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_mechanical_b2458eab" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveChemicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_3585ccf8" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveChemicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_942b72eb" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveMechanicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_798c2df6" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveMechanicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_d25adf07" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:preConsumerMechanicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_pre_consumer_mechanical__f731d7b8" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:preConsumerMechanicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_pre_consumer_mechanical__baf24a22" ; rr:datatype xsd:double ] ] .
+
+<#SmcVerifiableContentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_verifiable_content" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smcverifiable/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSecondaryMaterialContent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/smcverifiable-content/id/{catenax_id}/{item_no}" ] ] .
+
+<#SmcVerifiableContentCertificate> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_verifiable_content_certificate" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smcverifiable-content-certificate/id/{catenax_id}/{item_no}/{sub_no}" ;
+                  rr:class cx:MaterialCertificate ] ;
+  rr:predicateObjectMap [ rr:predicate cx:certificateName ;
+      rr:objectMap [ rr:column "certificate_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:certificateLink ;
+      rr:objectMap [ rr:column "certificate_link" ; rr:datatype xsd:string ] ] .
+
+<#SmcVerifiableContentCertificateLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_verifiable_content_certificate" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smcverifiable-content/id/{catenax_id}/{item_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasCertificate ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/smcverifiable-content-certificate/id/{catenax_id}/{item_no}/{sub_no}" ] ] .
+
+<#SmcCalculated> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_calculated" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smccalculated/id/{catenax_id}" ;
+                  rr:class cx:SecondaryMaterialContentCalculated ] ;
+  rr:predicateObjectMap [ rr:predicate cx:orderNumber ;
+      rr:objectMap [ rr:column "order_number" ; rr:datatype xsd:string ] ] .
+
+<#SmcCalculatedLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_calculated" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSecondaryMaterialContentCalculated ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/smccalculated/id/{catenax_id}" ] ] .
+
+<#SmcCalculatedContent> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_calculated_content" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smccalculated-content/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:SecondaryMaterialContentEntry ] ;
+  rr:predicateObjectMap [ rr:predicate cx:primaryBioBasedPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "bio_based_primary_bio_based_percentage_of_material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:bioBasedClass ;
+      rr:objectMap [ rr:column "bio_based_bio_based_class" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:secondaryBioBasedIsMassBalanced ;
+      rr:objectMap [ rr:column "bio_based_secondary_bio_based_is_mass_balanced" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:secondaryBioBasedPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "bio_based_secondary_bio_based_percentage_of_material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:additionalInformation ;
+      rr:objectMap [ rr:column "additional_information" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialClass ;
+      rr:objectMap [ rr:column "material_class" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:unitOfMeasureKey ;
+      rr:objectMap [ rr:column "unit_of_measure_unit_of_measure_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:grossMaterialInputMass ;
+      rr:objectMap [ rr:column "unit_of_measure_gross_material_input_mass" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialNetMass ;
+      rr:objectMap [ rr:column "unit_of_measure_material_net_mass" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:referencedStandard ;
+      rr:objectMap [ rr:column "material_name_standardized_referenced_standard" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:referencedStandardID ;
+      rr:objectMap [ rr:column "material_name_standardized_referenced_standard_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:materialNameStandardizedValue ;
+      rr:objectMap [ rr:column "material_name_standardized_material_name_standardized_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:primaryInorganicPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_primary_inorganic_percentage_of_material_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:isPreviousIndustryAutomotive ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_is_previou_81a31b72" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerChemicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_chemical_r_83c2ce13" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerChemicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_chemical_r_dee13b7b" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerMechanicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_mechanical_fea4f776" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerMechanicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_mechanical_b2458eab" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveChemicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_3585ccf8" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveChemicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_942b72eb" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveMechanicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_798c2df6" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:postConsumerAutomotiveMechanicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_post_consumer_automotive_d25adf07" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:preConsumerMechanicalRecyclingIsMassBalanced ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_pre_consumer_mechanical__f731d7b8" ; rr:datatype xsd:boolean ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:preConsumerMechanicalRecyclingPercentageOfMaterialWeight ;
+      rr:objectMap [ rr:column "inorganic_secondary_inorganic_pre_consumer_mechanical__baf24a22" ; rr:datatype xsd:double ] ] .
+
+<#SmcCalculatedContentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_calculated_content" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smccalculated/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSecondaryMaterialContent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/smccalculated-content/id/{catenax_id}/{item_no}" ] ] .
+
+<#SmcCalculatedContentCertificate> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_calculated_content_certificate" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smccalculated-content-certificate/id/{catenax_id}/{item_no}/{sub_no}" ;
+                  rr:class cx:MaterialCertificate ] ;
+  rr:predicateObjectMap [ rr:predicate cx:certificateName ;
+      rr:objectMap [ rr:column "certificate_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:certificateLink ;
+      rr:objectMap [ rr:column "certificate_link" ; rr:datatype xsd:string ] ] .
+
+<#SmcCalculatedContentCertificateLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_smc_calculated_content_certificate" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/smccalculated-content/id/{catenax_id}/{item_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasCertificate ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/smccalculated-content-certificate/id/{catenax_id}/{item_no}/{sub_no}" ] ] .
+
+<#TractionBatteryCode> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_traction_battery_code" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/tractionbatterycode/id/{catenax_id}" ;
+                  rr:class cx:TractionBatteryCode ] ;
+  rr:predicateObjectMap [ rr:predicate cx:tractionBatteryCode ;
+      rr:objectMap [ rr:column "traction_battery_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productType ;
+      rr:objectMap [ rr:column "product_type" ; rr:datatype xsd:string ] ] .
+
+<#TractionBatteryCodeLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_traction_battery_code" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasTractionBatteryCode ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/tractionbatterycode/id/{catenax_id}" ] ] .
+
+<#TractionBatteryCodeSubcomponent> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_traction_battery_code_subcomponent" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/tractionbatterycode-subcomponent/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:TractionBatterySubcomponent ] ;
+  rr:predicateObjectMap [ rr:predicate cx:tractionBatteryCode ;
+      rr:objectMap [ rr:column "traction_battery_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productType ;
+      rr:objectMap [ rr:column "product_type" ; rr:datatype xsd:string ] ] .
+
+<#TractionBatteryCodeSubcomponentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_traction_battery_code_subcomponent" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/tractionbatterycode/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSubcomponent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/tractionbatterycode-subcomponent/id/{catenax_id}/{item_no}" ] ] .
+
+<#TransmissionPass> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ;
+                  rr:class cx:TransmissionPass ] ;
+  rr:predicateObjectMap [ rr:predicate cx:driveType ;
+      rr:objectMap [ rr:column "product_specific_parameters_drive_type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:oilType ;
+      rr:objectMap [ rr:column "product_specific_parameters_oil_type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:spreading ;
+      rr:objectMap [ rr:column "product_specific_parameters_spreading" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:torque ;
+      rr:objectMap [ rr:column "product_specific_parameters_torque" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:power ;
+      rr:objectMap [ rr:column "product_specific_parameters_power" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:standardGearRatioGear ;
+      rr:objectMap [ rr:column "product_specific_parameters_standard_gear_ratio_gear" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ratio ;
+      rr:objectMap [ rr:column "product_specific_parameters_standard_gear_ratio_ratio" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:oilCapacity ;
+      rr:objectMap [ rr:column "product_specific_parameters_oil_capacity" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:speedResistanceSpeed ;
+      rr:objectMap [ rr:column "product_specific_parameters_speed_resistance_speed" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:speedResistanceGear ;
+      rr:objectMap [ rr:column "product_specific_parameters_speed_resistance_gear" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:dataMatrixCode ;
+      rr:objectMap [ rr:column "identification_data_matrix_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:manufacturerId ;
+      rr:objectMap [ rr:column "identification_manufacturer_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productStatusValue ;
+      rr:objectMap [ rr:column "state_of_health_remanufacturing_product_status_value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:remanufacturingDate ;
+      rr:objectMap [ rr:column "state_of_health_remanufacturing_remanufacturing_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:expectedLifespan ;
+      rr:objectMap [ rr:column "state_of_health_expected_lifespan" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:additionalInformation ;
+      rr:objectMap [ rr:column "general_information_additional_information" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:diameter ;
+      rr:objectMap [ rr:column "general_information_physical_dimensions_property_diameter" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:width ;
+      rr:objectMap [ rr:column "general_information_physical_dimensions_property_width" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:length ;
+      rr:objectMap [ rr:column "general_information_physical_dimensions_property_length" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:weight ;
+      rr:objectMap [ rr:column "general_information_physical_dimensions_property_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:height ;
+      rr:objectMap [ rr:column "general_information_physical_dimensions_property_height" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:warrantyPeriod ;
+      rr:objectMap [ rr:column "general_information_warranty_period" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productDescription ;
+      rr:objectMap [ rr:column "general_information_product_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productType ;
+      rr:objectMap [ rr:column "general_information_product_type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:co2FootprintTotal ;
+      rr:objectMap [ rr:column "sustainability_carbon_footprint_co2_footprint_total" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:nickel ;
+      rr:objectMap [ rr:column "sustainability_recyclate_content_nickel" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lithium ;
+      rr:objectMap [ rr:column "sustainability_recyclate_content_lithium" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:cobalt ;
+      rr:objectMap [ rr:column "sustainability_recyclate_content_cobalt" ; rr:datatype xsd:double ] ] .
+
+<#TransmissionPassLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasTransmissionPass ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ] .
+
+<#TransmissionPassTorqueConverter> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_torque_converter" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:torqueConverter ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassElectricPerf> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_electric_perf" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:electricPerformance ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassLocalId> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_local_id" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-localid/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:PassportLocalIdentifier ] ;
+  rr:predicateObjectMap [ rr:predicate cx:identifierValue ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:identifierKey ;
+      rr:objectMap [ rr:column "key" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassLocalIdLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_local_id" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPassportLocalIdentifier ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass-localid/id/{catenax_id}/{item_no}" ] ] .
+
+<#TransmissionPassSparePartSupplier> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_spare_part_supplier" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-sparepartsupplier/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:SparePartSupplier ] ;
+  rr:predicateObjectMap [ rr:predicate cx:supplierId ;
+      rr:objectMap [ rr:column "supplier_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:supplierContactWebsite ;
+      rr:objectMap [ rr:column "supplier_contact_website" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:supplierContactPhoneNumber ;
+      rr:objectMap [ rr:column "supplier_contact_phone_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:supplierContactFaxNumber ;
+      rr:objectMap [ rr:column "supplier_contact_fax_number" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:supplierContactEmail ;
+      rr:objectMap [ rr:column "supplier_contact_email" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:sparePartName ;
+      rr:objectMap [ rr:column "spare_part_name" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassSparePartSupplierLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_spare_part_supplier" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasSparePartSupplier ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass-sparepartsupplier/id/{catenax_id}/{item_no}" ] ] .
+
+<#TransmissionPassServiceHistory> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_service_history" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:serviceHistory ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:dateTime ] ] .
+
+<#TransmissionPassPcr> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_pcr" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-pcr/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:ProductOrSectorSpecificRule ] ;
+  rr:predicateObjectMap [ rr:predicate cx:otherOperatorName ;
+      rr:objectMap [ rr:column "other_operator_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:operator ;
+      rr:objectMap [ rr:column "operator" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassPcrLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_pcr" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasProductOrSectorSpecificRule ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass-pcr/id/{catenax_id}/{item_no}" ] ] .
+
+<#TransmissionPassPcrRuleName> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_pcr_rule_name" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-pcr/id/{catenax_id}/{item_no}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ruleName ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassCrossSectoral> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_cross_sectoral" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-crosssectoral/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:CrossSectoralStandard ] ;
+  rr:predicateObjectMap [ rr:predicate cx:crossSectoralStandard ;
+      rr:objectMap [ rr:column "cross_sectoral_standard" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassCrossSectoralLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_cross_sectoral" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasCrossSectoralStandard ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass-crosssectoral/id/{catenax_id}/{item_no}" ] ] .
+
+<#TransmissionPassSubstance> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_substance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substanceOfConcern ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassOtherSubstance> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_other_substance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-othersubstance/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:RecyclateSubstance ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substanceName ;
+      rr:objectMap [ rr:column "substance_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:substancePercentage ;
+      rr:objectMap [ rr:column "substance_percentage" ; rr:datatype xsd:double ] ] .
+
+<#TransmissionPassOtherSubstanceLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_other_substance" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasOtherSubstance ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass-othersubstance/id/{catenax_id}/{item_no}" ] ] .
+
+<#TransmissionPassCritical> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_critical" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:criticalRawMaterial ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassDocument> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_document" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass-document/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:TransmissionPassDocument ] ;
+  rr:predicateObjectMap [ rr:predicate cx:documentType ;
+      rr:objectMap [ rr:column "document_type" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:documentLink ;
+      rr:objectMap [ rr:column "document_link" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:documentTitle ;
+      rr:objectMap [ rr:column "document_title" ; rr:datatype xsd:string ] ] .
+
+<#TransmissionPassDocumentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_transmission_pass_document" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/transmissionpass/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasTransmissionPassDocument ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/transmissionpass-document/id/{catenax_id}/{item_no}" ] ] .
+
+<#VehicleProductDescription> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_vehicle_product_description" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription/id/{catenax_id}" ;
+                  rr:class cx:VehicleProductDescription ] ;
+  rr:predicateObjectMap [ rr:predicate cx:bodyVariant ;
+      rr:objectMap [ rr:column "body_variant" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:engineSize ;
+      rr:objectMap [ rr:column "engine_size" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:enginePower ;
+      rr:objectMap [ rr:column "engine_power" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:emptyWeight ;
+      rr:objectMap [ rr:column "empty_weight" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:fuel ;
+      rr:objectMap [ rr:column "fuel" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:vehicleModel ;
+      rr:objectMap [ rr:column "vehicle_model" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:productionDateGMT ;
+      rr:objectMap [ rr:column "production_date_gmt" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:anonymisedIdentifier ;
+      rr:objectMap [ rr:column "anonymised_identifier" ; rr:datatype xsd:string ] ] .
+
+<#VehicleProductDescriptionLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_vehicle_product_description" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasVehicleProductDescription ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription/id/{catenax_id}" ] ] .
+
+<#VehicleProductDescriptionEquipment> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_vehicle_product_description_equipment" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription-equipment/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:EquipmentVariant ] ;
+  rr:predicateObjectMap [ rr:predicate cx:equipmentCode ;
+      rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:equipmentDescription ;
+      rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:equipmentGroup ;
+      rr:objectMap [ rr:column "group_" ; rr:datatype xsd:string ] ] .
+
+<#VehicleProductDescriptionEquipmentLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_vehicle_product_description_equipment" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasEquipmentVariant ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription-equipment/id/{catenax_id}/{item_no}" ] ] .
+
+<#VehicleProductDescriptionMileage> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_vehicle_product_description_mileage" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription-mileage/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:MileageRecord ] ;
+  rr:predicateObjectMap [ rr:predicate cx:mileagePhase ;
+      rr:objectMap [ rr:column "mileage_phase" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:mileageTimestamp ;
+      rr:objectMap [ rr:column "mileage_timestamp" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:mileageDistance ;
+      rr:objectMap [ rr:column "mileage_distance" ; rr:datatype xsd:double ] ] .
+
+<#VehicleProductDescriptionMileageLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_vehicle_product_description_mileage" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasMileageRecord ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/vehicleproductdescription-mileage/id/{catenax_id}/{item_no}" ] ] .
+
+<#PartSiteInfoAsPlanned> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_site_info_as_planned" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/partsiteinfoasplanned/id/{catenax_id}" ;
+                  rr:class cx:PartSiteInformationAsPlanned ] .
+
+<#PartSiteInfoAsPlannedLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_site_info_as_planned" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPartSiteInformationAsPlanned ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partsiteinfoasplanned/id/{catenax_id}" ] ] .
+
+<#PartSiteInfoAsPlannedSite> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_site_info_as_planned_site" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/partsiteinfoasplanned-site/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:PlannedSite ] ;
+  rr:predicateObjectMap [ rr:predicate cx:functionValidUntil ;
+      rr:objectMap [ rr:column "function_valid_until" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:siteId ;
+      rr:objectMap [ rr:column "catena_xsite_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:siteFunction ;
+      rr:objectMap [ rr:column "function" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:functionValidFrom ;
+      rr:objectMap [ rr:column "function_valid_from" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:catenaXSiteId ;
+      rr:objectMap [ rr:column "catena_x_site_id" ; rr:datatype xsd:string ] ] .
+
+<#PartSiteInfoAsPlannedSiteLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_site_info_as_planned_site" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/partsiteinfoasplanned/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPlannedSite ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partsiteinfoasplanned-site/id/{catenax_id}/{item_no}" ] ] .
+
+<#BomAsSpecifiedEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_bom_as_specified_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/bomasspecified-edge/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:BomAsSpecifiedEdge ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasChild ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{childasset_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:childItemCategory ;
+      rr:objectMap [ rr:column "child_item_category" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityNumber ;
+      rr:objectMap [ rr:column "item_quantity_quantity_number" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:measurementUnit ;
+      rr:objectMap [ rr:column "item_quantity_measurement_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:ownerItemId ;
+      rr:objectMap [ rr:column "owner_item_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:childItemVersion ;
+      rr:objectMap [ rr:column "item_version" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemDescription ;
+      rr:objectMap [ rr:column "item_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:createdOn ;
+      rr:objectMap [ rr:column "created_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemPositioning ;
+      rr:objectMap [ rr:column "item_positioning" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lastModifiedOn ;
+      rr:objectMap [ rr:column "last_modified_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemClassificationKey ;
+      rr:objectMap [ rr:column "item_classification_key" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:itemClassificationValue ;
+      rr:objectMap [ rr:column "item_classification_value" ; rr:datatype xsd:string ] ] .
+
+<#BomAsSpecifiedEdgeLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_bom_as_specified_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasBomAsSpecifiedEdge ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/bomasspecified-edge/id/{catenax_id}/{item_no}" ] ] .
+
+<#BomAsPlannedEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_bom_as_planned_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/bomasplanned-edge/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:BomAsPlannedEdge ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validFrom ;
+      rr:objectMap [ rr:column "validity_period_valid_from" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validTo ;
+      rr:objectMap [ rr:column "validity_period_valid_to" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasChild ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{catena_x_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityUnit ;
+      rr:objectMap [ rr:column "quantity_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityValue ;
+      rr:objectMap [ rr:column "quantity_value" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:suppliedBy ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partner/id/{business_partner}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:createdOn ;
+      rr:objectMap [ rr:column "created_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lastModifiedOn ;
+      rr:objectMap [ rr:column "last_modified_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityNumber ;
+      rr:objectMap [ rr:column "quantity_quantity_number" ; rr:datatype xsd:double ] ] .
+
+<#BomAsPlannedEdgeLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_bom_as_planned_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasBomAsPlannedEdge ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/bomasplanned-edge/id/{catenax_id}/{item_no}" ] ] .
+
+<#UsageAsPlannedEdge> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_usage_as_planned_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/usageasplanned-edge/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:UsageAsPlannedEdge ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validFrom ;
+      rr:objectMap [ rr:column "validity_period_valid_from" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:validTo ;
+      rr:objectMap [ rr:column "validity_period_valid_to" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasParent ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/twin/id/{parent_catena_x_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:quantityNumber ;
+      rr:objectMap [ rr:column "quantity_quantity_number" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:measurementUnit ;
+      rr:objectMap [ rr:column "quantity_measurement_unit" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:createdOn ;
+      rr:objectMap [ rr:column "created_on" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:lastModifiedOn ;
+      rr:objectMap [ rr:column "last_modified_on" ; rr:datatype xsd:dateTime ] ] .
+
+<#UsageAsPlannedEdgeLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_usage_as_planned_edge" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasUsageAsPlannedEdge ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/usageasplanned-edge/id/{catenax_id}/{item_no}" ] ] .
+
+<#PartAsPlannedSite> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_as_planned_site" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/partasplanned-site/id/{catenax_id}/{item_no}" ;
+                  rr:class cx:PlannedSite ] ;
+  rr:predicateObjectMap [ rr:predicate cx:functionValidUntil ;
+      rr:objectMap [ rr:column "function_valid_until" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:siteId ;
+      rr:objectMap [ rr:column "catena_xsite_id" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:siteFunction ;
+      rr:objectMap [ rr:column "function" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate cx:functionValidFrom ;
+      rr:objectMap [ rr:column "function_valid_from" ; rr:datatype xsd:dateTime ] ] .
+
+<#PartAsPlannedSiteLink> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_part_as_planned_site" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:hasPlannedSite ;
+      rr:objectMap [ rr:template "https://catenax.example.org/data/partasplanned-site/id/{catenax_id}/{item_no}" ] ] .
+
+<#UsageAsBuiltCustomer> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "cx_usage_as_built_customer" ] ;
+  rr:subjectMap [ rr:template "https://catenax.example.org/data/twin/id/{catenax_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate cx:customer ;
+      rr:objectMap [ rr:column "value" ; rr:datatype xsd:string ] ] .
+# <<< END GENERATED by sources/catena_x/mapping/build_aspects.py

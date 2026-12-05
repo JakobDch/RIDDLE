@@ -1,0 +1,545 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix tri:  <https://www.epa.gov/tri/ontology#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# EPA TRI — R2RML mapping (PostgreSQL `epa_tri` -> VKG via Ontop)
+# Core decisions:
+#  * The 122-column wide format of the Basic Data File is not resolved in the SQL schema
+#    but here: CROSS JOIN LATERAL (VALUES ...) per section
+#    (Ontop-compatible; UNION unpivots produce faulty plans in Ontop).
+#  * Only leaf columns of section 5 become release individuals; the
+#    sum columns 5.4/5.5.1/5.5.3 remain form properties (otherwise
+#    quantities would be double-counted).
+#  * Only amounts <> 0 are materialised (Form A reports 0.000 everywhere by
+#    definition; that would be ~5 million zero individuals without informational value).
+#    The form totals cover the zero cases.
+#  * Units: tri:unit points to the QUDT IRI (LB|GM) for each quantity — no
+#    conversion to kg (deliberate contrast to eea_industrial).
+#  * rr:datatype is mandatory on every literal (Ontop UnknownDatatypeException).
+#  * IRI templates take only string columns. Integer key columns (year,
+#    camd_plant_id, eia_plant_id, sequence_number) enter templates as the
+#    stored generated varchar columns year_key / camd_plant_key /
+#    eia_plant_key / sequence_key of tri_form and camd_eia_crosswalk
+#    (schema.sql). With integer columns, open-predicate queries (?s ?p ?o)
+#    failed in PostgreSQL with "UNION types text and integer cannot be
+#    matched"; a ::text cast in the mapping is optimised away by Ontop. Same
+#    digits, same IRIs. The integer columns remain the source of the
+#    integer-typed literals.
+
+# 1. Facility
+<#FacilityMap>
+    rr:logicalTable [ rr:tableName "tri_facility" ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/facility/{trifd}" ;
+        rr:class tri:Facility
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:trifd ;
+        rr:objectMap [ rr:column "trifd" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:frsId ;
+        rr:objectMap [ rr:column "frs_id" ; rr:datatype xsd:long ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:facilityName ;
+        rr:objectMap [ rr:column "facility_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:streetAddress ;
+        rr:objectMap [ rr:column "street_address" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:county ;
+        rr:objectMap [ rr:column "county" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:state ;
+        rr:objectMap [ rr:column "st" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:zip ;
+        rr:objectMap [ rr:column "zip" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:tribe ;
+        rr:objectMap [ rr:column "tribe" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:latitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:longitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:parentCompanyName ;
+        rr:objectMap [ rr:column "parent_co_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:parentCompanyDuns ;
+        rr:objectMap [ rr:column "parent_co_db_num" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:standardParentCompanyName ;
+        rr:objectMap [ rr:column "standard_parent_co_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:foreignParentCompanyName ;
+        rr:objectMap [ rr:column "foreign_parent_co_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:foreignParentCompanyDuns ;
+        rr:objectMap [ rr:column "foreign_parent_co_db_num" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:federalFacility ;
+        rr:objectMap [ rr:column "federal_facility" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:industrySectorCode ;
+        rr:objectMap [ rr:column "industry_sector_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:industrySector ;
+        rr:objectMap [ rr:column "industry_sector" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:primarySic ;
+        rr:objectMap [ rr:column "primary_sic" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:primaryNaics ;
+        rr:objectMap [ rr:column "primary_naics" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:lastReportedYear ;
+        rr:objectMap [ rr:column "last_reported_year" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:biaCode ;
+        rr:objectMap [ rr:column "bia" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:standardForeignParentCompanyName ;
+        rr:objectMap [ rr:column "standard_foreign_parent_co_name" ; rr:datatype xsd:string ] ] .
+# Deliberately unmapped facility columns: horizontal_datum and sic_2..sic_6
+# (empty in all 2021-2023 rows).
+
+# Secondary NAICS codes: one TriplesMap over an unpivot (one row per code).
+# Five predicate-object maps with the same predicate made Ontop 5.4.0 drop
+# rows in COUNT aggregates.
+<#FacilitySecondaryNaicsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.trifd, v.naics
+        FROM tri_facility f
+        CROSS JOIN LATERAL (VALUES (f.naics_2), (f.naics_3), (f.naics_4),
+                                   (f.naics_5), (f.naics_6)) AS v(naics)
+        WHERE v.naics IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.epa.gov/tri/facility/{trifd}" ] ;
+    rr:predicateObjectMap [ rr:predicate tri:secondaryNaics ;
+        rr:objectMap [ rr:column "naics" ; rr:datatype xsd:string ] ] .
+
+# 2. Chemical — CAS-centred (contrast: E-PRTR code list without CAS)
+<#ChemicalMap>
+    rr:logicalTable [ rr:tableName "tri_chemical" ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/chemical/{tri_chemical_compound_id}" ;
+        rr:class tri:Chemical
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:chemicalId ;
+        rr:objectMap [ rr:column "tri_chemical_compound_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:chemicalName ;
+        rr:objectMap [ rr:column "chemical" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:casNumber ;
+        rr:objectMap [ rr:column "cas_num" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:casNormalized ;
+        rr:objectMap [ rr:column "cas_normalized" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:srsId ;
+        rr:objectMap [ rr:column "srs_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:cleanAirActChemical ;
+        rr:objectMap [ rr:column "clean_air_act_chemical" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:classification ;
+        rr:objectMap [ rr:column "classification" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:metal ;
+        rr:objectMap [ rr:column "metal" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:metalCategory ;
+        rr:objectMap [ rr:column "metal_category" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:carcinogen ;
+        rr:objectMap [ rr:column "carcinogen" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:pbt ;
+        rr:objectMap [ rr:column "pbt" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:pfas ;
+        rr:objectMap [ rr:column "pfas" ; rr:datatype xsd:string ] ] .
+
+# 3. Reporting form — one submission (facility x chemical x year)
+<#FormMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id, trifd,
+               form_type, unit_of_measure, elemental_metal_included,
+               s5_4_underground, s5_5_1_landfills, s5_5_3_surface_impndmnt,
+               on_site_release_total, potw_total_transfers,
+               off_site_release_total, off_site_recycled_total,
+               off_site_energy_recovery_t, off_site_treated_total,
+               s6_2_total_transfer, total_releases, production_wste_8_1_8_7,
+               s8_8_one_time_release, prod_ratio_or_activity,
+               s8_9_production_ratio, primary_naics, ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ;
+        rr:class tri:ReportingForm
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:submittedBy ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/facility/{trifd}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportsChemical ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/chemical/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportingYear ;
+        rr:objectMap [ rr:column "year" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:docControlNumber ;
+        rr:objectMap [ rr:column "doc_ctrl_num" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:formType ;
+        rr:objectMap [ rr:column "form_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unitOfMeasure ;
+        rr:objectMap [ rr:column "unit_of_measure" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:elementalMetalIncluded ;
+        rr:objectMap [ rr:column "elemental_metal_included" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:undergroundInjectionTotal ;
+        rr:objectMap [ rr:column "s5_4_underground" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:landfillsTotal ;
+        rr:objectMap [ rr:column "s5_5_1_landfills" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:surfaceImpoundmentTotal ;
+        rr:objectMap [ rr:column "s5_5_3_surface_impndmnt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:onSiteReleaseTotal ;
+        rr:objectMap [ rr:column "on_site_release_total" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:potwTotalTransfers ;
+        rr:objectMap [ rr:column "potw_total_transfers" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:offSiteReleaseTotal ;
+        rr:objectMap [ rr:column "off_site_release_total" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:offSiteRecycledTotal ;
+        rr:objectMap [ rr:column "off_site_recycled_total" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:offSiteEnergyRecoveryTotal ;
+        rr:objectMap [ rr:column "off_site_energy_recovery_t" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:offSiteTreatedTotal ;
+        rr:objectMap [ rr:column "off_site_treated_total" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:totalTransfers ;
+        rr:objectMap [ rr:column "s6_2_total_transfer" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:totalReleases ;
+        rr:objectMap [ rr:column "total_releases" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:productionWasteTotal ;
+        rr:objectMap [ rr:column "production_wste_8_1_8_7" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:oneTimeRelease ;
+        rr:objectMap [ rr:column "s8_8_one_time_release" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:prodRatioOrActivity ;
+        rr:objectMap [ rr:column "prod_ratio_or_activity" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:productionRatio ;
+        rr:objectMap [ rr:column "s8_9_production_ratio" ; rr:datatype xsd:double ] ] ;
+    # Primary NAICS as reported on this form; tri:primaryNaics
+    # on the facility keeps the value of the most recent reporting year.
+    rr:predicateObjectMap [ rr:predicate tri:formPrimaryNaics ;
+        rr:objectMap [ rr:column "primary_naics" ; rr:datatype xsd:string ] ] .
+
+# 4. On-site releases — unpivot of the section 5 leaf columns
+#    (CROSS JOIN LATERAL, no UNION; only amounts <> 0)
+<#AirReleaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id,
+               v.code, v.sect, v.amt,
+               t.ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+        CROSS JOIN LATERAL (VALUES
+            ('FUGITIVE_AIR', '5.1', s5_1_fugitive_air),
+            ('STACK_AIR',    '5.2', s5_2_stack_air)
+        ) AS v(code, sect, amt)
+        WHERE v.amt IS NOT NULL AND v.amt <> 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/release/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}/{code}" ;
+        rr:class tri:AirRelease
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportedOn ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:mediumCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sectionCode ;
+        rr:objectMap [ rr:column "sect" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:amount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] .
+
+<#WaterReleaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id,
+               v.code, v.sect, v.amt,
+               t.ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+        CROSS JOIN LATERAL (VALUES
+            ('WATER', '5.3', s5_3_water)
+        ) AS v(code, sect, amt)
+        WHERE v.amt IS NOT NULL AND v.amt <> 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/release/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}/{code}" ;
+        rr:class tri:WaterRelease
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportedOn ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:mediumCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sectionCode ;
+        rr:objectMap [ rr:column "sect" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:amount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] .
+
+<#UndergroundInjectionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id,
+               v.code, v.sect, v.amt,
+               t.ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+        CROSS JOIN LATERAL (VALUES
+            ('UNDERGROUND_CLASS_I',    '5.4.1', s5_4_1_underground_cl_i),
+            ('UNDERGROUND_CLASS_II_V', '5.4.2', s5_4_2_underground_c_ii_v)
+        ) AS v(code, sect, amt)
+        WHERE v.amt IS NOT NULL AND v.amt <> 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/release/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}/{code}" ;
+        rr:class tri:UndergroundInjection
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportedOn ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:mediumCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sectionCode ;
+        rr:objectMap [ rr:column "sect" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:amount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] .
+
+<#LandReleaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id,
+               v.code, v.sect, v.amt,
+               t.ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+        CROSS JOIN LATERAL (VALUES
+            ('RCRA_C_LANDFILL',           '5.5.1A', s5_5_1a_rcra_c_landfill),
+            ('OTHER_LANDFILL',            '5.5.1B', s5_5_1b_other_landfills),
+            ('LAND_TREATMENT',            '5.5.2',  s5_5_2_land_treatment),
+            ('RCRA_SURFACE_IMPOUNDMENT',  '5.5.3A', s5_5_3a_rcra_surface_im),
+            ('OTHER_SURFACE_IMPOUNDMENT', '5.5.3B', s5_5_3b_other_surface_i),
+            ('OTHER_DISPOSAL',            '5.5.4',  s5_5_4_other_disposal)
+        ) AS v(code, sect, amt)
+        WHERE v.amt IS NOT NULL AND v.amt <> 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/release/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}/{code}" ;
+        rr:class tri:LandRelease
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportedOn ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:mediumCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sectionCode ;
+        rr:objectMap [ rr:column "sect" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:amount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] .
+
+# 5. Off-site transfers — POTW (6.1) + M codes (6.2), 35 columns unpivoted.
+#    Categories = the groups the source itself uses to form its off-site
+#    totals (columns 88/94/97/104).
+<#OffsiteTransferMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id,
+               v.code, v.cat, v.sect, v.amt,
+               t.ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+        CROSS JOIN LATERAL (VALUES
+            ('POTW_RELEASE',   'POTW',            '6.1',    s6_1_potw_trns_rlse),
+            ('POTW_TREATMENT', 'POTW',            '6.1',    s6_1_potw_trns_trt),
+            ('M10',            'RELEASE',         '6.2 M10', s6_2_m10),
+            ('M41',            'RELEASE',         '6.2 M41', s6_2_m41),
+            ('M62',            'RELEASE',         '6.2 M62', s6_2_m62),
+            ('M40_METAL',      'RELEASE',         '6.2 M40', s6_2_m40_metal),
+            ('M61_METAL',      'RELEASE',         '6.2 M61', s6_2_m61_metal),
+            ('M71',            'RELEASE',         '6.2 M71', s6_2_m71),
+            ('M81',            'RELEASE',         '6.2 M81', s6_2_m81),
+            ('M82',            'RELEASE',         '6.2 M82', s6_2_m82),
+            ('M72',            'RELEASE',         '6.2 M72', s6_2_m72),
+            ('M63',            'RELEASE',         '6.2 M63', s6_2_m63),
+            ('M66',            'RELEASE',         '6.2 M66', s6_2_m66),
+            ('M67',            'RELEASE',         '6.2 M67', s6_2_m67),
+            ('M64',            'RELEASE',         '6.2 M64', s6_2_m64),
+            ('M65',            'RELEASE',         '6.2 M65', s6_2_m65),
+            ('M73',            'RELEASE',         '6.2 M73', s6_2_m73),
+            ('M79',            'RELEASE',         '6.2 M79', s6_2_m79),
+            ('M90',            'RELEASE',         '6.2 M90', s6_2_m90),
+            ('M94',            'RELEASE',         '6.2 M94', s6_2_m94),
+            ('M99',            'RELEASE',         '6.2 M99', s6_2_m99),
+            ('M20',            'RECYCLING',       '6.2 M20', s6_2_m20),
+            ('M24',            'RECYCLING',       '6.2 M24', s6_2_m24),
+            ('M26',            'RECYCLING',       '6.2 M26', s6_2_m26),
+            ('M28',            'RECYCLING',       '6.2 M28', s6_2_m28),
+            ('M93',            'RECYCLING',       '6.2 M93', s6_2_m93),
+            ('M56',            'ENERGY_RECOVERY', '6.2 M56', s6_2_m56),
+            ('M92',            'ENERGY_RECOVERY', '6.2 M92', s6_2_m92),
+            ('M40_NON_METAL',  'TREATMENT',       '6.2 M40', s6_2_m40_non_metal),
+            ('M50',            'TREATMENT',       '6.2 M50', s6_2_m50),
+            ('M54',            'TREATMENT',       '6.2 M54', s6_2_m54),
+            ('M61_NON_METAL',  'TREATMENT',       '6.2 M61', s6_2_m61_non_metal),
+            ('M69',            'TREATMENT',       '6.2 M69', s6_2_m69),
+            ('M95',            'TREATMENT',       '6.2 M95', s6_2_m95),
+            ('UNCLASSIFIED',   'UNCLASSIFIED',    '6.2',     s6_2_unclassified)
+        ) AS v(code, cat, sect, amt)
+        WHERE v.amt IS NOT NULL AND v.amt <> 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/transfer/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}/{code}" ;
+        rr:class tri:OffsiteTransfer
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportedOn ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:transferCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:transferCategory ;
+        rr:objectMap [ rr:column "cat" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sectionCode ;
+        rr:objectMap [ rr:column "sect" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:amount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] .
+
+# 6. Waste management (section 8) — 11 leaf columns unpivoted.
+#    The IRI key is the section code (8.1A ... 8.8).
+<#WasteManagementMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT year, year_key, doc_ctrl_num, tri_chemical_compound_id,
+               v.act, v.loc, v.sect, v.amt,
+               t.ucode
+        FROM (SELECT *, CASE WHEN unit_of_measure = 'Grams' THEN 'GM' ELSE 'LB' END AS ucode
+              FROM tri_form) t
+        CROSS JOIN LATERAL (VALUES
+            ('RELEASED_CONTAINED', 'ONSITE',  '8.1A', s8_1a_on_site_contained),
+            ('RELEASED_OTHER',     'ONSITE',  '8.1B', s8_1b_on_site_other),
+            ('RELEASED_CONTAINED', 'OFFSITE', '8.1C', s8_1c_off_site_contain),
+            ('RELEASED_OTHER',     'OFFSITE', '8.1D', s8_1d_off_site_other_r),
+            ('ENERGY_RECOVERY',    'ONSITE',  '8.2',  s8_2_energy_recover_on),
+            ('ENERGY_RECOVERY',    'OFFSITE', '8.3',  s8_3_energy_recover_of),
+            ('RECYCLING',          'ONSITE',  '8.4',  s8_4_recycling_on_site),
+            ('RECYCLING',          'OFFSITE', '8.5',  s8_5_recycling_off_sit),
+            ('TREATMENT',          'ONSITE',  '8.6',  s8_6_treatment_on_site),
+            ('TREATMENT',          'OFFSITE', '8.7',  s8_7_treatment_off_site),
+            ('ONE_TIME_RELEASE',   NULL,      '8.8',  s8_8_one_time_release)
+        ) AS v(act, loc, sect, amt)
+        WHERE v.amt IS NOT NULL AND v.amt <> 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/waste/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}/{sect}" ;
+        rr:class tri:WasteManagementQuantity
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:reportedOn ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/form/{year_key}/{doc_ctrl_num}/{tri_chemical_compound_id}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:activityCode ;
+        rr:objectMap [ rr:column "act" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:locus ;
+        rr:objectMap [ rr:column "loc" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sectionCode ;
+        rr:objectMap [ rr:column "sect" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:amount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{ucode}" ] ] .
+
+# 7. CAMD-EIA crosswalk — power plant bridge at plant level.
+#    linksEiaPlant points to the IRIs of the eia860 dataset (cross-dataset
+#    join); linksTriFacility is derived via FRS ID equality.
+<#PowerPlantLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT x.camd_plant_id, x.eia_plant_id, x.camd_plant_key, x.eia_plant_key, f.frs_id,
+               x.camd_facility_name, x.eia_plant_name, x.camd_state
+        FROM camd_eia_crosswalk x
+        LEFT JOIN camd_frs_ids f ON f.camd_plant_id = x.camd_plant_id
+        WHERE x.eia_plant_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/powerplantlink/{camd_plant_key}/{eia_plant_key}" ;
+        rr:class tri:PowerPlantLink
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdPlantId ;
+        rr:objectMap [ rr:column "camd_plant_id" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaPlantId ;
+        rr:objectMap [ rr:column "eia_plant_id" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:frsId ;
+        rr:objectMap [ rr:column "frs_id" ; rr:datatype xsd:long ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdFacilityName ;
+        rr:objectMap [ rr:column "camd_facility_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaPlantName ;
+        rr:objectMap [ rr:column "eia_plant_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:state ;
+        rr:objectMap [ rr:column "camd_state" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:linksEiaPlant ;
+        rr:objectMap [ rr:template "https://www.eia.gov/data/plant/{eia_plant_key}" ] ] .
+
+# linksTriFacility only where the FRS ID matches a TRI facility.
+<#PowerPlantLinkFacilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT x.camd_plant_key, x.eia_plant_key, t.trifd
+        FROM camd_eia_crosswalk x
+        JOIN camd_frs_ids f ON f.camd_plant_id = x.camd_plant_id
+        JOIN tri_facility t ON t.frs_id = f.frs_id
+        WHERE x.eia_plant_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/powerplantlink/{camd_plant_key}/{eia_plant_key}"
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:linksTriFacility ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/facility/{trifd}" ] ] .
+
+# 8. CAMD-EIA crosswalk — unit level
+#    One individual per crosswalk row (SEQUENCE_NUMBER): a CAMD unit/generator
+#    and the EIA generator/boiler it was matched to, with the match method.
+#    Deliberately unmapped: MOD_* columns (normalised copies of the ids used
+#    for matching), CAMD/EIA state, names and coordinates (plant attributes).
+<#UnitMatchMap>
+    rr:logicalTable [ rr:tableName "camd_eia_crosswalk" ] ;
+    rr:subjectMap [
+        rr:template "https://data.epa.gov/tri/unitmatch/{sequence_key}" ;
+        rr:class tri:UnitMatch
+    ] ;
+    rr:predicateObjectMap [ rr:predicate tri:sequenceNumber ;
+        rr:objectMap [ rr:column "sequence_number" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unitCamdPlantId ;
+        rr:objectMap [ rr:column "camd_plant_id" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdUnitId ;
+        rr:objectMap [ rr:column "camd_unit_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdGeneratorId ;
+        rr:objectMap [ rr:column "camd_generator_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdNameplateCapacityMW ;
+        rr:objectMap [ rr:column "camd_nameplate_capacity" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdFuelType ;
+        rr:objectMap [ rr:column "camd_fuel_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdStatus ;
+        rr:objectMap [ rr:column "camd_status" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:unitEiaPlantId ;
+        rr:objectMap [ rr:column "eia_plant_id" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaGeneratorId ;
+        rr:objectMap [ rr:column "eia_generator_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaBoilerId ;
+        rr:objectMap [ rr:column "eia_boiler_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaNameplateCapacityMW ;
+        rr:objectMap [ rr:column "eia_nameplate_capacity" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaUnitType ;
+        rr:objectMap [ rr:column "eia_unit_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaFuelType ;
+        rr:objectMap [ rr:column "eia_fuel_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:generatorMatchType ;
+        rr:objectMap [ rr:column "match_type_gen" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:boilerMatchType ;
+        rr:objectMap [ rr:column "match_type_boiler" ; rr:datatype xsd:string ] ] .
+
+# Values that need a filter or a cast (inner subquery; 0 = not retired,
+# flag "1" = EIA plant id differs from the CAMD plant id).
+<#UnitMatchDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT sequence_key, status_date, camd_retire, eia_retire, id_changed FROM (
+            SELECT sequence_key,
+                   CAST(substr(camd_status_date, 1, 10) AS DATE) AS status_date,
+                   CASE WHEN camd_retire_year > 0 THEN camd_retire_year END AS camd_retire,
+                   CASE WHEN eia_retire_year > 0 THEN eia_retire_year END AS eia_retire,
+                   CASE plant_id_change_flag WHEN '1' THEN true WHEN '0' THEN false END AS id_changed
+            FROM camd_eia_crosswalk
+        ) t
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.epa.gov/tri/unitmatch/{sequence_key}" ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdStatusDate ;
+        rr:objectMap [ rr:column "status_date" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:camdRetireYear ;
+        rr:objectMap [ rr:column "camd_retire" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:eiaRetireYear ;
+        rr:objectMap [ rr:column "eia_retire" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate tri:plantIdChanged ;
+        rr:objectMap [ rr:column "id_changed" ; rr:datatype xsd:boolean ] ] .
+
+<#UnitMatchPlantLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT sequence_key, camd_plant_key, eia_plant_key
+        FROM camd_eia_crosswalk WHERE eia_plant_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.epa.gov/tri/unitmatch/{sequence_key}" ] ;
+    rr:predicateObjectMap [ rr:predicate tri:inPowerPlantLink ;
+        rr:objectMap [ rr:template "https://data.epa.gov/tri/powerplantlink/{camd_plant_key}/{eia_plant_key}" ] ] .

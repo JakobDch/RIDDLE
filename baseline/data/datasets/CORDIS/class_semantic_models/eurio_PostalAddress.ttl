@@ -1,0 +1,24 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Postal Address
+# comment: The postal address of entities that participate in or form part of research projects.
+eurio:PostalAddress a owl:Class ;
+    eurio:addressCountry xsd:string ;
+    eurio:addressLocality xsd:string ;
+    eurio:postalCode xsd:string ;
+    eurio:streetAddress xsd:string .
+
+# eurio:addressCountry
+#   label: address country
+#   comment: The country of the place or address. You can also provide the two-letter ISO 3166-1 alpha-2 country code.
+# eurio:addressLocality
+#   label: address locality
+#   comment: The locality, town or city of the place or address.
+# eurio:postalCode
+#   label: postal code
+#   comment: The postal code of the place or address.
+# eurio:streetAddress
+#   label: street address
+#   comment: The street name and number of the place or address.

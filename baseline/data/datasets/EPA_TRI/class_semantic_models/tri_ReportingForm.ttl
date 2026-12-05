@@ -1,0 +1,89 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tri: <https://www.epa.gov/tri/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: TRI reporting form
+# comment: One Form R (or Form A certification) submission: one facility x one chemical x one calendar year. All quantities of the submission — per-medium releases, off-site transfers, section 8 waste management — hang off this form. The document control number identifies the submission.
+tri:ReportingForm a owl:Class ;
+    tri:docControlNumber xsd:string ;
+    tri:elementalMetalIncluded xsd:string ;
+    tri:formPrimaryNaics xsd:string ;
+    tri:formType xsd:string ;
+    tri:landfillsTotal xsd:double ;
+    tri:offSiteEnergyRecoveryTotal xsd:double ;
+    tri:offSiteRecycledTotal xsd:double ;
+    tri:offSiteReleaseTotal xsd:double ;
+    tri:offSiteTreatedTotal xsd:double ;
+    tri:onSiteReleaseTotal xsd:double ;
+    tri:oneTimeRelease xsd:double ;
+    tri:potwTotalTransfers xsd:double ;
+    tri:prodRatioOrActivity xsd:string ;
+    tri:productionRatio xsd:double ;
+    tri:productionWasteTotal xsd:double ;
+    tri:reportingYear xsd:integer ;
+    tri:surfaceImpoundmentTotal xsd:double ;
+    tri:totalReleases xsd:double ;
+    tri:totalTransfers xsd:double ;
+    tri:undergroundInjectionTotal xsd:double ;
+    tri:unitOfMeasure xsd:string ;
+    tri:reportsChemical tri:Chemical ;
+    tri:submittedBy tri:Facility ;
+    tri:unit rdfs:Resource .
+
+# tri:docControlNumber
+#   label: document control number
+# tri:elementalMetalIncluded
+#   label: elemental metal included
+# tri:formPrimaryNaics
+#   label: primary NAICS code on the form
+#   comment: Primary NAICS industry code reported on this form.
+# tri:formType
+#   label: form type
+#   comment: Form type of the TRI report: R = full Form R report; A = Form A certification (quantities below thresholds, all amounts zero by definition).
+# tri:landfillsTotal
+#   label: landfills total (5.5.1)
+#   comment: Subtotal of 5.5.1A + 5.5.1B — kept on the form, not unpivoted.
+# tri:offSiteEnergyRecoveryTotal
+#   label: off-site energy recovery total
+# tri:offSiteRecycledTotal
+#   label: off-site recycled total
+# tri:offSiteReleaseTotal
+#   label: off-site release total
+# tri:offSiteTreatedTotal
+#   label: off-site treated total
+# tri:onSiteReleaseTotal
+#   label: on-site release total
+# tri:oneTimeRelease
+#   label: one-time (accidental/remedial) release (8.8)
+# tri:potwTotalTransfers
+#   label: POTW total transfers
+# tri:prodRatioOrActivity
+#   label: production ratio or activity index flag
+# tri:productionRatio
+#   label: production ratio
+# tri:productionWasteTotal
+#   label: production-related waste (8.1-8.7)
+# tri:reportingYear
+#   label: reporting year
+# tri:surfaceImpoundmentTotal
+#   label: surface impoundment total (5.5.3)
+#   comment: Subtotal of 5.5.3A + 5.5.3B — kept on the form, not unpivoted.
+# tri:totalReleases
+#   label: total releases
+#   comment: EPA's headline release total per form: on-site releases plus off-site transfers for disposal/release; excludes transfers for recycling, energy recovery or treatment under section 6.
+# tri:totalTransfers
+#   label: section 6.2 total transfers
+# tri:undergroundInjectionTotal
+#   label: underground injection total (5.4)
+#   comment: Subtotal of 5.4.1 + 5.4.2 — kept on the form, not unpivoted.
+# tri:unitOfMeasure
+#   label: unit of measure (as reported)
+#   comment: "Pounds" or "Grams" — verbatim source value. Grams are used for dioxin-like chemicals. See tri:unit for the QUDT IRI.
+# tri:reportsChemical
+#   label: reports chemical
+# tri:submittedBy
+#   label: submitted by facility
+# tri:unit
+#   label: unit of measure (QUDT)
+#   comment: QUDT unit IRI of a reported quantity: unit:LB for pounds, unit:GM for grams (dioxin-like chemicals). Values are not converted.

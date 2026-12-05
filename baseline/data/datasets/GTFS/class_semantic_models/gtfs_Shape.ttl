@@ -1,0 +1,11 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Shape
+# comment: A polygon formed by gtfs:ShapePoints
+gtfs:Shape a owl:Class ;
+    gtfs:shapePoint gtfs:ShapePoint .
+
+# gtfs:shapePoint
+#   label: Shape Point
+#   comment: Links to a gtfs:ShapePoint

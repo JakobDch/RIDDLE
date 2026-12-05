@@ -1,0 +1,14 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: OCS lease
+# comment: A lease contract over an OCS block, a private-law contract with a royalty obligation and tradeable ownership shares.
+bsee:Lease a owl:Class ;
+    bsee:leaseNumber xsd:string ;
+    bsee:hasOwnership bsee:LeaseOwnership .
+
+# bsee:leaseNumber
+#   label: lease number
+# bsee:hasOwnership
+#   label: has ownership interest

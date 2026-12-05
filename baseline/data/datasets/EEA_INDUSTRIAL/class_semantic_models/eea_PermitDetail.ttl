@@ -1,0 +1,45 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: permit detail
+# comment: Permit status of one installation in one reporting year: granted, reconsidered, updated, with dates and a public URL.
+eea:PermitDetail a owl:Class ;
+    eea:baselineReportIndicator xsd:string ;
+    eea:dateOfGranting xsd:date ;
+    eea:dateOfLastUpdate xsd:date ;
+    eea:permitGranted xsd:string ;
+    eea:permitReconsidered xsd:string ;
+    eea:permitURL xsd:string ;
+    eea:permitUpdated xsd:string ;
+    eea:publicEmissionMonitoring xsd:string ;
+    eea:publicEmissionMonitoringURL xsd:string ;
+    eea:relevantChapter xsd:string ;
+    eea:reportingYear xsd:integer .
+
+# eea:baselineReportIndicator
+#   label: baseline report indicator
+#   comment: REPORT / NOREPORT / NOTREQUIRED (IED Art. 22).
+# eea:dateOfGranting
+#   label: date of permit granting
+# eea:dateOfLastUpdate
+#   label: date of last permit update
+# eea:permitGranted
+#   label: permit granted
+# eea:permitReconsidered
+#   label: permit reconsidered
+# eea:permitURL
+#   label: permit URL
+# eea:permitUpdated
+#   label: permit updated
+# eea:publicEmissionMonitoring
+#   label: public emission monitoring
+#   comment: How the results of emission monitoring are made available to the public (free text).
+# eea:publicEmissionMonitoringURL
+#   label: public emission monitoring URL
+# eea:relevantChapter
+#   label: relevant IED chapter
+#   comment: IED chapters applying to the installation; several chapters in one comma-separated cell (e.g. 'ChapterIII, ChapterIV').
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.

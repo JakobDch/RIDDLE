@@ -1,0 +1,15 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: equity interest in a field
+# comment: A licensee's ownership share in a field, in percent. In the source this is stored as the repeating group CURRLIC1..20/EQUITY1..20 in a single row. Shares recorded in the source do not always sum to 100.
+nsta:EquityInterest a owl:Class ;
+    nsta:equityPercentage xsd:double ;
+    nsta:interestHolder npdv:Company .
+
+# nsta:equityPercentage
+#   label: equity percentage
+# nsta:interestHolder
+#   label: interest holder

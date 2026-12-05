@@ -1,0 +1,14 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Local identifier
+# comment: An identifier valid within one participant's data space, not globally unique, given as a key/value pair (keys such as manufacturerId, partInstanceId, manufacturerPartId, van, batchId, jisNumber).
+cx:LocalIdentifier a owl:Class ;
+    cx:identifierKey xsd:string ;
+    cx:identifierValue xsd:string .
+
+# cx:identifierKey
+#   label: identifier key
+# cx:identifierValue
+#   label: identifier value

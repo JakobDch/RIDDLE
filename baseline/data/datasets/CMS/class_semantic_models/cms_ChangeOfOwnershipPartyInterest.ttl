@@ -1,0 +1,40 @@
+@prefix cms: <https://data.cms.gov/ontology/medicare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: ownership interest in a party to a change of ownership
+# comment: The association of a person or organisation, in one role (cms:ownerRole), with the buyer or the seller enrollment of a change of ownership, as reported in the owner file that accompanies the change-of-ownership file. One record per enrollment, associate and role.
+cms:ChangeOfOwnershipPartyInterest a owl:Class ;
+    cms:associationDate xsd:date ;
+    cms:enrollmentId xsd:string ;
+    cms:ownerCategory xsd:string ;
+    cms:ownerCategoryOtherText xsd:string ;
+    cms:ownerRole xsd:string ;
+    cms:ownerTitle xsd:string ;
+    cms:ownerType xsd:string ;
+    cms:percentageOwnership xsd:double ;
+    cms:roleCode xsd:string ;
+    cms:heldBy cms:Owner .
+
+# cms:associationDate
+#   label: association date
+#   comment: Date from which the owner or managing person is associated with the enrollment.
+# cms:enrollmentId
+#   label: enrollment ID
+# cms:ownerCategory
+#   label: owner category
+#   comment: Category of the owner as flagged in the enrollment (CORPORATION, LLC, HOLDING_COMPANY, INVESTMENT_FIRM, PRIVATE_EQUITY, REIT, ..., OTHER); an owner can carry several categories.
+# cms:ownerCategoryOtherText
+#   label: other owner category
+# cms:ownerRole
+#   label: owner role
+# cms:ownerTitle
+#   label: owner title
+# cms:ownerType
+#   label: owner type (I=individual, O=organization)
+# cms:percentageOwnership
+#   label: percentage ownership
+# cms:roleCode
+#   label: owner role code
+# cms:heldBy
+#   label: held by

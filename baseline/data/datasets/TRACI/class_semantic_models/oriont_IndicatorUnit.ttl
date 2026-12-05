@@ -1,0 +1,9 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Impact category indicator unit
+# comment: Special units used for impact category indicators such as "kg CO2 equivalent" or "mol N equivalent". (ORIENTING)
+oriont:IndicatorUnit a owl:Class ;
+    rdfs:label xsd:string .

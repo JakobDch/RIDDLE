@@ -1,0 +1,95 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: property transaction
+# comment: A transfer of real property recorded by a public register. In France one notarial transaction (mutation), which may bundle several parcels or premises; in England and Wales one transaction covers exactly one property.
+realign:PropertyTransaction a owl:Class ;
+    dct:date xsd:date ;
+    dvf:builtArea xsd:decimal ;
+    dvf:communeCount xsd:integer ;
+    dvf:landArea xsd:decimal ;
+    dvf:landValue xsd:decimal ;
+    dvf:localCount xsd:integer ;
+    dvf:mutationDate xsd:date ;
+    dvf:parcelCount xsd:integer ;
+    dvf:postalCode xsd:string ;
+    dvf:priceIsRepeatedAcrossRows xsd:string ;
+    dvf:rowCount xsd:integer ;
+    dvf:vintage xsd:gYear ;
+    locn:postCode xsd:string ;
+    rdfs:label xsd:string ;
+    realign:registerJurisdiction xsd:string ;
+    realign:transactionDate xsd:date ;
+    realign:transactionPrice xsd:decimal ;
+    dvf:hasBuiltUnit geo:Feature ;
+    dvf:hasDisposition dvf:Disposition ;
+    dvf:hasNature skos:Concept ;
+    dvf:inCommune dvf:Commune ;
+    dvf:inDepartement dvf:Departement ;
+    realign:hasCategory skos:Concept ;
+    realign:involvesProperty geo:Feature ;
+    realign:nutsRegion rdfs:Resource .
+
+# dvf:builtArea
+#   label: real built area (m2)
+# dvf:communeCount
+#   label: number of distinct communes touched
+#   comment: A value greater than 1 means the mutation crosses a commune boundary, so a mutation-to-commune assignment is then not unique.
+# dvf:landArea
+#   label: land area (m2)
+#   comment: At the mutation level this is summed only over distinct parcels, to avoid summing the repeated rows.
+# dvf:landValue
+#   label: land value (valeur fonciere)
+#   comment: The price in EUR as recorded by DGFiP. Definition (DVF FAQ, verbatim): 'Il s'agit d'un prix "net vendeur", c'est-a-dire ne comprenant ni frais d'agence immobiliere, ni frais de notaire.' -- 'La TVA est incluse.' Furniture/movables are not included. The value is given once on dvf:Mutation, but repeated on dvf:Disposition; only the mutation is a valid summation level.
+# dvf:localCount
+#   label: number of built units
+# dvf:mutationDate
+#   label: date of mutation
+# dvf:parcelCount
+#   label: number of distinct parcels
+# dvf:postalCode
+#   label: postal code
+#   comment: Postal code, fully retained; the French source carries no restriction on address data and DVF contains no personal names.
+# dvf:priceIsRepeatedAcrossRows
+#   label: price is repeated across source rows
+#   comment: True if the mutation consists of more than one raw row and its price is repeated across those rows.
+# dvf:rowCount
+#   label: number of source rows
+# dvf:vintage
+#   label: source file vintage
+#   comment: Vintage year of the source file. DVF is a rolling 5-year window, so older vintages disappear from the download page; the loaded vintage is recorded with its snapshot date in DOWNLOAD.md.
+# realign:registerJurisdiction
+#   label: register jurisdiction
+#   comment: 'FR' or 'EW' (England and Wales): the jurisdiction of the register the record comes from.
+# realign:transactionDate
+#   label: transaction date
+#   comment: FR: date_mutation (date of the notarial deed). UK: Date of Transfer. Both are deed dates, not payment or registration dates.
+# realign:transactionPrice
+#   label: transaction price
+#   comment: The price recorded by the register, in the register's own currency (FR: EUR, UK: GBP; no currency conversion is performed). The French valeur_fonciere is a 'prix net vendeur' excluding agency and notary fees but including VAT (TVA), while the UK price is the amount stated on the transfer deed excluding stamp duty and legal/agency costs; the two also differ in the unit of reference, since a French price can cover several objects while a UK price covers exactly one.
+# dvf:hasBuiltUnit
+#   label: has built unit
+#   comment: A built unit transferred in the mutation.
+# dvf:hasDisposition
+#   label: has disposition (source row)
+# dvf:hasNature
+#   label: has nature of mutation
+# dvf:inCommune
+#   label: in commune
+# dvf:inDepartement
+#   label: in departement
+# realign:hasCategory
+#   label: has transaction category
+# realign:involvesProperty
+#   label: involves property
+#   comment: The cardinality is unbounded: in the French data a mutation can reference several parcels or premises, while in the UK data it references exactly one property.
+# realign:nutsRegion
+#   label: NUTS region
+#   comment: The NUTS region as a concept IRI of the EU Vocabularies (http://data.europa.eu/nuts/code/...). For France derived from the departement, which corresponds 1:1 to a NUTS 3 region; NUTS 3 and NUTS 1 both carry this property. For England and Wales derived from the postcode district through local authority district and ITL 1 to NUTS 1 on a best-fit basis, since postcode districts do not follow administrative boundaries (ukpp:ladShare quantifies the fit); the finer level is given by ukpp:nuts3BestEffort. UK NUTS codes are marked as deprecated in the EU vocabulary, but the IRIs still exist and carry labels.

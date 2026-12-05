@@ -1,0 +1,60 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: stack or flue
+# comment: A stack or flue of a plant, identified per plant by its stack or flue ID.
+eia:StackFlue a owl:Class ;
+    eia:areaAtTopSqFt xsd:double ;
+    eia:equipmentStatus xsd:string ;
+    eia:exitRateFullLoadCFM xsd:double ;
+    eia:exitRateHalfLoadCFM xsd:double ;
+    eia:exitTemperatureFullLoadF xsd:double ;
+    eia:exitTemperatureHalfLoadF xsd:double ;
+    eia:exitTemperatureMeasuredOrEstimated xsd:string ;
+    eia:exitTemperatureSummerF xsd:double ;
+    eia:exitTemperatureWinterF xsd:double ;
+    eia:exitVelocityFullLoadFtPerSec xsd:double ;
+    eia:exitVelocityHalfLoadFtPerSec xsd:double ;
+    eia:inServiceMonth xsd:integer ;
+    eia:inServiceYear xsd:integer ;
+    eia:stackFlueId xsd:string ;
+    eia:stackHeightFt xsd:double ;
+    eia:atPlant eia:Plant .
+
+# eia:areaAtTopSqFt
+#   label: area at top (square feet)
+# eia:equipmentStatus
+#   label: equipment status code
+#   comment: Status code of a cooling system, stack or flue, or emission control equipment (e.g. "OP" operating, "SB" standby, "OS" out of service, "RE" retired, "CN" cancelled).
+# eia:exitRateFullLoadCFM
+#   label: exit rate at 100 % load (cubic feet per minute)
+# eia:exitRateHalfLoadCFM
+#   label: exit rate at 50 % load (cubic feet per minute)
+# eia:exitTemperatureFullLoadF
+#   label: exit temperature at 100 % load (Fahrenheit)
+# eia:exitTemperatureHalfLoadF
+#   label: exit temperature at 50 % load (Fahrenheit)
+# eia:exitTemperatureMeasuredOrEstimated
+#   label: exit temperature measured or estimated
+#   comment: "M" measured, "E" estimated.
+# eia:exitTemperatureSummerF
+#   label: exit temperature in summer (Fahrenheit)
+# eia:exitTemperatureWinterF
+#   label: exit temperature in winter (Fahrenheit)
+# eia:exitVelocityFullLoadFtPerSec
+#   label: exit velocity at 100 % load (feet per second)
+# eia:exitVelocityHalfLoadFtPerSec
+#   label: exit velocity at 50 % load (feet per second)
+# eia:inServiceMonth
+#   label: in-service month
+#   comment: Month in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:inServiceYear
+#   label: in-service year
+#   comment: Year in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:stackFlueId
+#   label: stack or flue ID
+# eia:stackHeightFt
+#   label: stack height (feet)
+# eia:atPlant
+#   label: at plant

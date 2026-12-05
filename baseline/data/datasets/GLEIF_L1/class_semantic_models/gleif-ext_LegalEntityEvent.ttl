@@ -1,0 +1,42 @@
+@prefix gleif-ext: <https://www.gleif.org/ontology/L1-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Legal Entity Event
+# comment: An event in the lifecycle of a legal entity that changes its LEI reference data, such as a name change, relocation, merger, liquidation or insolvency. New in LEI-CDF 3.1.
+gleif-ext:LegalEntityEvent a owl:Class ;
+    gleif-ext:hasEventEffectiveDate xsd:dateTime ;
+    gleif-ext:hasEventGroupId xsd:string ;
+    gleif-ext:hasEventGroupType xsd:string ;
+    gleif-ext:hasEventRecordedDate xsd:dateTime ;
+    gleif-ext:hasEventStatus xsd:string ;
+    gleif-ext:hasEventType xsd:string ;
+    gleif-ext:hasEventValidationDocuments xsd:string ;
+    gleif-ext:hasEventValidationReference xsd:string ;
+    rdfs:label xsd:string ;
+    gleif-ext:hasAffectedField gleif-ext:AffectedField .
+
+# gleif-ext:hasEventEffectiveDate
+#   label: has event effective date
+#   comment: Date on which the event became legally effective.
+# gleif-ext:hasEventGroupId
+#   label: has event group id
+#   comment: Groups events of several legal entities that belong to one joint transaction (e.g. both sides of a merger).
+# gleif-ext:hasEventGroupType
+#   label: has event group type
+# gleif-ext:hasEventRecordedDate
+#   label: has event recorded date
+#   comment: Date on which the event was recorded in the LEI system.
+# gleif-ext:hasEventStatus
+#   label: has event status
+# gleif-ext:hasEventType
+#   label: has event type
+#   comment: Event type, e.g. CHANGE_LEGAL_NAME, CHANGE_LEGAL_ADDRESS, CHANGE_HQ_ADDRESS, CHANGE_LEGAL_FORM, MERGERS_AND_ACQUISITIONS, DEMERGER, DISSOLUTION, LIQUIDATION, BANKRUPTCY.
+# gleif-ext:hasEventValidationDocuments
+#   label: has event validation documents
+# gleif-ext:hasEventValidationReference
+#   label: has event validation reference
+#   comment: Source reference (often a URL) used to validate the event.
+# gleif-ext:hasAffectedField
+#   label: has affected field

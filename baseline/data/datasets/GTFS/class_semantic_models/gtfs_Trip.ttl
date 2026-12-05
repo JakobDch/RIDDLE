@@ -1,0 +1,37 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Trip
+# comment: A collection of gtfs:StopTimes followed by a transit vehicle
+gtfs:Trip a owl:Class ;
+    gtfs:direction xsd:integer ;
+    gtfs:headsign xsd:string ;
+    gtfs:shortName xsd:string ;
+    gtfs:route gtfs:Route ;
+    gtfs:service gtfs:Service ;
+    gtfs:shape gtfs:Shape ;
+    gtfs:wheelchairAccessible rdfs:Resource .
+
+# gtfs:direction
+#   label: Direction
+#   comment: A binary property to indicate the direction the trip is going (outbound/inbound)
+# gtfs:headsign
+#   label: Headsign
+#   comment: The gtfs:headsign property contains the text that appears on a sign that identifies the trip's destination to passengers.
+# gtfs:shortName
+#   label: Short name
+#   comment: Short name given to a route or a trip
+# gtfs:route
+#   label: Route
+#   comment: This thing is applicable to this gtfs:Route
+# gtfs:service
+#   label: Service
+#   comment: Identifies a set of dates when service is available for one or more routes.
+# gtfs:shape
+#   label: Shape
+#   comment: Identifies a geospatial shape that describes the vehicle travel path for a trip.
+# gtfs:wheelchairAccessible
+#   label: wheelchair boarding
+#   comment: Wheelchair boardings are possible from the specified stop or station. If this stop is part of a station, there is also a wheelchair accessible path from outside the station towards the stop.

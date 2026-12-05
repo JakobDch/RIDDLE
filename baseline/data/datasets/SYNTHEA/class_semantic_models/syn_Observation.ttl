@@ -1,0 +1,46 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Observation
+# comment: A measurement or finding, coded in LOINC, with value and unit.
+# every syn:Observation is also a: syn:ClinicalEvent
+syn:Observation a owl:Class ;
+    syn:hasCategory xsd:string ;
+    syn:hasCode xsd:string ;
+    syn:hasCodeSystem xsd:string ;
+    syn:hasDate xsd:dateTime ;
+    syn:hasDescription xsd:string ;
+    syn:hasUnits xsd:string ;
+    syn:hasValue xsd:string ;
+    syn:hasValueType xsd:string ;
+    syn:hasEncounter syn:Encounter ;
+    syn:hasPatient syn:Patient .
+
+# syn:hasCategory
+#   label: has category
+# syn:hasCode
+#   label: has code
+#   comment: Terminology code as a literal. The issuing system is given by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT requires an affiliate licence, LOINC restricts redistribution.
+# syn:hasCodeSystem
+#   label: has code system
+#   comment: e.g. http://snomed.info/sct, http://loinc.org
+# syn:hasDate
+#   label: has date
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasDescription
+#   label: has description
+#   comment: Human-readable term for the code.
+# syn:hasUnits
+#   label: has units
+# syn:hasValue
+#   label: has value
+#   comment: Kept as a string: observations mix numeric and textual results.
+# syn:hasValueType
+#   label: has value type
+#   comment: numeric or text: the kind of result in syn:hasValue.
+# syn:hasEncounter
+#   label: has encounter
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.

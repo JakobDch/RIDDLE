@@ -1,0 +1,19 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: inspection record
+# comment: Number of on-site environmental inspections of one installation in one reporting year (IED Art. 23). A count, not a list of individual visits.
+eea:Inspection a owl:Class ;
+    eea:reportingYear xsd:integer ;
+    eea:siteVisitNumber xsd:integer ;
+    eea:siteVisitURL xsd:string .
+
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:siteVisitNumber
+#   label: number of site visits
+#   comment: Inspections carried out in the reporting year.
+# eea:siteVisitURL
+#   label: site visit report URL

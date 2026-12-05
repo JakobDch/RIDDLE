@@ -1,0 +1,23 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sales tax rate
+aw:SalesTaxRate a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasTaxRate xsd:decimal ;
+    aw:hasTaxType xsd:integer ;
+    aw:hasStateProvince aw:StateProvince .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasTaxRate
+#   label: has tax rate
+# aw:hasTaxType
+#   label: has tax type
+#   comment: 1 = tax applied to retail transactions, 2 = tax applied to wholesale transactions, 3 = tax applied to all sales.
+# aw:hasStateProvince
+#   label: has state or province

@@ -1,0 +1,19 @@
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Shape Point
+# comment: A geographic point within a gtfs:Shape
+gtfs:ShapePoint a owl:Class ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    gtfs:distanceTraveled xsd:double ;
+    gtfs:pointSequence xsd:integer .
+
+# gtfs:distanceTraveled
+#   label: Distance Traveled
+#   comment: Positions a stop as a distance from the first shape point. It represents a real distance traveled along the route in units such as feet or kilometers. This information allows the trip planner to determine how much of the shape to draw when showing part of a trip on the map. The values used for gtfs:distanceTraveled must increase along with gtfs:stopSequence: they cannot be used to show reverse travel along a route.
+# gtfs:pointSequence
+#   label: Point Sequence
+#   comment: The gtfs:pointSequence field associates the latitude and longitude of a shape point with its sequence order along the shape. The values for gtfs:pointSequence must be non-negative integers, and they must increase along the trip.

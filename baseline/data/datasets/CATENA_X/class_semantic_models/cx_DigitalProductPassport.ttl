@@ -1,0 +1,167 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Digital Product Passport
+# comment: The Digital Product Passport is a data record that summarizes the components, materials and chemical substances or information on repairability, spare parts or professional disposal for a product. The data comes from all phases of the product life cycle and can be used for various purposes in all these phases (design, production, use, disposal). Structuring environmental data in a standardized, comparable format enables all actors in the value and supply chain to work together towards a circular economy. This data model is based on the new proposed Ecodesign Regulation (ESPR-2022) and is continuously adapted to the basic conditions over time.
+cx:DigitalProductPassport a owl:Class ;
+    cx:carbonContentTotal xsd:double ;
+    cx:criticalRawMaterial xsd:string ;
+    cx:crossSectoralStandard xsd:string ;
+    cx:customerPartId xsd:string ;
+    cx:diameter xsd:double ;
+    cx:economicOperatorId xsd:string ;
+    cx:eori xsd:string ;
+    cx:facilityId xsd:string ;
+    cx:gtin xsd:string ;
+    cx:height xsd:double ;
+    cx:importer xsd:string ;
+    cx:issueDate xsd:date ;
+    cx:length xsd:double ;
+    cx:lifespanUnit xsd:string ;
+    cx:lifespanValue xsd:double ;
+    cx:manufacturerId xsd:string ;
+    cx:manufacturerPartId xsd:string ;
+    cx:manufacturingCountry xsd:string ;
+    cx:manufacturingDate xsd:dateTime ;
+    cx:metadataStatus xsd:string ;
+    cx:metadataVersion xsd:double ;
+    cx:nameAtCustomer xsd:string ;
+    cx:nameAtManufacturer xsd:string ;
+    cx:placedOnMarket xsd:date ;
+    cx:quantityUnit xsd:string ;
+    cx:quantityValue xsd:double ;
+    cx:reusablePackaging xsd:boolean ;
+    cx:sustainabilityState xsd:string ;
+    cx:typologyClassCode xsd:string ;
+    cx:typologyClassDefinition xsd:string ;
+    cx:typologyDescription xsd:string ;
+    cx:typologyName xsd:string ;
+    cx:validityDate xsd:date ;
+    cx:warranty xsd:double ;
+    cx:weight xsd:double ;
+    cx:width xsd:double ;
+    cx:hasAdditionalCode cx:AdditionalCode ;
+    cx:hasAdditionalData cx:AdditionalData ;
+    cx:hasMaintenanceRecord cx:MaintenanceRecord ;
+    cx:hasPassportLocalIdentifier cx:PassportLocalIdentifier ;
+    cx:hasPassportMaterial cx:PassportMaterial ;
+    cx:hasProductOrSectorSpecificRule cx:ProductOrSectorSpecificRule ;
+    cx:hasSourceDocument cx:PassportSourceDocument ;
+    cx:hasSparePart cx:SparePart ;
+    cx:hasSubstanceOfConcern cx:SubstanceOfConcern .
+
+# cx:carbonContentTotal
+#   label: carbon content total
+# cx:criticalRawMaterial
+#   label: Critical
+#   comment: The list of critical raw materials in the product (CRM) which is specified by EU.
+# cx:crossSectoralStandard
+#   label: cross sectoral standard
+# cx:customerPartId
+#   label: customer part ID
+# cx:diameter
+#   label: diameter
+#   comment: Diameter of the item.
+# cx:economicOperatorId
+#   label: economic operator id
+# cx:eori
+#   label: EORI
+#   comment: Any economic operator established in the customs territory of the Union needs, for customs purposes, an EORI number. EORI stands for economic operators registration and identification number.
+# cx:facilityId
+#   label: Facility Id
+#   comment: The facility Identification, where the main manufacturing took place.
+# cx:gtin
+#   label: GTIN
+#   comment: GTIN stands for Global Trade Item Number. It is a unique and internationally recognized identifier used to identify products in the global marketplace. GTINs are typically encoded in barcodes and are used by retailers, manufacturers, and suppliers to track and manage their products throughout the supply chain. Valid inputs are all GTIN versions (GTIN-8, GTIN-12, GTIN-13, and GTIN-14).
+# cx:height
+#   label: height
+#   comment: Height of the item is describing a business requirement.
+# cx:importer
+#   label: Importer
+#   comment: The importer of the product, if different from the owner of the passport.
+# cx:issueDate
+#   label: Issue Date
+#   comment: The timestamp for the product passport since when it is available.
+# cx:length
+#   label: length
+#   comment: Length of the item is describing a business requirement.
+# cx:lifespanUnit
+#   label: lifespan unit
+# cx:lifespanValue
+#   label: lifespan value
+# cx:manufacturerId
+#   label: Manufacturer Id
+#   comment: The main manufacturer, if different from the passport owner.
+# cx:manufacturerPartId
+#   label: manufacturer part ID
+# cx:manufacturingCountry
+#   label: manufacturing country
+# cx:manufacturingDate
+#   label: manufacturing date
+# cx:metadataStatus
+#   label: metadata status
+# cx:metadataVersion
+#   label: metadata version
+# cx:nameAtCustomer
+#   label: name at customer
+# cx:nameAtManufacturer
+#   label: name at manufacturer
+# cx:placedOnMarket
+#   label: Placed on Market
+#   comment: Date on when the product is put in the market.
+# cx:quantityUnit
+#   label: quantity unit
+#   comment: unit:piece, unit:kilogram, … (SAMM unit namespace).
+# cx:quantityValue
+#   label: quantity value
+# cx:reusablePackaging
+#   label: Reusable Packaging
+#   comment: Definition of whether the product uses a reuse system. The values true or false are allowed.
+# cx:sustainabilityState
+#   label: sustainability state
+# cx:typologyClassCode
+#   label: typology class code
+# cx:typologyClassDefinition
+#   label: typology class definition
+# cx:typologyDescription
+#   label: typology description
+# cx:typologyName
+#   label: typology name
+# cx:validityDate
+#   label: Validity Date
+#   comment: The timestamp for the product passport until when it is available.
+# cx:warranty
+#   label: Warranty
+#   comment: Commercial warranty period of the product (coupled to the Vehicle) in months. Durability and reliability of the product or its components as expressed through the product’s guaranteed lifetime, technical lifetime, mean time between failures, indication of real use information on the product, resistance to stresses or aging mechanisms.
+# cx:weight
+#   label: weight
+#   comment: Weight of the item is describing a regulatory requirement.
+# cx:width
+#   label: width
+#   comment: Width of the item is describing a business requirement.
+# cx:hasAdditionalCode
+#   label: has additional code
+#   comment: Codes for identification can be for example commodity codes. In Europe, two commonly used codes for goods classification are the Harmonized System (HS) code and the Combined Nomenclature (CN). Other codes can also be given.
+# cx:hasAdditionalData
+#   label: has additional data
+#   comment: Data in form of open fields which need to be transferred in addition.
+# cx:hasMaintenanceRecord
+#   label: has maintenance record
+#   comment: The maintenance history of the product with dates, titles and descriptions.
+# cx:hasPassportLocalIdentifier
+#   label: has passport local identifier
+# cx:hasPassportMaterial
+#   label: has passport material
+#   comment: Information on different materials in the product.
+# cx:hasProductOrSectorSpecificRule
+#   label: has product or sector specific rule
+# cx:hasSourceDocument
+#   label: has source document
+#   comment: Different sources in relation to the product.
+# cx:hasSparePart
+#   label: has spare part
+#   comment: The list of spare parts available for the product from a supplier.
+# cx:hasSubstanceOfConcern
+#   label: has substance of concern
+#   comment: Details to the substance of concern.

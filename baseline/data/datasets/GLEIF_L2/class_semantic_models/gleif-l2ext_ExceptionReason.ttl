@@ -1,0 +1,18 @@
+@prefix gleif-l2ext: <https://www.gleif.org/ontology/L2-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Exception Reason
+# comment: A single justification for a reporting exception, optionally with a supporting reference. A ReportingException can carry up to five reasons.
+gleif-l2ext:ExceptionReason a owl:Class ;
+    gleif-l2ext:hasReasonCode xsd:string ;
+    gleif-l2ext:hasReasonReference xsd:string ;
+    rdfs:label xsd:string .
+
+# gleif-l2ext:hasReasonCode
+#   label: has reason code
+#   comment: The reason given for a reporting exception, for example NON_CONSOLIDATING (the parent does not consolidate), NATURAL_PERSONS (the owners are natural persons), NO_KNOWN_PERSON, NO_LEI (the parent has no LEI), NON_PUBLIC, LEGAL_OBSTACLES, CONSENT_NOT_OBTAINED, BINDING_LEGAL_COMMITMENTS, DETRIMENT_NOT_EXCLUDED, or DISCLOSURE_DETRIMENTAL.
+# gleif-l2ext:hasReasonReference
+#   label: has reason reference
+#   comment: A reference to supporting evidence for the reason given, often a URL.

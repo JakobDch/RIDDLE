@@ -1,0 +1,686 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix epo:  <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+
+# R2RML: TED (eForms notices) -> ePO
+# Source : mapping/schema.sql (extracted from eForms-UBL XML)
+# Target : ePO v5.2.0 (EUPL-1.2) + epo-ext (this dataset)
+# Engine : Ontop (PostgreSQL)
+#
+# Note on the official mappings: OP-TED publishes 945 RML files, but they are
+# RML over XML (XPath) and mint IRIs via an external hashing service. They serve
+# here as a specification reference; this R2RML is our own, over a relational
+# extraction.
+#
+# Federation anchors
+#   CPV   -> http://data.europa.eu/cpv/cpv/{code}          (endpoints/eu_vocabularies)
+#   NUTS  -> http://data.europa.eu/nuts/code/{code} via epo:hasNutsCode   (endpoints/eu_vocabularies)
+#            (the code is also kept as literal epox:hasNutsCode)
+#   register number -> bridge to endpoints/gleif_l1 (needs an RA-code table,
+#                      deliberately not in this mapping)
+#
+# IRI strategy — note the notice scope on organisations, lots and tenders:
+#   Notice        http://data.europa.eu/a4g/data/notice/{notice_id}
+#   Organisation  .../data/organisation/{notice_id}/{org_local_id}
+#   Lot           .../data/lot/{notice_id}/{lot_id}
+#   Tender        .../data/tender/{notice_id}/{tender_id}
+#   Procedure     .../data/procedure/{contract_folder_id}   (shared across notices)
+#   Contract      .../data/contract/{notice_id}/{contract_id}
+#   MonetaryValue .../data/amount/...
+
+
+# 1. Notice
+
+<#NoticeMap>
+    rr:logicalTable [ rr:tableName "ted_notice" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ;
+        rr:class epo:Notice
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeTypeName ;
+        rr:objectMap [ rr:column "notice_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasIssueDate ;
+        rr:objectMap [ rr:column "issue_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLocalId ;
+        rr:objectMap [ rr:column "notice_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasSourceFile ;
+        rr:objectMap [ rr:column "source_file" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "{notice_type} {notice_id}" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ]
+    ] ;
+    # BT-01 as published: the bare CELEX string. Kept alongside the resolved IRI
+    # below, because 25 notices carry the token 'other' instead of a CELEX and
+    # would otherwise lose their legal basis entirely.
+    rr:predicateObjectMap [
+        rr:predicate epox:hasLegalBasisCelex ;
+        rr:objectMap [ rr:column "legal_basis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLanguage ;
+        rr:objectMap [ rr:column "notice_language" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasFormType ;
+        rr:objectMap [ rr:column "form_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeTypeCode ;
+        rr:objectMap [ rr:column "notice_subtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasProcedureIdentifier ;
+        rr:objectMap [ rr:column "contract_folder_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasProcedureTypeCode ;
+        rr:objectMap [ rr:column "procedure_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasProcedureTitle ;
+        rr:objectMap [ rr:column "procedure_title" ; rr:datatype xsd:string ]
+    ] .
+
+# Procedure. cbc:ContractFolderID identifies the procedure;
+# every notice of one procedure (e.g. contract notice and award notice) carries
+# it, so the procedure IRI is shared across notices and is the key for counting
+# procedures instead of notices. ubl_version (XML schema version) is
+# deliberately unmapped; buyer_org_id is a copy of the first row of
+# ted_notice_buyer (mapped below).
+<#ProcedureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, contract_folder_id FROM ted_notice
+        WHERE contract_folder_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/procedure/{contract_folder_id}" ;
+        rr:class epo:Procedure
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasProcedureIdentifier ;
+        rr:objectMap [ rr:column "contract_folder_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#NoticeProcedureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, contract_folder_id FROM ted_notice
+        WHERE contract_folder_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:refersToProcedure ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/procedure/{contract_folder_id}" ]
+    ] .
+
+# Notice-level total value of a result notice (BT-161)
+<#NoticeTotalValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, total_value, total_currency FROM ted_notice
+        WHERE total_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/amount/notice/{notice_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasAmountValue ;
+        rr:objectMap [ rr:column "total_value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCurrencyCode ;
+        rr:objectMap [ rr:column "total_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#NoticeTotalValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id FROM ted_notice WHERE total_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasTotalValue ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/amount/notice/{notice_id}" ]
+    ] .
+
+# Buyers of the notice (cac:ContractingParty; joint procurement names several)
+<#NoticeBuyerMap>
+    rr:logicalTable [ rr:tableName "ted_notice_buyer" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasBuyerOrganisation ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/organisation/{notice_id}/{org_local_id}" ]
+    ] .
+
+
+# 1b. Legal basis -> EUR-Lex (federation anchor to endpoints/eurlex)
+# BT-01 (cbc:RegulatoryDomain) carries a bare CELEX number in 1,749/1,749
+# notices of the sample. epo:hasLegalBasis is an ObjectProperty, so it needs an
+# IRI — and a CELEX number does not determine the ELI IRI (32014L0024 becomes
+# .../eli/dir/2014/24/oj, 32007R1370 becomes .../eli/reg/2007/1370/oj). The
+# pairing therefore comes from ted_legal_basis_celex, built out of the eurlex
+# snapshot (see sources/ted/data/build_legal_basis_crosswalk.py), not from a template.
+#
+# The join resolves 1,724 of 1,749 notices; the remaining 25 carry 'other',
+# which has no CELEX and correctly gets no edge. The object IRIs are the real
+# ELI IRIs published by the EU, i.e. exactly the subjects of endpoints/eurlex.
+
+<#NoticeLegalBasisMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT n.notice_id, c.eli_iri
+        FROM ted_notice n
+        JOIN ted_legal_basis_celex c ON c.celex = n.legal_basis
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ;
+        rr:class epo:Notice
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasLegalBasis ;
+        rr:objectMap [ rr:column "eli_iri" ; rr:termType rr:IRI ]
+    ] .
+
+
+# 2. Organisation
+# Modelled as epo:Organisation-bearing roles. Since a TED organisation can be
+# buyer or tenderer depending on context, the generic class is used and the role
+# is expressed through the relations from notice/tender.
+
+<#OrganisationMap>
+    rr:logicalTable [ rr:tableName "ted_organisation" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/organisation/{notice_id}/{org_local_id}" ;
+        rr:class epo:Business
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLocalId ;
+        rr:objectMap [ rr:column "org_local_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:appearsInNotice ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ]
+    ] ;
+    # Bridge to gleif_l1
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNationalRegisterNumber ;
+        rr:objectMap [ rr:column "company_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasRegisterScheme ;
+        rr:objectMap [ rr:column "company_id_scheme" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCountryCodeIso3 ;
+        rr:objectMap [ rr:column "country_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNutsCode ;
+        rr:objectMap [ rr:column "nuts_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCityName ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasPostalCode ;
+        rr:objectMap [ rr:column "postal_zone" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasStreetName ;
+        rr:objectMap [ rr:column "street" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCompanySizeCode ;
+        rr:objectMap [ rr:column "company_size" ; rr:datatype xsd:string ]
+    ] .
+
+# Country as IRI of the EU authority table -> join to eu_vocabularies
+<#OrganisationCountryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, org_local_id, country_code FROM ted_organisation
+        WHERE country_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/organisation/{notice_id}/{org_local_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasCountryCode ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{country_code}" ]
+    ] .
+
+# NUTS region of the address as IRI -> join to eu_vocabularies (NUTS concepts)
+<#OrganisationNutsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, org_local_id, nuts_code FROM ted_organisation
+        WHERE nuts_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/organisation/{notice_id}/{org_local_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasNutsCode ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts_code}" ]
+    ] .
+
+
+# 3. Lot
+
+<#LotMap>
+    rr:logicalTable [ rr:tableName "ted_lot" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}" ;
+        rr:class epo:Lot
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLocalId ;
+        rr:objectMap [ rr:column "lot_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:appearsInNotice ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasProcurementTypeCode ;
+        rr:objectMap [ rr:column "procurement_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNutsCode ;
+        rr:objectMap [ rr:column "nuts_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCountryCodeIso3 ;
+        rr:objectMap [ rr:column "country_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasPlannedStartDate ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasPlannedEndDate ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:date ]
+    ] .
+# ted_lot.cpv_code is deliberately unmapped: it is the row of ted_lot_cpv with
+# is_main = true (epox:isMainClassification on the purpose).
+
+# Place of performance country as IRI of the EU authority table (as for organisations)
+<#LotCountryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, lot_id, country_code FROM ted_lot
+        WHERE country_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasCountryCode ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{country_code}" ]
+    ] .
+
+# Place of performance NUTS region as IRI (as for organisations)
+<#LotNutsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, lot_id, nuts_code FROM ted_lot
+        WHERE nuts_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasNutsCode ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts_code}" ]
+    ] .
+
+# Estimated value as an epo:MonetaryValue object
+<#LotValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, lot_id, estimated_value, estimated_currency
+        FROM ted_lot WHERE estimated_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/amount/lot/{notice_id}/{lot_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasAmountValue ;
+        rr:objectMap [ rr:column "estimated_value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCurrencyCode ;
+        rr:objectMap [ rr:column "estimated_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#LotValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, lot_id FROM ted_lot WHERE estimated_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasEstimatedValue ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/amount/lot/{notice_id}/{lot_id}" ]
+    ] .
+
+# CPV classification -> Purpose, plus the EU vocabulary IRI
+<#LotPurposeMap>
+    rr:logicalTable [ rr:tableName "ted_lot_cpv" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/purpose/{notice_id}/{lot_id}/{cpv_code}" ;
+        rr:class epo:Purpose
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCpvCode ;
+        rr:objectMap [ rr:column "cpv_code" ; rr:datatype xsd:string ]
+    ] ;
+    # JOIN anchor to endpoints/eu_vocabularies (CPV as SKOS)
+    rr:predicateObjectMap [
+        rr:predicate epo:hasMainClassification ;
+        rr:objectMap [ rr:template "http://data.europa.eu/cpv/cpv/{cpv_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "cpv_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:isMainClassification ;
+        rr:objectMap [ rr:column "is_main" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#LotPurposeLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, lot_id, cpv_code FROM ted_lot_cpv
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasPurpose ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/purpose/{notice_id}/{lot_id}/{cpv_code}" ]
+    ] .
+
+
+# 4. Award results and tenders
+
+<#LotResultMap>
+    rr:logicalTable [ rr:tableName "ted_lot_result" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/awardoutcome/{notice_id}/{result_id}" ;
+        rr:class epo:LotAwardOutcome
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:appearsInNotice ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasResultCode ;
+        rr:objectMap [ rr:column "result_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLocalId ;
+        rr:objectMap [ rr:column "result_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasTenderCount ;
+        rr:objectMap [ rr:column "tender_count" ; rr:datatype xsd:integer ]
+    ] .
+# award_value/award_currency are always NULL (see schema.sql) and unmapped.
+
+# Highest and lowest admissible tender (BT-711 / BT-710)
+<#LotResultHighestValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, result_id, highest_tender_value, tender_value_currency
+        FROM ted_lot_result WHERE highest_tender_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/amount/result-highest/{notice_id}/{result_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasAmountValue ;
+        rr:objectMap [ rr:column "highest_tender_value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCurrencyCode ;
+        rr:objectMap [ rr:column "tender_value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#LotResultLowestValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, result_id, lowest_tender_value, tender_value_currency
+        FROM ted_lot_result WHERE lowest_tender_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/amount/result-lowest/{notice_id}/{result_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasAmountValue ;
+        rr:objectMap [ rr:column "lowest_tender_value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCurrencyCode ;
+        rr:objectMap [ rr:column "tender_value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#LotResultHighestLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, result_id FROM ted_lot_result
+        WHERE highest_tender_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/awardoutcome/{notice_id}/{result_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasHighestReceivedTenderValue ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/amount/result-highest/{notice_id}/{result_id}" ]
+    ] .
+
+<#LotResultLowestLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, result_id FROM ted_lot_result
+        WHERE lowest_tender_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/awardoutcome/{notice_id}/{result_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasLowestReceivedTenderValue ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/amount/result-lowest/{notice_id}/{result_id}" ]
+    ] .
+
+# Winning tender(s) of the lot result (several for multi-winner framework agreements)
+<#LotResultTenderMap>
+    rr:logicalTable [ rr:tableName "ted_lot_result_tender" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/awardoutcome/{notice_id}/{result_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:concernsTender ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}" ]
+    ] .
+
+<#LotResultLotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, result_id, lot_id FROM ted_lot_result WHERE lot_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/awardoutcome/{notice_id}/{result_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:concernsLot ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}" ]
+    ] .
+
+<#TenderMap>
+    rr:logicalTable [ rr:tableName "ted_tender" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}" ;
+        rr:class epo:Tender
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:appearsInNotice ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLocalId ;
+        rr:objectMap [ rr:column "tender_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#TenderLotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, tender_id, lot_id FROM ted_tender WHERE lot_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:concernsLot ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/lot/{notice_id}/{lot_id}" ]
+    ] .
+
+<#TenderValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, tender_id, tender_value, tender_currency
+        FROM ted_tender WHERE tender_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/amount/tender/{notice_id}/{tender_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasAmountValue ;
+        rr:objectMap [ rr:column "tender_value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasCurrencyCode ;
+        rr:objectMap [ rr:column "tender_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#TenderValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, tender_id FROM ted_tender WHERE tender_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasFinancialOfferValue ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/amount/tender/{notice_id}/{tender_id}" ]
+    ] .
+
+<#TenderRankMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT notice_id, tender_id, CAST(rank_code AS INTEGER) AS tender_rank
+        FROM ted_tender WHERE rank_code ~ '^[0-9]+$'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasTenderRank ;
+        rr:objectMap [ rr:column "tender_rank" ; rr:datatype xsd:integer ]
+    ] .
+
+# Tenderers: every member organisation of the tendering party (a consortium
+# has several). ted_tender.tenderer_org_id (group lead or first member),
+# tendering_party_id and ted_tendering_party.group_lead are deliberately
+# unmapped: the grouping is expressed by epo:isSubmittedBy.
+<#TenderSubmitterMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.notice_id, t.tender_id, p.org_local_id
+        FROM ted_tender t
+        JOIN ted_tendering_party p
+          ON p.notice_id = t.notice_id AND p.tendering_party_id = t.tendering_party_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:isSubmittedBy ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/organisation/{notice_id}/{org_local_id}" ]
+    ] .
+
+
+# 5. Settled contracts (award notices)
+# efac:SettledContract of the notice result. The contract id is notice-local
+# (CON-0001), so the notice scope is part of the IRI, as for lots and tenders.
+
+<#ContractMap>
+    rr:logicalTable [ rr:tableName "ted_contract" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/contract/{notice_id}/{contract_id}" ;
+        rr:class epo:Contract
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:appearsInNotice ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/notice/{notice_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasNoticeLocalId ;
+        rr:objectMap [ rr:column "contract_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epox:hasContractNumber ;
+        rr:objectMap [ rr:column "contract_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "title" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasContractConclusionDate ;
+        rr:objectMap [ rr:column "conclusion_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasAwardDecisionDate ;
+        rr:objectMap [ rr:column "award_date" ; rr:datatype xsd:date ]
+    ] .
+
+# Tenders included in the contract (BT-3202)
+<#ContractTenderMap>
+    rr:logicalTable [ rr:tableName "ted_contract_tender" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/contract/{notice_id}/{contract_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:includesTender ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/tender/{notice_id}/{tender_id}" ]
+    ] .
+
+# Lot result(s) the contract results from
+<#ContractLotResultMap>
+    rr:logicalTable [ rr:tableName "ted_lot_result_contract" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/a4g/data/contract/{notice_id}/{contract_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:resultsFromLotAwardOutcome ;
+        rr:objectMap [ rr:template "http://data.europa.eu/a4g/data/awardoutcome/{notice_id}/{result_id}" ]
+    ] .

@@ -1,0 +1,18 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:FieldLicensee is also a: n11:Entity, npdv:Agent, npdv:Licensee, snap:Continuant, snap:DependentContinuant
+npdv:FieldLicensee a owl:Class ;
+    npdv:SDFI xsd:decimal ;
+    npdv:companyShare xsd:decimal ;
+    npdv:dateFieldLicenseeFrom xsd:date ;
+    npdv:dateFieldLicenseeTo xsd:date ;
+    npdv:dateFieldOwnerFrom xsd:date ;
+    npdv:dateFieldOwnerTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:fieldLicensee n11:Entity ;
+    npdv:licenseeForField n11:Entity .

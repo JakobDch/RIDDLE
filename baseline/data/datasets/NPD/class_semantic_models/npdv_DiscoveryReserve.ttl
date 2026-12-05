@@ -1,0 +1,18 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:DiscoveryReserve is also a: n11:Entity, npdv:Reserve, snap:Continuant, snap:IndependentContinuant, snap:MaterialEntity, snap:ObjectAggregate
+npdv:DiscoveryReserve a owl:Class ;
+    npdv:dateResourceEstimate xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:recoverableCondensate xsd:decimal ;
+    npdv:recoverableGas xsd:decimal ;
+    npdv:recoverableNGL xsd:decimal ;
+    npdv:recoverableOil xsd:decimal ;
+    npdv:reservesResourceClass xsd:string ;
+    npdv:reservesForDiscovery n11:Entity .

@@ -1,0 +1,29 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: unlicensed block
+# comment: A block for which no licence is currently in force.
+# every nsta:UnlicensedBlock is also a: npdv:Block
+nsta:UnlicensedBlock a owl:Class ;
+    nsta:blockNumber xsd:integer ;
+    nsta:blockReference xsd:string ;
+    nsta:blockSuffix xsd:string ;
+    nsta:onshoreOffshore xsd:string ;
+    nsta:quadrantNumber xsd:string .
+
+# nsta:blockNumber
+#   label: block number
+#   comment: Number of the block within its quadrant.
+# nsta:blockReference
+#   label: block reference
+#   comment: Quadrant/block, e.g. '21/25a'. UK-specific.
+# nsta:blockSuffix
+#   label: block suffix
+#   comment: Letter suffix of a part block.
+# nsta:onshoreOffshore
+#   label: onshore or offshore
+#   comment: Onshore or Offshore.
+# nsta:quadrantNumber
+#   label: quadrant number

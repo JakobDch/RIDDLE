@@ -1,0 +1,25 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: large combustion plant
+# comment: Installation part reported under IED Chapter III (LCP).
+# every eea:LargeCombustionPlant is also a: eea:ProductionInstallationPart
+eea:LargeCombustionPlant a owl:Class ;
+    eea:city xsd:string ;
+    eea:countryName xsd:string ;
+    eea:inspireId xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string .
+
+# eea:city
+#   label: city
+# eea:countryName
+#   label: country name
+#   comment: Country name as printed in the published CSVs.
+# eea:inspireId
+#   label: INSPIRE identifier
+#   comment: The key used at every level; not always a real national identifier, since unmatched pre-2017 records were given dummy IDs in the namespace <CC>.EEA during the historical mapping exercise.

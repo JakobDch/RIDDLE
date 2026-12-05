@@ -1,0 +1,2516 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+
+# R2RML: FIBEN (IBM, SEC/XBRL) -> FIBO + fiben extension
+# Source : data.zip (152 CSVs, 401 MB, all 11,668,125 rows) loaded per FIBEN.sql
+# Target : FIBO where a term exists, fiben: extension for the XBRL layer
+# Engine : Ontop (PostgreSQL)
+#
+# Generated from the DDL — 152 tables would be unmaintainable by hand.
+# IRI: https://github.com/IBM/fiben-benchmark/data/{table}/{pk}
+
+<#ACCOUNTSPAYABLEANDACCRUEDLIABILITIESMap>
+    rr:logicalTable [ rr:tableName "ACCOUNTSPAYABLEANDACCRUEDLIABILITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ACCOUNTSPAYABLEANDACCRUEDLIABILITIESID}" ;
+        rr:class fiben:ACCOUNTSPAYABLEANDACCRUEDLIABILITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ACCOUNTSPAYABLEDETAILSMap>
+    rr:logicalTable [ rr:tableName "ACCOUNTSPAYABLEDETAILS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ACCOUNTSPAYABLEDETAILSID}" ;
+        rr:class fiben:ACCOUNTSPAYABLEDETAILS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ACCRUEDLIABILITIESMap>
+    rr:logicalTable [ rr:tableName "ACCRUEDLIABILITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ACCRUEDLIABILITIESID}" ;
+        rr:class fiben:ACCRUEDLIABILITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSMap>
+    rr:logicalTable [ rr:tableName "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSID}" ;
+        rr:class fiben:ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ADDRESSMap>
+    rr:logicalTable [ rr:tableName "ADDRESS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/address/{ADDRESSID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/Address>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isIndexto ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/autonomousagent/{ISINDEXTO}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:Postaladdress ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/postaladdress/{POSTALADDRESS}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:Virtualaddress ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/virtualaddress/{VIRTUALADDRESS}" ]
+    ] .
+
+<#ALLOWANCEFORCREDITLOSSESMap>
+    rr:logicalTable [ rr:tableName "ALLOWANCEFORCREDITLOSSES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ALLOWANCEFORCREDITLOSSESID}" ;
+        rr:class fiben:ALLOWANCEFORCREDITLOSSES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHAREMap>
+    rr:logicalTable [ rr:tableName "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNING_f7f22b4b}" ;
+        rr:class fiben:ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ASSETMap>
+    rr:logicalTable [ rr:tableName "ASSET" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{ASSETID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Asset>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ASSETIMPAIRMENTCHARGESMap>
+    rr:logicalTable [ rr:tableName "ASSETIMPAIRMENTCHARGES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ASSETIMPAIRMENTCHARGESID}" ;
+        rr:class fiben:ASSETIMPAIRMENTCHARGES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ASSETRETIREMENTOBLIGATIONDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "ASSETRETIREMENTOBLIGATIONDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ASSETRETIREMENTOBLIGATIONDISCLOSUREID}" ;
+        rr:class fiben:ASSETRETIREMENTOBLIGATIONDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#AUTONOMOUSAGENTMap>
+    rr:logicalTable [ rr:tableName "AUTONOMOUSAGENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/autonomousagent/{AUTONOMOUSAGENTID}" ;
+        rr:class fiben:AUTONOMOUSAGENT
+    ] .
+
+<#AVAILABLEFORSALESECURITIESMap>
+    rr:logicalTable [ rr:tableName "AVAILABLEFORSALESECURITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{AVAILABLEFORSALESECURITIESID}" ;
+        rr:class fiben:AVAILABLEFORSALESECURITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTSMap>
+    rr:logicalTable [ rr:tableName "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERREL_855474e8}" ;
+        rr:class fiben:BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#BUSINESSACQUISITIONPROFORMAINFORMATIONMap>
+    rr:logicalTable [ rr:tableName "BUSINESSACQUISITIONPROFORMAINFORMATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{BUSINESSACQUISITIONPROFORMAINFORMATIONID}" ;
+        rr:class fiben:BUSINESSACQUISITIONPROFORMAINFORMATION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#BUSINESSCOMBINATIONDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "BUSINESSCOMBINATIONDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{BUSINESSCOMBINATIONDISCLOSUREID}" ;
+        rr:class fiben:BUSINESSCOMBINATIONDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CAPITALUNITSMap>
+    rr:logicalTable [ rr:tableName "CAPITALUNITS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CAPITALUNITSID}" ;
+        rr:class fiben:CAPITALUNITS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CASHANDCASHEQUIVALENTSMap>
+    rr:logicalTable [ rr:tableName "CASHANDCASHEQUIVALENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CASHANDCASHEQUIVALENTSID}" ;
+        rr:class fiben:CASHANDCASHEQUIVALENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CASHANDCASHEQUIVALENTSDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "CASHANDCASHEQUIVALENTSDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CASHANDCASHEQUIVALENTSDISCLOSUREID}" ;
+        rr:class fiben:CASHANDCASHEQUIVALENTSDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTSID}" ;
+        rr:class fiben:CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CHANGEINACCOUNTINGESTIMATEMap>
+    rr:logicalTable [ rr:tableName "CHANGEINACCOUNTINGESTIMATE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CHANGEINACCOUNTINGESTIMATEID}" ;
+        rr:class fiben:CHANGEINACCOUNTINGESTIMATE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CHANGESINFAIRVALUEOFPLANASSETSMap>
+    rr:logicalTable [ rr:tableName "CHANGESINFAIRVALUEOFPLANASSETS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CHANGESINFAIRVALUEOFPLANASSETSID}" ;
+        rr:class fiben:CHANGESINFAIRVALUEOFPLANASSETS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#COMMITMENTSCONTINGENCIESANDGUARANTEESMap>
+    rr:logicalTable [ rr:tableName "COMMITMENTSCONTINGENCIESANDGUARANTEES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{COMMITMENTSCONTINGENCIESANDGUARANTEESID}" ;
+        rr:class fiben:COMMITMENTSCONTINGENCIESANDGUARANTEES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#COMPREHENSIVEINCOMEMap>
+    rr:logicalTable [ rr:tableName "COMPREHENSIVEINCOME" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{COMPREHENSIVEINCOMEID}" ;
+        rr:class fiben:COMPREHENSIVEINCOME
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#COMPREHENSIVEINCOMELOSSMap>
+    rr:logicalTable [ rr:tableName "COMPREHENSIVEINCOMELOSS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{COMPREHENSIVEINCOMELOSSID}" ;
+        rr:class fiben:COMPREHENSIVEINCOMELOSS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CONTRACTMap>
+    rr:logicalTable [ rr:tableName "CONTRACT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/contract/{CONTRACTID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/Contract>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasContractparty ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/contractparty/{HASCONTRACTPARTY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isManagedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/corporation/{ISMANAGEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasEffectivedate ;
+        rr:objectMap [ rr:column "HASEFFECTIVEDATE" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasPosition ;
+        rr:objectMap [ rr:column "HASPOSITION" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasExpirationdate ;
+        rr:objectMap [ rr:column "HASEXPIRATIONDATE" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasTitle ;
+        rr:objectMap [ rr:column "HASTITLE" ; rr:datatype xsd:string ]
+    ] .
+
+<#CONTRACTPARTYMap>
+    rr:logicalTable [ rr:tableName "CONTRACTPARTY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/contractparty/{CONTRACTPARTYID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/ContractParty>
+    ] .
+
+<#CONVERSIONOFSTOCKMap>
+    rr:logicalTable [ rr:tableName "CONVERSIONOFSTOCK" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{CONVERSIONOFSTOCKID}" ;
+        rr:class fiben:CONVERSIONOFSTOCK
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CORPORATIONMap>
+    rr:logicalTable [ rr:tableName "CORPORATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/corporation/{CORPORATIONID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/Corporation>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isClassifiedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/industrysectorclassifier/{ISCLASSIFIEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isDomiciledin ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/country/{ISDOMICILEDIN}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasTickersymbol ;
+        rr:objectMap [ rr:column "HASTICKERSYMBOL" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName> ;
+        rr:objectMap [ rr:column "HASLEGALNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASLEGALNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#COSTMETHODINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "COSTMETHODINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{COSTMETHODINVESTMENTSID}" ;
+        rr:class fiben:COSTMETHODINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#COSTSOFRETIREMENTPLANSMap>
+    rr:logicalTable [ rr:tableName "COSTSOFRETIREMENTPLANS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{COSTSOFRETIREMENTPLANSID}" ;
+        rr:class fiben:COSTSOFRETIREMENTPLANS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#COUNTRYMap>
+    rr:logicalTable [ rr:tableName "COUNTRY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/country/{COUNTRYID}" ;
+        rr:class <https://www.omg.org/spec/Commons/Locations/Country>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasNumericcountrycode ;
+        rr:objectMap [ rr:column "HASNUMERICCOUNTRYCODE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#CURRENCYMap>
+    rr:logicalTable [ rr:tableName "CURRENCY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/currency/{CURRENCYID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasNumericCode> ;
+        rr:objectMap [ rr:column "HASNUMERICCODE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCurrencyname ;
+        rr:objectMap [ rr:column "HASCURRENCYNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasMinorUnit> ;
+        rr:objectMap [ rr:column "HASMINORUNIT" ; rr:datatype xsd:string ]
+    ] .
+
+<#DEBTMap>
+    rr:logicalTable [ rr:tableName "DEBT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DEBTID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/Debt>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DEBTCONVERSIONMap>
+    rr:logicalTable [ rr:tableName "DEBTCONVERSION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DEBTCONVERSIONID}" ;
+        rr:class fiben:DEBTCONVERSION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DEFERREDTAXASSETSANDLIABILITIESMap>
+    rr:logicalTable [ rr:tableName "DEFERREDTAXASSETSANDLIABILITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DEFERREDTAXASSETSANDLIABILITIESID}" ;
+        rr:class fiben:DEFERREDTAXASSETSANDLIABILITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSSMap>
+    rr:logicalTable [ rr:tableName "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIV_27087952" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIV_845517c3}" ;
+        rr:class fiben:DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DERIVATIVEMap>
+    rr:logicalTable [ rr:tableName "DERIVATIVE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DERIVATIVEID}" ;
+        rr:class fiben:DERIVATIVE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "DISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DISCLOSUREID}" ;
+        rr:class fiben:DISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricyearcalendar ;
+        rr:objectMap [ rr:column "HASMETRICYEARCALENDAR" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricstartdate ;
+        rr:objectMap [ rr:column "HASMETRICSTARTDATE" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasDocumenttype ;
+        rr:objectMap [ rr:column "HASDOCUMENTTYPE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricendquarter ;
+        rr:objectMap [ rr:column "HASMETRICENDQUARTER" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUnit ;
+        rr:objectMap [ rr:column "HASUNIT" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:Applicableperiod ;
+        rr:objectMap [ rr:column "APPLICABLEPERIOD" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUniqueidentifier ;
+        rr:objectMap [ rr:column "HASUNIQUEIDENTIFIER" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricenddate ;
+        rr:objectMap [ rr:column "HASMETRICENDDATE" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isComputed ;
+        rr:objectMap [ rr:column "ISCOMPUTED" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricvalue ;
+        rr:objectMap [ rr:column "HASMETRICVALUE" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricyearfiscal ;
+        rr:objectMap [ rr:column "HASMETRICYEARFISCAL" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUrl ;
+        rr:objectMap [ rr:column "HASURL" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetriccontextdimensions ;
+        rr:objectMap [ rr:column "HASMETRICCONTEXTDIMENSIONS" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricstartquarter ;
+        rr:objectMap [ rr:column "HASMETRICSTARTQUARTER" ; rr:datatype xsd:string ]
+    ] .
+
+<#DISTRIBUTIONTOOWNERMap>
+    rr:logicalTable [ rr:tableName "DISTRIBUTIONTOOWNER" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{DISTRIBUTIONTOOWNERID}" ;
+        rr:class fiben:DISTRIBUTIONTOOWNER
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DIVIDENDPAYMENTRESTRICTIONSMap>
+    rr:logicalTable [ rr:tableName "DIVIDENDPAYMENTRESTRICTIONS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DIVIDENDPAYMENTRESTRICTIONSID}" ;
+        rr:class fiben:DIVIDENDPAYMENTRESTRICTIONS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#DIVIDENDSPAYABLEMap>
+    rr:logicalTable [ rr:tableName "DIVIDENDSPAYABLE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{DIVIDENDSPAYABLEID}" ;
+        rr:class fiben:DIVIDENDSPAYABLE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#EFFECTIVEINCOMETAXRATERECONCILIATIONMap>
+    rr:logicalTable [ rr:tableName "EFFECTIVEINCOMETAXRATERECONCILIATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{EFFECTIVEINCOMETAXRATERECONCILIATIONID}" ;
+        rr:class fiben:EFFECTIVEINCOMETAXRATERECONCILIATION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ELEMENTOFFINANCIALSTATEMENTMap>
+    rr:logicalTable [ rr:tableName "ELEMENTOFFINANCIALSTATEMENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{ELEMENTOFFINANCIALSTATEMENTID}" ;
+        rr:class fiben:ELEMENTOFFINANCIALSTATEMENT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricyearcalendar ;
+        rr:objectMap [ rr:column "HASMETRICYEARCALENDAR" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricstartdate ;
+        rr:objectMap [ rr:column "HASMETRICSTARTDATE" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasDocumenttype ;
+        rr:objectMap [ rr:column "HASDOCUMENTTYPE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricendquarter ;
+        rr:objectMap [ rr:column "HASMETRICENDQUARTER" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUnit ;
+        rr:objectMap [ rr:column "HASUNIT" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:Applicableperiod ;
+        rr:objectMap [ rr:column "APPLICABLEPERIOD" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUniqueidentifier ;
+        rr:objectMap [ rr:column "HASUNIQUEIDENTIFIER" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricenddate ;
+        rr:objectMap [ rr:column "HASMETRICENDDATE" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isComputed ;
+        rr:objectMap [ rr:column "ISCOMPUTED" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricvalue ;
+        rr:objectMap [ rr:column "HASMETRICVALUE" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricyearfiscal ;
+        rr:objectMap [ rr:column "HASMETRICYEARFISCAL" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUrl ;
+        rr:objectMap [ rr:column "HASURL" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetriccontextdimensions ;
+        rr:objectMap [ rr:column "HASMETRICCONTEXTDIMENSIONS" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasMetricstartquarter ;
+        rr:objectMap [ rr:column "HASMETRICSTARTQUARTER" ; rr:datatype xsd:string ]
+    ] .
+
+<#ELEMENTSOFFINANCIALREPORTDisclosureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.ELEMENTSOFFINANCIALREPORTID, e.ISMEMBEROF FROM ELEMENTSOFFINANCIALREPORT e JOIN DISCLOSURE p ON p.DISCLOSUREID = e.ELEMENTSOFFINANCIALREPORTID
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ELEMENTSOFFINANCIALREPORTID}" ;
+        rr:class fiben:ELEMENTSOFFINANCIALREPORT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isMemberof ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/financialreport/{ISMEMBEROF}" ]
+    ] .
+
+<#ELEMENTSOFFINANCIALREPORTElementoffinancialstatementMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.ELEMENTSOFFINANCIALREPORTID, e.ISMEMBEROF FROM ELEMENTSOFFINANCIALREPORT e JOIN ELEMENTOFFINANCIALSTATEMENT p ON p.ELEMENTOFFINANCIALSTATEMENTID = e.ELEMENTSOFFINANCIALREPORTID
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{ELEMENTSOFFINANCIALREPORTID}" ;
+        rr:class fiben:ELEMENTSOFFINANCIALREPORT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isMemberof ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/financialreport/{ISMEMBEROF}" ]
+    ] .
+
+<#ELEMENTSOFFINANCIALREPORTUnattachedMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.ELEMENTSOFFINANCIALREPORTID, e.ISMEMBEROF FROM ELEMENTSOFFINANCIALREPORT e LEFT JOIN DISCLOSURE p0 ON p0.DISCLOSUREID = e.ELEMENTSOFFINANCIALREPORTID LEFT JOIN ELEMENTOFFINANCIALSTATEMENT p1 ON p1.ELEMENTOFFINANCIALSTATEMENTID = e.ELEMENTSOFFINANCIALREPORTID WHERE p0.DISCLOSUREID IS NULL AND p1.ELEMENTOFFINANCIALSTATEMENTID IS NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementsoffinancialreport/{ELEMENTSOFFINANCIALREPORTID}" ;
+        rr:class fiben:ELEMENTSOFFINANCIALREPORT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isMemberof ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/financialreport/{ISMEMBEROF}" ]
+    ] .
+
+<#EMAILADDRESSMap>
+    rr:logicalTable [ rr:tableName "EMAILADDRESS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/emailaddress/{EMAILADDRESSID}" ;
+        rr:class fiben:EMAILADDRESS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasValue ;
+        rr:objectMap [ rr:column "HASVALUE" ; rr:datatype xsd:string ]
+    ] .
+
+<#ENTITYLOCATIONMap>
+    rr:logicalTable [ rr:tableName "ENTITYLOCATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ENTITYLOCATIONID}" ;
+        rr:class fiben:ENTITYLOCATION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#EQUITYMap>
+    rr:logicalTable [ rr:tableName "EQUITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{EQUITYID}" ;
+        rr:class fiben:EQUITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#EQUITYMETHODINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "EQUITYMETHODINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{EQUITYMETHODINVESTMENTSID}" ;
+        rr:class fiben:EQUITYMETHODINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTSMap>
+    rr:logicalTable [ rr:tableName "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTSID}" ;
+        rr:class fiben:ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#EXPENSEMap>
+    rr:logicalTable [ rr:tableName "EXPENSE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{EXPENSEID}" ;
+        rr:class fiben:EXPENSE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#EXTINGUISHMENTOFDEBTMap>
+    rr:logicalTable [ rr:tableName "EXTINGUISHMENTOFDEBT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{EXTINGUISHMENTOFDEBTID}" ;
+        rr:class fiben:EXTINGUISHMENTOFDEBT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#EXTRAORDINARYITEMSMap>
+    rr:logicalTable [ rr:tableName "EXTRAORDINARYITEMS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{EXTRAORDINARYITEMSID}" ;
+        rr:class fiben:EXTRAORDINARYITEMS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCIALINSTRUMENTMap>
+    rr:logicalTable [ rr:tableName "FINANCIALINSTRUMENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/financialinstrument/{FINANCIALINSTRUMENTID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isTransferable ;
+        rr:objectMap [ rr:column "ISTRANSFERABLE" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTIONMap>
+    rr:logicalTable [ rr:tableName "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTIONID}" ;
+        rr:class fiben:FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCIALMARKETMap>
+    rr:logicalTable [ rr:tableName "FINANCIALMARKET" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/financialmarket/{FINANCIALMARKETID}" ;
+        rr:class fiben:FINANCIALMARKET
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCIALMETRICSMap>
+    rr:logicalTable [ rr:tableName "FINANCIALMETRICS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCIALMETRICSID}" ;
+        rr:class fiben:FINANCIALMETRICS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCIALREPORTMap>
+    rr:logicalTable [ rr:tableName "FINANCIALREPORT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/financialreport/{FINANCIALREPORTID}" ;
+        rr:class fiben:FINANCIALREPORT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isProvidedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/corporation/{ISPROVIDEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUniqueidentifier ;
+        rr:objectMap [ rr:column "HASUNIQUEIDENTIFIER" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCIALSERVICEACCOUNTMap>
+    rr:logicalTable [ rr:tableName "FINANCIALSERVICEACCOUNT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/financialserviceaccount/{FINANCIALSERVICEACCOUNTID}" ;
+        rr:class fiben:FINANCIALSERVICEACCOUNT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isOwnedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/person/{ISOWNEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isManagedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/person/{ISMANAGEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasAccountnumber ;
+        rr:objectMap [ rr:column "HASACCOUNTNUMBER" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasStartdate ;
+        rr:objectMap [ rr:column "HASSTARTDATE" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSESMap>
+    rr:logicalTable [ rr:tableName "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSESID}" ;
+        rr:class fiben:FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCINGRECEIVABLECREDITQUALITYINDICATORSMap>
+    rr:logicalTable [ rr:tableName "FINANCINGRECEIVABLECREDITQUALITYINDICATORS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCINGRECEIVABLECREDITQUALITYINDICATORSID}" ;
+        rr:class fiben:FINANCINGRECEIVABLECREDITQUALITYINDICATORS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCINGRECEIVABLESMap>
+    rr:logicalTable [ rr:tableName "FINANCINGRECEIVABLES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCINGRECEIVABLESID}" ;
+        rr:class fiben:FINANCINGRECEIVABLES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCINGRECEIVABLESPASTDUEMap>
+    rr:logicalTable [ rr:tableName "FINANCINGRECEIVABLESPASTDUE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCINGRECEIVABLESPASTDUEID}" ;
+        rr:class fiben:FINANCINGRECEIVABLESPASTDUE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGSMap>
+    rr:logicalTable [ rr:tableName "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGSID}" ;
+        rr:class fiben:FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FOREIGNCURRENCYTRANSLATIONMap>
+    rr:logicalTable [ rr:tableName "FOREIGNCURRENCYTRANSLATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FOREIGNCURRENCYTRANSLATIONID}" ;
+        rr:class fiben:FOREIGNCURRENCYTRANSLATION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FORWARDCONTRACTINDEXEDTOISSUERSEQUITYMap>
+    rr:logicalTable [ rr:tableName "FORWARDCONTRACTINDEXEDTOISSUERSEQUITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FORWARDCONTRACTINDEXEDTOISSUERSEQUITYID}" ;
+        rr:class fiben:FORWARDCONTRACTINDEXEDTOISSUERSEQUITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#FRESHSTARTADJUSTMENTSMap>
+    rr:logicalTable [ rr:tableName "FRESHSTARTADJUSTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{FRESHSTARTADJUSTMENTSID}" ;
+        rr:class fiben:FRESHSTARTADJUSTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#GAINLOSSONINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "GAINLOSSONINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{GAINLOSSONINVESTMENTSID}" ;
+        rr:class fiben:GAINLOSSONINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#GOODWILLMap>
+    rr:logicalTable [ rr:tableName "GOODWILL" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{GOODWILLID}" ;
+        rr:class fiben:GOODWILL
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#GUARANTEESMap>
+    rr:logicalTable [ rr:tableName "GUARANTEES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{GUARANTEESID}" ;
+        rr:class fiben:GUARANTEES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#GUARANTOROBLIGATIONSMap>
+    rr:logicalTable [ rr:tableName "GUARANTOROBLIGATIONS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{GUARANTOROBLIGATIONSID}" ;
+        rr:class fiben:GUARANTOROBLIGATIONS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#HELDTOMATURITYSECURITIESMap>
+    rr:logicalTable [ rr:tableName "HELDTOMATURITYSECURITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{HELDTOMATURITYSECURITIESID}" ;
+        rr:class fiben:HELDTOMATURITYSECURITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#HOLDINGMap>
+    rr:logicalTable [ rr:tableName "HOLDING" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/holding/{HOLDINGID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/Holding>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isHeldby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/financialserviceaccount/{ISHELDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:Refersto ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/listedsecurity/{REFERSTO}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://www.omg.org/spec/Commons/Designators/hasDescription> ;
+        rr:objectMap [ rr:column "HASDESCRIPTION" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCount ;
+        rr:objectMap [ rr:column "HASCOUNT" ; rr:datatype xsd:double ]
+    ] .
+
+<#IMPAIREDFINANCINGRECEIVABLESMap>
+    rr:logicalTable [ rr:tableName "IMPAIREDFINANCINGRECEIVABLES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{IMPAIREDFINANCINGRECEIVABLESID}" ;
+        rr:class fiben:IMPAIREDFINANCINGRECEIVABLES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INCOMETAXCONTINGENCYMap>
+    rr:logicalTable [ rr:tableName "INCOMETAXCONTINGENCY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INCOMETAXCONTINGENCYID}" ;
+        rr:class fiben:INCOMETAXCONTINGENCY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INDEFINITELIVEDINTANGIBLEASSETSMap>
+    rr:logicalTable [ rr:tableName "INDEFINITELIVEDINTANGIBLEASSETS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INDEFINITELIVEDINTANGIBLEASSETSID}" ;
+        rr:class fiben:INDEFINITELIVEDINTANGIBLEASSETS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INDUSTRYSECTORCLASSIFICATIONSCHEMEMap>
+    rr:logicalTable [ rr:tableName "INDUSTRYSECTORCLASSIFICATIONSCHEME" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/industrysectorclassificationscheme/{INDUSTRYSECTORCLASSIFICATIONSCHEMEID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassificationScheme>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://www.omg.org/spec/Commons/Designators/hasDescription> ;
+        rr:objectMap [ rr:column "HASDESCRIPTION" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INDUSTRYSECTORCLASSIFIERMap>
+    rr:logicalTable [ rr:tableName "INDUSTRYSECTORCLASSIFIER" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/industrysectorclassifier/{INDUSTRYSECTORCLASSIFIERID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassifier>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isDefinedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/industrysectorclassificationscheme/{ISDEFINEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasUniqueidentifier ;
+        rr:objectMap [ rr:column "HASUNIQUEIDENTIFIER" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://www.omg.org/spec/Commons/Designators/hasDescription> ;
+        rr:objectMap [ rr:column "HASDESCRIPTION" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasNumericCode> ;
+        rr:objectMap [ rr:column "HASNUMERICCODE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasFormalName> ;
+        rr:objectMap [ rr:column "HASFORMALNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INTANGIBLEASSETSANDGOODWILLMap>
+    rr:logicalTable [ rr:tableName "INTANGIBLEASSETSANDGOODWILL" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INTANGIBLEASSETSANDGOODWILLID}" ;
+        rr:class fiben:INTANGIBLEASSETSANDGOODWILL
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INTERESTANDOTHERINCOMEMap>
+    rr:logicalTable [ rr:tableName "INTERESTANDOTHERINCOME" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INTERESTANDOTHERINCOMEID}" ;
+        rr:class fiben:INTERESTANDOTHERINCOME
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INTERESTCOSTSINCURREDMap>
+    rr:logicalTable [ rr:tableName "INTERESTCOSTSINCURRED" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INTERESTCOSTSINCURREDID}" ;
+        rr:class fiben:INTERESTCOSTSINCURRED
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INVENTORYCURRENTMap>
+    rr:logicalTable [ rr:tableName "INVENTORYCURRENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INVENTORYCURRENTID}" ;
+        rr:class fiben:INVENTORYCURRENT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INVENTORYNONCURRENTMap>
+    rr:logicalTable [ rr:tableName "INVENTORYNONCURRENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INVENTORYNONCURRENTID}" ;
+        rr:class fiben:INVENTORYNONCURRENT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INVESTMENTINCOMEMap>
+    rr:logicalTable [ rr:tableName "INVESTMENTINCOME" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INVESTMENTINCOMEID}" ;
+        rr:class fiben:INVESTMENTINCOME
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#INVESTMENTSANDOTHERNONCURRENTASSETSMap>
+    rr:logicalTable [ rr:tableName "INVESTMENTSANDOTHERNONCURRENTASSETS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{INVESTMENTSANDOTHERNONCURRENTASSETSID}" ;
+        rr:class fiben:INVESTMENTSANDOTHERNONCURRENTASSETS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LIABILITYMap>
+    rr:logicalTable [ rr:tableName "LIABILITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{LIABILITYID}" ;
+        rr:class fiben:LIABILITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LINEOFCREDITFACILITYMap>
+    rr:logicalTable [ rr:tableName "LINEOFCREDITFACILITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{LINEOFCREDITFACILITYID}" ;
+        rr:class fiben:LINEOFCREDITFACILITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LISTEDSECURITYMap>
+    rr:logicalTable [ rr:tableName "LISTEDSECURITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/listedsecurity/{LISTEDSECURITYID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/ListedSecurity>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasLasttradedvalue ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/monetaryamount/{HASLASTTRADEDVALUE}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasListingdate ;
+        rr:objectMap [ rr:column "HASLISTINGDATE" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasTickersymbol ;
+        rr:objectMap [ rr:column "HASTICKERSYMBOL" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName> ;
+        rr:objectMap [ rr:column "HASLEGALNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASLEGALNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LONGLIVEDASSETSHELDFORSALEMap>
+    rr:logicalTable [ rr:tableName "LONGLIVEDASSETSHELDFORSALE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{LONGLIVEDASSETSHELDFORSALEID}" ;
+        rr:class fiben:LONGLIVEDASSETSHELDFORSALE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LONGLIVEDASSETSTOBEABANDONEDMap>
+    rr:logicalTable [ rr:tableName "LONGLIVEDASSETSTOBEABANDONED" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{LONGLIVEDASSETSTOBEABANDONEDID}" ;
+        rr:class fiben:LONGLIVEDASSETSTOBEABANDONED
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LONGTERMDEBTMap>
+    rr:logicalTable [ rr:tableName "LONGTERMDEBT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{LONGTERMDEBTID}" ;
+        rr:class fiben:LONGTERMDEBT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LONGTERMDEBTMATURITIESMap>
+    rr:logicalTable [ rr:tableName "LONGTERMDEBTMATURITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{LONGTERMDEBTMATURITIESID}" ;
+        rr:class fiben:LONGTERMDEBTMATURITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LONGTERMPURCHASECOMMITMENTMap>
+    rr:logicalTable [ rr:tableName "LONGTERMPURCHASECOMMITMENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{LONGTERMPURCHASECOMMITMENTID}" ;
+        rr:class fiben:LONGTERMPURCHASECOMMITMENT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#LOSSMap>
+    rr:logicalTable [ rr:tableName "LOSS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{LOSSID}" ;
+        rr:class fiben:LOSS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#MARKETABLESECURITIESMap>
+    rr:logicalTable [ rr:tableName "MARKETABLESECURITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{MARKETABLESECURITIESID}" ;
+        rr:class fiben:MARKETABLESECURITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#MONETARYAMOUNTMap>
+    rr:logicalTable [ rr:tableName "MONETARYAMOUNT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/monetaryamount/{MONETARYAMOUNTID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCurrency ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/currency/{HASCURRENCY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasAmount ;
+        rr:objectMap [ rr:column "HASAMOUNT" ; rr:datatype xsd:double ]
+    ] .
+
+<#NETPERIODICBENEFITCOSTNOTYETRECOGNIZEDMap>
+    rr:logicalTable [ rr:tableName "NETPERIODICBENEFITCOSTNOTYETRECOGNIZED" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{NETPERIODICBENEFITCOSTNOTYETRECOGNIZEDID}" ;
+        rr:class fiben:NETPERIODICBENEFITCOSTNOTYETRECOGNIZED
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTIONMap>
+    rr:logicalTable [ rr:tableName "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTIONID}" ;
+        rr:class fiben:NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#NONCONTROLLINGINTERESTMap>
+    rr:logicalTable [ rr:tableName "NONCONTROLLINGINTEREST" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{NONCONTROLLINGINTERESTID}" ;
+        rr:class fiben:NONCONTROLLINGINTEREST
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OPERATINGLOSSCARRYFORWARDSMap>
+    rr:logicalTable [ rr:tableName "OPERATINGLOSSCARRYFORWARDS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OPERATINGLOSSCARRYFORWARDSID}" ;
+        rr:class fiben:OPERATINGLOSSCARRYFORWARDS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERASSETSMap>
+    rr:logicalTable [ rr:tableName "OTHERASSETS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERASSETSID}" ;
+        rr:class fiben:OTHERASSETS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERASSETSANDOTHERLIABILITIESMap>
+    rr:logicalTable [ rr:tableName "OTHERASSETSANDOTHERLIABILITIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERASSETSANDOTHERLIABILITIESID}" ;
+        rr:class fiben:OTHERASSETSANDOTHERLIABILITIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERASSETSDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "OTHERASSETSDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERASSETSDISCLOSUREID}" ;
+        rr:class fiben:OTHERASSETSDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERASSETSNONCURRENTMap>
+    rr:logicalTable [ rr:tableName "OTHERASSETSNONCURRENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERASSETSNONCURRENTID}" ;
+        rr:class fiben:OTHERASSETSNONCURRENT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERLIABILITIESDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "OTHERLIABILITIESDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERLIABILITIESDISCLOSUREID}" ;
+        rr:class fiben:OTHERLIABILITIESDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERNONOPERATINGINCOMEEXPENSEMap>
+    rr:logicalTable [ rr:tableName "OTHERNONOPERATINGINCOMEEXPENSE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERNONOPERATINGINCOMEEXPENSEID}" ;
+        rr:class fiben:OTHERNONOPERATINGINCOMEEXPENSE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHEROWNERSHIPINTERESTSMap>
+    rr:logicalTable [ rr:tableName "OTHEROWNERSHIPINTERESTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHEROWNERSHIPINTERESTSID}" ;
+        rr:class fiben:OTHEROWNERSHIPINTERESTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGSMap>
+    rr:logicalTable [ rr:tableName "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGSID}" ;
+        rr:class fiben:OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PERSONMap>
+    rr:logicalTable [ rr:tableName "PERSON" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/person/{PERSONID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasPlaceofbirth ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/country/{HASPLACEOFBIRTH}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCitizenship ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/country/{HASCITIZENSHIP}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasGender> ;
+        rr:objectMap [ rr:column "HASGENDER" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasDateofbirth ;
+        rr:objectMap [ rr:column "HASDATEOFBIRTH" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasPersonName> ;
+        rr:objectMap [ rr:column "HASPERSONNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasLastName> ;
+        rr:objectMap [ rr:column "HASLASTNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasFirstName> ;
+        rr:objectMap [ rr:column "HASFIRSTNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasMiddleNameOrInitial> ;
+        rr:objectMap [ rr:column "HASMIDDLENAMEORINITIAL" ; rr:datatype xsd:string ]
+    ] .
+
+<#PHONENUMBERMap>
+    rr:logicalTable [ rr:tableName "PHONENUMBER" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/phonenumber/{PHONENUMBERID}" ;
+        rr:class fiben:PHONENUMBER
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasValue ;
+        rr:objectMap [ rr:column "HASVALUE" ; rr:datatype xsd:string ]
+    ] .
+
+<#POSTALADDRESSMap>
+    rr:logicalTable [ rr:tableName "POSTALADDRESS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/postaladdress/{POSTALADDRESSID}" ;
+        rr:class fiben:POSTALADDRESS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCountry ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/country/{HASCOUNTRY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasAddressLine1> ;
+        rr:objectMap [ rr:column "HASADDRESSLINE1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasAddressLine2> ;
+        rr:objectMap [ rr:column "HASADDRESSLINE2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCity ;
+        rr:objectMap [ rr:column "HASCITY" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasPostalCode> ;
+        rr:objectMap [ rr:column "HASPOSTALCODE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasState ;
+        rr:objectMap [ rr:column "HASSTATE" ; rr:datatype xsd:string ]
+    ] .
+
+<#PREFERREDSTOCKMap>
+    rr:logicalTable [ rr:tableName "PREFERREDSTOCK" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PREFERREDSTOCKID}" ;
+        rr:class fiben:PREFERREDSTOCK
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PRODUCTWARRANTYLIABILITYMap>
+    rr:logicalTable [ rr:tableName "PRODUCTWARRANTYLIABILITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PRODUCTWARRANTYLIABILITYID}" ;
+        rr:class fiben:PRODUCTWARRANTYLIABILITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PROPERTYMANAGEMENTFEEMap>
+    rr:logicalTable [ rr:tableName "PROPERTYMANAGEMENTFEE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PROPERTYMANAGEMENTFEEID}" ;
+        rr:class fiben:PROPERTYMANAGEMENTFEE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PROPERTYPLANTANDEQUIPMENTMap>
+    rr:logicalTable [ rr:tableName "PROPERTYPLANTANDEQUIPMENT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PROPERTYPLANTANDEQUIPMENTID}" ;
+        rr:class fiben:PROPERTYPLANTANDEQUIPMENT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURESMap>
+    rr:logicalTable [ rr:tableName "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURESID}" ;
+        rr:class fiben:PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PROPERTYPLANTANDEQUIPMENTUSEFULLIVESMap>
+    rr:logicalTable [ rr:tableName "PROPERTYPLANTANDEQUIPMENTUSEFULLIVES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PROPERTYPLANTANDEQUIPMENTUSEFULLIVESID}" ;
+        rr:class fiben:PROPERTYPLANTANDEQUIPMENTUSEFULLIVES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASEMap>
+    rr:logicalTable [ rr:tableName "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASEID}" ;
+        rr:class fiben:PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#REALESTATEPROPERTIESMap>
+    rr:logicalTable [ rr:tableName "REALESTATEPROPERTIES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{REALESTATEPROPERTIESID}" ;
+        rr:class fiben:REALESTATEPROPERTIES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#REALIZEDGAINLOSSMap>
+    rr:logicalTable [ rr:tableName "REALIZEDGAINLOSS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{REALIZEDGAINLOSSID}" ;
+        rr:class fiben:REALIZEDGAINLOSS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#REALIZEDGAINLOSSONINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "REALIZEDGAINLOSSONINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{REALIZEDGAINLOSSONINVESTMENTSID}" ;
+        rr:class fiben:REALIZEDGAINLOSSONINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATEDMap>
+    rr:logicalTable [ rr:tableName "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATEDID}" ;
+        rr:class fiben:RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#RECORDEDUNCONDITIONALPURCHASEOBLIGATIONMap>
+    rr:logicalTable [ rr:tableName "RECORDEDUNCONDITIONALPURCHASEOBLIGATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{RECORDEDUNCONDITIONALPURCHASEOBLIGATIONID}" ;
+        rr:class fiben:RECORDEDUNCONDITIONALPURCHASEOBLIGATION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#REDEEMABLENONCONTROLLINGINTERESTMap>
+    rr:logicalTable [ rr:tableName "REDEEMABLENONCONTROLLINGINTEREST" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{REDEEMABLENONCONTROLLINGINTERESTID}" ;
+        rr:class fiben:REDEEMABLENONCONTROLLINGINTEREST
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#RELATEDPARTYTRANSACTIONSBYRELATEDPARTYMap>
+    rr:logicalTable [ rr:tableName "RELATEDPARTYTRANSACTIONSBYRELATEDPARTY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{RELATEDPARTYTRANSACTIONSBYRELATEDPARTYID}" ;
+        rr:class fiben:RELATEDPARTYTRANSACTIONSBYRELATEDPARTY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#RENTEXPENSEMap>
+    rr:logicalTable [ rr:tableName "RENTEXPENSE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{RENTEXPENSEID}" ;
+        rr:class fiben:RENTEXPENSE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#RESTRICTEDCASHANDCASHEQUIVALENTSMap>
+    rr:logicalTable [ rr:tableName "RESTRICTEDCASHANDCASHEQUIVALENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{RESTRICTEDCASHANDCASHEQUIVALENTSID}" ;
+        rr:class fiben:RESTRICTEDCASHANDCASHEQUIVALENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#RESTRUCTURINGANDRELATEDCOSTSMap>
+    rr:logicalTable [ rr:tableName "RESTRUCTURINGANDRELATEDCOSTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{RESTRUCTURINGANDRELATEDCOSTSID}" ;
+        rr:class fiben:RESTRUCTURINGANDRELATEDCOSTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#REVENUEMap>
+    rr:logicalTable [ rr:tableName "REVENUE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/elementoffinancialstatement/{REVENUEID}" ;
+        rr:class fiben:REVENUE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SALELEASEBACKTRANSACTIONMap>
+    rr:logicalTable [ rr:tableName "SALELEASEBACKTRANSACTION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SALELEASEBACKTRANSACTIONID}" ;
+        rr:class fiben:SALELEASEBACKTRANSACTION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SECURITIESTRANSACTIONMap>
+    rr:logicalTable [ rr:tableName "SECURITIESTRANSACTION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/securitiestransaction/{SECURITIESTRANSACTIONID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/SecuritiesTransaction>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isFacilitatedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/financialserviceaccount/{ISFACILITATEDBY}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasPrice ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/monetaryamount/{HASPRICE}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:Refersto ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/listedsecurity/{REFERSTO}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasType ;
+        rr:objectMap [ rr:column "HASTYPE" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasSettlementdate ;
+        rr:objectMap [ rr:column "HASSETTLEMENTDATE" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasCount ;
+        rr:objectMap [ rr:column "HASCOUNT" ; rr:datatype xsd:double ]
+    ] .
+
+<#SECURITYMap>
+    rr:logicalTable [ rr:tableName "SECURITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/security/{SECURITYID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isTradedon ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/financialmarket/{ISTRADEDON}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:isProvidedby ;
+        rr:objectMap [ rr:template "https://github.com/IBM/fiben-benchmark/data/corporation/{ISPROVIDEDBY}" ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONACTIVITYMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONACTIVITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONACTIVITYID}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONACTIVITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUEMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_0d4e95dc" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_f2e89c69}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUEMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_c7c92e36" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_7e4f52ef}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLEMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_f3280819" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_229ce66e}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLEMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_f501fd88" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_40971181}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVESTMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_c4c6cc98" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAW_52c35a0e}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITYMap>
+    rr:logicalTable [ rr:tableName "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITYID}" ;
+        rr:class fiben:SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SHORTTERMDEBTMap>
+    rr:logicalTable [ rr:tableName "SHORTTERMDEBT" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SHORTTERMDEBTID}" ;
+        rr:class fiben:SHORTTERMDEBT
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#STOCKHOLDERSEQUITYMap>
+    rr:logicalTable [ rr:tableName "STOCKHOLDERSEQUITY" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{STOCKHOLDERSEQUITYID}" ;
+        rr:class fiben:STOCKHOLDERSEQUITY
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#SUBSEQUENTEVENTSMap>
+    rr:logicalTable [ rr:tableName "SUBSEQUENTEVENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{SUBSEQUENTEVENTSID}" ;
+        rr:class fiben:SUBSEQUENTEVENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#TAXCREDITCARRYFORWARDMap>
+    rr:logicalTable [ rr:tableName "TAXCREDITCARRYFORWARD" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{TAXCREDITCARRYFORWARDID}" ;
+        rr:class fiben:TAXCREDITCARRYFORWARD
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#TRADINGSECURITIESANDOTHERTRADINGASSETSMap>
+    rr:logicalTable [ rr:tableName "TRADINGSECURITIESANDOTHERTRADINGASSETS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{TRADINGSECURITIESANDOTHERTRADINGASSETSID}" ;
+        rr:class fiben:TRADINGSECURITIESANDOTHERTRADINGASSETS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#TREASURYSTOCKMap>
+    rr:logicalTable [ rr:tableName "TREASURYSTOCK" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{TREASURYSTOCKID}" ;
+        rr:class fiben:TREASURYSTOCK
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#UNREALIZEDGAINLOSSONINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "UNREALIZEDGAINLOSSONINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{UNREALIZEDGAINLOSSONINVESTMENTSID}" ;
+        rr:class fiben:UNREALIZEDGAINLOSSONINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#UNREALIZEDLOSSONINVESTMENTSMap>
+    rr:logicalTable [ rr:tableName "UNREALIZEDLOSSONINVESTMENTS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{UNREALIZEDLOSSONINVESTMENTSID}" ;
+        rr:class fiben:UNREALIZEDLOSSONINVESTMENTS
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONMap>
+    rr:logicalTable [ rr:tableName "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONID}" ;
+        rr:class fiben:UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSUREID}" ;
+        rr:class fiben:UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#VALUATIONALLOWANCEMap>
+    rr:logicalTable [ rr:tableName "VALUATIONALLOWANCE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{VALUATIONALLOWANCEID}" ;
+        rr:class fiben:VALUATIONALLOWANCE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#VALUATIONANDQUALIFYINGACCOUNTSDISCLOSUREMap>
+    rr:logicalTable [ rr:tableName "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{VALUATIONANDQUALIFYINGACCOUNTSDISCLOSUREID}" ;
+        rr:class fiben:VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .
+
+<#VIRTUALADDRESSMap>
+    rr:logicalTable [ rr:tableName "VIRTUALADDRESS" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/virtualaddress/{VIRTUALADDRESSID}" ;
+        rr:class <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/VirtualAddress>
+    ] .
+
+<#WEIGHTEDAVERAGENUMBEROFSHARESMap>
+    rr:logicalTable [ rr:tableName "WEIGHTEDAVERAGENUMBEROFSHARES" ] ;
+    rr:subjectMap [
+        rr:template "https://github.com/IBM/fiben-benchmark/data/disclosure/{WEIGHTEDAVERAGENUMBEROFSHARESID}" ;
+        rr:class fiben:WEIGHTEDAVERAGENUMBEROFSHARES
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fiben:hasName ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "HASNAME" ; rr:datatype xsd:string ]
+    ] .

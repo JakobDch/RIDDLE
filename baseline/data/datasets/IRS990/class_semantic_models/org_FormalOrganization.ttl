@@ -1,0 +1,136 @@
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix irs: <https://www.irs.gov/charities-non-profits/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Formal Organization
+# comment: An Organization which is recognized in the world at large, in particular in legal jurisdictions, with associated rights and responsibilities. Examples include a Corporation, Charity, Government or Church. Note that this is a super class of `gr:BusinessEntity` and it is recommended to use the GoodRelations vocabulary to denote Business classifications such as DUNS or NAICS.
+# every org:FormalOrganization is also a: foaf:Agent, foaf:Organization, org:Organization
+org:FormalOrganization a owl:Class ;
+    irs:accountingPeriod xsd:string ;
+    irs:activityCode xsd:string ;
+    irs:affiliationCode xsd:string ;
+    irs:assetCode xsd:string ;
+    irs:bmfTaxPeriod xsd:string ;
+    irs:classificationCode xsd:string ;
+    irs:deductibilityCode xsd:string ;
+    irs:ein xsd:string ;
+    irs:exemptStatusCode xsd:string ;
+    irs:filingRequirementCode xsd:string ;
+    irs:formationYear xsd:gYear ;
+    irs:foundationCode xsd:string ;
+    irs:groupExemptionNumber xsd:string ;
+    irs:inCareOf xsd:string ;
+    irs:incomeCode xsd:string ;
+    irs:is501c3 xsd:boolean ;
+    irs:legalDomicileState xsd:string ;
+    irs:nteeCode xsd:string ;
+    irs:organizationCode xsd:string ;
+    irs:organizationName xsd:string ;
+    irs:pfFilingRequirementCode xsd:string ;
+    irs:rulingDate xsd:string ;
+    irs:sortName xsd:string ;
+    irs:website xsd:string ;
+    org:identifier xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    irs:bmfAssetAmount fibo-fnd-oac-own:Asset ;
+    irs:bmfIncomeAmount fibo-fnd-oac-own:Income ;
+    irs:bmfRevenueAmount fibo-fnd-oac-own:Income ;
+    irs:hasFiling irs:Form990Filing ;
+    irs:nteeCategory skos:Concept ;
+    irs:subsection skos:Concept ;
+    org:hasPrimarySite org:Site ;
+    org:hasRegisteredSite org:Site ;
+    org:hasSite org:Site .
+
+# irs:accountingPeriod
+#   label: accounting period
+#   comment: Month (01-12) in which the organization's accounting year ends (ACCT_PD).
+# irs:activityCode
+#   label: activity codes
+#   comment: Up to three three-digit activity codes of the organization concatenated as recorded in the BMF (ACTIVITY), e.g. 001029000; 000000000 = none.
+# irs:affiliationCode
+#   label: affiliation code
+# irs:assetCode
+#   label: asset code
+#   comment: BMF size class of total assets (ASSET_CD), 0 = 0 USD up to 9 = 50,000,000 USD or more.
+# irs:bmfTaxPeriod
+#   label: tax period of the latest return in the BMF
+#   comment: Tax period (YYYYMM) of the most recent return the BMF figures are taken from (TAX_PERIOD).
+# irs:classificationCode
+#   label: classification code
+# irs:deductibilityCode
+#   label: deductibility code
+#   comment: Whether contributions to the organisation are tax deductible.
+# irs:ein
+#   label: employer identification number
+#   comment: The IRS Employer Identification Number, nine digits, zero padded. It identifies the organisation in the Form 990 filings and in the register of exempt organisations.
+# irs:exemptStatusCode
+#   label: exempt status code
+# irs:filingRequirementCode
+#   label: filing requirement code
+# irs:formationYear
+#   label: year of formation
+# irs:foundationCode
+#   label: foundation code
+# irs:groupExemptionNumber
+#   label: group exemption number
+#   comment: Four-digit number of the group exemption under which the organization is recognized (GROUP); given only for members or central organizations of a group.
+# irs:inCareOf
+#   label: in care of
+#   comment: The BMF 'ICO' field. May name a natural person acting as the organisation's contact; it is published by the IRS as part of the public record. See README, section on personal data.
+# irs:incomeCode
+#   label: income code
+#   comment: BMF size class of income (INCOME_CD), 0 = 0 USD up to 9 = 50,000,000 USD or more.
+# irs:is501c3
+#   label: is a 501(c)(3) organization
+# irs:legalDomicileState
+#   label: state of legal domicile
+# irs:nteeCode
+#   label: NTEE code
+#   comment: Full NTEE code as published, e.g. 'B82'.
+# irs:organizationCode
+#   label: organization code
+#   comment: 1 = corporation, 2 = trust, 3 = co-operative, 5 = association.
+# irs:organizationName
+#   label: organization name
+# irs:pfFilingRequirementCode
+#   label: private foundation filing requirement code
+#   comment: BMF code for the Form 990-PF filing requirement (PF_FILING_REQ_CD): 0 = no 990-PF return, 1 = 990-PF return required.
+# irs:rulingDate
+#   label: ruling date
+#   comment: YYYYMM in which the IRS granted the exemption.
+# irs:sortName
+#   label: sort name
+#   comment: Secondary or 'doing business as' name from the BMF.
+# irs:website
+#   label: website
+# org:identifier
+#   label: identifier
+#   comment: Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.
+# irs:bmfAssetAmount
+#   label: asset amount as recorded in the BMF
+# irs:bmfIncomeAmount
+#   label: income amount as recorded in the BMF
+# irs:bmfRevenueAmount
+#   label: revenue amount as recorded in the BMF
+# irs:hasFiling
+#   label: has filing
+# irs:nteeCategory
+#   label: NTEE major group
+# irs:subsection
+#   label: IRC 501(c) subsection
+# org:hasPrimarySite
+#   label: primary Site
+#   comment: Indicates a primary site for the Organization, this is the default means by which an Organization can be contacted and is not necessarily the formal headquarters.
+# org:hasRegisteredSite
+#   label: registered Site
+#   comment: Indicates the legally registered site for the organization, in many legal jurisdictions there is a requirement that FormalOrganizations such as Companies or Charities have such a primary designed site.
+# org:hasSite
+#   label: has site
+#   comment: Indicates a site at which the Organization has some presence even if only indirect (e.g. virtual office or a professional service which is acting as the registered address for a company). Inverse of `org:siteOf`.

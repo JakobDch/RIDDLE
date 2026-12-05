@@ -1,0 +1,15 @@
+@prefix ecfox: <https://w3id.org/ecfo-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Resources that have no class. They are reached through a link or by their IRI; a query on
+# them has no type triple.
+# IRIs like https://w3id.org/ecfo/data/source/{…} carry: ecfox:hasGridGrossLossFraction, rdfs:label
+rdfs:Resource a owl:Class ;
+    ecfox:hasGridGrossLossFraction xsd:double ;
+    rdfs:label xsd:string .
+
+# ecfox:hasGridGrossLossFraction
+#   label: has grid gross loss fraction
+#   comment: Share of electricity lost in transmission and distribution in an eGRID subregion, as a fraction (0.042 = 4.2 %); EPA Emission Factors Hub, Table 6, column 'Grid Gross Loss (%)'.

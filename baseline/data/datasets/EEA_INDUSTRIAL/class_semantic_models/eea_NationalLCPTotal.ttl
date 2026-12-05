@@ -1,0 +1,27 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: national aggregate of large combustion plants
+# comment: Pre-computed national total for large combustion plants per year: energy input by fuel type (TJ), emissions of SO2, NOx and dust (tonnes) or installed capacity (MW), as published by the EEA itself. eea:featureType and eea:unitOfMeasure state what the value is.
+eea:NationalLCPTotal a owl:Class ;
+    eea:countryName xsd:string ;
+    eea:featureType xsd:string ;
+    eea:featureValue xsd:decimal ;
+    eea:reportingYear xsd:integer ;
+    eea:unitOfMeasure xsd:string .
+
+# eea:countryName
+#   label: country name
+#   comment: Country name as printed in the published CSVs.
+# eea:featureType
+#   label: reported feature type
+#   comment: Raw EAV discriminator of the source, kept for traceability.
+# eea:featureValue
+#   label: reported feature value
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:unitOfMeasure
+#   label: unit of measure
+#   comment: MW / TJ / hours / tonnes — four units in ONE value column.

@@ -1,0 +1,37 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tri: <https://www.epa.gov/tri/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: CAMD-EIA power plant link
+# comment: One plant-level entry of the EPA CAMD-EIA power sector crosswalk: connects an ORIS/CAMD plant id with an EIA plant code and, where available, an EPA FRS id.
+tri:PowerPlantLink a owl:Class ;
+    tri:camdFacilityName xsd:string ;
+    tri:camdPlantId xsd:integer ;
+    tri:eiaPlantId xsd:integer ;
+    tri:eiaPlantName xsd:string ;
+    tri:frsId xsd:long ;
+    tri:state xsd:string ;
+    tri:linksEiaPlant rdfs:Resource ;
+    tri:linksTriFacility tri:Facility .
+
+# tri:camdFacilityName
+#   label: CAMD facility name
+# tri:camdPlantId
+#   label: CAMD/ORIS plant id
+# tri:eiaPlantId
+#   label: EIA plant code
+#   comment: EIA plant code (EIA-860 plant identifier).
+# tri:eiaPlantName
+#   label: EIA plant name
+# tri:frsId
+#   label: FRS id
+#   comment: EPA Facility Registry Service identifier, the cross-program facility key.
+# tri:state
+#   label: US state code
+# tri:linksEiaPlant
+#   label: links EIA-860 plant
+#   comment: IRI of the EIA power plant (https://www.eia.gov/data/plant/{plant_code}).
+# tri:linksTriFacility
+#   label: links TRI facility
+#   comment: Present where the crosswalk FRS id matches a TRI facility.

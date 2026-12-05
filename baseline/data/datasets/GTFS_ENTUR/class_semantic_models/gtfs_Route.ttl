@@ -1,0 +1,40 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Route
+# comment: A gtfs:Route is a commercial route followed entirely or partly by gtfs:Trips
+gtfs:Route a owl:Class ;
+    dct:description xsd:string ;
+    dct:identifier xsd:string ;
+    gtfs:color xsd:string ;
+    gtfs:longName xsd:string ;
+    gtfs:shortName xsd:string ;
+    gtfs:textColor xsd:string ;
+    gtfs:agency foaf:Agent ;
+    gtfs:routeType rdfs:Resource ;
+    gtfs:routeUrl rdfs:Resource .
+
+# gtfs:color
+#   label: Color
+#   comment: A 6 character hexidecimal color (without #) that matches the route color in public facing material
+# gtfs:longName
+#   label: Long name
+#   comment: Long name given to a route. This name is generally more descriptive than the gtfs:shortName and often includes the route's destination or stop.
+# gtfs:shortName
+#   label: Short name
+#   comment: Short name given to a route or a trip
+# gtfs:textColor
+#   label: Text color
+#   comment: A 6 character hexidecimal color (without #) asigned to a text label that is legible when written on top of a background of gtfs:color.
+# gtfs:agency
+#   label: agency
+#   comment: links to an agency that this is part of.
+# gtfs:routeType
+#   label: Route type
+#   comment: Indicates the type of transportation used on a route.
+# gtfs:routeUrl
+#   label: route URL

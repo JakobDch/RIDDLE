@@ -1,0 +1,339 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix gts-30: <http://resource.geosciml.org/ontology/timescale/gts-30#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ptl: <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: continuant
+# comment: Definition: An entity [bfo:Entity] that exists in full at any time in which it exists at all, persists through time while maintaining its identity and has no temporal parts.
+# every snap:Continuant is also a: n11:Entity
+snap:Continuant a owl:Class ;
+    npdext:drillingOperatorGroup xsd:string ;
+    npdext:formationAtTotalDepth xsd:string ;
+    npdext:formationWithHcLevel1 xsd:string ;
+    npdext:formationWithHcLevel2 xsd:string ;
+    npdext:formationWithHcLevel3 xsd:string ;
+    npdext:organisationNumberBrReg xsd:string ;
+    npdv:DSTBottomHolePressure xsd:decimal ;
+    npdv:DSTChokeSize xsd:decimal ;
+    npdv:DSTDepthFrom xsd:decimal ;
+    npdv:DSTDepthTo xsd:decimal ;
+    npdv:DSTFinalFlowPressure xsd:decimal ;
+    npdv:DSTFinalShutInPressure xsd:decimal ;
+    npdv:DSTGasDensity xsd:decimal ;
+    npdv:DSTGasOilRelation xsd:integer ;
+    npdv:DSTGasProducedRate xsd:integer ;
+    npdv:DSTOilDensity xsd:decimal ;
+    npdv:DSTOilProducedRate xsd:integer ;
+    npdv:DSTTestNo xsd:decimal ;
+    npdv:LOTMudDensity xsd:decimal ;
+    npdv:SDFI xsd:decimal ;
+    npdv:TUFOwnerShare xsd:decimal ;
+    npdv:ZValueFrom xsd:integer ;
+    npdv:ZValueTo xsd:integer ;
+    npdv:areaSize xsd:decimal ;
+    npdv:areaSize3DKm2 xsd:decimal ;
+    npdv:blockId xsd:integer ;
+    npdv:casingDepth xsd:decimal ;
+    npdv:casingDiameter xsd:string ;
+    npdv:casingType xsd:string ;
+    npdv:codeEW xsd:string ;
+    npdv:codeNS xsd:string ;
+    npdv:companyShare xsd:decimal ;
+    npdv:coreIntervalBottom xsd:decimal ;
+    npdv:coreIntervalTop xsd:decimal ;
+    npdv:coreIntervalUOM xsd:string ;
+    npdv:coreNo xsd:integer ;
+    npdv:corePhotoTitle xsd:string ;
+    npdv:coresTotalLength xsd:decimal ;
+    npdv:coresTotalNo xsd:integer ;
+    npdv:currentAreaSize xsd:decimal ;
+    npdv:currentStatus xsd:string ;
+    npdv:dateApproved xsd:date ;
+    npdv:dateBaaAreaValidFrom xsd:date ;
+    npdv:dateBaaAreaValidTo xsd:date ;
+    npdv:dateBaaLicenseeValidFrom xsd:date ;
+    npdv:dateBaaLicenseeValidTo xsd:date ;
+    npdv:dateBaaValidFrom xsd:date ;
+    npdv:dateBaaValidTo xsd:date ;
+    npdv:dateFieldLicenseeFrom xsd:date ;
+    npdv:dateFieldLicenseeTo xsd:date ;
+    npdv:dateFieldOperatorFrom xsd:date ;
+    npdv:dateFieldOperatorTo xsd:date ;
+    npdv:dateFieldOwnerFrom xsd:date ;
+    npdv:dateFieldOwnerTo xsd:date ;
+    npdv:dateIncludedInField xsd:date ;
+    npdv:dateInitialStatusTo xsd:date ;
+    npdv:dateLicenceAreaValidFrom xsd:date ;
+    npdv:dateLicenceAreaValidTo xsd:date ;
+    npdv:dateLicenceGranted xsd:date ;
+    npdv:dateLicenceValidTo xsd:date ;
+    npdv:dateLicenseeValidFrom xsd:date ;
+    npdv:dateLicenseeValidTo xsd:date ;
+    npdv:dateMudMeasured xsd:date ;
+    npdv:dateOilSampleReceived xsd:date ;
+    npdv:dateOilSampleTest xsd:date ;
+    npdv:dateOperatorValidFrom xsd:date ;
+    npdv:dateOperatorValidTo xsd:date ;
+    npdv:dateProductionStart xsd:date ;
+    npdv:dateResourceEstimate xsd:date ;
+    npdv:dateStatusFrom xsd:date ;
+    npdv:dateStatusTo xsd:date ;
+    npdv:dateStatusValidFrom xsd:date ;
+    npdv:dateStatusValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateTUFOperatorValidFrom xsd:date ;
+    npdv:dateTUFOperatorValidTo xsd:date ;
+    npdv:dateTUFOwnerValidFrom xsd:date ;
+    npdv:dateTUFOwnerValidTo xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:dateUpdatedMax xsd:date ;
+    npdv:dateWDSSQC xsd:date ;
+    npdv:dateWellboreCompletion xsd:date ;
+    npdv:dateWellboreEntry xsd:date ;
+    npdv:decimalDegreesEW xsd:decimal ;
+    npdv:decimalDegreesNS xsd:decimal ;
+    npdv:degreesEW xsd:integer ;
+    npdv:degreesNS xsd:integer ;
+    npdv:designLifetime xsd:integer ;
+    npdv:discoveryYear xsd:integer ;
+    npdv:documentFormat xsd:string ;
+    npdv:documentName xsd:string ;
+    npdv:documentSize xsd:decimal ;
+    npdv:documentType xsd:string ;
+    npdv:drillPermit xsd:string ;
+    npdv:facilityFunction xsd:string ;
+    npdv:facilityType xsd:string ;
+    npdv:geodeticDatum xsd:string ;
+    npdv:hydrocarbonType xsd:string ;
+    npdv:idNPD xsd:integer ;
+    npdv:isActive xsd:string ;
+    npdv:isCoreSampleAvailable xsd:string ;
+    npdv:isCurrentLicenceLicensee xsd:string ;
+    npdv:isCurrentLicenceOperator xsd:string ;
+    npdv:isDiscoveryWellbore xsd:string ;
+    npdv:isFormerLicenceLicensee xsd:string ;
+    npdv:isFormerLicenceOperator xsd:string ;
+    npdv:isMarketAvailable xsd:string ;
+    npdv:isMultilateral xsd:string ;
+    npdv:isReentryWellbore xsd:string ;
+    npdv:isStratigraphical xsd:string ;
+    npdv:isSurfaceFacility xsd:string ;
+    npdv:isTurnAreaIncluded xsd:string ;
+    npdv:lengthPlannedBoatKm xsd:integer ;
+    npdv:lengthPlannedCdpKm xsd:integer ;
+    npdv:licenseeInterest xsd:decimal ;
+    npdv:licensingActivityName xsd:string ;
+    npdv:mapNo xsd:integer ;
+    npdv:minutesEW xsd:integer ;
+    npdv:minutesNS xsd:integer ;
+    npdv:mudMeasuredDepth xsd:decimal ;
+    npdv:mudType xsd:string ;
+    npdv:mudViscosity xsd:decimal ;
+    npdv:mudWeight xsd:decimal ;
+    npdv:mudYieldPoint xsd:decimal ;
+    npdv:name xsd:string ;
+    npdv:oilSampleBottomDepth xsd:decimal ;
+    npdv:oilSampleFluidType xsd:string ;
+    npdv:oilSampleTestNumber xsd:string ;
+    npdv:oilSampleTestType xsd:string ;
+    npdv:oilSampleTopDepth xsd:decimal ;
+    npdv:originalAreaSize xsd:decimal ;
+    npdv:pipelineDimension xsd:decimal ;
+    npdv:pipelineMainGrouping xsd:string ;
+    npdv:pipelineMedium xsd:string ;
+    npdv:polygonNo xsd:integer ;
+    npdv:polygonPointNo xsd:integer ;
+    npdv:recoverableCondensate xsd:decimal ;
+    npdv:recoverableGas xsd:decimal ;
+    npdv:recoverableNGL xsd:decimal ;
+    npdv:recoverableOil xsd:decimal ;
+    npdv:recoverableOilEquivalents xsd:decimal ;
+    npdv:remainingCondensate xsd:decimal ;
+    npdv:remainingGas xsd:decimal ;
+    npdv:remainingNGL xsd:decimal ;
+    npdv:remainingOil xsd:decimal ;
+    npdv:remainingOilEquivalents xsd:decimal ;
+    npdv:reservesResourceClass xsd:string ;
+    npdv:secondsEW xsd:decimal ;
+    npdv:secondsNS xsd:decimal ;
+    npdv:sensorLength xsd:string ;
+    npdv:sensorNumbers xsd:string ;
+    npdv:sensorType xsd:string ;
+    npdv:shortName xsd:string ;
+    npdv:sourceNumber xsd:string ;
+    npdv:sourcePressure xsd:string ;
+    npdv:sourceSize xsd:string ;
+    npdv:sourceType xsd:string ;
+    npdv:status xsd:string ;
+    npdv:stratigraphicLevel xsd:string ;
+    npdv:utmEW xsd:decimal ;
+    npdv:utmNS xsd:decimal ;
+    npdv:utmZone xsd:integer ;
+    npdv:waterDepth xsd:decimal ;
+    npdv:wellType xsd:string ;
+    npdv:wellboreBottomHoleTemperature xsd:integer ;
+    npdv:wellboreCompletionYear xsd:integer ;
+    npdv:wellboreContent xsd:string ;
+    npdv:wellboreDrillingDays xsd:integer ;
+    npdv:wellboreEntryYear xsd:integer ;
+    npdv:wellboreFinalVerticalDepth xsd:decimal ;
+    npdv:wellboreHoleDepth xsd:decimal ;
+    npdv:wellboreHoleDiameter xsd:string ;
+    npdv:wellboreKellyBushElevation xsd:decimal ;
+    npdv:wellboreLicensingActivity xsd:string ;
+    npdv:wellboreMaxInclation xsd:decimal ;
+    npdv:wellboreNamePart1 xsd:integer ;
+    npdv:wellboreNamePart2 xsd:integer ;
+    npdv:wellboreNamePart3 xsd:string ;
+    npdv:wellboreNamePart4 xsd:integer ;
+    npdv:wellboreNamePart5 xsd:string ;
+    npdv:wellboreParent xsd:string ;
+    npdv:wellborePlannedContent xsd:string ;
+    npdv:wellborePlannedPurpose xsd:string ;
+    npdv:wellborePlotSymbol xsd:integer ;
+    npdv:wellborePurpose xsd:string ;
+    npdv:wellboreReentryExplorationActivity xsd:string ;
+    npdv:wellboreSeismicLocation xsd:string ;
+    npdv:wellboreStratumBottomDepth xsd:decimal ;
+    npdv:wellboreStratumTopDepth xsd:decimal ;
+    npdv:wellboreTotalDepth xsd:decimal ;
+    npdv:wellboreType xsd:string ;
+    npdv:wellboreWaterDepth xsd:decimal ;
+    npdv:wellboreWellType xsd:string ;
+    ptl:dateAwarded xsd:date ;
+    ptl:dateLicenceValidFrom xsd:date ;
+    ptl:dateLicenceValidTo xsd:date ;
+    ptl:dateMessageRegistered xsd:date ;
+    ptl:dateUpdated xsd:date ;
+    ptl:dateUpdatedMax xsd:date ;
+    ptl:licenseeInterest xsd:decimal ;
+    ptl:messageNo xsd:integer ;
+    ptl:messageType xsd:string ;
+    ptl:name xsd:string ;
+    geo:hasGeometry n11:Entity ;
+    npdext:hasFieldDescription npdext:FieldDescription ;
+    npdv:DSTForWellbore n11:Entity ;
+    npdv:LOTForWellbore n11:Entity ;
+    npdv:baaLicensee n11:Entity ;
+    npdv:baaOperatorCompany n11:Entity ;
+    npdv:belongsToFacility n11:Entity ;
+    npdv:belongsToWell n11:Entity ;
+    npdv:blockLocation rdfs:Resource ;
+    npdv:containsWellbore n11:Entity ;
+    npdv:coordinateForSurvey n11:Entity ;
+    npdv:coordinateForWellbore n11:Entity ;
+    npdv:coreForWellbore n11:Entity ;
+    npdv:corePhotoForWellbore n11:Entity ;
+    npdv:corePhotoURL rdfs:Resource ;
+    npdv:coresForWellbore n11:Entity ;
+    npdv:country rdfs:Resource ;
+    npdv:currentFieldOperator n11:Entity ;
+    npdv:currentFieldOwner n11:Entity ;
+    npdv:currentResponsibleCompany n11:Entity ;
+    npdv:developmentWellboreForField n11:Entity ;
+    npdv:developmentWellboreForLicence n11:Entity ;
+    npdv:discoveryWellbore n11:Entity ;
+    npdv:documentForWellbore n11:Entity ;
+    npdv:documentURL rdfs:Resource ;
+    npdv:drillingFacility n11:Entity ;
+    npdv:drillingOperatorCompany n11:Entity ;
+    npdv:explorationWellboreForField n11:Entity ;
+    npdv:explorationWellboreForLicence n11:Entity ;
+    npdv:factMapURL rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource ;
+    npdv:fieldLicensee n11:Entity ;
+    npdv:fieldOperator n11:Entity ;
+    npdv:geochronologicEra gts-30:GeochronologicEra, skos:Concept ;
+    npdv:inLithostratigraphicUnit n11:Entity ;
+    npdv:includedInField n11:Entity ;
+    npdv:isGeometryOfFeature n11:Entity ;
+    npdv:lastOperatorCompany n11:Entity ;
+    npdv:licenceLicensee n11:Entity ;
+    npdv:licenceOperatorCompany n11:Entity ;
+    npdv:licenseeForBAA n11:Entity ;
+    npdv:licenseeForField n11:Entity ;
+    npdv:licenseeForLicence n11:Entity ;
+    npdv:mainAreaLocation rdfs:Resource ;
+    npdv:member n11:Entity ;
+    npdv:messageForLicence n11:Entity ;
+    npdv:mudTestForWellbore n11:Entity ;
+    npdv:npdPageURL rdfs:Resource ;
+    npdv:oilSampleTestForWellbore n11:Entity ;
+    npdv:operatorForField n11:Entity ;
+    npdv:operatorForLicence n11:Entity ;
+    npdv:ownerForField n11:Entity ;
+    npdv:pipelineFromFacility n11:Entity ;
+    npdv:pipelineOperator n11:Entity ;
+    npdv:pipelineToFacility n11:Entity ;
+    npdv:pressReleaseURL rdfs:Resource ;
+    npdv:productionFacility n11:Entity ;
+    npdv:provinceLocation rdfs:Resource ;
+    npdv:quadrantLocation n11:Entity ;
+    npdv:reclassedFromWellbore n11:Entity ;
+    npdv:registeredInCountry rdfs:Resource ;
+    npdv:reservesForCompany n11:Entity ;
+    npdv:reservesForDiscovery n11:Entity ;
+    npdv:reservesForField n11:Entity ;
+    npdv:resourcesIncludedInDiscovery n11:Entity ;
+    npdv:shallowWellboreForLicence n11:Entity ;
+    npdv:statusForField n11:Entity ;
+    npdv:statusForLicence n11:Entity ;
+    npdv:stratigraphicParent n11:Entity ;
+    npdv:stratumForWellbore n11:Entity ;
+    npdv:wellOperator n11:Entity ;
+    npdv:wellboreAgeHc gts-30:GeochronologicEra, skos:Concept ;
+    npdv:wellboreAgeHcLevel1 gts-30:GeochronologicEra, skos:Concept ;
+    npdv:wellboreAgeHcLevel2 gts-30:GeochronologicEra, skos:Concept ;
+    npdv:wellboreAgeHcLevel3 gts-30:GeochronologicEra, skos:Concept ;
+    npdv:wellboreAgeTD gts-30:GeochronologicEra, skos:Concept ;
+    npdv:wellboreForDiscovery n11:Entity ;
+    npdv:wellboreForField n11:Entity ;
+    npdv:wellboreFormationHc n11:Entity ;
+    npdv:wellboreFormationHcLevel1 n11:Entity ;
+    npdv:wellboreFormationHcLevel2 n11:Entity ;
+    npdv:wellboreFormationHcLevel3 n11:Entity ;
+    npdv:wellboreFormationTD n11:Entity ;
+    ptl:TUFLicenceeCompany n11:Entity ;
+    ptl:TUFLicenceeForTUF n11:Entity ;
+    ptl:TUFOperatorCompany n11:Entity ;
+    ptl:TUFOperatorForLicence n11:Entity ;
+    ptl:TUFOwnerCompany n11:Entity ;
+    ptl:TUFOwnerForLicence n11:Entity ;
+    ptl:licenceLicenceeCompany n11:Entity ;
+    ptl:licenceOperatorCompany n11:Entity ;
+    ptl:licenceeForLicence n11:Entity ;
+    ptl:messageForTUF n11:Entity .
+
+# npdext:drillingOperatorGroup
+#   label: drilling operator group
+#   comment: Short name of the corporate group of the drilling operator (column: wlbDrillingOperatorGroup).
+# npdext:formationAtTotalDepth
+#   label: formation at total depth
+#   comment: Name of the lithostratigraphic unit at the total depth of the wellbore (column: wlbFormationAtTd).
+# npdext:formationWithHcLevel1
+#   label: 1st level with HC, formation
+#   comment: Name of the lithostratigraphic unit, 1st level, in which hydrocarbons were encountered (column: wlbFormationWithHc1).
+# npdext:formationWithHcLevel2
+#   label: 2nd level with HC, formation
+#   comment: Name of the lithostratigraphic unit, 2nd level, in which hydrocarbons were encountered (column: wlbFormationWithHc2).
+# npdext:formationWithHcLevel3
+#   label: 3rd level with HC, formation
+#   comment: Name of the lithostratigraphic unit, 3rd level, in which hydrocarbons were encountered (column: wlbFormationWithHc3).
+# npdext:organisationNumberBrReg
+#   label: organisation number (Brønnøysund)
+#   comment: Organisation number of the company in the Brønnøysund Register Centre, the Norwegian business register (column: cmpOrgNumberBrReg).
+# geo:hasGeometry
+#   label: hasGeometry
+#   comment: A spatial representation for a given feature.
+# npdext:hasFieldDescription
+#   label: has field description section
+#   comment: Links a field to a section of its textual description.
+# npdv:isGeometryOfFeature
+#   comment: Note: There is no geos:hasFeature. This property is created for reasons of convenience.

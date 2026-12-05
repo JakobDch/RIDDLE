@@ -1,0 +1,13 @@
+@prefix ais: <https://marinecadastre.gov/ontology/ais#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: AIS vessel type group
+# comment: Coarse vessel type group (Cargo, Tanker, Passenger, Tug & Towing, Fishing, Other). The tens digit of the AIS type code carries the group for codes 6x-8x, but not for other ranges, so the grouping is maintained explicitly rather than derived from the code.
+# every ais:VesselTypeGroup is also a: skos:Concept
+ais:VesselTypeGroup a owl:Class ;
+    rdfs:label xsd:string ;
+    skos:prefLabel xsd:string ;
+    skos:inScheme skos:ConceptScheme .

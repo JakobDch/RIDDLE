@@ -1,0 +1,16 @@
+@prefix aq: <https://www.eea.europa.eu/ontology/airquality#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: ambient air
+# comment: The thing actually observed: the outdoor air at the location of a station. One instance per station — the air at station A is not the air at station B. Without it, sosa:hasFeatureOfInterest would have nothing to point at and the SOSA pattern would be incomplete.
+# every aq:AmbientAir is also a: sosa:FeatureOfInterest
+aq:AmbientAir a owl:Class ;
+    rdfs:label xsd:string ;
+    sosa:isFeatureOfInterestOf sosa:Observation .
+
+# sosa:isFeatureOfInterestOf
+#   label: is feature of interest of
+#   comment: A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it.

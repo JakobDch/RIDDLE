@@ -1,0 +1,94 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Claim transaction
+# comment: A single line of a claim: charge, payment, adjustment or transfer. This is the level at which money actually moves.
+syn:ClaimTransaction a owl:Class ;
+    syn:hasAdjustments xsd:double ;
+    syn:hasAmount xsd:double ;
+    syn:hasChargeId xsd:string ;
+    syn:hasDepartmentId xsd:string ;
+    syn:hasDiagnosisReference xsd:integer ;
+    syn:hasNotes xsd:string ;
+    syn:hasOutstanding xsd:double ;
+    syn:hasPatientInsuranceId xsd:string ;
+    syn:hasPaymentMethod xsd:string ;
+    syn:hasPayments xsd:double ;
+    syn:hasPlaceOfService xsd:string ;
+    syn:hasProcedureCode xsd:string ;
+    syn:hasStart xsd:dateTime ;
+    syn:hasStop xsd:dateTime ;
+    syn:hasTransactionType xsd:string ;
+    syn:hasTransferOutChargeId xsd:string ;
+    syn:hasTransferType xsd:string ;
+    syn:hasTransfers xsd:double ;
+    syn:hasUnitAmount xsd:double ;
+    syn:belongsToClaim syn:Claim ;
+    syn:hasEncounter syn:Encounter ;
+    syn:hasOrganization syn:Organization ;
+    syn:hasPatient syn:Patient ;
+    syn:hasProvider syn:Provider ;
+    syn:hasSupervisingProvider syn:Provider .
+
+# syn:hasAdjustments
+#   label: has adjustments
+# syn:hasAmount
+#   label: has amount
+# syn:hasChargeId
+#   label: has charge id
+#   comment: Number of the charge within the claim.
+# syn:hasDepartmentId
+#   label: has department id
+# syn:hasDiagnosisReference
+#   label: has diagnosis reference
+#   comment: Position (1-8) of a diagnosis of the claim that this line refers to.
+# syn:hasNotes
+#   label: has notes
+# syn:hasOutstanding
+#   label: has outstanding amount
+#   comment: On a claim transaction: the amount still outstanding on that line. On a claim: the amount outstanding with the primary insurer (OUTSTANDING1); see syn:hasOutstandingSecondary and syn:hasOutstandingPatient.
+# syn:hasPatientInsuranceId
+#   label: has patient insurance id
+#   comment: Member id of the patient's insurance (see syn:hasMemberId).
+# syn:hasPaymentMethod
+#   label: has payment method
+#   comment: CASH, CHECK, ECHECK, CC (credit card) or COPAY.
+# syn:hasPayments
+#   label: has payments
+# syn:hasPlaceOfService
+#   label: has place of service
+# syn:hasProcedureCode
+#   label: has procedure code
+# syn:hasStart
+#   label: has start
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasStop
+#   label: has stop
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasTransactionType
+#   label: has transaction type
+#   comment: CHARGE | PAYMENT | ADJUSTMENT | TRANSFERIN | TRANSFEROUT
+# syn:hasTransferOutChargeId
+#   label: has transfer-out charge id
+#   comment: Charge number of the matching transfer-out line within the claim.
+# syn:hasTransferType
+#   label: has transfer type
+#   comment: Party the balance is transferred to: 1 = primary insurer, 2 = secondary insurer, p = patient.
+# syn:hasTransfers
+#   label: has transferred amount
+# syn:hasUnitAmount
+#   label: has unit amount
+# syn:belongsToClaim
+#   label: belongs to claim
+# syn:hasEncounter
+#   label: has encounter
+# syn:hasOrganization
+#   label: has organization
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.
+# syn:hasProvider
+#   label: has provider
+# syn:hasSupervisingProvider
+#   label: has supervising provider

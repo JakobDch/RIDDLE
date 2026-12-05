@@ -1,0 +1,39 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Parameter
+# comment: A named quantity defined in an activity, either an input value or a value calculated by a formula, which exchange amounts can refer to.
+agrilci:Parameter a owl:Class ;
+    agrilci:hasParameterFormula xsd:string ;
+    agrilci:hasParameterName xsd:string ;
+    agrilci:hasParameterUncertaintyGeometricMean xsd:double ;
+    agrilci:hasParameterUncertaintyGeometricSd xsd:double ;
+    agrilci:hasParameterUncertaintyType xsd:string ;
+    agrilci:hasParameterValue xsd:double ;
+    agrilci:isInputParameter xsd:boolean ;
+    lciext:hasDescription xsd:string ;
+    rdfs:label xsd:string .
+
+# agrilci:hasParameterFormula
+#   label: has parameter formula
+#   comment: Formula from which the value of a calculated parameter is derived.
+# agrilci:hasParameterName
+#   label: has parameter name
+#   comment: The identifier by which formulas refer to the parameter.
+# agrilci:hasParameterUncertaintyGeometricMean
+#   label: has parameter uncertainty geometric mean
+# agrilci:hasParameterUncertaintyGeometricSd
+#   label: has parameter uncertainty geometric standard deviation
+# agrilci:hasParameterUncertaintyType
+#   label: has parameter uncertainty type
+#   comment: Probability distribution describing the uncertainty of the parameter value.
+# agrilci:hasParameterValue
+#   label: has parameter value
+# agrilci:isInputParameter
+#   label: is input parameter
+#   comment: True for a parameter with a given value, false for a parameter calculated by a formula.
+# lciext:hasDescription
+#   label: has description

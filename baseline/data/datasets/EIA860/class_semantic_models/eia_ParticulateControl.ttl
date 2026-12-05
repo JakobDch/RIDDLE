@@ -1,0 +1,46 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: particulate matter control
+# comment: A particulate matter control (flue gas particulate collector) of a plant, identified per plant by its control ID.
+eia:ParticulateControl a owl:Class ;
+    eia:coalAshSpecification xsd:double ;
+    eia:coalSulfurSpecification xsd:double ;
+    eia:collectionEfficiency xsd:double ;
+    eia:collectorType xsd:string ;
+    eia:controlId xsd:string ;
+    eia:gasExitRateCFM xsd:double ;
+    eia:gasExitTemperatureF xsd:double ;
+    eia:particulateEmissionRateLbPerHour xsd:double ;
+    eia:petroleumAshSpecification xsd:double ;
+    eia:petroleumSulfurSpecification xsd:double ;
+    eia:atPlant eia:Plant .
+
+# eia:coalAshSpecification
+#   label: design coal ash content (percent)
+#   comment: Design fuel specification for ash when burning coal or petroleum coke, percent by weight.
+# eia:coalSulfurSpecification
+#   label: design coal sulfur content (percent)
+#   comment: Design fuel specification for sulfur when burning coal or petroleum coke, percent by weight.
+# eia:collectionEfficiency
+#   label: collection efficiency (percent)
+#   comment: Particulate collection efficiency at full generator load, in percent.
+# eia:collectorType
+#   label: particulate collector type code
+#   comment: Type of a particulate matter control, e.g. "BP" pulse baghouse, "EK" cold-side electrostatic precipitator (up to three per control).
+# eia:controlId
+#   label: control ID
+#   comment: Identifier of a particulate matter, sulfur dioxide, nitrogen oxide or mercury control within its plant.
+# eia:gasExitRateCFM
+#   label: flue gas exit rate (cubic feet per minute)
+# eia:gasExitTemperatureF
+#   label: flue gas exit temperature (Fahrenheit)
+# eia:particulateEmissionRateLbPerHour
+#   label: particulate emission rate (pounds per hour)
+# eia:petroleumAshSpecification
+#   label: design petroleum ash content (percent)
+# eia:petroleumSulfurSpecification
+#   label: design petroleum sulfur content (percent)
+# eia:atPlant
+#   label: at plant

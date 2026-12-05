@@ -1,0 +1,39 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: BoM as planned edge
+# comment: Set of child items in As-Planned lifecycle phase, of which the given parent object is assembled by (one structural level down).
+cx:BomAsPlannedEdge a owl:Class ;
+    cx:createdOn xsd:dateTime ;
+    cx:lastModifiedOn xsd:dateTime ;
+    cx:quantityNumber xsd:double ;
+    cx:quantityUnit xsd:string ;
+    cx:quantityValue xsd:double ;
+    cx:validFrom xsd:dateTime ;
+    cx:validTo xsd:dateTime ;
+    cx:hasChild cx:DigitalTwin, cx:PartAsPlanned ;
+    cx:suppliedBy cx:BusinessPartner .
+
+# cx:createdOn
+#   label: created on
+# cx:lastModifiedOn
+#   label: last modified on
+# cx:quantityNumber
+#   label: Quantity Number
+#   comment: The number of objects related to the measurement unit.
+# cx:quantityUnit
+#   label: quantity unit
+#   comment: unit:piece, unit:kilogram, … (SAMM unit namespace).
+# cx:quantityValue
+#   label: quantity value
+# cx:validFrom
+#   label: valid from
+# cx:validTo
+#   label: valid to
+# cx:hasChild
+#   label: has child
+#   comment: Declared without an rdfs:domain because both BomEdge and UsageEdge use it.
+# cx:suppliedBy
+#   label: supplied by
+#   comment: The business partner named on a bill-of-materials or usage line as the one that supplies the child part.

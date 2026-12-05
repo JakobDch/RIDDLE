@@ -1,0 +1,18 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Store
+# comment: A reseller. May also be a customer.
+# every aw:Store is also a: aw:BusinessEntity
+aw:Store a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasSalesPerson aw:BusinessEntity .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasSalesPerson
+#   label: has sales person

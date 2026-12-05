@@ -1,0 +1,18 @@
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: departement
+# comment: French department; corresponds to a NUTS 3 region.
+dvf:Departement a owl:Class ;
+    dvf:departementCode xsd:string ;
+    rdfs:label xsd:string ;
+    realign:nutsRegion rdfs:Resource .
+
+# dvf:departementCode
+#   label: departement code
+# realign:nutsRegion
+#   label: NUTS region
+#   comment: The NUTS region as a concept IRI of the EU Vocabularies (http://data.europa.eu/nuts/code/...). For France derived from the departement, which corresponds 1:1 to a NUTS 3 region; NUTS 3 and NUTS 1 both carry this property. For England and Wales derived from the postcode district through local authority district and ITL 1 to NUTS 1 on a best-fit basis, since postcode districts do not follow administrative boundaries (ukpp:ladShare quantifies the fit); the finer level is given by ukpp:nuts3BestEffort. UK NUTS codes are marked as deprecated in the EU vocabulary, but the IRIs still exist and carry labels.

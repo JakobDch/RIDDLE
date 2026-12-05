@@ -1,0 +1,62 @@
+@prefix aq: <https://www.eea.europa.eu/ontology/airquality#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: air quality station
+# comment: A measuring station of the European air quality network (AirQualityStation, e.g. STA.DE_DEBB007). Hosts one or more sampling points. Carries the WGS84 position, the station type and the area type.
+# every aq:AirQualityStation is also a: sosa:Platform
+aq:AirQualityStation a owl:Class ;
+    aq:altitude xsd:double ;
+    aq:countryCode xsd:string ;
+    aq:eoiCode xsd:string ;
+    aq:namespace xsd:string ;
+    aq:nationalCode xsd:string ;
+    aq:network xsd:string ;
+    aq:projection xsd:string ;
+    aq:stationArea xsd:string ;
+    aq:stationType xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    aq:inCountry rdfs:Resource ;
+    aq:timezone skos:Concept ;
+    sosa:hosts ssn:System .
+
+# aq:altitude
+#   label: altitude (m above sea level)
+# aq:countryCode
+#   label: ISO 3166-1 alpha-2 country code
+# aq:eoiCode
+#   label: EoI station code
+#   comment: The short Exchange-of-Information code (DEBB007), the identifier under which the station is known in national reporting.
+# aq:namespace
+#   label: reporting namespace
+#   comment: Member-state namespace, e.g. DE.UBA.AQ.
+# aq:nationalCode
+#   label: national station code
+# aq:network
+#   label: air quality network
+#   comment: The reporting network the station belongs to (NET-DE...).
+# aq:projection
+#   label: coordinate reference system
+#   comment: EPSG code of the coordinate reference system of the station position.
+# aq:stationArea
+#   label: station area
+#   comment: urban / suburban / rural / rural-remote ...
+# aq:stationType
+#   label: station type
+#   comment: background / traffic / industrial. Determines what the station is representative FOR.
+# aq:inCountry
+#   label: in country
+#   comment: Country of the station, as a concept of the EU Publications Office country authority table (publications.europa.eu/resource/authority/country/DEU).
+# aq:timezone
+#   label: timezone
+#   comment: Time zone of the station, as an Eionet aq/timezone concept.
+# sosa:hosts
+#   label: hosts
+#   comment: Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it.

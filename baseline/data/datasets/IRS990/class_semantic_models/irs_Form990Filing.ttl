@@ -1,0 +1,72 @@
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix irs: <https://www.irs.gov/charities-non-profits/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Form 990 filing
+# comment: An annual information return filed by a tax-exempt organisation with the IRS for one tax period, as published in Modernized e-File XML.
+irs:Form990Filing a owl:Class ;
+    irs:activityOrMissionDescription xsd:string ;
+    irs:employeeCount xsd:integer ;
+    irs:filerAddressLine xsd:string ;
+    irs:filerCity xsd:string ;
+    irs:filerState xsd:string ;
+    irs:filerZip xsd:string ;
+    irs:missionDescription xsd:string ;
+    irs:objectId xsd:string ;
+    irs:organization501cType xsd:string ;
+    irs:returnTimestamp xsd:dateTime ;
+    irs:returnVersion xsd:string ;
+    irs:taxPeriodBegin xsd:date ;
+    irs:taxPeriodEnd xsd:date ;
+    irs:volunteerCount xsd:integer ;
+    rdfs:label xsd:string ;
+    irs:filedBy foaf:Agent ;
+    irs:hasFinancialItem fibo-fnd-acc-cur:MonetaryAmount ;
+    irs:returnType skos:Concept .
+
+# irs:activityOrMissionDescription
+#   label: activity or mission description
+#   comment: Brief description of the organization's mission or most significant activities (Form 990 Part I line 1).
+# irs:employeeCount
+#   label: number of employees
+# irs:filerAddressLine
+#   label: filer address line
+#   comment: Street address of the filing organization as given in the return header.
+# irs:filerCity
+#   label: filer city
+#   comment: City of the filing organization as given in the return header.
+# irs:filerState
+#   label: filer state
+#   comment: US state code of the filing organization's address as given in the return header.
+# irs:filerZip
+#   label: filer ZIP code
+#   comment: ZIP code (or foreign postal code) of the filing organization as given in the return header.
+# irs:missionDescription
+#   label: mission description
+# irs:objectId
+#   label: object identifier
+#   comment: The IRS object ID; primary key of the published filing.
+# irs:organization501cType
+#   label: 501(c) type stated in the return
+#   comment: Paragraph of IRC 501(c) under which an organization other than a 501(c)(3) organization states its exemption in the return, e.g. 4, 5, 6.
+# irs:returnTimestamp
+#   label: return timestamp
+# irs:returnVersion
+#   label: return version
+#   comment: MeF schema version of this filing, e.g. '2022v5.0'. Filings below 2013v3.0 are not loaded.
+# irs:taxPeriodBegin
+#   label: tax period begin date
+# irs:taxPeriodEnd
+#   label: tax period end date
+# irs:volunteerCount
+#   label: number of volunteers
+# irs:filedBy
+#   label: filed by
+# irs:hasFinancialItem
+#   label: has financial item
+# irs:returnType
+#   label: return type

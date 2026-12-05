@@ -1,0 +1,38 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Procurement item
+# comment: A single line item of the tender of a contracting process.
+ocdsx:Item a owl:Class ;
+    ocdsx:hasClassificationDescription xsd:string ;
+    ocdsx:hasClassificationId xsd:string ;
+    ocdsx:hasClassificationScheme xsd:string ;
+    ocdsx:hasQuantity xsd:double ;
+    ocdsx:hasUnitName xsd:string ;
+    rdfs:label xsd:string ;
+    ocdsx:hasAdditionalClassification ocdsx:ItemClassification ;
+    ocdsx:hasUnitPrice epo:MaskableObject ;
+    ocdsx:relatedToLot epo:MaskableObject, epo:ProcurementElement .
+
+# ocdsx:hasClassificationDescription
+#   label: has classification description
+# ocdsx:hasClassificationId
+#   label: has classification id
+# ocdsx:hasClassificationScheme
+#   label: has classification scheme
+#   comment: Catalogue of the main item classification, e.g. 'catalogoNivel5DNCP' (the five-level catalogue of the Paraguayan procurement agency DNCP).
+# ocdsx:hasQuantity
+#   label: has quantity
+# ocdsx:hasUnitName
+#   label: has unit name
+# ocdsx:hasAdditionalClassification
+#   label: has additional classification
+#   comment: A further classification of the item in another catalogue (additionalClassifications), almost always UNSPSC.
+# ocdsx:hasUnitPrice
+#   label: has unit price
+#   comment: Price of one unit of the item (unit.value).
+# ocdsx:relatedToLot
+#   label: related to lot

@@ -1,0 +1,21 @@
+CORDIS Horizon Europe bulk snapshot
+projects
+  fetched 2026-08-08
+  url    https://cordis.europa.eu/data/cordis-HORIZONprojects-csv.zip
+  sha256 f91d5b6d7f952a4eeb725f4917576ffba652b6b03739d2ba763fa67b5dee6d22
+  bytes  36672015
+publications
+  fetched 2026-08-08
+  url    https://cordis.europa.eu/data/cordis-HORIZONprojectPublications-csv.zip
+  sha256 9975432c6696df3692b34e0eb66bedcedfb5d94b1df1a406cb7721b2e0f0b8a9
+  bytes  13132080
+deliverables
+  fetched 2026-11-04
+  url    https://cordis.europa.eu/data/cordis-HORIZONprojectDeliverables-csv.zip
+  sha256 9df671102d585b83bf6118643c69c50c9776b175b550e7c12ae3f9af3092f2c1
+  bytes  5003262
+  note   63280 rows written, 0 dropped (project not in snapshot)
+
+objective (project.csv) and description (projectDeliverables.csv)
+dropped: beneficiary material, excluded from the CC BY 4.0 reuse
+grant.

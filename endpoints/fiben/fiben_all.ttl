@@ -1,0 +1,1753 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/IBM/fiben-benchmark/ontology> a owl:Ontology ;
+    rdfs:label "FIBEN Extension for FIBO"@en ;
+    rdfs:comment """Extends FIBO with the XBRL disclosure layer of the IBM\r
+FIBEN benchmark: US-GAAP reporting concepts and the metric properties needed\r
+to attach numeric values, periods and units to them."""@en .
+
+fiben:ACCOUNTSPAYABLEANDACCRUEDLIABILITIES a owl:Class ;
+    rdfs:label "ACCOUNTSPAYABLEANDACCRUEDLIABILITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ACCOUNTSPAYABLEANDACCRUEDLIABILITIES" .
+
+fiben:ACCOUNTSPAYABLEDETAILS a owl:Class ;
+    rdfs:label "ACCOUNTSPAYABLEDETAILS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ACCOUNTSPAYABLEDETAILS" .
+
+fiben:ACCRUEDLIABILITIES a owl:Class ;
+    rdfs:label "ACCRUEDLIABILITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ACCRUEDLIABILITIES" .
+
+fiben:ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS a owl:Class ;
+    rdfs:label "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSS" .
+
+fiben:ALLOWANCEFORCREDITLOSSES a owl:Class ;
+    rdfs:label "ALLOWANCEFORCREDITLOSSES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ALLOWANCEFORCREDITLOSSES" .
+
+fiben:ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE a owl:Class ;
+    rdfs:label "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHARE" .
+
+fiben:ASSETIMPAIRMENTCHARGES a owl:Class ;
+    rdfs:label "ASSETIMPAIRMENTCHARGES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ASSETIMPAIRMENTCHARGES" .
+
+fiben:ASSETRETIREMENTOBLIGATIONDISCLOSURE a owl:Class ;
+    rdfs:label "ASSETRETIREMENTOBLIGATIONDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ASSETRETIREMENTOBLIGATIONDISCLOSURE" .
+
+fiben:AVAILABLEFORSALESECURITIES a owl:Class ;
+    rdfs:label "AVAILABLEFORSALESECURITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "AVAILABLEFORSALESECURITIES" .
+
+fiben:Accountspayableandaccruedliabilitiesid a owl:ObjectProperty ;
+    rdfs:label "Accountspayableandaccruedliabilitiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ACCOUNTSPAYABLEANDACCRUEDLIABILITIESID" .
+
+fiben:Accountspayabledetailsid a owl:ObjectProperty ;
+    rdfs:label "Accountspayabledetailsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ACCOUNTSPAYABLEDETAILSID" .
+
+fiben:Accruedliabilitiesid a owl:ObjectProperty ;
+    rdfs:label "Accruedliabilitiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ACCRUEDLIABILITIESID" .
+
+fiben:Accumulatedothercomprehensiveincomelossid a owl:ObjectProperty ;
+    rdfs:label "Accumulatedothercomprehensiveincomelossid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ACCUMULATEDOTHERCOMPREHENSIVEINCOMELOSSID" .
+
+fiben:Allowanceforcreditlossesid a owl:ObjectProperty ;
+    rdfs:label "Allowanceforcreditlossesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ALLOWANCEFORCREDITLOSSESID" .
+
+fiben:Antidilutivesecuritiesexcludedfromcomputationofearningspershareid a owl:ObjectProperty ;
+    rdfs:label "Antidilutivesecuritiesexcludedfromcomputationofearningspershareid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ANTIDILUTIVESECURITIESEXCLUDEDFROMCOMPUTATIONOFEARNINGSPERSHAREID" .
+
+fiben:Applicableperiod a owl:DatatypeProperty ;
+    rdfs:label "Applicableperiod"@en ;
+    rdfs:comment "Maps FIBEN column 'APPLICABLEPERIOD'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "APPLICABLEPERIOD" .
+
+fiben:Assetid a owl:ObjectProperty ;
+    rdfs:label "Assetid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "ASSETID" .
+
+fiben:Assetimpairmentchargesid a owl:ObjectProperty ;
+    rdfs:label "Assetimpairmentchargesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ASSETIMPAIRMENTCHARGESID" .
+
+fiben:Assetretirementobligationdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Assetretirementobligationdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ASSETRETIREMENTOBLIGATIONDISCLOSUREID" .
+
+fiben:Availableforsalesecuritiesid a owl:ObjectProperty ;
+    rdfs:label "Availableforsalesecuritiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "AVAILABLEFORSALESECURITIESID" .
+
+fiben:BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS a owl:Class ;
+    rdfs:label "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTS" .
+
+fiben:BUSINESSACQUISITIONPROFORMAINFORMATION a owl:Class ;
+    rdfs:label "BUSINESSACQUISITIONPROFORMAINFORMATION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "BUSINESSACQUISITIONPROFORMAINFORMATION" .
+
+fiben:BUSINESSCOMBINATIONDISCLOSURE a owl:Class ;
+    rdfs:label "BUSINESSCOMBINATIONDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "BUSINESSCOMBINATIONDISCLOSURE" .
+
+fiben:Businessacquisitionintegrationrestructuringandotherrelatedcostsid a owl:ObjectProperty ;
+    rdfs:label "Businessacquisitionintegrationrestructuringandotherrelatedcostsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "BUSINESSACQUISITIONINTEGRATIONRESTRUCTURINGANDOTHERRELATEDCOSTSID" .
+
+fiben:Businessacquisitionproformainformationid a owl:ObjectProperty ;
+    rdfs:label "Businessacquisitionproformainformationid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "BUSINESSACQUISITIONPROFORMAINFORMATIONID" .
+
+fiben:Businesscombinationdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Businesscombinationdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "BUSINESSCOMBINATIONDISCLOSUREID" .
+
+fiben:CAPITALUNITS a owl:Class ;
+    rdfs:label "CAPITALUNITS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CAPITALUNITS" .
+
+fiben:CASHANDCASHEQUIVALENTS a owl:Class ;
+    rdfs:label "CASHANDCASHEQUIVALENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CASHANDCASHEQUIVALENTS" .
+
+fiben:CASHANDCASHEQUIVALENTSDISCLOSURE a owl:Class ;
+    rdfs:label "CASHANDCASHEQUIVALENTSDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CASHANDCASHEQUIVALENTSDISCLOSURE" .
+
+fiben:CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS a owl:Class ;
+    rdfs:label "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTS" .
+
+fiben:CHANGEINACCOUNTINGESTIMATE a owl:Class ;
+    rdfs:label "CHANGEINACCOUNTINGESTIMATE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CHANGEINACCOUNTINGESTIMATE" .
+
+fiben:CHANGESINFAIRVALUEOFPLANASSETS a owl:Class ;
+    rdfs:label "CHANGESINFAIRVALUEOFPLANASSETS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CHANGESINFAIRVALUEOFPLANASSETS" .
+
+fiben:COMMITMENTSCONTINGENCIESANDGUARANTEES a owl:Class ;
+    rdfs:label "COMMITMENTSCONTINGENCIESANDGUARANTEES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "COMMITMENTSCONTINGENCIESANDGUARANTEES" .
+
+fiben:COMPREHENSIVEINCOME a owl:Class ;
+    rdfs:label "COMPREHENSIVEINCOME"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "COMPREHENSIVEINCOME" .
+
+fiben:COMPREHENSIVEINCOMELOSS a owl:Class ;
+    rdfs:label "COMPREHENSIVEINCOMELOSS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "COMPREHENSIVEINCOMELOSS" .
+
+fiben:CONVERSIONOFSTOCK a owl:Class ;
+    rdfs:label "CONVERSIONOFSTOCK"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "CONVERSIONOFSTOCK" .
+
+fiben:COSTMETHODINVESTMENTS a owl:Class ;
+    rdfs:label "COSTMETHODINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "COSTMETHODINVESTMENTS" .
+
+fiben:COSTSOFRETIREMENTPLANS a owl:Class ;
+    rdfs:label "COSTSOFRETIREMENTPLANS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "COSTSOFRETIREMENTPLANS" .
+
+fiben:Capitalunitsid a owl:ObjectProperty ;
+    rdfs:label "Capitalunitsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CAPITALUNITSID" .
+
+fiben:Cashandcashequivalentsdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Cashandcashequivalentsdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CASHANDCASHEQUIVALENTSDISCLOSUREID" .
+
+fiben:Cashandcashequivalentsid a owl:ObjectProperty ;
+    rdfs:label "Cashandcashequivalentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CASHANDCASHEQUIVALENTSID" .
+
+fiben:Cashcashequivalentsandshortterminvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Cashcashequivalentsandshortterminvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CASHCASHEQUIVALENTSANDSHORTTERMINVESTMENTSID" .
+
+fiben:Changeinaccountingestimateid a owl:ObjectProperty ;
+    rdfs:label "Changeinaccountingestimateid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CHANGEINACCOUNTINGESTIMATEID" .
+
+fiben:Changesinfairvalueofplanassetsid a owl:ObjectProperty ;
+    rdfs:label "Changesinfairvalueofplanassetsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CHANGESINFAIRVALUEOFPLANASSETSID" .
+
+fiben:Commitmentscontingenciesandguaranteesid a owl:ObjectProperty ;
+    rdfs:label "Commitmentscontingenciesandguaranteesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "COMMITMENTSCONTINGENCIESANDGUARANTEESID" .
+
+fiben:Comprehensiveincomeid a owl:ObjectProperty ;
+    rdfs:label "Comprehensiveincomeid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "COMPREHENSIVEINCOMEID" .
+
+fiben:Comprehensiveincomelossid a owl:ObjectProperty ;
+    rdfs:label "Comprehensiveincomelossid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "COMPREHENSIVEINCOMELOSSID" .
+
+fiben:Contractpartyid a owl:ObjectProperty ;
+    rdfs:label "Contractpartyid"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> ;
+    skos:notation "CONTRACTPARTYID" .
+
+fiben:Conversionofstockid a owl:ObjectProperty ;
+    rdfs:label "Conversionofstockid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "CONVERSIONOFSTOCKID" .
+
+fiben:Corporationid a owl:ObjectProperty ;
+    rdfs:label "Corporationid"@en ;
+    rdfs:range fiben:AUTONOMOUSAGENT ;
+    skos:notation "CORPORATIONID" .
+
+fiben:Costmethodinvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Costmethodinvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "COSTMETHODINVESTMENTSID" .
+
+fiben:Costsofretirementplansid a owl:ObjectProperty ;
+    rdfs:label "Costsofretirementplansid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "COSTSOFRETIREMENTPLANSID" .
+
+fiben:DEBTCONVERSION a owl:Class ;
+    rdfs:label "DEBTCONVERSION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DEBTCONVERSION" .
+
+fiben:DEFERREDTAXASSETSANDLIABILITIES a owl:Class ;
+    rdfs:label "DEFERREDTAXASSETSANDLIABILITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DEFERREDTAXASSETSANDLIABILITIES" .
+
+fiben:DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS a owl:Class ;
+    rdfs:label "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSS" .
+
+fiben:DERIVATIVE a owl:Class ;
+    rdfs:label "DERIVATIVE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DERIVATIVE" .
+
+fiben:DISTRIBUTIONTOOWNER a owl:Class ;
+    rdfs:label "DISTRIBUTIONTOOWNER"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DISTRIBUTIONTOOWNER" .
+
+fiben:DIVIDENDPAYMENTRESTRICTIONS a owl:Class ;
+    rdfs:label "DIVIDENDPAYMENTRESTRICTIONS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DIVIDENDPAYMENTRESTRICTIONS" .
+
+fiben:DIVIDENDSPAYABLE a owl:Class ;
+    rdfs:label "DIVIDENDSPAYABLE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "DIVIDENDSPAYABLE" .
+
+fiben:Debtconversionid a owl:ObjectProperty ;
+    rdfs:label "Debtconversionid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DEBTCONVERSIONID" .
+
+fiben:Debtid a owl:ObjectProperty ;
+    rdfs:label "Debtid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DEBTID" .
+
+fiben:Deferredtaxassetsandliabilitiesid a owl:ObjectProperty ;
+    rdfs:label "Deferredtaxassetsandliabilitiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DEFERREDTAXASSETSANDLIABILITIESID" .
+
+fiben:Definedbenefitplanamountsrecognizedinothercomprehensiveincomelossid a owl:ObjectProperty ;
+    rdfs:label "Definedbenefitplanamountsrecognizedinothercomprehensiveincomelossid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DEFINEDBENEFITPLANAMOUNTSRECOGNIZEDINOTHERCOMPREHENSIVEINCOMELOSSID" .
+
+fiben:Derivativeid a owl:ObjectProperty ;
+    rdfs:label "Derivativeid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DERIVATIVEID" .
+
+fiben:Disclosureid a owl:ObjectProperty ;
+    rdfs:label "Disclosureid"@en ;
+    rdfs:range fiben:ELEMENTSOFFINANCIALREPORT ;
+    skos:notation "DISCLOSUREID" .
+
+fiben:Distributiontoownerid a owl:ObjectProperty ;
+    rdfs:label "Distributiontoownerid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "DISTRIBUTIONTOOWNERID" .
+
+fiben:Dividendpaymentrestrictionsid a owl:ObjectProperty ;
+    rdfs:label "Dividendpaymentrestrictionsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DIVIDENDPAYMENTRESTRICTIONSID" .
+
+fiben:Dividendspayableid a owl:ObjectProperty ;
+    rdfs:label "Dividendspayableid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "DIVIDENDSPAYABLEID" .
+
+fiben:EFFECTIVEINCOMETAXRATERECONCILIATION a owl:Class ;
+    rdfs:label "EFFECTIVEINCOMETAXRATERECONCILIATION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "EFFECTIVEINCOMETAXRATERECONCILIATION" .
+
+fiben:EMAILADDRESS a owl:Class ;
+    rdfs:label "EMAILADDRESS"@en ;
+    skos:notation "EMAILADDRESS" .
+
+fiben:ENTITYLOCATION a owl:Class ;
+    rdfs:label "ENTITYLOCATION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ENTITYLOCATION" .
+
+fiben:EQUITY a owl:Class ;
+    rdfs:label "EQUITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "EQUITY" .
+
+fiben:EQUITYMETHODINVESTMENTS a owl:Class ;
+    rdfs:label "EQUITYMETHODINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "EQUITYMETHODINVESTMENTS" .
+
+fiben:ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS a owl:Class ;
+    rdfs:label "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTS" .
+
+fiben:EXPENSE a owl:Class ;
+    rdfs:label "EXPENSE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "EXPENSE" .
+
+fiben:EXTINGUISHMENTOFDEBT a owl:Class ;
+    rdfs:label "EXTINGUISHMENTOFDEBT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "EXTINGUISHMENTOFDEBT" .
+
+fiben:EXTRAORDINARYITEMS a owl:Class ;
+    rdfs:label "EXTRAORDINARYITEMS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "EXTRAORDINARYITEMS" .
+
+fiben:Effectiveincometaxratereconciliationid a owl:ObjectProperty ;
+    rdfs:label "Effectiveincometaxratereconciliationid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "EFFECTIVEINCOMETAXRATERECONCILIATIONID" .
+
+fiben:Elementoffinancialstatementid a owl:ObjectProperty ;
+    rdfs:label "Elementoffinancialstatementid"@en ;
+    rdfs:range fiben:ELEMENTSOFFINANCIALREPORT ;
+    skos:notation "ELEMENTOFFINANCIALSTATEMENTID" .
+
+fiben:Emailaddressid a owl:ObjectProperty ;
+    rdfs:label "Emailaddressid"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/VirtualAddress> ;
+    skos:notation "EMAILADDRESSID" .
+
+fiben:Entitylocationid a owl:ObjectProperty ;
+    rdfs:label "Entitylocationid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ENTITYLOCATIONID" .
+
+fiben:Equityid a owl:ObjectProperty ;
+    rdfs:label "Equityid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "EQUITYID" .
+
+fiben:Equitymethodinvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Equitymethodinvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "EQUITYMETHODINVESTMENTSID" .
+
+fiben:Errorcorrectionsandpriorperiodadjustmentsid a owl:ObjectProperty ;
+    rdfs:label "Errorcorrectionsandpriorperiodadjustmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "ERRORCORRECTIONSANDPRIORPERIODADJUSTMENTSID" .
+
+fiben:Expenseid a owl:ObjectProperty ;
+    rdfs:label "Expenseid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "EXPENSEID" .
+
+fiben:Extinguishmentofdebtid a owl:ObjectProperty ;
+    rdfs:label "Extinguishmentofdebtid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "EXTINGUISHMENTOFDEBTID" .
+
+fiben:Extraordinaryitemsid a owl:ObjectProperty ;
+    rdfs:label "Extraordinaryitemsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "EXTRAORDINARYITEMSID" .
+
+fiben:FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION a owl:Class ;
+    rdfs:label "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTION" .
+
+fiben:FINANCIALMETRICS a owl:Class ;
+    rdfs:label "FINANCIALMETRICS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCIALMETRICS" .
+
+fiben:FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES a owl:Class ;
+    rdfs:label "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSES" .
+
+fiben:FINANCINGRECEIVABLECREDITQUALITYINDICATORS a owl:Class ;
+    rdfs:label "FINANCINGRECEIVABLECREDITQUALITYINDICATORS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCINGRECEIVABLECREDITQUALITYINDICATORS" .
+
+fiben:FINANCINGRECEIVABLES a owl:Class ;
+    rdfs:label "FINANCINGRECEIVABLES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCINGRECEIVABLES" .
+
+fiben:FINANCINGRECEIVABLESPASTDUE a owl:Class ;
+    rdfs:label "FINANCINGRECEIVABLESPASTDUE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCINGRECEIVABLESPASTDUE" .
+
+fiben:FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS a owl:Class ;
+    rdfs:label "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGS" .
+
+fiben:FOREIGNCURRENCYTRANSLATION a owl:Class ;
+    rdfs:label "FOREIGNCURRENCYTRANSLATION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FOREIGNCURRENCYTRANSLATION" .
+
+fiben:FORWARDCONTRACTINDEXEDTOISSUERSEQUITY a owl:Class ;
+    rdfs:label "FORWARDCONTRACTINDEXEDTOISSUERSEQUITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FORWARDCONTRACTINDEXEDTOISSUERSEQUITY" .
+
+fiben:FRESHSTARTADJUSTMENTS a owl:Class ;
+    rdfs:label "FRESHSTARTADJUSTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "FRESHSTARTADJUSTMENTS" .
+
+fiben:Financialinstrumentssubjecttomandatoryredemptionid a owl:ObjectProperty ;
+    rdfs:label "Financialinstrumentssubjecttomandatoryredemptionid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCIALINSTRUMENTSSUBJECTTOMANDATORYREDEMPTIONID" .
+
+fiben:Financialmetricsid a owl:ObjectProperty ;
+    rdfs:label "Financialmetricsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCIALMETRICSID" .
+
+fiben:Financingreceivableallowanceforcreditlossesid a owl:ObjectProperty ;
+    rdfs:label "Financingreceivableallowanceforcreditlossesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCINGRECEIVABLEALLOWANCEFORCREDITLOSSESID" .
+
+fiben:Financingreceivablecreditqualityindicatorsid a owl:ObjectProperty ;
+    rdfs:label "Financingreceivablecreditqualityindicatorsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCINGRECEIVABLECREDITQUALITYINDICATORSID" .
+
+fiben:Financingreceivablesid a owl:ObjectProperty ;
+    rdfs:label "Financingreceivablesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCINGRECEIVABLESID" .
+
+fiben:Financingreceivablespastdueid a owl:ObjectProperty ;
+    rdfs:label "Financingreceivablespastdueid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCINGRECEIVABLESPASTDUEID" .
+
+fiben:Financingreceivabletroubleddebtrestructuringsid a owl:ObjectProperty ;
+    rdfs:label "Financingreceivabletroubleddebtrestructuringsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FINANCINGRECEIVABLETROUBLEDDEBTRESTRUCTURINGSID" .
+
+fiben:Foreigncurrencytranslationid a owl:ObjectProperty ;
+    rdfs:label "Foreigncurrencytranslationid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FOREIGNCURRENCYTRANSLATIONID" .
+
+fiben:Forwardcontractindexedtoissuersequityid a owl:ObjectProperty ;
+    rdfs:label "Forwardcontractindexedtoissuersequityid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FORWARDCONTRACTINDEXEDTOISSUERSEQUITYID" .
+
+fiben:Freshstartadjustmentsid a owl:ObjectProperty ;
+    rdfs:label "Freshstartadjustmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "FRESHSTARTADJUSTMENTSID" .
+
+fiben:GAINLOSSONINVESTMENTS a owl:Class ;
+    rdfs:label "GAINLOSSONINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "GAINLOSSONINVESTMENTS" .
+
+fiben:GOODWILL a owl:Class ;
+    rdfs:label "GOODWILL"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "GOODWILL" .
+
+fiben:GUARANTEES a owl:Class ;
+    rdfs:label "GUARANTEES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "GUARANTEES" .
+
+fiben:GUARANTOROBLIGATIONS a owl:Class ;
+    rdfs:label "GUARANTOROBLIGATIONS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "GUARANTOROBLIGATIONS" .
+
+fiben:Gainlossoninvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Gainlossoninvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "GAINLOSSONINVESTMENTSID" .
+
+fiben:Goodwillid a owl:ObjectProperty ;
+    rdfs:label "Goodwillid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "GOODWILLID" .
+
+fiben:Guaranteesid a owl:ObjectProperty ;
+    rdfs:label "Guaranteesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "GUARANTEESID" .
+
+fiben:Guarantorobligationsid a owl:ObjectProperty ;
+    rdfs:label "Guarantorobligationsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "GUARANTOROBLIGATIONSID" .
+
+fiben:HELDTOMATURITYSECURITIES a owl:Class ;
+    rdfs:label "HELDTOMATURITYSECURITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "HELDTOMATURITYSECURITIES" .
+
+fiben:Heldtomaturitysecuritiesid a owl:ObjectProperty ;
+    rdfs:label "Heldtomaturitysecuritiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "HELDTOMATURITYSECURITIESID" .
+
+fiben:IMPAIREDFINANCINGRECEIVABLES a owl:Class ;
+    rdfs:label "IMPAIREDFINANCINGRECEIVABLES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "IMPAIREDFINANCINGRECEIVABLES" .
+
+fiben:INCOMETAXCONTINGENCY a owl:Class ;
+    rdfs:label "INCOMETAXCONTINGENCY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INCOMETAXCONTINGENCY" .
+
+fiben:INDEFINITELIVEDINTANGIBLEASSETS a owl:Class ;
+    rdfs:label "INDEFINITELIVEDINTANGIBLEASSETS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INDEFINITELIVEDINTANGIBLEASSETS" .
+
+fiben:INTANGIBLEASSETSANDGOODWILL a owl:Class ;
+    rdfs:label "INTANGIBLEASSETSANDGOODWILL"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INTANGIBLEASSETSANDGOODWILL" .
+
+fiben:INTERESTANDOTHERINCOME a owl:Class ;
+    rdfs:label "INTERESTANDOTHERINCOME"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INTERESTANDOTHERINCOME" .
+
+fiben:INTERESTCOSTSINCURRED a owl:Class ;
+    rdfs:label "INTERESTCOSTSINCURRED"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INTERESTCOSTSINCURRED" .
+
+fiben:INVENTORYCURRENT a owl:Class ;
+    rdfs:label "INVENTORYCURRENT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INVENTORYCURRENT" .
+
+fiben:INVENTORYNONCURRENT a owl:Class ;
+    rdfs:label "INVENTORYNONCURRENT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INVENTORYNONCURRENT" .
+
+fiben:INVESTMENTINCOME a owl:Class ;
+    rdfs:label "INVESTMENTINCOME"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INVESTMENTINCOME" .
+
+fiben:INVESTMENTSANDOTHERNONCURRENTASSETS a owl:Class ;
+    rdfs:label "INVESTMENTSANDOTHERNONCURRENTASSETS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "INVESTMENTSANDOTHERNONCURRENTASSETS" .
+
+fiben:Impairedfinancingreceivablesid a owl:ObjectProperty ;
+    rdfs:label "Impairedfinancingreceivablesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "IMPAIREDFINANCINGRECEIVABLESID" .
+
+fiben:Incometaxcontingencyid a owl:ObjectProperty ;
+    rdfs:label "Incometaxcontingencyid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INCOMETAXCONTINGENCYID" .
+
+fiben:Indefinitelivedintangibleassetsid a owl:ObjectProperty ;
+    rdfs:label "Indefinitelivedintangibleassetsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INDEFINITELIVEDINTANGIBLEASSETSID" .
+
+fiben:Intangibleassetsandgoodwillid a owl:ObjectProperty ;
+    rdfs:label "Intangibleassetsandgoodwillid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INTANGIBLEASSETSANDGOODWILLID" .
+
+fiben:Interestandotherincomeid a owl:ObjectProperty ;
+    rdfs:label "Interestandotherincomeid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INTERESTANDOTHERINCOMEID" .
+
+fiben:Interestcostsincurredid a owl:ObjectProperty ;
+    rdfs:label "Interestcostsincurredid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INTERESTCOSTSINCURREDID" .
+
+fiben:Inventorycurrentid a owl:ObjectProperty ;
+    rdfs:label "Inventorycurrentid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INVENTORYCURRENTID" .
+
+fiben:Inventorynoncurrentid a owl:ObjectProperty ;
+    rdfs:label "Inventorynoncurrentid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INVENTORYNONCURRENTID" .
+
+fiben:Investmentincomeid a owl:ObjectProperty ;
+    rdfs:label "Investmentincomeid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INVESTMENTINCOMEID" .
+
+fiben:Investmentsandothernoncurrentassetsid a owl:ObjectProperty ;
+    rdfs:label "Investmentsandothernoncurrentassetsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "INVESTMENTSANDOTHERNONCURRENTASSETSID" .
+
+fiben:LIABILITY a owl:Class ;
+    rdfs:label "LIABILITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LIABILITY" .
+
+fiben:LINEOFCREDITFACILITY a owl:Class ;
+    rdfs:label "LINEOFCREDITFACILITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LINEOFCREDITFACILITY" .
+
+fiben:LONGLIVEDASSETSHELDFORSALE a owl:Class ;
+    rdfs:label "LONGLIVEDASSETSHELDFORSALE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LONGLIVEDASSETSHELDFORSALE" .
+
+fiben:LONGLIVEDASSETSTOBEABANDONED a owl:Class ;
+    rdfs:label "LONGLIVEDASSETSTOBEABANDONED"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LONGLIVEDASSETSTOBEABANDONED" .
+
+fiben:LONGTERMDEBT a owl:Class ;
+    rdfs:label "LONGTERMDEBT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LONGTERMDEBT" .
+
+fiben:LONGTERMDEBTMATURITIES a owl:Class ;
+    rdfs:label "LONGTERMDEBTMATURITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LONGTERMDEBTMATURITIES" .
+
+fiben:LONGTERMPURCHASECOMMITMENT a owl:Class ;
+    rdfs:label "LONGTERMPURCHASECOMMITMENT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LONGTERMPURCHASECOMMITMENT" .
+
+fiben:LOSS a owl:Class ;
+    rdfs:label "LOSS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "LOSS" .
+
+fiben:Liabilityid a owl:ObjectProperty ;
+    rdfs:label "Liabilityid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "LIABILITYID" .
+
+fiben:Lineofcreditfacilityid a owl:ObjectProperty ;
+    rdfs:label "Lineofcreditfacilityid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "LINEOFCREDITFACILITYID" .
+
+fiben:Listedsecurityid a owl:ObjectProperty ;
+    rdfs:label "Listedsecurityid"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security> ;
+    skos:notation "LISTEDSECURITYID" .
+
+fiben:Longlivedassetsheldforsaleid a owl:ObjectProperty ;
+    rdfs:label "Longlivedassetsheldforsaleid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "LONGLIVEDASSETSHELDFORSALEID" .
+
+fiben:Longlivedassetstobeabandonedid a owl:ObjectProperty ;
+    rdfs:label "Longlivedassetstobeabandonedid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "LONGLIVEDASSETSTOBEABANDONEDID" .
+
+fiben:Longtermdebtid a owl:ObjectProperty ;
+    rdfs:label "Longtermdebtid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "LONGTERMDEBTID" .
+
+fiben:Longtermdebtmaturitiesid a owl:ObjectProperty ;
+    rdfs:label "Longtermdebtmaturitiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "LONGTERMDEBTMATURITIESID" .
+
+fiben:Longtermpurchasecommitmentid a owl:ObjectProperty ;
+    rdfs:label "Longtermpurchasecommitmentid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "LONGTERMPURCHASECOMMITMENTID" .
+
+fiben:Lossid a owl:ObjectProperty ;
+    rdfs:label "Lossid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "LOSSID" .
+
+fiben:MARKETABLESECURITIES a owl:Class ;
+    rdfs:label "MARKETABLESECURITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "MARKETABLESECURITIES" .
+
+fiben:Marketablesecuritiesid a owl:ObjectProperty ;
+    rdfs:label "Marketablesecuritiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "MARKETABLESECURITIESID" .
+
+fiben:NETPERIODICBENEFITCOSTNOTYETRECOGNIZED a owl:Class ;
+    rdfs:label "NETPERIODICBENEFITCOSTNOTYETRECOGNIZED"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "NETPERIODICBENEFITCOSTNOTYETRECOGNIZED" .
+
+fiben:NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION a owl:Class ;
+    rdfs:label "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTION" .
+
+fiben:NONCONTROLLINGINTEREST a owl:Class ;
+    rdfs:label "NONCONTROLLINGINTEREST"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "NONCONTROLLINGINTEREST" .
+
+fiben:Netperiodicbenefitcostnotyetrecognizedid a owl:ObjectProperty ;
+    rdfs:label "Netperiodicbenefitcostnotyetrecognizedid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "NETPERIODICBENEFITCOSTNOTYETRECOGNIZEDID" .
+
+fiben:Newaccountingpronouncementearlyadoptionid a owl:ObjectProperty ;
+    rdfs:label "Newaccountingpronouncementearlyadoptionid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "NEWACCOUNTINGPRONOUNCEMENTEARLYADOPTIONID" .
+
+fiben:Noncontrollinginterestid a owl:ObjectProperty ;
+    rdfs:label "Noncontrollinginterestid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "NONCONTROLLINGINTERESTID" .
+
+fiben:OPERATINGLOSSCARRYFORWARDS a owl:Class ;
+    rdfs:label "OPERATINGLOSSCARRYFORWARDS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OPERATINGLOSSCARRYFORWARDS" .
+
+fiben:OTHERASSETS a owl:Class ;
+    rdfs:label "OTHERASSETS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERASSETS" .
+
+fiben:OTHERASSETSANDOTHERLIABILITIES a owl:Class ;
+    rdfs:label "OTHERASSETSANDOTHERLIABILITIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERASSETSANDOTHERLIABILITIES" .
+
+fiben:OTHERASSETSDISCLOSURE a owl:Class ;
+    rdfs:label "OTHERASSETSDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERASSETSDISCLOSURE" .
+
+fiben:OTHERASSETSNONCURRENT a owl:Class ;
+    rdfs:label "OTHERASSETSNONCURRENT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERASSETSNONCURRENT" .
+
+fiben:OTHERLIABILITIESDISCLOSURE a owl:Class ;
+    rdfs:label "OTHERLIABILITIESDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERLIABILITIESDISCLOSURE" .
+
+fiben:OTHERNONOPERATINGINCOMEEXPENSE a owl:Class ;
+    rdfs:label "OTHERNONOPERATINGINCOMEEXPENSE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERNONOPERATINGINCOMEEXPENSE" .
+
+fiben:OTHEROWNERSHIPINTERESTS a owl:Class ;
+    rdfs:label "OTHEROWNERSHIPINTERESTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHEROWNERSHIPINTERESTS" .
+
+fiben:OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS a owl:Class ;
+    rdfs:label "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGS" .
+
+fiben:Operatinglosscarryforwardsid a owl:ObjectProperty ;
+    rdfs:label "Operatinglosscarryforwardsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OPERATINGLOSSCARRYFORWARDSID" .
+
+fiben:Otherassetsandotherliabilitiesid a owl:ObjectProperty ;
+    rdfs:label "Otherassetsandotherliabilitiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERASSETSANDOTHERLIABILITIESID" .
+
+fiben:Otherassetsdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Otherassetsdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERASSETSDISCLOSUREID" .
+
+fiben:Otherassetsid a owl:ObjectProperty ;
+    rdfs:label "Otherassetsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERASSETSID" .
+
+fiben:Otherassetsnoncurrentid a owl:ObjectProperty ;
+    rdfs:label "Otherassetsnoncurrentid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERASSETSNONCURRENTID" .
+
+fiben:Otherliabilitiesdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Otherliabilitiesdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERLIABILITIESDISCLOSUREID" .
+
+fiben:Othernonoperatingincomeexpenseid a owl:ObjectProperty ;
+    rdfs:label "Othernonoperatingincomeexpenseid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERNONOPERATINGINCOMEEXPENSEID" .
+
+fiben:Otherownershipinterestsid a owl:ObjectProperty ;
+    rdfs:label "Otherownershipinterestsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHEROWNERSHIPINTERESTSID" .
+
+fiben:Otherthantemporaryimpairmentcreditlossesrecognizedinearningsid a owl:ObjectProperty ;
+    rdfs:label "Otherthantemporaryimpairmentcreditlossesrecognizedinearningsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "OTHERTHANTEMPORARYIMPAIRMENTCREDITLOSSESRECOGNIZEDINEARNINGSID" .
+
+fiben:PHONENUMBER a owl:Class ;
+    rdfs:label "PHONENUMBER"@en ;
+    skos:notation "PHONENUMBER" .
+
+fiben:PREFERREDSTOCK a owl:Class ;
+    rdfs:label "PREFERREDSTOCK"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PREFERREDSTOCK" .
+
+fiben:PRODUCTWARRANTYLIABILITY a owl:Class ;
+    rdfs:label "PRODUCTWARRANTYLIABILITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PRODUCTWARRANTYLIABILITY" .
+
+fiben:PROPERTYMANAGEMENTFEE a owl:Class ;
+    rdfs:label "PROPERTYMANAGEMENTFEE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PROPERTYMANAGEMENTFEE" .
+
+fiben:PROPERTYPLANTANDEQUIPMENT a owl:Class ;
+    rdfs:label "PROPERTYPLANTANDEQUIPMENT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PROPERTYPLANTANDEQUIPMENT" .
+
+fiben:PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES a owl:Class ;
+    rdfs:label "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURES" .
+
+fiben:PROPERTYPLANTANDEQUIPMENTUSEFULLIVES a owl:Class ;
+    rdfs:label "PROPERTYPLANTANDEQUIPMENTUSEFULLIVES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PROPERTYPLANTANDEQUIPMENTUSEFULLIVES" .
+
+fiben:PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE a owl:Class ;
+    rdfs:label "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASE" .
+
+fiben:Personid a owl:ObjectProperty ;
+    rdfs:label "Personid"@en ;
+    rdfs:range fiben:AUTONOMOUSAGENT ;
+    skos:notation "PERSONID" .
+
+fiben:Phonenumberid a owl:ObjectProperty ;
+    rdfs:label "Phonenumberid"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/VirtualAddress> ;
+    skos:notation "PHONENUMBERID" .
+
+fiben:Postaladdress a owl:ObjectProperty ;
+    rdfs:label "Postaladdress"@en ;
+    rdfs:range fiben:POSTALADDRESS ;
+    skos:notation "POSTALADDRESS" .
+
+fiben:Preferredstockid a owl:ObjectProperty ;
+    rdfs:label "Preferredstockid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PREFERREDSTOCKID" .
+
+fiben:Productwarrantyliabilityid a owl:ObjectProperty ;
+    rdfs:label "Productwarrantyliabilityid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PRODUCTWARRANTYLIABILITYID" .
+
+fiben:Propertymanagementfeeid a owl:ObjectProperty ;
+    rdfs:label "Propertymanagementfeeid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PROPERTYMANAGEMENTFEEID" .
+
+fiben:Propertyplantandequipmentid a owl:ObjectProperty ;
+    rdfs:label "Propertyplantandequipmentid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PROPERTYPLANTANDEQUIPMENTID" .
+
+fiben:Propertyplantandequipmentincomestatementdisclosuresid a owl:ObjectProperty ;
+    rdfs:label "Propertyplantandequipmentincomestatementdisclosuresid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PROPERTYPLANTANDEQUIPMENTINCOMESTATEMENTDISCLOSURESID" .
+
+fiben:Propertyplantandequipmentusefullivesid a owl:ObjectProperty ;
+    rdfs:label "Propertyplantandequipmentusefullivesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PROPERTYPLANTANDEQUIPMENTUSEFULLIVESID" .
+
+fiben:Propertysubjecttooravailableforoperatingleaseid a owl:ObjectProperty ;
+    rdfs:label "Propertysubjecttooravailableforoperatingleaseid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "PROPERTYSUBJECTTOORAVAILABLEFOROPERATINGLEASEID" .
+
+fiben:REALESTATEPROPERTIES a owl:Class ;
+    rdfs:label "REALESTATEPROPERTIES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "REALESTATEPROPERTIES" .
+
+fiben:REALIZEDGAINLOSS a owl:Class ;
+    rdfs:label "REALIZEDGAINLOSS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "REALIZEDGAINLOSS" .
+
+fiben:REALIZEDGAINLOSSONINVESTMENTS a owl:Class ;
+    rdfs:label "REALIZEDGAINLOSSONINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "REALIZEDGAINLOSSONINVESTMENTS" .
+
+fiben:RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED a owl:Class ;
+    rdfs:label "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATED" .
+
+fiben:RECORDEDUNCONDITIONALPURCHASEOBLIGATION a owl:Class ;
+    rdfs:label "RECORDEDUNCONDITIONALPURCHASEOBLIGATION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "RECORDEDUNCONDITIONALPURCHASEOBLIGATION" .
+
+fiben:REDEEMABLENONCONTROLLINGINTEREST a owl:Class ;
+    rdfs:label "REDEEMABLENONCONTROLLINGINTEREST"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "REDEEMABLENONCONTROLLINGINTEREST" .
+
+fiben:RELATEDPARTYTRANSACTIONSBYRELATEDPARTY a owl:Class ;
+    rdfs:label "RELATEDPARTYTRANSACTIONSBYRELATEDPARTY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "RELATEDPARTYTRANSACTIONSBYRELATEDPARTY" .
+
+fiben:RENTEXPENSE a owl:Class ;
+    rdfs:label "RENTEXPENSE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "RENTEXPENSE" .
+
+fiben:RESTRICTEDCASHANDCASHEQUIVALENTS a owl:Class ;
+    rdfs:label "RESTRICTEDCASHANDCASHEQUIVALENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "RESTRICTEDCASHANDCASHEQUIVALENTS" .
+
+fiben:RESTRUCTURINGANDRELATEDCOSTS a owl:Class ;
+    rdfs:label "RESTRUCTURINGANDRELATEDCOSTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "RESTRUCTURINGANDRELATEDCOSTS" .
+
+fiben:REVENUE a owl:Class ;
+    rdfs:label "REVENUE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "REVENUE" .
+
+fiben:Realestatepropertiesid a owl:ObjectProperty ;
+    rdfs:label "Realestatepropertiesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "REALESTATEPROPERTIESID" .
+
+fiben:Realizedgainlossid a owl:ObjectProperty ;
+    rdfs:label "Realizedgainlossid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "REALIZEDGAINLOSSID" .
+
+fiben:Realizedgainlossoninvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Realizedgainlossoninvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "REALIZEDGAINLOSSONINVESTMENTSID" .
+
+fiben:Reconciliationofoperatingprofitlossfromsegmentstoconsolidatedid a owl:ObjectProperty ;
+    rdfs:label "Reconciliationofoperatingprofitlossfromsegmentstoconsolidatedid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "RECONCILIATIONOFOPERATINGPROFITLOSSFROMSEGMENTSTOCONSOLIDATEDID" .
+
+fiben:Recordedunconditionalpurchaseobligationid a owl:ObjectProperty ;
+    rdfs:label "Recordedunconditionalpurchaseobligationid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "RECORDEDUNCONDITIONALPURCHASEOBLIGATIONID" .
+
+fiben:Redeemablenoncontrollinginterestid a owl:ObjectProperty ;
+    rdfs:label "Redeemablenoncontrollinginterestid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "REDEEMABLENONCONTROLLINGINTERESTID" .
+
+fiben:Refersto a owl:ObjectProperty ;
+    rdfs:label "Refersto"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/ListedSecurity> ;
+    skos:notation "REFERSTO" .
+
+fiben:Relatedpartytransactionsbyrelatedpartyid a owl:ObjectProperty ;
+    rdfs:label "Relatedpartytransactionsbyrelatedpartyid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "RELATEDPARTYTRANSACTIONSBYRELATEDPARTYID" .
+
+fiben:Rentexpenseid a owl:ObjectProperty ;
+    rdfs:label "Rentexpenseid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "RENTEXPENSEID" .
+
+fiben:Restrictedcashandcashequivalentsid a owl:ObjectProperty ;
+    rdfs:label "Restrictedcashandcashequivalentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "RESTRICTEDCASHANDCASHEQUIVALENTSID" .
+
+fiben:Restructuringandrelatedcostsid a owl:ObjectProperty ;
+    rdfs:label "Restructuringandrelatedcostsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "RESTRUCTURINGANDRELATEDCOSTSID" .
+
+fiben:Revenueid a owl:ObjectProperty ;
+    rdfs:label "Revenueid"@en ;
+    rdfs:range fiben:ELEMENTOFFINANCIALSTATEMENT ;
+    skos:notation "REVENUEID" .
+
+fiben:SALELEASEBACKTRANSACTION a owl:Class ;
+    rdfs:label "SALELEASEBACKTRANSACTION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SALELEASEBACKTRANSACTION" .
+
+fiben:SHAREBASEDCOMPENSATIONACTIVITY a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONACTIVITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONACTIVITY" .
+
+fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUE" .
+
+fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUE" .
+
+fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLE" .
+
+fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLE" .
+
+fiben:SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVEST" .
+
+fiben:SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY a owl:Class ;
+    rdfs:label "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITY" .
+
+fiben:SHORTTERMDEBT a owl:Class ;
+    rdfs:label "SHORTTERMDEBT"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SHORTTERMDEBT" .
+
+fiben:STOCKHOLDERSEQUITY a owl:Class ;
+    rdfs:label "STOCKHOLDERSEQUITY"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "STOCKHOLDERSEQUITY" .
+
+fiben:SUBSEQUENTEVENTS a owl:Class ;
+    rdfs:label "SUBSEQUENTEVENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "SUBSEQUENTEVENTS" .
+
+fiben:Saleleasebacktransactionid a owl:ObjectProperty ;
+    rdfs:label "Saleleasebacktransactionid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SALELEASEBACKTRANSACTIONID" .
+
+fiben:Securityid a owl:ObjectProperty ;
+    rdfs:label "Securityid"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument> ;
+    skos:notation "SECURITYID" .
+
+fiben:Sharebasedcompensationactivityid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationactivityid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONACTIVITYID" .
+
+fiben:Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodgrantdateintrinsicvalueid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodgrantdateintrinsicvalueid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODGRANTDATEINTRINSICVALUEID" .
+
+fiben:Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodweightedaveragegrantdatefairvalueid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsgrantsinperiodweightedaveragegrantdatefairvalueid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSGRANTSINPERIODWEIGHTEDAVERAGEGRANTDATEFAIRVALUEID" .
+
+fiben:Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestexercisableid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestexercisableid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTEXERCISABLEID" .
+
+fiben:Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestoutstandingandexercisableid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationarrangementbysharebasedpaymentawardoptionsvestedandexpectedtovestoutstandingandexercisableid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDOPTIONSVESTEDANDEXPECTEDTOVESTOUTSTANDINGANDEXERCISABLEID" .
+
+fiben:Sharebasedcompensationarrangementbysharebasedpaymentawardrestrictedstockunitsvestedandexpectedtovestid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationarrangementbysharebasedpaymentawardrestrictedstockunitsvestedandexpectedtovestid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONARRANGEMENTBYSHAREBASEDPAYMENTAWARDRESTRICTEDSTOCKUNITSVESTEDANDEXPECTEDTOVESTID" .
+
+fiben:Sharebasedcompensationrestrictedstockunitsawardactivityid a owl:ObjectProperty ;
+    rdfs:label "Sharebasedcompensationrestrictedstockunitsawardactivityid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHAREBASEDCOMPENSATIONRESTRICTEDSTOCKUNITSAWARDACTIVITYID" .
+
+fiben:Shorttermdebtid a owl:ObjectProperty ;
+    rdfs:label "Shorttermdebtid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SHORTTERMDEBTID" .
+
+fiben:Stockholdersequityid a owl:ObjectProperty ;
+    rdfs:label "Stockholdersequityid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "STOCKHOLDERSEQUITYID" .
+
+fiben:Subsequenteventsid a owl:ObjectProperty ;
+    rdfs:label "Subsequenteventsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "SUBSEQUENTEVENTSID" .
+
+fiben:TAXCREDITCARRYFORWARD a owl:Class ;
+    rdfs:label "TAXCREDITCARRYFORWARD"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "TAXCREDITCARRYFORWARD" .
+
+fiben:TRADINGSECURITIESANDOTHERTRADINGASSETS a owl:Class ;
+    rdfs:label "TRADINGSECURITIESANDOTHERTRADINGASSETS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "TRADINGSECURITIESANDOTHERTRADINGASSETS" .
+
+fiben:TREASURYSTOCK a owl:Class ;
+    rdfs:label "TREASURYSTOCK"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "TREASURYSTOCK" .
+
+fiben:Taxcreditcarryforwardid a owl:ObjectProperty ;
+    rdfs:label "Taxcreditcarryforwardid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "TAXCREDITCARRYFORWARDID" .
+
+fiben:Tradingsecuritiesandothertradingassetsid a owl:ObjectProperty ;
+    rdfs:label "Tradingsecuritiesandothertradingassetsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "TRADINGSECURITIESANDOTHERTRADINGASSETSID" .
+
+fiben:Treasurystockid a owl:ObjectProperty ;
+    rdfs:label "Treasurystockid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "TREASURYSTOCKID" .
+
+fiben:UNREALIZEDGAINLOSSONINVESTMENTS a owl:Class ;
+    rdfs:label "UNREALIZEDGAINLOSSONINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "UNREALIZEDGAINLOSSONINVESTMENTS" .
+
+fiben:UNREALIZEDLOSSONINVESTMENTS a owl:Class ;
+    rdfs:label "UNREALIZEDLOSSONINVESTMENTS"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "UNREALIZEDLOSSONINVESTMENTS" .
+
+fiben:UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION a owl:Class ;
+    rdfs:label "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATION" .
+
+fiben:UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE a owl:Class ;
+    rdfs:label "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSURE" .
+
+fiben:Unrealizedgainlossoninvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Unrealizedgainlossoninvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "UNREALIZEDGAINLOSSONINVESTMENTSID" .
+
+fiben:Unrealizedlossoninvestmentsid a owl:ObjectProperty ;
+    rdfs:label "Unrealizedlossoninvestmentsid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "UNREALIZEDLOSSONINVESTMENTSID" .
+
+fiben:Unrecordedunconditionalpurchaseobligationid a owl:ObjectProperty ;
+    rdfs:label "Unrecordedunconditionalpurchaseobligationid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONID" .
+
+fiben:Unrecordedunconditionalpurchaseobligationsdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Unrecordedunconditionalpurchaseobligationsdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "UNRECORDEDUNCONDITIONALPURCHASEOBLIGATIONSDISCLOSUREID" .
+
+fiben:VALUATIONALLOWANCE a owl:Class ;
+    rdfs:label "VALUATIONALLOWANCE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "VALUATIONALLOWANCE" .
+
+fiben:VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE a owl:Class ;
+    rdfs:label "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSURE" .
+
+fiben:Valuationallowanceid a owl:ObjectProperty ;
+    rdfs:label "Valuationallowanceid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "VALUATIONALLOWANCEID" .
+
+fiben:Valuationandqualifyingaccountsdisclosureid a owl:ObjectProperty ;
+    rdfs:label "Valuationandqualifyingaccountsdisclosureid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "VALUATIONANDQUALIFYINGACCOUNTSDISCLOSUREID" .
+
+fiben:Virtualaddress a owl:ObjectProperty ;
+    rdfs:label "Virtualaddress"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/VirtualAddress> ;
+    skos:notation "VIRTUALADDRESS" .
+
+fiben:WEIGHTEDAVERAGENUMBEROFSHARES a owl:Class ;
+    rdfs:label "WEIGHTEDAVERAGENUMBEROFSHARES"@en ;
+    rdfs:subClassOf fiben:DisclosureConcept ;
+    skos:notation "WEIGHTEDAVERAGENUMBEROFSHARES" .
+
+fiben:Weightedaveragenumberofsharesid a owl:ObjectProperty ;
+    rdfs:label "Weightedaveragenumberofsharesid"@en ;
+    rdfs:range fiben:DISCLOSURE ;
+    skos:notation "WEIGHTEDAVERAGENUMBEROFSHARESID" .
+
+fiben:hasAccountnumber a owl:DatatypeProperty ;
+    rdfs:label "hasAccountnumber"@en ;
+    rdfs:comment "Maps FIBEN column 'HASACCOUNTNUMBER'."@en ;
+    rdfs:range xsd:integer ;
+    skos:notation "HASACCOUNTNUMBER" .
+
+fiben:hasAmount a owl:DatatypeProperty ;
+    rdfs:label "hasAmount"@en ;
+    rdfs:comment "Maps FIBEN column 'HASAMOUNT'."@en ;
+    rdfs:range xsd:double ;
+    skos:notation "HASAMOUNT" .
+
+fiben:hasCitizenship a owl:ObjectProperty ;
+    rdfs:label "hasCitizenship"@en ;
+    rdfs:range <https://www.omg.org/spec/Commons/Locations/Country> ;
+    skos:notation "HASCITIZENSHIP" .
+
+fiben:hasCity a owl:DatatypeProperty ;
+    rdfs:label "hasCity"@en ;
+    rdfs:comment "Maps FIBEN column 'HASCITY'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASCITY" .
+
+fiben:hasContractparty a owl:ObjectProperty ;
+    rdfs:label "hasContractparty"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/ContractParty> ;
+    skos:notation "HASCONTRACTPARTY" .
+
+fiben:hasCount a owl:DatatypeProperty ;
+    rdfs:label "hasCount"@en ;
+    rdfs:comment "Maps FIBEN column 'HASCOUNT'."@en ;
+    rdfs:range xsd:double ;
+    skos:notation "HASCOUNT" .
+
+fiben:hasCountry a owl:ObjectProperty ;
+    rdfs:label "hasCountry"@en ;
+    rdfs:range <https://www.omg.org/spec/Commons/Locations/Country> ;
+    skos:notation "HASCOUNTRY" .
+
+fiben:hasCurrency a owl:ObjectProperty ;
+    rdfs:label "hasCurrency"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency> ;
+    skos:notation "HASCURRENCY" .
+
+fiben:hasCurrencyname a owl:DatatypeProperty ;
+    rdfs:label "hasCurrencyname"@en ;
+    rdfs:comment "Maps FIBEN column 'HASCURRENCYNAME'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASCURRENCYNAME" .
+
+fiben:hasDateofbirth a owl:DatatypeProperty ;
+    rdfs:label "hasDateofbirth"@en ;
+    rdfs:comment "Maps FIBEN column 'HASDATEOFBIRTH'."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:notation "HASDATEOFBIRTH" .
+
+fiben:hasDocumenttype a owl:DatatypeProperty ;
+    rdfs:label "hasDocumenttype"@en ;
+    rdfs:comment "Maps FIBEN column 'HASDOCUMENTTYPE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASDOCUMENTTYPE" .
+
+fiben:hasEffectivedate a owl:DatatypeProperty ;
+    rdfs:label "hasEffectivedate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASEFFECTIVEDATE'."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:notation "HASEFFECTIVEDATE" .
+
+fiben:hasExpirationdate a owl:DatatypeProperty ;
+    rdfs:label "hasExpirationdate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASEXPIRATIONDATE'."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:notation "HASEXPIRATIONDATE" .
+
+fiben:hasLasttradedvalue a owl:ObjectProperty ;
+    rdfs:label "hasLasttradedvalue"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount> ;
+    skos:notation "HASLASTTRADEDVALUE" .
+
+fiben:hasListingdate a owl:DatatypeProperty ;
+    rdfs:label "hasListingdate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASLISTINGDATE'."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:notation "HASLISTINGDATE" .
+
+fiben:hasMetriccontextdimensions a owl:DatatypeProperty ;
+    rdfs:label "hasMetriccontextdimensions"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICCONTEXTDIMENSIONS'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASMETRICCONTEXTDIMENSIONS" .
+
+fiben:hasMetricenddate a owl:DatatypeProperty ;
+    rdfs:label "hasMetricenddate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICENDDATE'."@en ;
+    rdfs:range xsd:date ;
+    skos:notation "HASMETRICENDDATE" .
+
+fiben:hasMetricendquarter a owl:DatatypeProperty ;
+    rdfs:label "hasMetricendquarter"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICENDQUARTER'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASMETRICENDQUARTER" .
+
+fiben:hasMetricstartdate a owl:DatatypeProperty ;
+    rdfs:label "hasMetricstartdate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICSTARTDATE'."@en ;
+    rdfs:range xsd:date ;
+    skos:notation "HASMETRICSTARTDATE" .
+
+fiben:hasMetricstartquarter a owl:DatatypeProperty ;
+    rdfs:label "hasMetricstartquarter"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICSTARTQUARTER'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASMETRICSTARTQUARTER" .
+
+fiben:hasMetricvalue a owl:DatatypeProperty ;
+    rdfs:label "hasMetricvalue"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICVALUE'."@en ;
+    rdfs:range xsd:double ;
+    skos:notation "HASMETRICVALUE" .
+
+fiben:hasMetricyearcalendar a owl:DatatypeProperty ;
+    rdfs:label "hasMetricyearcalendar"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICYEARCALENDAR'."@en ;
+    rdfs:range xsd:integer ;
+    skos:notation "HASMETRICYEARCALENDAR" .
+
+fiben:hasMetricyearfiscal a owl:DatatypeProperty ;
+    rdfs:label "hasMetricyearfiscal"@en ;
+    rdfs:comment "Maps FIBEN column 'HASMETRICYEARFISCAL'."@en ;
+    rdfs:range xsd:integer ;
+    skos:notation "HASMETRICYEARFISCAL" .
+
+fiben:hasName a owl:DatatypeProperty ;
+    rdfs:label "hasName"@en ;
+    rdfs:comment "Maps FIBEN column 'HASNAME'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASNAME" .
+
+fiben:hasNumericcountrycode a owl:DatatypeProperty ;
+    rdfs:label "hasNumericcountrycode"@en ;
+    rdfs:comment "Maps FIBEN column 'HASNUMERICCOUNTRYCODE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASNUMERICCOUNTRYCODE" .
+
+fiben:hasPlaceofbirth a owl:ObjectProperty ;
+    rdfs:label "hasPlaceofbirth"@en ;
+    rdfs:range <https://www.omg.org/spec/Commons/Locations/Country> ;
+    skos:notation "HASPLACEOFBIRTH" .
+
+fiben:hasPosition a owl:DatatypeProperty ;
+    rdfs:label "hasPosition"@en ;
+    rdfs:comment "Maps FIBEN column 'HASPOSITION'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASPOSITION" .
+
+fiben:hasPrice a owl:ObjectProperty ;
+    rdfs:label "hasPrice"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount> ;
+    skos:notation "HASPRICE" .
+
+fiben:hasSettlementdate a owl:DatatypeProperty ;
+    rdfs:label "hasSettlementdate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASSETTLEMENTDATE'."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:notation "HASSETTLEMENTDATE" .
+
+fiben:hasStartdate a owl:DatatypeProperty ;
+    rdfs:label "hasStartdate"@en ;
+    rdfs:comment "Maps FIBEN column 'HASSTARTDATE'."@en ;
+    rdfs:range xsd:dateTime ;
+    skos:notation "HASSTARTDATE" .
+
+fiben:hasState a owl:DatatypeProperty ;
+    rdfs:label "hasState"@en ;
+    rdfs:comment "Maps FIBEN column 'HASSTATE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASSTATE" .
+
+fiben:hasTickersymbol a owl:DatatypeProperty ;
+    rdfs:label "hasTickersymbol"@en ;
+    rdfs:comment "Maps FIBEN column 'HASTICKERSYMBOL'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASTICKERSYMBOL" .
+
+fiben:hasTitle a owl:DatatypeProperty ;
+    rdfs:label "hasTitle"@en ;
+    rdfs:comment "Maps FIBEN column 'HASTITLE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASTITLE" .
+
+fiben:hasType a owl:DatatypeProperty ;
+    rdfs:label "hasType"@en ;
+    rdfs:comment "Maps FIBEN column 'HASTYPE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASTYPE" .
+
+fiben:hasUniqueidentifier a owl:DatatypeProperty ;
+    rdfs:label "hasUniqueidentifier"@en ;
+    rdfs:comment "Maps FIBEN column 'HASUNIQUEIDENTIFIER'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASUNIQUEIDENTIFIER" .
+
+fiben:hasUnit a owl:DatatypeProperty ;
+    rdfs:label "hasUnit"@en ;
+    rdfs:comment "Maps FIBEN column 'HASUNIT'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASUNIT" .
+
+fiben:hasUrl a owl:DatatypeProperty ;
+    rdfs:label "hasUrl"@en ;
+    rdfs:comment "Maps FIBEN column 'HASURL'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASURL" .
+
+fiben:hasValue a owl:DatatypeProperty ;
+    rdfs:label "hasValue"@en ;
+    rdfs:comment "Maps FIBEN column 'HASVALUE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "HASVALUE" .
+
+fiben:isClassifiedby a owl:ObjectProperty ;
+    rdfs:label "isClassifiedby"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassifier> ;
+    skos:notation "ISCLASSIFIEDBY" .
+
+fiben:isComputed a owl:DatatypeProperty ;
+    rdfs:label "isComputed"@en ;
+    rdfs:comment "Maps FIBEN column 'ISCOMPUTED'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ISCOMPUTED" .
+
+fiben:isDefinedby a owl:ObjectProperty ;
+    rdfs:label "isDefinedby"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassificationScheme> ;
+    skos:notation "ISDEFINEDBY" .
+
+fiben:isDomiciledin a owl:ObjectProperty ;
+    rdfs:label "isDomiciledin"@en ;
+    rdfs:range <https://www.omg.org/spec/Commons/Locations/Country> ;
+    skos:notation "ISDOMICILEDIN" .
+
+fiben:isFacilitatedby a owl:ObjectProperty ;
+    rdfs:label "isFacilitatedby"@en ;
+    rdfs:range fiben:FINANCIALSERVICEACCOUNT ;
+    skos:notation "ISFACILITATEDBY" .
+
+fiben:isHeldby a owl:ObjectProperty ;
+    rdfs:label "isHeldby"@en ;
+    rdfs:range fiben:FINANCIALSERVICEACCOUNT ;
+    skos:notation "ISHELDBY" .
+
+fiben:isIndexto a owl:ObjectProperty ;
+    rdfs:label "isIndexto"@en ;
+    rdfs:range fiben:AUTONOMOUSAGENT ;
+    skos:notation "ISINDEXTO" .
+
+fiben:isManagedby a owl:ObjectProperty ;
+    rdfs:label "isManagedby"@en ;
+    skos:notation "ISMANAGEDBY" .
+
+fiben:isMemberof a owl:ObjectProperty ;
+    rdfs:label "isMemberof"@en ;
+    rdfs:range fiben:FINANCIALREPORT ;
+    skos:notation "ISMEMBEROF" .
+
+fiben:isOwnedby a owl:ObjectProperty ;
+    rdfs:label "isOwnedby"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> ;
+    skos:notation "ISOWNEDBY" .
+
+fiben:isProvidedby a owl:ObjectProperty ;
+    rdfs:label "isProvidedby"@en ;
+    rdfs:range <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/Corporation> ;
+    skos:notation "ISPROVIDEDBY" .
+
+fiben:isTradedon a owl:ObjectProperty ;
+    rdfs:label "isTradedon"@en ;
+    rdfs:range fiben:FINANCIALMARKET ;
+    skos:notation "ISTRADEDON" .
+
+fiben:isTransferable a owl:DatatypeProperty ;
+    rdfs:label "isTransferable"@en ;
+    rdfs:comment "Maps FIBEN column 'ISTRANSFERABLE'."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ISTRANSFERABLE" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/DebtAndEquities/Debt/Debt> a owl:Class ;
+    rdfs:label "debt" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/SecuritiesTransaction> a owl:Class ;
+    rdfs:label "securities transaction" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/Holding> a owl:Class .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasMinorUnit> a owl:DatatypeProperty ;
+    rdfs:label "has minor unit" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/hasNumericCode> a owl:DatatypeProperty ;
+    rdfs:label "has numeric code" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasFirstName> a owl:DatatypeProperty ;
+    rdfs:label "has first name" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasGender> a owl:DatatypeProperty ;
+    rdfs:label "has gender" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasLastName> a owl:DatatypeProperty ;
+    rdfs:label "has last name" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasMiddleNameOrInitial> a owl:DatatypeProperty ;
+    rdfs:label "has middle name or initial" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/hasPersonName> a owl:DatatypeProperty ;
+    rdfs:label "has person name" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/Contract> a owl:Class ;
+    rdfs:label "contract" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/Asset> a owl:Class ;
+    rdfs:label "asset" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/Address> a owl:Class ;
+    rdfs:label "address"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasAddressLine1> a owl:DatatypeProperty ;
+    rdfs:label "has address line 1" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasAddressLine2> a owl:DatatypeProperty ;
+    rdfs:label "has address line 2" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/hasPostalCode> a owl:DatatypeProperty ;
+    rdfs:label "has postal code" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasFormalName> a owl:DatatypeProperty ;
+    rdfs:label "has formal name" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/hasLegalName> a owl:DatatypeProperty ;
+    rdfs:label "has legal name" .
+
+<https://www.omg.org/spec/Commons/Designators/hasDescription> a owl:DatatypeProperty ;
+    rdfs:label "has description" .
+
+fiben:FINANCIALMARKET a owl:Class ;
+    rdfs:label "FINANCIALMARKET"@en ;
+    skos:notation "FINANCIALMARKET" .
+
+fiben:FINANCIALREPORT a owl:Class ;
+    rdfs:label "FINANCIALREPORT"@en ;
+    skos:notation "FINANCIALREPORT" .
+
+fiben:POSTALADDRESS a owl:Class ;
+    rdfs:label "POSTALADDRESS"@en ;
+    skos:notation "POSTALADDRESS" .
+
+<https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/Corporation> a owl:Class ;
+    rdfs:label "corporation"@en .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/FinancialInstrument> a owl:Class ;
+    rdfs:label "financial instrument" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/Security> a owl:Class ;
+    rdfs:label "security" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/Currency> a owl:Class ;
+    rdfs:label "currency" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/ContractParty> a owl:Class ;
+    rdfs:label "contract party" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassificationScheme> a owl:Class ;
+    rdfs:label "industry sector classification scheme" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/IndustrySectorClassifier> a owl:Class ;
+    rdfs:label "industry sector classifier" .
+
+<https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/ListedSecurity> a owl:Class ;
+    rdfs:label "listed security" .
+
+fiben:ELEMENTSOFFINANCIALREPORT a owl:Class ;
+    rdfs:label "ELEMENTSOFFINANCIALREPORT"@en ;
+    skos:notation "ELEMENTSOFFINANCIALREPORT" .
+
+fiben:FINANCIALSERVICEACCOUNT a owl:Class ;
+    rdfs:label "FINANCIALSERVICEACCOUNT"@en ;
+    skos:notation "FINANCIALSERVICEACCOUNT" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/MonetaryAmount> a owl:Class ;
+    rdfs:label "monetary amount" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/Person> a owl:Class ;
+    rdfs:label "person"@en .
+
+fiben:AUTONOMOUSAGENT a owl:Class ;
+    rdfs:label "AUTONOMOUSAGENT"@en ;
+    skos:notation "AUTONOMOUSAGENT" .
+
+<https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/VirtualAddress> a owl:Class ;
+    rdfs:label "virtual address" .
+
+<https://www.omg.org/spec/Commons/Locations/Country> a owl:Class ;
+    rdfs:label "country" .
+
+fiben:ELEMENTOFFINANCIALSTATEMENT a owl:Class ;
+    rdfs:label "ELEMENTOFFINANCIALSTATEMENT"@en ;
+    skos:notation "ELEMENTOFFINANCIALSTATEMENT" .
+
+fiben:DISCLOSURE a owl:Class ;
+    rdfs:label "DISCLOSURE"@en ;
+    skos:notation "DISCLOSURE" .
+
+fiben:DisclosureConcept a owl:Class ;
+    rdfs:label "Disclosure concept"@en ;
+    rdfs:comment """A US-GAAP reporting line item as used in XBRL filings\r
+(e.g. accounts payable, deferred tax assets). FIBO models the financial world;\r
+these model the REPORTING of it, which is why they have no FIBO counterpart."""@en .
+

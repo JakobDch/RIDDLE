@@ -1,0 +1,36 @@
+name: Missing reading
+description: A domain expert could understand a phrase of a question in a way that the block does not list.
+title: "[reading] <block id>: "
+labels: ["missing reading"]
+body:
+  - type: input
+    id: block
+    attributes:
+      label: Block id
+    validations:
+      required: true
+  - type: input
+    id: cell
+    attributes:
+      label: Cell
+      description: AA, AR, RA or RR.
+  - type: input
+    id: phrase
+    attributes:
+      label: Phrase
+      description: The words of the question that can be understood in this further way.
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: Reading
+      description: How the phrase can be understood, and why a domain expert could understand it in this way.
+    validations:
+      required: true
+  - type: textarea
+    id: query
+    attributes:
+      label: Query
+      description: A SPARQL query for this reading and its result. A reading counts only if its result differs from the results of the other readings.
+      render: sparql

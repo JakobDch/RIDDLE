@@ -1,0 +1,110 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Clinical event
+# comment: Superclass of everything recorded during care. Carries the shared characteristics — patient, encounter, code, description, period — that all seven event types have in common.
+syn:ClinicalEvent a owl:Class ;
+    syn:hasAllergyType xsd:string ;
+    syn:hasBaseCost xsd:double ;
+    syn:hasBodySite xsd:string ;
+    syn:hasBodySiteCode xsd:string ;
+    syn:hasCategory xsd:string ;
+    syn:hasCode xsd:string ;
+    syn:hasCodeSystem xsd:string ;
+    syn:hasDate xsd:date, xsd:dateTime ;
+    syn:hasDescription xsd:string ;
+    syn:hasDispenses xsd:integer ;
+    syn:hasModality xsd:string ;
+    syn:hasModalityCode xsd:string ;
+    syn:hasPayerCoverage xsd:double ;
+    syn:hasQuantity xsd:double ;
+    syn:hasReasonCode xsd:string ;
+    syn:hasReasonDescription xsd:string ;
+    syn:hasSeverity xsd:string ;
+    syn:hasSopCode xsd:string ;
+    syn:hasStart xsd:date, xsd:dateTime ;
+    syn:hasStop xsd:date, xsd:dateTime ;
+    syn:hasTotalCost xsd:double ;
+    syn:hasUdi xsd:string ;
+    syn:hasUnits xsd:string ;
+    syn:hasValue xsd:string ;
+    syn:hasValueType xsd:string ;
+    syn:hasEncounter syn:Encounter ;
+    syn:hasPatient syn:Patient ;
+    syn:hasPayer syn:Payer ;
+    syn:hasReaction syn:AllergyReaction .
+
+# syn:hasAllergyType
+#   label: has allergy type
+#   comment: allergy or intolerance.
+# syn:hasBaseCost
+#   label: has base cost
+# syn:hasBodySite
+#   label: has body site
+# syn:hasBodySiteCode
+#   label: has body site code
+#   comment: SNOMED CT code of the body site.
+# syn:hasCategory
+#   label: has category
+# syn:hasCode
+#   label: has code
+#   comment: Terminology code as a literal. The issuing system is given by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT requires an affiliate licence, LOINC restricts redistribution.
+# syn:hasCodeSystem
+#   label: has code system
+#   comment: e.g. http://snomed.info/sct, http://loinc.org
+# syn:hasDate
+#   label: has date
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasDescription
+#   label: has description
+#   comment: Human-readable term for the code.
+# syn:hasDispenses
+#   label: has dispenses
+# syn:hasModality
+#   label: has modality
+# syn:hasModalityCode
+#   label: has modality code
+#   comment: DICOM modality code.
+# syn:hasPayerCoverage
+#   label: has payer coverage
+#   comment: Share of the cost borne by the payer — the rest is out of pocket.
+# syn:hasQuantity
+#   label: has quantity
+# syn:hasReasonCode
+#   label: has reason code
+# syn:hasReasonDescription
+#   label: has reason description
+# syn:hasSeverity
+#   label: has severity
+# syn:hasSopCode
+#   label: has SOP class code
+#   comment: DICOM SOP class UID.
+# syn:hasStart
+#   label: has start
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasStop
+#   label: has stop
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasTotalCost
+#   label: has total cost
+# syn:hasUdi
+#   label: has UDI
+#   comment: Unique Device Identifier.
+# syn:hasUnits
+#   label: has units
+# syn:hasValue
+#   label: has value
+#   comment: Kept as a string: observations mix numeric and textual results.
+# syn:hasValueType
+#   label: has value type
+#   comment: numeric or text: the kind of result in syn:hasValue.
+# syn:hasEncounter
+#   label: has encounter
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.
+# syn:hasPayer
+#   label: has payer
+# syn:hasReaction
+#   label: has reaction

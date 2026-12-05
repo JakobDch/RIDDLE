@@ -1,0 +1,38 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: incident of non-compliance (INC)
+# comment: A notice issued to an operator when an inspection of a platform finds a violation of a regulation, with the enforcement action taken.
+bsee:IncidentOfNonCompliance a owl:Class ;
+    bsee:enforcementAction xsd:string ;
+    bsee:enforcementCode xsd:string ;
+    bsee:incCode xsd:string ;
+    bsee:inspectionDate xsd:date ;
+    bsee:issueDate xsd:date ;
+    bsee:operatorName xsd:string ;
+    bsee:atPlatform npdv:Facility ;
+    bsee:issuedTo npdv:Company .
+
+# bsee:enforcementAction
+#   label: enforcement action
+#   comment: Enforcement action in words: "warning", "component shut-in" or "facility shut-in".
+# bsee:enforcementCode
+#   label: enforcement action code
+#   comment: Code of the enforcement action: W, C or S.
+# bsee:incCode
+#   label: INC code
+#   comment: Code of the violated requirement, e.g. G110.
+# bsee:inspectionDate
+#   label: inspection date
+# bsee:issueDate
+#   label: issue date
+# bsee:operatorName
+#   label: operator name
+#   comment: Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name.
+# bsee:atPlatform
+#   label: at platform
+# bsee:issuedTo
+#   label: issued to
+#   comment: Company to which the notice was issued.

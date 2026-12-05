@@ -1,0 +1,23 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: LCP emission to air
+# comment: SO2, NOx or dust emitted by a large combustion plant, in tonnes, as reported at the level of the installation part under the Industrial Emissions Directive.
+eea:EmissionToAir a owl:Class ;
+    eea:emissionTonnes xsd:decimal ;
+    eea:featureType xsd:string ;
+    eea:reportingYear xsd:integer ;
+    eea:atInstallationPart eea:ProductionInstallationPart .
+
+# eea:emissionTonnes
+#   label: emission (tonnes/year)
+# eea:featureType
+#   label: reported feature type
+#   comment: Raw EAV discriminator of the source, kept for traceability.
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:atInstallationPart
+#   label: at installation part
+#   comment: Links an LCP observation (energy input, emission, plant characteristic) to its installation part.

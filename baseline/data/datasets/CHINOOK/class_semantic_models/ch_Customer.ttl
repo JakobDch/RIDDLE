@@ -1,0 +1,44 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Customer
+# comment: A buyer, optionally assigned a support representative.
+ch:Customer a owl:Class ;
+    ch:hasAddress xsd:string ;
+    ch:hasCity xsd:string ;
+    ch:hasCompany xsd:string ;
+    ch:hasCountry xsd:string ;
+    ch:hasEmail xsd:string ;
+    ch:hasFax xsd:string ;
+    ch:hasFirstName xsd:string ;
+    ch:hasLastName xsd:string ;
+    ch:hasPhone xsd:string ;
+    ch:hasPostalCode xsd:string ;
+    ch:hasState xsd:string ;
+    ch:hasSupportRep ch:Employee .
+
+# ch:hasAddress
+#   label: has address
+# ch:hasCity
+#   label: has city
+# ch:hasCompany
+#   label: has company
+# ch:hasCountry
+#   label: has country
+# ch:hasEmail
+#   label: has email
+# ch:hasFax
+#   label: has fax
+# ch:hasFirstName
+#   label: has first name
+# ch:hasLastName
+#   label: has last name
+# ch:hasPhone
+#   label: has phone
+# ch:hasPostalCode
+#   label: has postal code
+# ch:hasState
+#   label: has state
+# ch:hasSupportRep
+#   label: has support representative

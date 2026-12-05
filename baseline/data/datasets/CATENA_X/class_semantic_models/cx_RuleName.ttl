@@ -1,0 +1,10 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Rule name
+cx:RuleName a owl:Class ;
+    cx:ruleName xsd:string .
+
+# cx:ruleName
+#   label: rule name

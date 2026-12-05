@@ -1,0 +1,24 @@
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: route emission profile
+# comment: Emission characteristics of a transit line as published by the operator outside the GTFS standard: average CO2 emitted per vehicle-kilometre (tank-to-wheel, i.e. direct vehicle emissions only) and average number of passengers on board.
+gtfsx:EmissionProfile a owl:Class ;
+    gtfsx:avgCo2PerVehicleKm xsd:double ;
+    gtfsx:avgPassengerCount xsd:double ;
+    gtfsx:routeShortName xsd:string ;
+    gtfsx:vehicleCategory xsd:string .
+
+# gtfsx:avgCo2PerVehicleKm
+#   label: average CO2 per vehicle-kilometre
+#   comment: Average direct (tank-to-wheel) CO2 emissions of a vehicle of the line per kilometre driven, in grams; emissions from generating electricity are outside this boundary.
+# gtfsx:avgPassengerCount
+#   label: average passenger count
+#   comment: Average number of passengers on board a vehicle of the line.
+# gtfsx:routeShortName
+#   label: route short name of an emission profile
+#   comment: Short name of the line as given in the operator's emission file, recorded on the emission profile.
+# gtfsx:vehicleCategory
+#   label: vehicle category
+#   comment: Vehicle category of the line as named by the operator, e.g. tram, metro, train or a bus category.

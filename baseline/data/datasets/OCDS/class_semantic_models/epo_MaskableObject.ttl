@@ -1,0 +1,38 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Entity within the procurement data model whose visibility, accessibility, or disclosure may be conditionally restricted due to legal, confidentiality, or security requirements.
+epo:MaskableObject a owl:Class ;
+    ocdsx:hasAmountValue xsd:double ;
+    ocdsx:hasBidStatus xsd:string ;
+    ocdsx:hasCurrencyCode xsd:string ;
+    ocdsx:hasTenderStatus xsd:string ;
+    rdfs:label xsd:string ;
+    epo:concernsLot epo:MaskableObject, epo:ProcurementElement ;
+    epo:hasEstimatedValue epo:MaskableObject ;
+    epo:hasFinancialOfferValue epo:MaskableObject ;
+    ocdsx:hasTenderer org:Organization .
+
+# ocdsx:hasAmountValue
+#   label: has amount value
+# ocdsx:hasBidStatus
+#   label: has bid status
+#   comment: Status from the OCDS bid status code list: invited | pending | valid | disqualified | withdrawn.
+# ocdsx:hasCurrencyCode
+#   label: has currency code
+# ocdsx:hasTenderStatus
+#   label: has tender status
+#   comment: Status from the OCDS tender status code list: planning | planned | active | cancelled | unsuccessful | complete. Used for the tender of a contracting process and for single lots.
+# epo:concernsLot
+#   comment: Relates to Lot.
+# epo:hasEstimatedValue
+#   comment: A forecast of the value of the procurement before competition. Additional Information: Different cases of estimated values may refer to a lot, the global value of the procedure, or of a combinatorial value of a group of lots. The forecast is calculated by the buyer and covers all revenues whether coming from the buyer or third parties. See for example recital (19), Article 5 of Directive 2014/24/EU and other articles from the rest of Directives about procurement. In the case of framework agreements and dynamic purchasing systems this refers to the maximum estimated value.
+# epo:hasFinancialOfferValue
+#   comment: The value offered by the Tenderer for a Lot. Additional Information: This value is normally the one awarded for a winning Tender Lot. In case of negotiated procedures the original financial value may be reviewed and the offer updated.
+# ocdsx:hasTenderer
+#   label: has tenderer
+#   comment: Party that submitted the bid.

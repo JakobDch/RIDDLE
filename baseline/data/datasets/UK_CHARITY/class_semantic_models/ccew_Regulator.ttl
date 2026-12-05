@@ -1,0 +1,16 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: regulator
+# comment: A public body other than the Charity Commission that regulates a charity, e.g. Ofsted or the Care Quality Commission.
+# every ccew:Regulator is also a: foaf:Agent, foaf:Organization, org:FormalOrganization, org:Organization
+ccew:Regulator a owl:Class ;
+    ccew:regulatorWebsite xsd:string ;
+    rdfs:label xsd:string .
+
+# ccew:regulatorWebsite
+#   label: regulator website

@@ -1,0 +1,1261 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix gs1:     <https://ref.gs1.org/voc/> .
+@prefix oriont:  <https://orienting.eu/oriont#> .
+@prefix ext:     <https://orienting.eu/oriont-ext#> .
+@prefix offext:  <https://world.openfoodfacts.org/oriont-off-ext#> .
+
+# R2RML: Open Food Facts -> GS1 Web Vocabulary + ORIONT
+# Source : mapping/schema.sql (flattened from openfoodfacts-products.jsonl.gz)
+# Target : GS1 Web Vocabulary (product passport) + ORIONT (life-cycle impacts)
+# Engine : Ontop (PostgreSQL)
+#
+# Two vocabularies, two concerns, deliberately kept apart:
+#
+#   GS1     the passport itself -- identity (GTIN), brand, composition,
+#           packaging with material/shape/recyclability, allergens, labels,
+#           country of origin. GS1 is the de-facto standard for exactly this
+#           and is Apache-2.0 licensed and actively maintained (v1.18).
+#
+#   ORIONT  the environmental claim -- LCIAResult per life cycle stage, so the
+#           values speak the same language as endpoints/uslci, endpoints/traci, endpoints/agribalyse.
+#
+# IRI strategy
+#   Product      https://world.openfoodfacts.org/product/{code}          <- GTIN
+#   Brand        https://world.openfoodfacts.org/brand/{brand_tag}
+#   PackagingDet .../product/{code}/packaging/{seq}
+#   PackMatDet   .../product/{code}/packaging/{seq}/material
+#   AllergenDet  .../product/{code}/allergen/{allergen_tag}   (declared)
+#                .../product/{code}/trace/{allergen_tag}      (trace statement)
+#   LCIAResult   .../product/{code}/lcia/{indicator}/{phase}
+#   Activity     .../product/{code}/activity/{phase}
+#   Agribalyse   https://agribalyse.ademe.fr/data/{agb_code}             <- JOIN key
+#
+# The Agribalyse IRI is the join to endpoints/agribalyse. It is not invented: off ships
+# ecoscore_data.agribalyse.code, which is the Agribalyse 'Code AGB' verbatim.
+
+
+# 1. Product  (gs1:FoodBeverageTobaccoProduct)
+
+<#ProductMap>
+    rr:logicalTable [ rr:tableName "off_product" ] ;
+
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}" ;
+        rr:class gs1:FoodBeverageTobaccoProduct
+    ] ;
+
+    # GTIN -- the product identifier required by ESPR Annex III (ISO/IEC 15459-6)
+    rr:predicateObjectMap [
+        rr:predicate gs1:gtin ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    # gs1:productName / gs1:ingredientStatement: per language, see section 8
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "product_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNetContentStatement ;
+        rr:objectMap [ rr:column "quantity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasManufacturingPlace ;
+        rr:objectMap [ rr:column "manufacturing_places" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasPlantCode ;
+        rr:objectMap [ rr:column "emb_codes" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreGrade ;
+        rr:objectMap [ rr:column "ecoscore_grade" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreValue ;
+        rr:objectMap [ rr:column "ecoscore_score" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNutriscoreGrade ;
+        rr:objectMap [ rr:column "nutriscore_grade" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNovaGroup ;
+        rr:objectMap [ rr:column "nova_group" ; rr:datatype xsd:integer ]
+    ] .
+
+
+# 2. Brand  (gs1:Brand)
+
+<#BrandMap>
+    rr:logicalTable [ rr:tableName "off_brand" ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/brand/{brand_tag}" ;
+        rr:class gs1:Brand
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:brandName ;
+        rr:objectMap [ rr:column "brand_name" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "brand_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProductBrandMap>
+    rr:logicalTable [ rr:tableName "off_product_brand" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:brand ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/brand/{brand_tag}" ]
+    ] .
+
+
+# 3. Packaging
+#
+# GS1 chain: Product -packaging-> PackagingDetails -packagingMaterial->
+#            PackagingMaterialDetails -packagingMaterialType-> <code>
+# One off packagings[] entry = one component (jar, lid, label, ...).
+
+<#PackagingDetailsMap>
+    rr:logicalTable [ rr:tableName "off_packaging" ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/packaging/{seq}" ;
+        rr:class gs1:PackagingDetails
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasPackagingShapeTag ;
+        rr:objectMap [ rr:column "shape" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasRecyclingTag ;
+        rr:objectMap [ rr:column "recycling" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNumberOfUnits ;
+        rr:objectMap [ rr:column "number_of_units" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#ProductPackagingMap>
+    rr:logicalTable [ rr:tableName "off_packaging" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:packaging ;
+        rr:objectMap [
+            rr:template "https://world.openfoodfacts.org/product/{code}/packaging/{seq}"
+        ]
+    ] .
+
+<#PackagingMaterialMap>
+    rr:logicalTable [ rr:tableName "off_packaging" ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/packaging/{seq}/material" ;
+        rr:class gs1:PackagingMaterialDetails
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasMaterialTag ;
+        rr:objectMap [ rr:column "material" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasMaterialWeightGram ;
+        rr:objectMap [ rr:column "weight_measured" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#PackagingHasMaterialMap>
+    rr:logicalTable [ rr:tableName "off_packaging" ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/packaging/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:packagingMaterial ;
+        rr:objectMap [
+            rr:template "https://world.openfoodfacts.org/product/{code}/packaging/{seq}/material"
+        ]
+    ] .
+
+
+# 4. Allergens  (gs1:AllergenDetails)
+#
+# is_trace distinguishes "contains" from "may contain" -- the same distinction
+# GS1 draws between allergen containment levels.
+
+# A product can declare an allergen and carry a trace statement for it (47,971
+# such pairs). The two statements are separate nodes: .../allergen/{tag} for the
+# declared allergen, .../trace/{tag} for the trace statement.
+<#AllergenDetailsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, allergen_tag, is_trace,
+               CASE WHEN is_trace THEN 'trace' ELSE 'allergen' END AS kind
+        FROM off_allergen
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/{kind}/{allergen_tag}" ;
+        rr:class gs1:AllergenDetails
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasAllergenTag ;
+        rr:objectMap [ rr:column "allergen_tag" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:isTraceAllergen ;
+        rr:objectMap [ rr:column "is_trace" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#ProductAllergenMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, allergen_tag, CASE WHEN is_trace THEN 'trace' ELSE 'allergen' END AS kind
+        FROM off_allergen
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:hasAllergen ;
+        rr:objectMap [
+            rr:template "https://world.openfoodfacts.org/product/{code}/{kind}/{allergen_tag}"
+        ]
+    ] .
+
+
+# 5. Taxonomies  (categories, labels, origins, countries, ingredients)
+#
+# The off tags are SKOS concepts of the off taxonomies, exactly as
+# endpoints/eu_vocabularies treats CPV/NUTS: the taxonomy is the schema. Tags are
+# emitted as IRIs into the off taxonomy namespace so they can be aligned later.
+
+<#CategoryMap>
+    rr:logicalTable [ rr:tableName "off_category" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasCategory ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/category/{category_tag}" ]
+    ] .
+
+<#LabelMap>
+    rr:logicalTable [ rr:tableName "off_label" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:packagingMarkedLabelAccreditation ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/label/{label_tag}" ]
+    ] .
+
+<#OriginMap>
+    rr:logicalTable [ rr:tableName "off_origin" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasIngredientOrigin ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/origin/{origin_tag}" ]
+    ] .
+
+<#CountryMap>
+    rr:logicalTable [ rr:tableName "off_country" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:isSoldInCountry ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/country/{country_tag}" ]
+    ] .
+
+<#IngredientMap>
+    rr:logicalTable [ rr:tableName "off_ingredient" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:containsIngredient ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/ingredient/{ingredient_tag}" ]
+    ] .
+
+
+# 6. Life cycle impacts  (ORIONT)
+#
+# Each (product, indicator, phase) row becomes an oriont:LCIAResult. Where the
+# source phase has an ORIONT LCStage counterpart, the result is attached to an
+# oriont:Activity carrying oriont:hasLCStage.
+#
+# Note the deliberate NULL: the 'packaging' phase has no ORIONT LCStage --
+# packaging is a material contribution in PEF, not a life cycle stage. The row
+# still carries its value; only the stage link is absent. See sources/openfoodfacts/MODELING.md.
+
+<#LCIAResultMap>
+    rr:logicalTable [ rr:tableName "off_lcia_result" ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/lcia/{indicator}/{phase}" ;
+        rr:class oriont:LCIAResult
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasImpactValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasImpactUnit ;
+        rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasIndicatorCode ;
+        rr:objectMap [ rr:column "indicator" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasSourcePhase ;
+        rr:objectMap [ rr:column "phase" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProductLCIAMap>
+    rr:logicalTable [ rr:tableName "off_lcia_result" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasLCIAResult ;
+        rr:objectMap [
+            rr:template "https://world.openfoodfacts.org/product/{code}/lcia/{indicator}/{phase}"
+        ]
+    ] .
+
+# The Activity per life cycle stage. Restricted to rows with an ORIONT stage --
+# this is where the 'packaging' phase legitimately drops out.
+<#ActivityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT code, phase, lc_stage
+        FROM off_lcia_result
+        WHERE lc_stage IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/activity/{phase}" ;
+        rr:class oriont:Activity
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasLCStage ;
+        rr:objectMap [ rr:template "https://orienting.eu/oriont#{lc_stage}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasActivityName ;
+        rr:objectMap [ rr:column "phase" ; rr:datatype xsd:string ]
+    ] .
+
+<#ActivityLCIAMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, indicator, phase
+        FROM off_lcia_result
+        WHERE lc_stage IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/activity/{phase}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasLCIAResult ;
+        rr:objectMap [
+            rr:template "https://world.openfoodfacts.org/product/{code}/lcia/{indicator}/{phase}"
+        ]
+    ] .
+
+
+# 7. AGRIBALYSE link  -- the join to endpoints/agribalyse
+#
+# is_proxy is the benchmark-relevant bit: a proxy match means the product's
+# footprint is borrowed from a generic reference product, so "what is this
+# product's carbon footprint?" has two defensible readings.
+
+<#AgribalyseLinkMap>
+    rr:logicalTable [ rr:tableName "off_agribalyse_link" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasAgribalyseReference ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/{agb_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasAgribalyseCode ;
+        rr:objectMap [ rr:column "agb_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:isProxyMatch ;
+        rr:objectMap [ rr:column "is_proxy" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasDataQualityRating ;
+        rr:objectMap [ rr:column "dqr" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#AgribalyseRefMap>
+    rr:logicalTable [ rr:tableName "off_agribalyse_link" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/{agb_code}" ;
+        rr:class oriont:FlowObject
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_fr" ; rr:language "fr" ]
+    ] .
+
+
+# 8. Further source columns
+# Product name and ingredient statement are in the main language of the
+# record (off_product.lang), not in English. One map per language carries the
+# right language tag; records in other languages (or 'xx' = unspecified) carry
+# the text untagged.
+
+<#productName_fr>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'fr' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "fr" ]
+    ] .
+
+<#productName_en>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'en' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "en" ]
+    ] .
+
+<#productName_de>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'de' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "de" ]
+    ] .
+
+<#productName_es>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'es' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "es" ]
+    ] .
+
+<#productName_it>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'it' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "it" ]
+    ] .
+
+<#productName_nl>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'nl' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "nl" ]
+    ] .
+
+<#productName_pt>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'pt' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "pt" ]
+    ] .
+
+<#productName_pl>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'pl' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "pl" ]
+    ] .
+
+<#productName_ru>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'ru' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "ru" ]
+    ] .
+
+<#productName_nb>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'nb' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "nb" ]
+    ] .
+
+<#productName_sv>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'sv' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "sv" ]
+    ] .
+
+<#productName_cs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'cs' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "cs" ]
+    ] .
+
+<#productName_bg>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'bg' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "bg" ]
+    ] .
+
+<#productName_fi>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'fi' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "fi" ]
+    ] .
+
+<#productName_th>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'th' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "th" ]
+    ] .
+
+<#productName_ro>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'ro' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "ro" ]
+    ] .
+
+<#productName_hr>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE lang = 'hr' AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:language "hr" ]
+    ] .
+
+<#productName_other>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, product_name FROM off_product WHERE (lang IS NULL OR lang NOT IN ('fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'ru', 'nb', 'sv', 'cs', 'bg', 'fi', 'th', 'ro', 'hr')) AND product_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:productName ;
+        rr:objectMap [ rr:column "product_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#ingredientStatement_fr>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'fr' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "fr" ]
+    ] .
+
+<#ingredientStatement_en>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'en' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "en" ]
+    ] .
+
+<#ingredientStatement_de>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'de' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "de" ]
+    ] .
+
+<#ingredientStatement_es>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'es' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "es" ]
+    ] .
+
+<#ingredientStatement_it>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'it' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "it" ]
+    ] .
+
+<#ingredientStatement_nl>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'nl' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "nl" ]
+    ] .
+
+<#ingredientStatement_pt>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'pt' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "pt" ]
+    ] .
+
+<#ingredientStatement_pl>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'pl' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "pl" ]
+    ] .
+
+<#ingredientStatement_ru>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'ru' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "ru" ]
+    ] .
+
+<#ingredientStatement_nb>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'nb' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "nb" ]
+    ] .
+
+<#ingredientStatement_sv>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'sv' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "sv" ]
+    ] .
+
+<#ingredientStatement_cs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'cs' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "cs" ]
+    ] .
+
+<#ingredientStatement_bg>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'bg' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "bg" ]
+    ] .
+
+<#ingredientStatement_fi>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'fi' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "fi" ]
+    ] .
+
+<#ingredientStatement_th>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'th' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "th" ]
+    ] .
+
+<#ingredientStatement_ro>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'ro' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "ro" ]
+    ] .
+
+<#ingredientStatement_hr>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE lang = 'hr' AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:language "hr" ]
+    ] .
+
+<#ingredientStatement_other>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, ingredients_text FROM off_product WHERE (lang IS NULL OR lang NOT IN ('fr', 'en', 'de', 'es', 'it', 'nl', 'pt', 'pl', 'ru', 'nb', 'sv', 'cs', 'bg', 'fi', 'th', 'ro', 'hr')) AND ingredients_text IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ingredientStatement ;
+        rr:objectMap [ rr:column "ingredients_text" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProductDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, lang, brands, product_quantity, product_quantity_unit, ingredients_n,
+               TO_TIMESTAMP(last_modified_t) AS last_modified
+        FROM off_product
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasProductLanguage ;
+        rr:objectMap [ rr:column "lang" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasBrandStatement ;
+        rr:objectMap [ rr:column "brands" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNetContentValue ;
+        rr:objectMap [ rr:column "product_quantity" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNetContentUnit ;
+        rr:objectMap [ rr:column "product_quantity_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasIngredientCount ;
+        rr:objectMap [ rr:column "ingredients_n" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:lastModified ;
+        rr:objectMap [ rr:column "last_modified" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#PackagingDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, seq, quantity_per_unit_value, quantity_per_unit_unit,
+               CASE WHEN food_contact = 1 THEN TRUE WHEN food_contact = 0 THEN FALSE END AS food_contact
+        FROM off_packaging
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/packaging/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasQuantityPerUnitValue ;
+        rr:objectMap [ rr:column "quantity_per_unit_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasQuantityPerUnitUnit ;
+        rr:objectMap [ rr:column "quantity_per_unit_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:isFoodContact ;
+        rr:objectMap [ rr:column "food_contact" ; rr:datatype xsd:boolean ]
+    ] .
+
+
+# 9. Nutrition facts and ECO-SCORE adjustments 
+#
+# From a newer dump revision than sections 1-8 (see sources/openfoodfacts/MODELING.md), for the
+# same products. One gs1:NutritionMeasurementType per (product, nutrient):
+#   Product -gs1:<nutrient>PerNutrientBasis-> .../product/{code}/nutrient/{key}
+# Nutrients without a GS1 property use offext:hasNutrientMeasurement (the
+# super-property of the GS1 properties in off-ext.ttl). Each nutrient key is
+# linked by exactly one map.
+
+<#NutrientMap>
+    rr:logicalTable [ rr:tableName "off_nutrient" ] ;
+    rr:subjectMap [
+        rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ;
+        rr:class gs1:NutritionMeasurementType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:value ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:float ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:unitCode ;
+        rr:objectMap [ rr:column "unit_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNutrientKey ;
+        rr:objectMap [ rr:column "nutrient" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasValueModifier ;
+        rr:objectMap [ rr:column "modifier" ; rr:datatype xsd:string ]
+    ] .
+
+<#Nutrient_energy>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('energy-kj', 'energy-kcal', 'energy')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:energyPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_fat>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('fat')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:fatPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_saturatedFat>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('saturated-fat')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:saturatedFatPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_transFat>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('trans-fat')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:transFatPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_monounsaturatedFat>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('monounsaturated-fat')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:monounsaturatedFatPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_polyunsaturatedFat>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('polyunsaturated-fat')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:polyunsaturatedFatPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_cholesterol>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('cholesterol')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:cholesterolPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_carbohydrates>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('carbohydrates')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:carbohydratesPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_sugars>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('sugars')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:sugarsPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_starch>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('starch')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:starchPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_fibre>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('fiber')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:fibrePerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_protein>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('proteins')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:proteinPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_salt>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('salt')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:saltPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_sodium>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('sodium')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:sodiumPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_calcium>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('calcium')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:calciumPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_iron>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('iron')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:ironPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_potassium>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('potassium')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:potassiumPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_magnesium>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('magnesium')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:magnesiumPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_phosphorus>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('phosphorus')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:phosphorusPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_zinc>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('zinc')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:zincPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_manganese>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('manganese')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:manganesePerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_copper>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('copper')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:copperPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_selenium>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('selenium')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:seleniumPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_vitaminA>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('vitamin-a')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:vitaminAPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_vitaminC>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('vitamin-c')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:vitaminCPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_vitaminD>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('vitamin-d')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:vitaminDPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_vitaminE>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('vitamin-e')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:vitaminEPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_vitaminK>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('vitamin-k')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:vitaminKPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#Nutrient_niacin>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient IN ('vitamin-pp')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gs1:niacinPerNutrientBasis ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+# added-sugars, alcohol, caffeine, choline, fruits-vegetables-nuts: no GS1 property
+<#Nutrient_other>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, nutrient FROM off_nutrient WHERE nutrient NOT IN ('energy-kj', 'energy-kcal', 'energy', 'fat', 'saturated-fat', 'trans-fat', 'monounsaturated-fat', 'polyunsaturated-fat', 'cholesterol', 'carbohydrates', 'sugars', 'starch', 'fiber', 'proteins', 'salt', 'sodium', 'calcium', 'iron', 'potassium', 'magnesium', 'phosphorus', 'zinc', 'manganese', 'copper', 'selenium', 'vitamin-a', 'vitamin-c', 'vitamin-d', 'vitamin-e', 'vitamin-k', 'vitamin-pp')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNutrientMeasurement ;
+        rr:objectMap [ rr:template "https://world.openfoodfacts.org/product/{code}/nutrient/{nutrient}" ]
+    ] .
+
+<#NutritionMap>
+    rr:logicalTable [ rr:tableName "off_nutrition" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNutritionBasis ;
+        rr:objectMap [ rr:column "basis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNutritionPreparationState ;
+        rr:objectMap [ rr:column "preparation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasNoNutritionLabel ;
+        rr:objectMap [ rr:column "no_nutrition_facts" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#EcoscoreAdjustmentMap>
+    rr:logicalTable [ rr:tableName "off_ecoscore_adjustment" ] ;
+    rr:subjectMap [ rr:template "https://world.openfoodfacts.org/product/{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreOriginsAdjustment ;
+        rr:objectMap [ rr:column "origins_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreOriginsEPIAdjustment ;
+        rr:objectMap [ rr:column "origins_epi_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreTransportAdjustment ;
+        rr:objectMap [ rr:column "origins_transportation_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscorePackagingAdjustment ;
+        rr:objectMap [ rr:column "packaging_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreProductionSystemAdjustment ;
+        rr:objectMap [ rr:column "production_system_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate offext:hasEcoscoreThreatenedSpeciesAdjustment ;
+        rr:objectMap [ rr:column "threatened_species_value" ; rr:datatype xsd:decimal ]
+    ] .

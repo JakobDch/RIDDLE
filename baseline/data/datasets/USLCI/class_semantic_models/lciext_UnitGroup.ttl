@@ -1,0 +1,14 @@
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Unit group
+# comment: A set of mutually convertible units, e.g. 'Units of mass'.
+lciext:UnitGroup a owl:Class ;
+    lciext:hasLibrary xsd:string ;
+    rdfs:label xsd:string .
+
+# lciext:hasLibrary
+#   label: has library
+#   comment: Identifier of the openLCA library that contains the dataset.

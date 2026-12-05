@@ -1,0 +1,1100 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix gtfs:  <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+# R2RML: HSL Helsinki GTFS  ->  Linked GTFS (vocab.gtfs.org) + gtfsx extension
+# IRI base: https://transport.hsl.fi/...
+#   The namespace deliberately differs from Madrid
+#   (transport.linkeddata.es/madrid/metro/...) and Entur. Three feeds, three
+#   namespaces — otherwise identically named keys such as route_id=1 collide.
+#
+# The official Linked GTFS vocabulary is reused; own terms only for
+# emissions.txt (see sources/_shared/gtfs/gtfs-ext.ttl).
+#
+# rr:datatype is explicit everywhere.
+
+
+# 1. Agency / routes / trips
+<#AgencyMap>
+    rr:logicalTable [ rr:tableName "agency" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/agency/{agency_id}" ;
+        rr:class gtfs:Agency
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [ rr:column "agency_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:timezone ;
+        rr:objectMap [ rr:column "agency_timezone" ; rr:datatype xsd:string ]
+    ] .
+
+<#RouteMap>
+    rr:logicalTable [ rr:tableName "routes" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/route/{route_id}" ;
+        rr:class gtfs:Route
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:shortName ;
+        rr:objectMap [ rr:column "route_short_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:longName ;
+        rr:objectMap [ rr:column "route_long_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:agency ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/agency/{agency_id}" ]
+    ] .
+
+<#TripMap>
+    rr:logicalTable [ rr:tableName "trips" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/trip/{trip_id}" ;
+        rr:class gtfs:Trip
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:headsign ;
+        rr:objectMap [ rr:column "trip_headsign" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:route ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/route/{route_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:service ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/service/{service_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:maxDelay ;
+        rr:objectMap [ rr:column "max_delay" ; rr:datatype xsd:integer ]
+    ] .
+
+# trips2: HSL lists the same trips a second time, with block_id
+# Identical row count (401,293). Deliberately not merged: the
+# duplication is a property of the source. gtfs:block only adds what
+# trips lacks — the trip itself remains one node.
+<#TripBlockMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT trip_id, block_id FROM trips2 WHERE block_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/trip/{trip_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:block ;
+        rr:objectMap [ rr:column "block_id" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Stops
+<#StopMap>
+    rr:logicalTable [ rr:tableName "stops" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/stop/{stop_id}" ;
+        rr:class gtfs:Stop
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "stop_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:code ;
+        rr:objectMap [ rr:column "stop_code" ; rr:datatype xsd:string ]
+    ] ;
+    # Caution: the name here is only one of several language versions.
+    # The others are in translations (see below) — exactly this makes
+    # "What is stop X called?" ambiguous.
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [ rr:column "stop_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "stop_lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "stop_lon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:zone ;
+        rr:objectMap [ rr:column "zone_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:platformCode ;
+        rr:objectMap [ rr:column "platform_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:vehicleType ;
+        rr:objectMap [ rr:column "vehicle_type" ; rr:datatype xsd:integer ]
+    ] .
+
+<#StopParentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stop_id, parent_station FROM stops
+        WHERE parent_station IS NOT NULL AND parent_station <> ''
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/stop/{stop_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:parentStation ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/stop/{parent_station}" ]
+    ] .
+
+
+# 3. Stop times  (11 million rows — the bulk of the volume)
+<#StopTimeMap>
+    rr:logicalTable [ rr:tableName "stop_times" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/stoptime/{trip_id}/{stop_sequence}" ;
+        rr:class gtfs:StopTime
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:arrivalTime ;
+        rr:objectMap [ rr:column "arrival_time" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:departureTime ;
+        rr:objectMap [ rr:column "departure_time" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:stopSequence ;
+        rr:objectMap [ rr:column "stop_sequence" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:trip ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/trip/{trip_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:stop ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/stop/{stop_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:headsign ;
+        rr:objectMap [ rr:column "stop_headsign" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. Calendar
+<#ServiceMap>
+    rr:logicalTable [ rr:tableName "calendar" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/service/{service_id}" ;
+        rr:class gtfs:Service
+    ] .
+
+<#CalendarRuleMap>
+    # 0/1 flags as canonical xsd:boolean (an integer column would give "1"^^xsd:boolean,
+    # which the SPARQL literal true does not match)
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT service_id, start_date, end_date,
+               CASE WHEN monday = 1 THEN TRUE WHEN monday IS NOT NULL THEN FALSE END AS monday,
+               CASE WHEN tuesday = 1 THEN TRUE WHEN tuesday IS NOT NULL THEN FALSE END AS tuesday,
+               CASE WHEN wednesday = 1 THEN TRUE WHEN wednesday IS NOT NULL THEN FALSE END AS wednesday,
+               CASE WHEN thursday = 1 THEN TRUE WHEN thursday IS NOT NULL THEN FALSE END AS thursday,
+               CASE WHEN friday = 1 THEN TRUE WHEN friday IS NOT NULL THEN FALSE END AS friday,
+               CASE WHEN saturday = 1 THEN TRUE WHEN saturday IS NOT NULL THEN FALSE END AS saturday,
+               CASE WHEN sunday = 1 THEN TRUE WHEN sunday IS NOT NULL THEN FALSE END AS sunday
+        FROM calendar
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/calendarrule/{service_id}" ;
+        rr:class gtfs:CalendarRule
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:service ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/service/{service_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:startDate ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:endDate ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:monday ;
+        rr:objectMap [ rr:column "monday" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:tuesday ;
+        rr:objectMap [ rr:column "tuesday" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:wednesday ;
+        rr:objectMap [ rr:column "wednesday" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:thursday ;
+        rr:objectMap [ rr:column "thursday" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:friday ;
+        rr:objectMap [ rr:column "friday" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:saturday ;
+        rr:objectMap [ rr:column "saturday" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:sunday ;
+        rr:objectMap [ rr:column "sunday" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#CalendarDateMap>
+    rr:logicalTable [ rr:tableName "calendar_dates" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/calendardate/{service_id}/{date}" ;
+        rr:class gtfs:CalendarDateRule
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:date ;
+        rr:objectMap [ rr:column "date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:exceptionType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#ExceptionType_{exception_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:service ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/service/{service_id}" ]
+    ] .
+
+
+# 5. Fares (Fares v1)  — contrast to Fares v2 of other feeds
+<#FareMap>
+    rr:logicalTable [ rr:tableName "fare_attributes" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/fare/{fare_id}" ;
+        rr:class gtfs:FareClass
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:farePrice ;
+        rr:objectMap [ rr:column "price" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:fareCurrency ;
+        rr:objectMap [ rr:column "currency_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:transferDuration ;
+        rr:objectMap [ rr:column "transfer_duration" ; rr:datatype xsd:integer ]
+    ] .
+
+<#FareRuleMap>
+    rr:logicalTable [ rr:tableName "fare_rules" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/farerule/{seq}" ;
+        rr:class gtfs:FareRule
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:fare ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/fare/{fare_id}" ]
+    ] .
+
+<#FareRuleZoneMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, contains_id FROM fare_rules
+        WHERE contains_id IS NOT NULL AND contains_id <> ''
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/farerule/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:containsZone ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/zone/{contains_id}" ]
+    ] .
+
+
+# 6. Translations — the new ambiguity axis
+# 870,165 rows, all Swedish (sv); the Finnish original is in the base tables.
+# For stop names the translation is attached
+# directly to the stop (rdfs:label with language tag), so that
+# "What is stop X called?" visibly has several answers in the graph.
+# HSL uses the value-based variant of translations.txt, not the
+#    key-based one: record_id is empty throughout for stops/routes/trips
+#    (checked: 0 of 4,040 rows filled); instead field_value carries
+#    the original text. The standard allows both. A mapping via record_id
+#    therefore silently returns zero hits — the join must go via the name.
+#    Result: 8,211 of 8,384 stops have a Swedish version.
+<#StopNameTranslation_sv>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT s.stop_id, t.translation
+        FROM stops s
+        JOIN translations t
+          ON t.table_name = 'stops'
+         AND t.field_name = 'stop_name'
+         AND t.field_value = s.stop_name
+        WHERE t.language = 'sv'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/stop/{stop_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "translation" ; rr:language "sv" ]
+    ] .
+
+<#StopNameTranslation_en>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT s.stop_id, t.translation
+        FROM stops s
+        JOIN translations t
+          ON t.table_name = 'stops'
+         AND t.field_name = 'stop_name'
+         AND t.field_value = s.stop_name
+        WHERE t.language = 'en'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/stop/{stop_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "translation" ; rr:language "en" ]
+    ] .
+
+<#StopNameOriginal_fi>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stop_id, stop_name FROM stops WHERE stop_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/stop/{stop_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "stop_name" ; rr:language "fi" ]
+    ] .
+
+# The same for route long names.
+<#RouteNameTranslation_sv>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT r.route_id, t.translation
+        FROM routes r
+        JOIN translations t
+          ON t.table_name = 'routes'
+         AND t.field_name = 'route_long_name'
+         AND t.field_value = r.route_long_name
+        WHERE t.language = 'sv'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/route/{route_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "translation" ; rr:language "sv" ]
+    ] .
+
+<#RouteNameTranslation_en>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT r.route_id, t.translation
+        FROM routes r
+        JOIN translations t
+          ON t.table_name = 'routes'
+         AND t.field_name = 'route_long_name'
+         AND t.field_value = r.route_long_name
+        WHERE t.language = 'en'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/route/{route_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "translation" ; rr:language "en" ]
+    ] .
+
+
+# All remaining translations are kept as standalone objects,
+# so that headsigns and route names can be queried as well.
+<#TranslationMap>
+    rr:logicalTable [ rr:tableName "translations" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/translation/{seq}" ;
+        rr:class gtfs:Translation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:language ;
+        rr:objectMap [ rr:column "language" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "translation" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 7. Emissions — the link to the LCA cluster
+# The source column is called "Type" (capital letter) — Postgres preserves that only
+# in quotes. rr:column cannot express this, so here it is mapped
+# via rr:sqlQuery to a lower-case alias.
+<#EmissionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT route_id, "Type" AS vehicle_category,
+               avg_co2_per_vehicle_per_km, avg_passenger_count,
+               route_short_name
+        FROM emissions
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/emission/{route_id}" ;
+        rr:class gtfsx:EmissionProfile
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:avgCo2PerVehicleKm ;
+        rr:objectMap [ rr:column "avg_co2_per_vehicle_per_km" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:avgPassengerCount ;
+        rr:objectMap [ rr:column "avg_passenger_count" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:vehicleCategory ;
+        rr:objectMap [ rr:column "vehicle_category" ; rr:datatype xsd:string ]
+    ] ;
+    # 28 of the 433 profiles refer to route_ids absent from routes.txt; for
+    # them this is the only readable line name. The route IRIs are not typed.
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:routeShortName ;
+        rr:objectMap [ rr:column "route_short_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#RouteEmissionMap>
+    rr:logicalTable [ rr:tableName "emissions" ] ;
+    rr:subjectMap [ rr:template "https://transport.hsl.fi/route/{route_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:hasEmissionProfile ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/emission/{route_id}" ]
+    ] .
+
+
+# 8. Transfers
+<#TransferMap>
+    rr:logicalTable [ rr:tableName "transfers" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/transfer/{seq}" ;
+        rr:class gtfs:TransferRule
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:originStop ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/stop/{from_stop_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:destinationStop ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/stop/{to_stop_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:minimumTransferTime ;
+        rr:objectMap [ rr:column "min_transfer_time" ; rr:datatype xsd:integer ]
+    ] .
+
+
+# 9. Every loaded column with a meaning
+# Code values are IRIs gtfs:<CodeList>_<code> (the convention already used for
+# gtfs:RouteType_/ExceptionType_/TransferType_ in gtfs_entur); their readable
+# GTFS meaning is attached as rdfs:label by the label maps in section 10.
+
+<#AgencyDetailMap>
+    rr:logicalTable [ rr:tableName "agency" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/agency/{agency_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "agency_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:page ;
+        rr:objectMap [ rr:column "agency_url" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:language ;
+        rr:objectMap [ rr:column "agency_lang" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:phoneNumber ;
+        rr:objectMap [ rr:column "agency_phone" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:fareUrl ;
+        rr:objectMap [ rr:column "agency_fare_url" ; rr:termType rr:IRI ]
+    ] .
+
+<#FeedMap>
+    rr:logicalTable [ rr:tableName "feed_info" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/feed/{seq}" ;
+        rr:class gtfs:Feed
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:publisher ;
+        rr:objectMap [ rr:column "feed_publisher_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:page ;
+        rr:objectMap [ rr:column "feed_publisher_url" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:language ;
+        rr:objectMap [ rr:column "feed_lang" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:startDate ;
+        rr:objectMap [ rr:column "feed_start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:endDate ;
+        rr:objectMap [ rr:column "feed_end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:version ;
+        rr:objectMap [ rr:column "feed_version" ; rr:datatype xsd:string ]
+    ] .
+
+# route_desc is empty in the HSL feed; mapped for completeness.
+<#RouteDetailMap>
+    rr:logicalTable [ rr:tableName "routes" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/route/{route_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "route_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:routeType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#RouteType_{route_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:routeUrl ;
+        rr:objectMap [ rr:column "route_url" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:description ;
+        rr:objectMap [ rr:column "route_desc" ; rr:datatype xsd:string ]
+    ] .
+
+<#TripDetailMap>
+    rr:logicalTable [ rr:tableName "trips" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/trip/{trip_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "trip_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:direction ;
+        rr:objectMap [ rr:column "direction_id" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:shape ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/shape/{shape_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:wheelchairAccessible ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#WheelchairBoardingStatus_{wheelchair_accessible}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:bikesAllowed ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#BikesAllowed_{bikes_allowed}" ]
+    ] .
+
+<#StopDetailMap>
+    rr:logicalTable [ rr:tableName "stops" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/stop/{stop_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:description ;
+        rr:objectMap [ rr:column "stop_desc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:page ;
+        rr:objectMap [ rr:column "stop_url" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:locationType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#LocationType_{location_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:wheelchairAccessible ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#WheelchairBoardingStatus_{wheelchair_boarding}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:vehicleRouteType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#RouteType_{vehicle_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:digistopId ;
+        rr:objectMap [ rr:column "digistop_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#StopTimeDetailMap>
+    rr:logicalTable [ rr:tableName "stop_times" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/stoptime/{trip_id}/{stop_sequence}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:pickupType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#PickupType_{pickup_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:dropOffType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#DropOffType_{drop_off_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:distanceTraveled ;
+        rr:objectMap [ rr:column "shape_dist_traveled" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:timepoint ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#Timepoint_{timepoint}" ]
+    ] .
+
+<#ShapeMap>
+    rr:logicalTable [ rr:tableName "shapes" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/shape/{shape_id}" ;
+        rr:class gtfs:Shape
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:shapePoint ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/shapepoint/{shape_id}/{shape_pt_sequence}" ]
+    ] .
+
+<#ShapePointMap>
+    rr:logicalTable [ rr:tableName "shapes" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/shapepoint/{shape_id}/{shape_pt_sequence}" ;
+        rr:class gtfs:ShapePoint
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "shape_pt_lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "shape_pt_lon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:pointSequence ;
+        rr:objectMap [ rr:column "shape_pt_sequence" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:distanceTraveled ;
+        rr:objectMap [ rr:column "shape_dist_traveled" ; rr:datatype xsd:double ]
+    ] .
+
+<#ServiceRuleMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT service_id FROM calendar
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/service/{service_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:serviceRule ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/calendarrule/{service_id}" ]
+    ] .
+
+<#ServiceDateRuleMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT service_id, date FROM calendar_dates
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/service/{service_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:serviceRule ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/calendardate/{service_id}/{date}" ]
+    ] .
+
+# transfers is empty in the HSL feed (GTFS: empty = unlimited transfers within transfer_duration).
+<#FareDetailMap>
+    rr:logicalTable [ rr:tableName "fare_attributes" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/fare/{fare_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "fare_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:paymentMethod ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#PaymentMethod_{payment_method}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:transfers ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#TransfersAllowed_{transfers}" ]
+    ] .
+
+<#FareRuleRouteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, route_id FROM fare_rules WHERE route_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/farerule/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:fareRoute ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/route/{route_id}" ]
+    ] .
+
+# origin_id/destination_id are empty in the HSL feed; mapped for completeness.
+<#FareRuleOriginMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, origin_id, destination_id FROM fare_rules WHERE origin_id IS NOT NULL OR destination_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/farerule/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:origin ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/zone/{origin_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:destination ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/zone/{destination_id}" ]
+    ] .
+
+# Fare zones as referenced by fare rules; the same letters are the gtfs:zone value of stops.
+<#ZoneMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT contains_id FROM fare_rules WHERE contains_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/zone/{contains_id}" ;
+        rr:class gtfs:Zone
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:id ;
+        rr:objectMap [ rr:column "contains_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#AreaMap>
+    rr:logicalTable [ rr:tableName "areas" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/area/{area_id}" ;
+        rr:class gtfsx:Area
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "area_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate foaf:name ;
+        rr:objectMap [ rr:column "area_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#StopAreaMap>
+    rr:logicalTable [ rr:tableName "stop_areas" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/stop/{stop_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:inArea ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/area/{area_id}" ]
+    ] .
+
+<#TransferDetailMap>
+    rr:logicalTable [ rr:tableName "transfers" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/transfer/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfs:transferType ;
+        rr:objectMap [ rr:template "http://vocab.gtfs.org/terms#TransferType_{transfer_type}" ]
+    ] .
+
+<#TranslationDetailMap>
+    rr:logicalTable [ rr:tableName "translations" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/translation/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:translatedTable ;
+        rr:objectMap [ rr:column "table_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:translatedField ;
+        rr:objectMap [ rr:column "field_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:translatedValue ;
+        rr:objectMap [ rr:column "field_value" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:translatedRecordId ;
+        rr:objectMap [ rr:column "record_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:translatedRecordSubId ;
+        rr:objectMap [ rr:column "record_sub_id" ; rr:datatype xsd:string ]
+    ] .
+
+# Record-based translations of stop headsigns: record_id = trip_id, record_sub_id = stop_sequence.
+<#TranslationOfStopTimeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, record_id, record_sub_id FROM translations WHERE table_name = 'stop_times' AND record_id IS NOT NULL AND record_sub_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/translation/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:translationOf ;
+        rr:objectMap [ rr:template "https://transport.hsl.fi/stoptime/{record_id}/{record_sub_id}" ]
+    ] .
+
+
+# 10. Readable code values
+
+<#RouteTypeLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'tram, streetcar or light rail'),
+            (1, 'subway or metro'),
+            (2, 'rail'),
+            (3, 'bus'),
+            (4, 'ferry'),
+            (5, 'cable tram'),
+            (6, 'aerial lift'),
+            (7, 'funicular'),
+            (11, 'trolleybus'),
+            (12, 'monorail'),
+            (100, 'railway service'),
+            (101, 'high speed rail service'),
+            (102, 'long distance trains'),
+            (105, 'sleeper rail service'),
+            (106, 'regional rail service'),
+            (109, 'suburban railway'),
+            (200, 'coach service'),
+            (201, 'international coach service'),
+            (202, 'national coach service'),
+            (401, 'metro service'),
+            (700, 'bus service'),
+            (701, 'regional bus service'),
+            (702, 'express bus service'),
+            (704, 'local bus service'),
+            (705, 'night bus service'),
+            (710, 'sightseeing bus'),
+            (711, 'shuttle bus'),
+            (712, 'school bus'),
+            (714, 'rail replacement bus service'),
+            (715, 'demand and response bus service'),
+            (900, 'tram service'),
+            (901, 'city tram service'),
+            (902, 'local tram service'),
+            (1000, 'water transport service'),
+            (1002, 'national car ferry service'),
+            (1004, 'local car ferry service'),
+            (1008, 'local passenger ferry service'),
+            (1013, 'car high-speed ferry service'),
+            (1014, 'passenger high-speed ferry service'),
+            (1015, 'sightseeing boat service'),
+            (1100, 'air service'),
+            (1102, 'domestic air service'),
+            (1300, 'aerial lift service')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#RouteType_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#LocationTypeLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'stop or platform'),
+            (1, 'station'),
+            (2, 'entrance or exit'),
+            (3, 'generic node'),
+            (4, 'boarding area')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#LocationType_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#WheelchairLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'no accessibility information'),
+            (1, 'wheelchair accessible'),
+            (2, 'not wheelchair accessible')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#WheelchairBoardingStatus_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#BikesAllowedLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'no bike information'),
+            (1, 'can accommodate at least one bicycle'),
+            (2, 'no bicycles allowed')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#BikesAllowed_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#PickupTypeLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'regularly scheduled pickup'),
+            (1, 'no pickup available'),
+            (2, 'must phone agency to arrange pickup'),
+            (3, 'must coordinate with driver to arrange pickup')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#PickupType_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#DropOffTypeLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'regularly scheduled drop off'),
+            (1, 'no drop off available'),
+            (2, 'must phone agency to arrange drop off'),
+            (3, 'must coordinate with driver to arrange drop off')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#DropOffType_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#TimepointLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'times are approximate'),
+            (1, 'times are exact')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#Timepoint_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#ExceptionTypeLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (1, 'service added for the date'),
+            (2, 'service removed for the date')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#ExceptionType_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#TransferTypeLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'recommended transfer point'),
+            (1, 'timed transfer point'),
+            (2, 'transfer requires a minimum transfer time'),
+            (3, 'transfer not possible'),
+            (4, 'in-seat transfer'),
+            (5, 'in-seat transfer not allowed')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#TransferType_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#PaymentMethodLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'fare paid on board'),
+            (1, 'fare paid before boarding')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#PaymentMethod_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#TransfersAllowedLabels>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code, CAST(code AS VARCHAR) AS notation, label FROM (VALUES
+            (0, 'no transfers permitted'),
+            (1, 'one transfer permitted'),
+            (2, 'two transfers permitted')
+        ) AS v(code, label)
+    """ ] ;
+    rr:subjectMap [ rr:template "http://vocab.gtfs.org/terms#TransfersAllowed_{code}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Municipality of a stop
+# The feed has no field for the municipality; HSL states it with the letters in
+# front of the digits of the stop code (H0016, E1234, Ka0101). stop_municipality
+# (stop_municipality.sql) resolves them, so that a question about the stops of a
+# municipality needs nothing from outside the data. Stop points only: stations
+# have no stop code.
+<#StopMunicipalityMap>
+    rr:logicalTable [ rr:tableName "stop_municipality" ] ;
+    rr:subjectMap [
+        rr:template "https://transport.hsl.fi/stop/{stop_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gtfsx:municipality ;
+        rr:objectMap [ rr:column "municipality" ; rr:datatype xsd:string ]
+    ] .

@@ -1,0 +1,13 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: transaction category
+# comment: The kind of transfer, as classified by the source register. France: nature of the mutation (Vente, VEFA, Echange, Adjudication, Expropriation, Vente terrain a batir). England and Wales: category A (standard sale to a private individual at market value) or B (repossessions, buy-to-let, transfers to non-private individuals, property type "Other"; only from October 2013).
+# every realign:TransactionCategory is also a: skos:Concept
+realign:TransactionCategory a owl:Class ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString ;
+    skos:inScheme skos:ConceptScheme .

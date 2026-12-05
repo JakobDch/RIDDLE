@@ -1,0 +1,29 @@
+@prefix gbp: <https://www.globalbattery.org/ontology/battery-passport#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: supplier share of a traced material
+# comment: One supplier's share of a traced material in percent, with origin country, ESG reporting status and traceability status. Supplier names are withheld in the source ('not disclosed', 'not traced').
+gbp:SupplierShare a owl:Class ;
+    gbp:esgPerformance xsd:string ;
+    gbp:sharePercent xsd:decimal ;
+    gbp:supplierName xsd:string ;
+    gbp:traceability xsd:string ;
+    gbp:originCountry skos:Concept .
+
+# gbp:esgPerformance
+#   label: ESG performance
+#   comment: Whether ESG performance was reported for the supplier ('reported' / 'not reported'). Used on gbp:TracedMaterial and gbp:SupplierShare.
+# gbp:sharePercent
+#   label: share (%)
+#   comment: The supplier's share of the traced material in percent.
+# gbp:supplierName
+#   label: supplier name
+#   comment: Supplier name as printed; in this dataset always withheld ('not disclosed' or 'not traced').
+# gbp:traceability
+#   label: traceability
+#   comment: Traceability status of the share, e.g. 'not traced'.
+# gbp:originCountry
+#   label: origin country
+#   comment: Country of origin of a traced material or of a supplier's share, as an EU Vocabularies country concept. Used on gbp:TracedMaterial and gbp:SupplierShare.

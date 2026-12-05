@@ -1,0 +1,107 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: production facility
+# comment: The E-PRTR reporting unit — the entity whose pollutant releases are published.
+eea:ProductionFacility a owl:Class ;
+    eea:addressConfidentialityReason xsd:string ;
+    eea:buildingNumber xsd:string ;
+    eea:city xsd:string ;
+    eea:countryCode xsd:string ;
+    eea:dateOfStartOfOperation xsd:string ;
+    eea:eprtrActivityCode xsd:string ;
+    eea:eprtrActivityName xsd:string ;
+    eea:facilityNameConfidentialityReason xsd:string ;
+    eea:facilityType xsd:string ;
+    eea:inspireId xsd:string ;
+    eea:naceCode xsd:string ;
+    eea:naceName xsd:string ;
+    eea:nutsCode xsd:string ;
+    eea:nutsName xsd:string ;
+    eea:parentCompanyConfidentialityReason xsd:string ;
+    eea:parentCompanyName xsd:string ;
+    eea:parentCompanyURL xsd:string ;
+    eea:postalCode xsd:string ;
+    eea:riverBasinDistrictCode xsd:string ;
+    eea:riverBasinDistrictName xsd:string ;
+    eea:streetName xsd:string ;
+    eea:thematicId xsd:string ;
+    eea:thematicIdScheme xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    eea:hasFacilityDetail eea:FacilityDetail ;
+    eea:inCountry rdfs:Resource ;
+    eea:withinSite eea:ProductionSite .
+
+# eea:addressConfidentialityReason
+#   label: address confidentiality reason
+#   comment: Article of Directive 2003/4/EC under which the address is withheld.
+# eea:buildingNumber
+#   label: building number
+# eea:city
+#   label: city
+# eea:countryCode
+#   label: ISO 3166-1 alpha-2 country code
+# eea:dateOfStartOfOperation
+#   label: date of start of operation
+# eea:eprtrActivityCode
+#   label: E-PRTR Annex I activity code
+#   comment: Raw code as printed by the source, e.g. "1(c)".
+# eea:eprtrActivityName
+#   label: E-PRTR main activity name
+#   comment: Name of the E-PRTR Annex I main activity of the facility.
+# eea:facilityNameConfidentialityReason
+#   label: facility name confidentiality reason
+#   comment: Article of Directive 2003/4/EC under which the facility name is withheld.
+# eea:facilityType
+#   label: facility type
+#   comment: EPRTR (85,451) or NONEPRTR (13,824) — IED-only facilities.
+# eea:inspireId
+#   label: INSPIRE identifier
+#   comment: The key used at every level; not always a real national identifier, since unmatched pre-2017 records were given dummy IDs in the namespace <CC>.EEA during the historical mapping exercise.
+# eea:naceCode
+#   label: NACE main economic activity code
+#   comment: NACE Rev. 2 code as skos:notation, e.g. '31.09', stored as a literal rather than an IRI because the source does not state which NACE revision applies.
+# eea:naceName
+#   label: NACE main economic activity name
+# eea:nutsCode
+#   label: NUTS region code
+#   comment: NUTS region code of the facility (NUTSRegionSourceCode).
+# eea:nutsName
+#   label: NUTS region name
+# eea:parentCompanyConfidentialityReason
+#   label: parent company confidentiality reason
+#   comment: Article of Directive 2003/4/EC under which the parent company name is withheld, e.g. Article4(2)(f).
+# eea:parentCompanyName
+#   label: parent company name
+#   comment: The parent company name as a string; no LEI and no national register number is given.
+# eea:parentCompanyURL
+#   label: parent company URL
+# eea:postalCode
+#   label: postal code
+# eea:riverBasinDistrictCode
+#   label: river basin district code
+#   comment: Water Framework Directive unit — a second spatial axis.
+# eea:riverBasinDistrictName
+#   label: river basin district name
+# eea:streetName
+#   label: street name
+# eea:thematicId
+#   label: thematic identifier
+#   comment: National identifier of the site or facility in the reporting country's own register (thematicId).
+# eea:thematicIdScheme
+#   label: thematic identifier scheme
+#   comment: Scheme of the thematic identifier, e.g. NATIONAL IDENTIFIER.
+# eea:hasFacilityDetail
+#   label: has facility details
+# eea:inCountry
+#   label: in country
+#   comment: Country of the facility, as a concept of the EU Publications Office country authority table (publications.europa.eu/resource/authority/country/DEU).
+# eea:withinSite
+#   label: within production site

@@ -1,0 +1,89 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix ns: <http://www.w3.org/2006/vcard/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sales order
+# comment: An order placed by a customer, either online or through a sales person.
+aw:SalesOrder a owl:Class ;
+    aw:hasAccountNumber xsd:string ;
+    aw:hasCreditCardApprovalCode xsd:string ;
+    aw:hasDueDate xsd:dateTime ;
+    aw:hasFreight xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOrderDate xsd:dateTime ;
+    aw:hasPurchaseOrderNumber xsd:string ;
+    aw:hasRevisionNumber xsd:integer ;
+    aw:hasSalesOrderNumber xsd:string ;
+    aw:hasShipDate xsd:dateTime ;
+    aw:hasStatus xsd:integer ;
+    aw:hasStatusLabel xsd:string ;
+    aw:hasSubTotal xsd:decimal ;
+    aw:hasTaxAmount xsd:decimal ;
+    aw:hasTotalDue xsd:decimal ;
+    aw:isOnlineOrder xsd:boolean ;
+    aw:billToAddress ns:Address ;
+    aw:hasCreditCard aw:CreditCard ;
+    aw:hasCurrencyRate aw:CurrencyRate ;
+    aw:hasCustomer aw:Customer ;
+    aw:hasSalesPerson aw:BusinessEntity ;
+    aw:hasSalesReason aw:SalesReason ;
+    aw:hasShipMethod aw:ShipMethod ;
+    aw:hasTerritory aw:SalesTerritory ;
+    aw:shipToAddress ns:Address .
+
+# aw:hasAccountNumber
+#   label: has account number
+# aw:hasCreditCardApprovalCode
+#   label: has credit card approval code
+# aw:hasDueDate
+#   label: has due date
+# aw:hasFreight
+#   label: has freight
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOrderDate
+#   label: has order date
+# aw:hasPurchaseOrderNumber
+#   label: has customer purchase order number
+# aw:hasRevisionNumber
+#   label: has revision number
+#   comment: Incremental number tracking changes to an order over time.
+# aw:hasSalesOrderNumber
+#   label: has sales order number
+# aw:hasShipDate
+#   label: has ship date
+# aw:hasStatus
+#   label: has status
+#   comment: Order status code; aw:hasStatusLabel gives its meaning.
+# aw:hasStatusLabel
+#   label: has status label
+#   comment: Readable order status. Sales orders: In process, Approved, Backordered, Rejected, Shipped, Cancelled. Purchase orders: Pending, Approved, Rejected, Complete.
+# aw:hasSubTotal
+#   label: has subtotal
+# aw:hasTaxAmount
+#   label: has tax amount
+# aw:hasTotalDue
+#   label: has total due
+# aw:isOnlineOrder
+#   label: is online order
+# aw:billToAddress
+#   label: bill-to address
+# aw:hasCreditCard
+#   label: has credit card
+# aw:hasCurrencyRate
+#   label: has currency rate
+#   comment: The exchange rate used for an order placed in a foreign currency.
+# aw:hasCustomer
+#   label: has customer
+# aw:hasSalesPerson
+#   label: has sales person
+# aw:hasSalesReason
+#   label: has sales reason
+#   comment: A reason the customer gave for buying.
+# aw:hasShipMethod
+#   label: has ship method
+# aw:hasTerritory
+#   label: has territory
+# aw:shipToAddress
+#   label: ship-to address

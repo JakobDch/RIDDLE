@@ -1,0 +1,133 @@
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+
+# Real-Estate Transaction Alignment — the shared umbrella over dvf and
+# uk_price_paid
+# Purpose
+#   Two jurisdictions, the same subject domain, deliberately independent schemas:
+#   `dvf` (FR, DGFiP/Etalab) models Mutation -> Disposition -> Parcel,
+#   `uk_price_paid` (UK, HM Land Registry) models a flat transaction
+#   per property. Neither module imports the other. Only this
+#   module provides the shared superclasses through which both sources
+#   become jointly queryable.
+#
+# Why a separate module and not a shared schema?
+#   The dataset exists precisely because of the modelling difference (pattern
+#   npd/nsta/bsee). A unified schema would define it away.
+#   The alignment is therefore a thin layer: three classes, five
+#   properties, no assumptions about how the sources count.
+#
+# WHERE does this file live?
+#   As an identical copy in endpoints/dvf/ and endpoints/uk_price_paid/.
+#   Rationale: both datasets must remain runnable on their own —
+#   an Ontop container only loads what is in its own input
+#   directory. The file carries the same IRI in both folders
+#   (https://w3id.org/benchmark/real-estate-alignment), so loading both
+#   together yields one graph, not a duplicate.
+#
+# The price concept is not identical — see realign:transactionPrice.
+#   This is the central documented vagueness case of the pair.
+#
+# Reuse (nothing home-made where something established exists):
+#   geo:  GeoSPARQL 1.1  — geometry (OGC, open)
+#   locn: W3C/EU Core Location Vocabulary — address/geometry
+#   dct:  Dublin Core Terms — date
+#   skos: code lists (nature_mutation, PropertyType, Tenure, PPD category)
+#   NUTS: http://data.europa.eu/nuts/code/... as region IRIs
+#         (object IRIs from sources/eu_vocabularies, not newly invented)
+#
+# INSPIRE note: the INSPIRE RDF vocabulary `cp` (Cadastral Parcels) was the
+# conceptual template for RealProperty/CadastralParcel (class names
+# CadastralParcel, nationalCadastralReference, areaValue). It is not
+# imported: the repo inspire-eu-rdf/inspire-rdf-vocabularies is explicitly
+# "draft", never finalised and has no discernible licence file.
+
+<https://w3id.org/benchmark/real-estate-alignment>
+    a owl:Ontology ;
+    dct:title "Real Estate Transaction Alignment Vocabulary"@en ;
+    dct:description """Thin alignment layer over two independently modelled
+        real-property transaction registers (France: DVF/DGFiP; England and
+        Wales: HM Land Registry Price Paid Data). Provides the shared
+        superclasses and properties that make both sources jointly queryable
+        without merging their schemas."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <http://www.opengis.net/ont/geosparql> ,
+                 <http://www.w3.org/ns/locn> ,
+                 <http://data.europa.eu/nuts> ;
+    owl:versionInfo "1.1 (2026-11-04)" .
+
+# 1. Classes
+
+realign:PropertyTransaction a owl:Class ;
+    rdfs:label "property transaction"@en ;
+    rdfs:comment """A transfer of real property recorded by a public register. A DVF mutation (France) is one notarial transaction and may bundle several parcels or premises, averaging 2.80 raw rows per mutation as measured in 2023, while a UK Price Paid transaction covers exactly one property."""@en .
+
+realign:RealProperty a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "real property"@en ;
+    rdfs:comment """A parcel of land or a built unit that a transaction refers
+        to. In FR this is a cadastral parcel (id_parcelle) and/or a `local`
+        (Maison/Appartement/Dependance); in UK it is the property identified by
+        the (withheld) address, characterised only by type and tenure.
+        Conceptual template: INSPIRE cp:CadastralParcel (not imported,
+        see header comment)."""@en .
+
+realign:TransactionCategory a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "transaction category"@en ;
+    rdfs:comment """The kind of transfer, as classified by the source register.
+        FR: nature_mutation (Vente, VEFA, Echange, Adjudication,
+        Expropriation, Vente terrain a batir).
+        UK: PPD category A (standard sale to a private individual at market
+        value) vs. B (repossessions, buy-to-let, transfers to non-private
+        individuals, property type "Other"; only from Oct 2013).
+        The two code lists are NOT congruent and are deliberately
+        NOT mapped onto each other — "does this count as a sale?" is the
+        intended case."""@en .
+
+# 2. Properties
+
+realign:transactionPrice a owl:DatatypeProperty ;
+    rdfs:domain realign:PropertyTransaction ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "transaction price"@en ;
+    rdfs:comment """The price recorded by the register, in the register's own currency (FR: EUR, UK: GBP; no currency conversion is performed). The French valeur_fonciere is a 'prix net vendeur' excluding agency and notary fees but including VAT (TVA), while the UK price is the amount stated on the transfer deed excluding stamp duty and legal/agency costs; the two also differ in the unit of reference, since a French price can cover several objects while a UK price covers exactly one."""@en .
+
+realign:transactionDate a owl:DatatypeProperty ;
+    rdfs:subPropertyOf dct:date ;
+    rdfs:domain realign:PropertyTransaction ;
+    rdfs:range xsd:date ;
+    rdfs:label "transaction date"@en ;
+    rdfs:comment """FR: date_mutation (date of the notarial deed).
+        UK: Date of Transfer. Both are deed dates, not payment or
+        registration dates."""@en .
+
+realign:hasCategory a owl:ObjectProperty ;
+    rdfs:domain realign:PropertyTransaction ;
+    rdfs:range realign:TransactionCategory ;
+    rdfs:label "has transaction category"@en .
+
+realign:involvesProperty a owl:ObjectProperty ;
+    rdfs:domain realign:PropertyTransaction ;
+    rdfs:range realign:RealProperty ;
+    rdfs:label "involves property"@en ;
+    rdfs:comment """The cardinality is unbounded: in the French data a mutation can reference several parcels or premises, while in the UK data it references exactly one property."""@en .
+
+# The geo anchor of the federation.
+realign:nutsRegion a owl:ObjectProperty ;
+    rdfs:label "NUTS region"@en ;
+    rdfs:comment """Points at a NUTS concept IRI of the EU Vocabularies (http://data.europa.eu/nuts/code/...). Used on transactions and on territorial units of the sources (French departements, UK postcode districts), so no rdfs:domain is declared; no rdfs:range is declared either. For France the value is derived from code_departement, which maps 1:1 to NUTS3, via a static 101-row lookup table sourced from GISCO NUTS 2021; both NUTS3 and NUTS1 carry this property. For the UK the value is derived from postcode_district via LAD and ITL1 to NUTS1 using the ONS lookups on a best-fit basis, since postcode districts do not follow administrative boundaries (ukpp:ladShare quantifies the fit). The level available for both sources is NUTS1; the finer UK level is provided under ukpp:nuts3BestEffort. UK NUTS codes are marked owl:deprecated in the EU vocabulary, but the IRIs still exist and carry labels."""@en ;
+    rdfs:seeAlso <http://data.europa.eu/nuts> .
+
+realign:registerJurisdiction a owl:DatatypeProperty ;
+    rdfs:domain realign:PropertyTransaction ;
+    rdfs:range xsd:string ;
+    rdfs:label "register jurisdiction"@en ;
+    rdfs:comment """'FR' or 'EW' (England and Wales), identifying the source jurisdiction of a federated record; coverage and price definitions differ by jurisdiction (FR excludes Bas-Rhin, Haut-Rhin, Moselle and Mayotte; UK excludes Scotland and Northern Ireland)."""@en .

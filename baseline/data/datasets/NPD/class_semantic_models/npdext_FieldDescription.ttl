@@ -1,0 +1,20 @@
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: field description section
+# comment: One section of the textual description of a field, e.g. Status, Development, Reservoir, Transport, Recovery strategy (table: field_description).
+npdext:FieldDescription a owl:Class ;
+    npdext:descriptionDateUpdated xsd:date ;
+    npdext:descriptionHeading xsd:string ;
+    npdext:descriptionText xsd:string .
+
+# npdext:descriptionDateUpdated
+#   label: description date updated
+#   comment: Date on which the description section was last updated (column: fldDescriptionDateUpdated).
+# npdext:descriptionHeading
+#   label: description heading
+#   comment: Heading of the description section (column: fldDescriptionHeading).
+# npdext:descriptionText
+#   label: description text
+#   comment: Text of the description section (column: fldDescriptionText).

@@ -1,0 +1,47 @@
+@prefix dwd: <https://opendata.dwd.de/ontology/cdc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sensor
+# comment: Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms.
+# every sosa:Sensor is also a: ssn:System
+sosa:Sensor a owl:Class ;
+    dwd:deviceType xsd:string ;
+    dwd:measurementMethod xsd:string ;
+    dwd:sensorHeight xsd:decimal ;
+    rdfs:label rdf:langString ;
+    dwd:operationalPeriod time:TemporalEntity ;
+    sosa:isHostedBy sosa:Platform ;
+    sosa:madeObservation sosa:Observation ;
+    sosa:observes ssn:Property ;
+    ssn:forProperty ssn:Property .
+
+# dwd:deviceType
+#   label: device type
+#   comment: e.g. 'PT 100 (Luft)', 'Feuchtesonde HMP45D', 'EE33'.
+# dwd:measurementMethod
+#   label: measurement method
+#   comment: e.g. 'Temperaturmessung, elektr.'.
+# dwd:sensorHeight
+#   label: sensor height above ground
+#   comment: Height of the sensor above ground in metres.
+# dwd:operationalPeriod
+#   label: operational period
+#   comment: The time:Interval during which a device was installed or a station, location or operator record was valid.
+# sosa:isHostedBy
+#   label: is hosted by
+#   comment: Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by.
+# sosa:madeObservation
+#   label: made observation
+#   comment: Relation between a Sensor and an Observation made by the Sensor.
+# sosa:observes
+#   label: observes
+#   comment: Relation between a Sensor and an ObservableProperty that it is capable of sensing.
+# ssn:forProperty
+#   label: for property
+#   comment: A relation between some aspect of an entity and a Property.

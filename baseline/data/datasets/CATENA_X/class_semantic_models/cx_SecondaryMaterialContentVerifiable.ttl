@@ -1,0 +1,14 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Secondary Material Content Verifiable
+# comment: This model refers to a built part containing one or more different materials. It references the actual share on primary and secondary materials and relevant details.
+cx:SecondaryMaterialContentVerifiable a owl:Class ;
+    cx:orderNumber xsd:string ;
+    cx:hasSecondaryMaterialContent cx:SecondaryMaterialContentEntry .
+
+# cx:orderNumber
+#   label: order number
+# cx:hasSecondaryMaterialContent
+#   label: has secondary material content

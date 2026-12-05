@@ -1,0 +1,13 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: A legally defined set of administrative activities conducted to conclude one or more Contracts. Additional Information The Procedure is categorised in the law according to different rules determining whether the Procedure is Open, Restricted, Negotiated with or without publicity, etc. (see Procedure Type).
+# every epo:Procedure is also a: epo:MaskableObject, epo:ProcurementElement, epo:ProcurementObject
+epo:Procedure a owl:Class ;
+    epox:hasProcedureIdentifier xsd:string .
+
+# epox:hasProcedureIdentifier
+#   label: has procedure identifier
+#   comment: Identifier of the procurement procedure (cbc:ContractFolderID, BT-04). All notices published for the same procedure carry the same identifier.

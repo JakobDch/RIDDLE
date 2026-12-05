@@ -1,0 +1,16 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:BAALicensee is also a: n11:Entity, npdv:Agent, npdv:Licensee, snap:Continuant, snap:DependentContinuant
+npdv:BAALicensee a owl:Class ;
+    npdv:SDFI xsd:decimal ;
+    npdv:dateBaaLicenseeValidFrom xsd:date ;
+    npdv:dateBaaLicenseeValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:licenseeInterest xsd:decimal ;
+    npdv:baaLicensee n11:Entity ;
+    npdv:licenseeForBAA n11:Entity .

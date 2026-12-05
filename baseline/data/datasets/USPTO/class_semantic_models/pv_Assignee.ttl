@@ -1,0 +1,36 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pv: <https://data.uspto.gov/ontology/patentsview#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: patent assignee
+# comment: An organisation recorded as assignee on at least one granted US patent, as identified by the PatentsView disambiguation algorithm.
+# every pv:Assignee is also a: foaf:Agent, foaf:Organization, org:Organization
+pv:Assignee a owl:Class ;
+    org:identifier xsd:string ;
+    pv:assigneeId xsd:string ;
+    pv:assigneeName xsd:string ;
+    rdfs:label rdf:langString ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString, xsd:string ;
+    org:classification skos:Concept ;
+    pv:assigneeLocation dct:Location .
+
+# org:identifier
+#   label: identifier
+#   comment: Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.
+# pv:assigneeId
+#   label: disambiguated assignee id
+# pv:assigneeName
+#   label: disambiguated assignee name
+# org:classification
+#   label: classification
+#   comment: Indicates a classification for this Organization within some classification scheme. Extension vocabularies may wish to specialize this property to have a range corresponding to a specific `skos:ConceptScheme`. This property is under discussion and may be revised or removed - in many cases organizations are best categorized by defining a sub-class hierarchy in an extension vocabulary.
+# pv:assigneeLocation
+#   label: assignee location
+#   comment: Links an assignee organisation to a location recorded for it on a granted patent.

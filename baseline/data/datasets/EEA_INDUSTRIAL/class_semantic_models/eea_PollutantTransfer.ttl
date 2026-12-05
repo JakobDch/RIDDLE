@@ -1,0 +1,46 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: off-site pollutant transfer
+# comment: Pollutant leaving the facility in waste water for treatment elsewhere; legally not a release, although the pollutant list and the unit (kg/year) are identical to a release.
+eea:PollutantTransfer a owl:Class ;
+    eea:confidentialityReason xsd:string ;
+    eea:countryName xsd:string ;
+    eea:eprtrActivityCode xsd:string ;
+    eea:quantity xsd:decimal ;
+    eea:quantityKg xsd:decimal ;
+    eea:reportingYear xsd:integer ;
+    eea:sectorCode xsd:string ;
+    eea:sectorName xsd:string ;
+    eea:atFacility eea:ProductionFacility ;
+    eea:pollutant rdfs:Resource .
+
+# eea:confidentialityReason
+#   label: confidentiality reason
+#   comment: Reason (article of Directive 2003/4/EC) for which a reported value was withheld.
+# eea:countryName
+#   label: country name
+#   comment: Country name as printed in the published CSVs.
+# eea:eprtrActivityCode
+#   label: E-PRTR Annex I activity code
+#   comment: Raw code as printed by the source, e.g. "1(c)".
+# eea:quantity
+#   label: reported quantity
+#   comment: Umbrella property of eea:quantityKg and eea:quantityTonnes, which differ in unit.
+# eea:quantityKg
+#   label: quantity (kg/year)
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:sectorCode
+#   label: E-PRTR sector code
+# eea:sectorName
+#   label: E-PRTR sector name
+# eea:atFacility
+#   label: at production facility
+#   comment: Links an installation, release, transfer or installation part to its facility. No rdfs:domain is declared.
+# eea:pollutant
+#   label: pollutant
+#   comment: Pollutant of a release or transfer, as an Eionet SKOS concept dd:EPRTRandLCP/EPRTRPollutantCodeValue/{code}.

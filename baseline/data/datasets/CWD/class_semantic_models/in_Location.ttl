@@ -1,0 +1,30 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Location
+# comment: A geographic location with postal address and coordinates.
+in:Location a owl:Class ;
+    in:addressLine1 xsd:string ;
+    in:city xsd:string ;
+    in:country xsd:string ;
+    in:latitude xsd:decimal ;
+    in:longitud xsd:decimal ;
+    in:state xsd:string ;
+    in:zipCode xsd:string .
+
+# in:addressLine1
+#   label: Address Line 1
+# in:city
+#   label: City
+# in:country
+#   label: Country
+#   comment: ISO 3166-1 alpha-3 country code.
+# in:latitude
+#   label: Latitude
+# in:longitud
+#   label: Longitude
+# in:state
+#   label: State
+# in:zipCode
+#   label: ZIP Code

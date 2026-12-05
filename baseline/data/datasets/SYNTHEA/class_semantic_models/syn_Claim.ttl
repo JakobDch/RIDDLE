@@ -1,0 +1,83 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Claim
+# comment: A billing claim with up to eight diagnoses, referring and supervising providers, and per-insurance status and outstanding amounts.
+syn:Claim a owl:Class ;
+    syn:hasClaimTypePrimary xsd:string ;
+    syn:hasClaimTypeSecondary xsd:string ;
+    syn:hasCurrentIllnessDate xsd:dateTime ;
+    syn:hasDate xsd:dateTime ;
+    syn:hasDepartmentId xsd:string ;
+    syn:hasLastBilledDatePatient xsd:dateTime ;
+    syn:hasLastBilledDatePrimary xsd:dateTime ;
+    syn:hasLastBilledDateSecondary xsd:dateTime ;
+    syn:hasOutstanding xsd:double ;
+    syn:hasOutstandingPatient xsd:double ;
+    syn:hasOutstandingSecondary xsd:double ;
+    syn:hasPatientDepartmentId xsd:string ;
+    syn:hasPatientStatus xsd:string ;
+    syn:hasPrimaryInsuranceStatus xsd:string ;
+    syn:hasSecondaryInsuranceStatus xsd:string ;
+    syn:hasClaimDiagnosis syn:ClaimDiagnosis ;
+    syn:hasEncounter syn:Encounter ;
+    syn:hasPatient syn:Patient ;
+    syn:hasPayer syn:Payer ;
+    syn:hasProvider syn:Provider ;
+    syn:hasSecondaryPayer syn:Payer ;
+    syn:hasSupervisingProvider syn:Provider .
+
+# syn:hasClaimTypePrimary
+#   label: has claim type (primary insurer)
+#   comment: 1 = professional, 2 = institutional.
+# syn:hasClaimTypeSecondary
+#   label: has claim type (secondary insurer)
+#   comment: 1 = professional, 2 = institutional.
+# syn:hasCurrentIllnessDate
+#   label: has current illness date
+#   comment: Date of onset of the current illness.
+# syn:hasDate
+#   label: has date
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasDepartmentId
+#   label: has department id
+# syn:hasLastBilledDatePatient
+#   label: has last billing date (patient)
+# syn:hasLastBilledDatePrimary
+#   label: has last billing date (primary insurer)
+# syn:hasLastBilledDateSecondary
+#   label: has last billing date (secondary insurer)
+# syn:hasOutstanding
+#   label: has outstanding amount
+#   comment: On a claim transaction: the amount still outstanding on that line. On a claim: the amount outstanding with the primary insurer (OUTSTANDING1); see syn:hasOutstandingSecondary and syn:hasOutstandingPatient.
+# syn:hasOutstandingPatient
+#   label: has amount outstanding with the patient
+# syn:hasOutstandingSecondary
+#   label: has amount outstanding with the secondary insurer
+# syn:hasPatientDepartmentId
+#   label: has patient department id
+# syn:hasPatientStatus
+#   label: has patient billing status
+#   comment: Billing status with the patient: BILLED or CLOSED.
+# syn:hasPrimaryInsuranceStatus
+#   label: has primary insurance status
+#   comment: Billing status with the primary insurer: BILLED or CLOSED.
+# syn:hasSecondaryInsuranceStatus
+#   label: has secondary insurance status
+#   comment: Billing status with the secondary insurer: BILLED or CLOSED.
+# syn:hasClaimDiagnosis
+#   label: has claim diagnosis
+# syn:hasEncounter
+#   label: has encounter
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.
+# syn:hasPayer
+#   label: has payer
+# syn:hasProvider
+#   label: has provider
+# syn:hasSecondaryPayer
+#   label: has secondary payer
+# syn:hasSupervisingProvider
+#   label: has supervising provider

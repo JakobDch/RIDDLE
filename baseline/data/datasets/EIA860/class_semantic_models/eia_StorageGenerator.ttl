@@ -1,0 +1,344 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: energy storage unit
+# comment: A generator reported on the energy storage sheet of the form (batteries, flywheels, compressed air and similar).
+# every eia:StorageGenerator is also a: eia:Generator
+eia:StorageGenerator a owl:Class ;
+    eia:acCoupled xsd:string ;
+    eia:associatedWithCHP xsd:string ;
+    eia:canBypassHRSG xsd:string ;
+    eia:capacity xsd:double ;
+    eia:carbonCapture xsd:string ;
+    eia:cofireFuels xsd:string ;
+    eia:county xsd:string ;
+    eia:dcCoupled xsd:string ;
+    eia:dcTightlyCoupled xsd:string ;
+    eia:directSupportOfAnotherUnit xsd:string ;
+    eia:dualAxisTracking xsd:string ;
+    eia:ductBurners xsd:string ;
+    eia:energySource xsd:string ;
+    eia:energySourceName xsd:string ;
+    eia:generatorId xsd:string ;
+    eia:independentStorage xsd:string ;
+    eia:lensesMirrors xsd:string ;
+    eia:lifecycle xsd:string ;
+    eia:maximumChargeRateMW xsd:double ;
+    eia:maximumDischargeRateMW xsd:double ;
+    eia:minimumLoadMW xsd:double ;
+    eia:multipleFuels xsd:string ;
+    eia:nameplateCapacityMW xsd:double ;
+    eia:nameplateEnergyCapacityMWh xsd:double ;
+    eia:nameplatePowerFactor xsd:double ;
+    eia:nameplateReactivePowerRating xsd:double ;
+    eia:netMeteringAgreement xsd:string ;
+    eia:numberOfTurbinesOrBuoys xsd:integer ;
+    eia:operatingMonth xsd:integer ;
+    eia:operatingYear xsd:integer ;
+    eia:otherCombustionTechnology xsd:string ;
+    eia:otherModificationsMonth xsd:integer ;
+    eia:otherModificationsYear xsd:integer ;
+    eia:otherPlannedModifications xsd:string ;
+    eia:ownershipCode xsd:string ;
+    eia:ownershipName xsd:string ;
+    eia:parabolicTrough xsd:string ;
+    eia:plannedOperatingMonth xsd:integer ;
+    eia:plannedOperatingYear xsd:integer ;
+    eia:plannedRetirementMonth xsd:integer ;
+    eia:plannedRetirementYear xsd:integer ;
+    eia:plannedSummerUprateMW xsd:double ;
+    eia:plannedWinterUprateMW xsd:double ;
+    eia:powerTower xsd:string ;
+    eia:previouslyCanceled xsd:string ;
+    eia:primeMover xsd:string ;
+    eia:primeMoverName xsd:string ;
+    eia:pulverizedCoalTechnology xsd:string ;
+    eia:retirementMonth xsd:integer ;
+    eia:retirementYear xsd:integer ;
+    eia:rtoIsoLmpNode xsd:string ;
+    eia:rtoIsoLocationDesignation xsd:string ;
+    eia:sectorCode xsd:string ;
+    eia:sectorName xsd:string ;
+    eia:singleAxisTracking xsd:string ;
+    eia:solidFuelGasification xsd:string ;
+    eia:state xsd:string ;
+    eia:status xsd:string ;
+    eia:statusEffectiveMonth xsd:integer ;
+    eia:statusEffectiveYear xsd:integer ;
+    eia:statusName xsd:string ;
+    eia:storageEnclosureType xsd:string ;
+    eia:storageTechnology xsd:string ;
+    eia:summerCapacityMW xsd:double ;
+    eia:supportsTransmissionDistributionAsset xsd:string ;
+    eia:switchBetweenOilAndGas xsd:string ;
+    eia:synchronizedToGrid xsd:string ;
+    eia:technology xsd:string ;
+    eia:timeColdShutdownToFullLoad xsd:string ;
+    eia:toppingOrBottoming xsd:string ;
+    eia:unitCode xsd:string ;
+    eia:uprateOrDerateCompleted xsd:string ;
+    eia:usedForArbitrage xsd:string ;
+    eia:usedForBackupPower xsd:string ;
+    eia:usedForCoLocatedRenewableFirming xsd:string ;
+    eia:usedForExcessWindSolarGeneration xsd:string ;
+    eia:usedForFrequencyRegulation xsd:string ;
+    eia:usedForLoadFollowing xsd:string ;
+    eia:usedForLoadManagement xsd:string ;
+    eia:usedForRampingSpinningReserve xsd:string ;
+    eia:usedForSystemPeakShaving xsd:string ;
+    eia:usedForTransmissionDistributionDeferral xsd:string ;
+    eia:usedForVoltageSupport xsd:string ;
+    eia:virtualNetMeteringAgreement xsd:string ;
+    eia:winterCapacityMW xsd:double ;
+    eia:atPlant eia:Plant ;
+    eia:directlySupportsGenerator eia:Generator, oeo:OEO_00000165, oeo:OEO_00000308 ;
+    eia:hasOwnershipInterest eia:OwnershipInterest ;
+    eia:operatedByUtility eia:Utility .
+
+# eia:acCoupled
+#   label: AC coupled
+#   comment: "Y" if the storage unit is AC-coupled with another generator.
+# eia:associatedWithCHP
+#   label: associated with combined heat and power system
+#   comment: "Y" if the generator is part of a combined heat and power system, otherwise "N".
+# eia:canBypassHRSG
+#   label: can bypass heat recovery steam generator
+#   comment: "Y" if the combustion turbine can operate while bypassing the heat recovery steam generator, "N" if not, "X" if not applicable.
+# eia:capacity
+#   label: capacity
+#   comment: A generic capacity term that is never populated directly, only through its more specific subtypes.
+# eia:carbonCapture
+#   label: carbon capture technology
+# eia:cofireFuels
+#   label: cofire fuels
+#   comment: "Y" if the generator can burn several fuels at the same time, otherwise "N".
+# eia:county
+#   label: county
+# eia:dcCoupled
+#   label: DC coupled
+#   comment: "Y" if the storage unit is DC-coupled with another generator.
+# eia:dcTightlyCoupled
+#   label: DC tightly coupled
+#   comment: "Y" if the storage unit is tightly DC-coupled with another generator.
+# eia:directSupportOfAnotherUnit
+#   label: direct support of another unit
+#   comment: "Y" if the storage unit is intended for dedicated firming or for storing excess generation of other generators, "N" if not.
+# eia:dualAxisTracking
+#   label: dual-axis tracking
+#   comment: "Y" if the solar generator uses dual-axis tracking.
+# eia:ductBurners
+#   label: duct burners
+#   comment: "Y" if the combined-cycle steam part has duct burners for supplementary firing, "N" if not, "X" if not applicable.
+# eia:energySource
+#   label: energy source code
+#   comment: Fuel or energy source of the generator, drawn from the source columns Energy Source 1..6, which form a repeating group resolved via UNION in the R2RML mapping.
+# eia:energySourceName
+#   label: energy source
+#   comment: Readable name of an energy source code (eia:energySource) of the generator.
+# eia:generatorId
+#   label: generator ID
+# eia:independentStorage
+#   label: independent (not coupled)
+#   comment: "Y" if the storage unit is not coupled with another generator.
+# eia:lensesMirrors
+#   label: lenses or mirrors
+#   comment: "Y" if the solar generator concentrates light with lenses or mirrors, "N" if not.
+# eia:lifecycle
+#   label: lifecycle stage
+#   comment: Lifecycle stage of the generator: OPERABLE, PROPOSED or RETIRED. In the source these are three separate Excel sheets rather than a single field; RETIRED stands for the sheet "Retired and Canceled", which also lists cancelled and indefinitely postponed projects.
+# eia:maximumChargeRateMW
+#   label: maximum charge rate (MW)
+# eia:maximumDischargeRateMW
+#   label: maximum discharge rate (MW)
+# eia:minimumLoadMW
+#   label: minimum load (MW)
+#   comment: Lowest load in megawatts at which the generator can operate continuously.
+# eia:multipleFuels
+#   label: multiple fuels
+# eia:nameplateCapacityMW
+#   label: nameplate capacity (MW)
+# eia:nameplateEnergyCapacityMWh
+#   label: nameplate energy capacity (MWh)
+#   comment: Nameplate energy storage capacity in megawatt-hours (MWh), applicable only to storage units.
+# eia:nameplatePowerFactor
+#   label: nameplate power factor
+# eia:nameplateReactivePowerRating
+#   label: nameplate reactive power rating
+# eia:netMeteringAgreement
+#   label: net metering agreement
+#   comment: "Y" if the output is part of a net metering agreement, "N" if not, "X" if not applicable.
+# eia:numberOfTurbinesOrBuoys
+#   label: turbines or hydrokinetic buoys
+#   comment: Number of turbines or hydrokinetic buoys of the generator, as reported on the generator schedule.
+# eia:operatingMonth
+#   label: operating month
+#   comment: Month in which the generator began commercial operation (with eia:operatingYear).
+# eia:operatingYear
+#   label: operating year
+# eia:otherCombustionTechnology
+#   label: other combustion technology
+#   comment: "Y" if the generator uses another solid-fuel combustion technology, "N" if not.
+# eia:otherModificationsMonth
+#   label: other modifications month
+# eia:otherModificationsYear
+#   label: other modifications year
+# eia:otherPlannedModifications
+#   label: other planned modifications
+#   comment: "Y" if other modifications of the generator are planned, "N" if not.
+# eia:ownershipCode
+#   label: ownership code
+#   comment: "S" single ownership by the respondent, "J" jointly owned with another entity, "W" wholly owned by an entity other than the respondent.
+# eia:ownershipName
+#   label: ownership type
+#   comment: Readable name of the ownership code (eia:ownershipCode).
+# eia:parabolicTrough
+#   label: parabolic trough
+#   comment: "Y" if the solar thermal generator uses parabolic troughs, "N" if not.
+# eia:plannedOperatingMonth
+#   label: planned operating month
+#   comment: For a proposed generator: month in which commercial operation is currently expected.
+# eia:plannedOperatingYear
+#   label: planned operating year
+#   comment: For a proposed generator: year in which commercial operation is currently expected.
+# eia:plannedRetirementMonth
+#   label: planned retirement month
+# eia:plannedRetirementYear
+#   label: planned retirement year
+#   comment: Decommissioning planning.
+# eia:plannedSummerUprateMW
+#   label: planned net summer capacity uprate (MW)
+# eia:plannedWinterUprateMW
+#   label: planned net winter capacity uprate (MW)
+# eia:powerTower
+#   label: power tower
+#   comment: "Y" if the solar thermal generator uses a power tower, "N" if not.
+# eia:previouslyCanceled
+#   label: previously canceled
+#   comment: For a proposed generator: "Y" if the project had been reported as cancelled before, "N" if not.
+# eia:primeMover
+#   label: prime mover code
+# eia:primeMoverName
+#   label: prime mover
+#   comment: Readable name of the prime mover code (eia:primeMover).
+# eia:pulverizedCoalTechnology
+#   label: pulverized coal technology
+#   comment: "Y" if the generator uses pulverized coal combustion, "N" if not.
+# eia:retirementMonth
+#   label: retirement month
+#   comment: Month in which a retired generator was retired (with eia:retirementYear).
+# eia:retirementYear
+#   label: retirement year
+#   comment: Year in which a retired generator was retired. Cancelled and indefinitely postponed projects have none.
+# eia:rtoIsoLmpNode
+#   label: RTO/ISO LMP node designation
+#   comment: Locational marginal price node of the generator in the market of its regional transmission organisation or independent system operator.
+# eia:rtoIsoLocationDesignation
+#   label: RTO/ISO location designation for wholesale sales reporting
+#   comment: Location designation under which wholesale sales of the generator are reported to the Federal Energy Regulatory Commission.
+# eia:sectorCode
+#   label: sector code
+#   comment: Numeric code 1-7 of the sector named by eia:sectorName.
+# eia:sectorName
+#   label: sector name
+# eia:singleAxisTracking
+#   label: single-axis tracking
+#   comment: "Y" if the solar generator uses single-axis tracking.
+# eia:solidFuelGasification
+#   label: solid fuel gasification system
+#   comment: "Y" if the generator is part of a solid fuel gasification system, otherwise "N".
+# eia:state
+#   label: state
+# eia:status
+#   label: operating status code
+#   comment: Status code of a generator or boiler as reported (e.g. OP operating, SB standby, RE retired, CN cancelled); see eia:statusName for generators.
+# eia:statusEffectiveMonth
+#   label: status effective month
+#   comment: For a proposed generator: month since which the reported status applies.
+# eia:statusEffectiveYear
+#   label: status effective year
+#   comment: For a proposed generator: year since which the reported status applies.
+# eia:statusName
+#   label: operating status
+#   comment: Readable name of the status code (eia:status) of a generator.
+# eia:storageEnclosureType
+#   label: storage enclosure type
+#   comment: Code of the enclosure in which the storage unit is housed.
+# eia:storageTechnology
+#   label: storage technology
+#   comment: Code of a storage technology of an energy storage unit, e.g. "LIB" lithium-ion battery (up to four per unit).
+# eia:summerCapacityMW
+#   label: summer capacity (MW)
+#   comment: Summer net capacity of the generator in megawatts (MW), as reported by the source.
+# eia:supportsTransmissionDistributionAsset
+#   label: supports a transmission or distribution asset
+#   comment: "Y" if the storage unit is intended to support a specific substation, transmission or distribution asset, "N" if not.
+# eia:switchBetweenOilAndGas
+#   label: can switch between oil and natural gas
+#   comment: "Y" if the generator can switch between oil and natural gas, "N" if not, "U" unknown.
+# eia:synchronizedToGrid
+#   label: synchronized to transmission grid
+#   comment: "Y" if the generator is synchronized to the transmission grid, "N" if not, "X" if not applicable.
+# eia:technology
+#   label: technology
+# eia:timeColdShutdownToFullLoad
+#   label: time from cold shutdown to full load
+#   comment: "10M" up to 10 minutes, "1H" 10 minutes to 1 hour, "12H" 1 to 12 hours, "OVER" more than 12 hours.
+# eia:toppingOrBottoming
+#   label: topping or bottoming cycle
+#   comment: For a generator in a combined heat and power system: "T" topping cycle, "B" bottoming cycle, "X" not applicable.
+# eia:unitCode
+#   label: unit code
+#   comment: Code that groups generators operating together as one unit, e.g. the parts of a combined-cycle unit.
+# eia:uprateOrDerateCompleted
+#   label: uprate or derate completed during year
+#   comment: "Y" if a capacity uprate or derate of the generator was completed during the survey year, "N" if not.
+# eia:usedForArbitrage
+#   label: used for arbitrage
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForBackupPower
+#   label: used for backup power
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForCoLocatedRenewableFirming
+#   label: used for co-located renewable firming
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForExcessWindSolarGeneration
+#   label: used for excess wind and solar generation
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForFrequencyRegulation
+#   label: used for frequency regulation
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForLoadFollowing
+#   label: used for load following
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForLoadManagement
+#   label: used for load management
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForRampingSpinningReserve
+#   label: used for ramping or spinning reserve
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForSystemPeakShaving
+#   label: used for system peak shaving
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForTransmissionDistributionDeferral
+#   label: used for transmission and distribution deferral
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:usedForVoltageSupport
+#   label: used for voltage or reactive power support
+#   comment: Storage application: "PR" primary application, "Y" served this application during the year, "N" not.
+# eia:virtualNetMeteringAgreement
+#   label: virtual net metering agreement
+#   comment: "Y" if the output is part of a virtual net metering agreement, "N" if not, "X" if not applicable.
+# eia:winterCapacityMW
+#   label: winter capacity (MW)
+# eia:atPlant
+#   label: at plant
+# eia:directlySupportsGenerator
+#   label: directly supports generator
+#   comment: Links an energy storage unit to a generator it is dedicated to (firming or storing its excess generation).
+# eia:hasOwnershipInterest
+#   label: has ownership interest
+# eia:operatedByUtility
+#   label: operated by utility
+#   comment: Links a plant, generator or ownership record to the operating utility. No rdfs:domain is declared.

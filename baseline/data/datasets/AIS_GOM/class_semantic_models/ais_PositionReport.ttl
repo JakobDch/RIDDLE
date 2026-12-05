@@ -1,0 +1,49 @@
+@prefix ais: <https://marinecadastre.gov/ontology/ais#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: AIS position report
+# comment: A single AIS position report: the vessel's position (lon, lat), speed over ground (SOG) and course over ground (COG) at a given time. Modelled as a sosa:Observation and as a geo:Feature whose geometry is attached via geo:hasGeometry. The dataset is thinned to a 5-minute grid (see README), so gaps of several minutes occur between successive reports.
+# every ais:PositionReport is also a: geo:Feature, sosa:Observation
+ais:PositionReport a owl:Class ;
+    ais:baseDateTime xsd:dateTime ;
+    ais:courseOverGround xsd:double ;
+    ais:heading xsd:double ;
+    ais:latitude xsd:double ;
+    ais:longitude xsd:double ;
+    ais:navigationalStatus xsd:string ;
+    ais:speedOverGround xsd:double ;
+    sosa:resultTime xsd:dateTime ;
+    ais:reportOf ais:Vessel ;
+    geo:hasGeometry geo:Geometry, geo:Point ;
+    sosa:hasFeatureOfInterest ais:Vessel .
+
+# ais:baseDateTime
+#   label: report timestamp (UTC)
+#   comment: BaseDateTime of the source record, in UTC.
+# ais:courseOverGround
+#   label: course over ground
+#   comment: Course over ground in degrees, 0-359.9. The special value 360 means 'not available'. COG is the track made good over ground, while heading is the orientation of the hull; the two diverge under the influence of current and wind.
+# ais:heading
+#   label: true heading
+#   comment: Heading in degrees, 0-359; the value 511 means 'not available'.
+# ais:latitude
+#   label: latitude (WGS84)
+# ais:longitude
+#   label: longitude (WGS84)
+# ais:navigationalStatus
+#   label: navigational status code
+#   comment: Navigational status per the ITU code list: 0 under way using engine, 1 at anchor, 2 not under command, 5 moored, 7 engaged in fishing, 15 undefined. The value is self-reported by the vessel.
+# ais:speedOverGround
+#   label: speed over ground
+#   comment: Speed over ground in knots. The special value 102.3 means 'not available' in AIS and is not a real speed value; it must be filtered out of averages.
+# sosa:resultTime
+#   label: result time
+#   comment: The result time is the instant of time when the Observation, Actuation or Sampling activity was completed.
+# ais:reportOf
+#   label: position report of vessel
+# sosa:hasFeatureOfInterest
+#   label: has feature of interest
+#   comment: A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled.

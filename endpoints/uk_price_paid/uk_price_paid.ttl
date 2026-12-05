@@ -1,0 +1,202 @@
+@prefix ukpp:    <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+
+# UK Price Paid Data (HM Land Registry, England + Wales)
+# Source: HM Land Registry. OGL v3.0 — with address data reservation (Royal Mail /
+# Ordnance Survey), see ATTRIBUTION.md and the column table in the README.
+#
+# Deliberate modelling contrast to `dvf`
+# Both datasets describe the same subject matter (real estate transaction
+# with price, property, region), but are modelled independently. The ontologies
+# do not import each other; they meet exclusively in the
+# shared alignment module (re-alignment.ttl).
+#
+# The four structural contrasts:
+#   1. Counting unit: ukpp:Transaction = one property. dvf:Mutation = one
+#      transaction that can bundle n properties (2.8 rows per mutation).
+#      -> "How many sales?" is answered differently per jurisdiction.
+#   2. Price repetition: In the UK the price appears exactly once per row; the
+#      DVF double-counting trap does not exist here at all.
+#   3. Property description: the UK has property_type/tenure (freehold/leasehold)
+#      — a legal concept that the French register does not record.
+#      FR, on the other hand, has parcel area, number of rooms and cadastral key,
+#      which the UK does not have (after dropping the address data).
+#   4. Category: UK A/B (standard vs. repossession/buy-to-let/other) is
+#      a statement about the circumstances of the sale; FR nature_mutation is
+#      a statement about the legal form of the transaction. Not congruent,
+#      and no mapping is deliberately invented.
+#
+# GEO asymmetry (due to licensing, not to modelling): FR carries
+# a point geometry per parcel (geo:asWKT). The UK carries no geometry — the
+# address fields may not be redistributed, and without them there is no
+# point. The regional reference runs exclusively via the postcode district.
+#
+# Reuse instead of building our own:
+#   realign: shared alignment module
+#   locn:    W3C Core Location Vocabulary (locn:postCode for the outward code)
+#   dct:     date
+#   skos:    PropertyType / Tenure / PPD category as code lists
+#   NUTS:    data.europa.eu/nuts/code/... as region IRIs
+
+<https://w3id.org/benchmark/uk-price-paid>
+    a owl:Ontology ;
+    dct:title "UK Price Paid — property transaction vocabulary (England and Wales)"@en ;
+    dct:description """Vocabulary for HM Land Registry Price Paid Data.
+        Deliberately modelled independently from the French DVF vocabulary:
+        one flat transaction per property, with tenure and PPD category as
+        first-class code lists. Address fields are absent by licence, not by
+        oversight."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source <https://www.gov.uk/guidance/about-the-price-paid-data> ;
+    owl:imports <https://w3id.org/benchmark/real-estate-alignment> ;
+    rdfs:seeAlso <http://www.w3.org/ns/locn> , <http://data.europa.eu/nuts> ;
+    owl:versionInfo "1.1 (2026-11-04)" .
+
+# 1. Classes
+
+ukpp:Transaction a owl:Class ;
+    rdfs:subClassOf realign:PropertyTransaction ;
+    rdfs:label "price paid transaction"@en ;
+    rdfs:comment """A single property sale lodged with HM Land Registry, identified by the register's transaction GUID. One row equals one property, so the price appears exactly once. Coverage is England and Wales only, excluding Scotland and Northern Ireland."""@en .
+
+ukpp:Property a owl:Class ;
+    rdfs:subClassOf realign:RealProperty ;
+    rdfs:label "transacted property"@en ;
+    rdfs:comment """The property that was sold. Street, house number, flat designation, town, district and county carry Royal Mail/Ordnance Survey third-party rights and are not redistributed; what remains is the property type, tenure (freehold/leasehold), new-build flag and postcode district, so an individual property cannot be uniquely identified from this class alone."""@en .
+
+ukpp:PostcodeDistrict a owl:Class ;
+    rdfs:label "postcode district (outward code)"@en ;
+    rdfs:comment """The outward part of a UK postcode, e.g. 'PL6'; the coarsest geographic unit still able to carry the regional join, averaging around 1,180 postcodes per district. The full postcode unit is not stored, and since postcode districts do not respect administrative boundaries, the mapping to LAD/ITL/NUTS is a best fit whose quality is given by ukpp:ladShare."""@en .
+
+ukpp:LocalAuthorityDistrict a owl:Class ;
+    rdfs:label "local authority district"@en ;
+    rdfs:comment "ONS local authority district (GSS code, e.g. E06000026)."@en .
+
+ukpp:ITLRegion a owl:Class ;
+    rdfs:label "ITL region"@en ;
+    rdfs:comment """A region of the UK International Territorial Levels (ITL) classification published by the ONS, at level 1 (e.g. TLI London), level 2 (e.g. TLH2 Bedfordshire and Hertfordshire) or level 3 (e.g. TLH27 South West Hertfordshire). Each local authority district lies in exactly one region per level."""@en .
+
+# 2. Code lists (SKOS)
+
+ukpp:PropertyType a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "property type"@en ;
+    rdfs:comment """D=Detached, S=Semi-detached, T=Terraced, F=Flat/maisonette, O=Other; the 'Other' value appears only from October 2013 onward and almost always falls into PPD category B."""@en .
+
+ukpp:Tenure a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "tenure (duration)"@en ;
+    rdfs:comment """F=Freehold, L=Leasehold. An English legal concept with no
+        counterpart in the French register — therefore deliberately NOT lifted
+        into the alignment."""@en .
+
+ukpp:PPDCategory a owl:Class ;
+    rdfs:subClassOf realign:TransactionCategory ;
+    rdfs:label "PPD category type"@en ;
+    rdfs:comment """The PPD (Price Paid Data) category distinguishing which transfers are counted as a sale. Category A is a Standard Price Paid entry: a single residential property sold at full market value in an arm's-length transaction to a private individual, recorded since 1995. Category B is an Additional Price Paid entry, covering repossessions/power-of-sale transactions, buy-to-lets identifiable through a mortgage, transfers to non-private individuals, and 'Other' property types, recorded only from October 2013 onward."""@en .
+
+ukpp:propertyTypeScheme a skos:ConceptScheme ;
+    rdfs:label "HM Land Registry property type code list"@en .
+ukpp:tenureScheme a skos:ConceptScheme ;
+    rdfs:label "HM Land Registry tenure code list"@en .
+ukpp:ppdCategoryScheme a skos:ConceptScheme ;
+    rdfs:label "HM Land Registry PPD category code list"@en ;
+    dct:source <https://www.gov.uk/guidance/about-the-price-paid-data> .
+
+# 3. Properties
+
+ukpp:pricePaid a owl:DatatypeProperty ;
+    rdfs:subPropertyOf realign:transactionPrice ;
+    rdfs:domain ukpp:Transaction ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "price paid (GBP)"@en ;
+    rdfs:comment """'The amount stated on the transfer deed', i.e. the purchase price per the transfer deed, given in GBP as an integer, excluding stamp duty and legal/agency costs; not directly comparable to dvf:landValue owing to differing currency, VAT treatment and unit of reference, and no currency conversion is performed."""@en .
+
+ukpp:dateOfTransfer a owl:DatatypeProperty ;
+    rdfs:subPropertyOf realign:transactionDate ;
+    rdfs:domain ukpp:Transaction ; rdfs:range xsd:date ;
+    rdfs:label "date of transfer"@en ;
+    rdfs:comment """Date of transfer per the deed, not the date of registration."""@en .
+
+ukpp:isNewBuild a owl:DatatypeProperty ;
+    rdfs:domain ukpp:Transaction ; rdfs:range xsd:boolean ;
+    rdfs:label "is new build"@en ;
+    rdfs:comment """Source values Old/New (Y/N); Y means new build/first occupation, N means existing stock. Relevant to price comparison because UK new builds de facto include VAT while existing stock does not."""@en .
+
+ukpp:hasPropertyType a owl:ObjectProperty ;
+    rdfs:range ukpp:PropertyType ; rdfs:label "has property type"@en .
+
+ukpp:hasTenure a owl:ObjectProperty ;
+    rdfs:range ukpp:Tenure ; rdfs:label "has tenure"@en .
+
+ukpp:hasPPDCategory a owl:ObjectProperty ;
+    rdfs:subPropertyOf realign:hasCategory ;
+    rdfs:range ukpp:PPDCategory ; rdfs:label "has PPD category"@en .
+
+ukpp:recordStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "record status"@en ;
+    rdfs:comment """A=Addition, C=Change, D=Delete; relevant only in monthly update files."""@en .
+
+ukpp:inPostcodeDistrict a owl:ObjectProperty ;
+    rdfs:domain ukpp:Transaction ; rdfs:range ukpp:PostcodeDistrict ;
+    rdfs:label "in postcode district"@en .
+
+ukpp:outwardCode a owl:DatatypeProperty ;
+    rdfs:subPropertyOf locn:postCode ;
+    rdfs:domain ukpp:PostcodeDistrict ; rdfs:range xsd:string ;
+    rdfs:label "outward code"@en ;
+    rdfs:comment """The outward code only (e.g. 'PL6'); the full postcode is Royal Mail/Ordnance Survey licensed and is not stored."""@en .
+
+ukpp:inLocalAuthority a owl:ObjectProperty ;
+    rdfs:range ukpp:LocalAuthorityDistrict ;
+    rdfs:label "in local authority district"@en .
+
+ukpp:gssCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "GSS code"@en .
+
+ukpp:itl3Code a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "ITL level 3 code"@en ;
+    rdfs:comment """The UK-internal successor to the NUTS3 codes (TLK41 instead of UKK41); the prefix mapping TL to UK is syntactically 1:1, but the underlying geography was redrawn after Brexit (see ukpp:nuts3BestEffort)."""@en .
+
+ukpp:itlCode a owl:DatatypeProperty ;
+    rdfs:domain ukpp:ITLRegion ; rdfs:range xsd:string ;
+    rdfs:label "ITL code"@en ;
+    rdfs:comment """The ONS code of an ITL region, e.g. TLI (level 1), TLH2 (level 2), TLH27 (level 3)."""@en .
+
+ukpp:itlLevel a owl:DatatypeProperty ;
+    rdfs:domain ukpp:ITLRegion ; rdfs:range xsd:integer ;
+    rdfs:label "ITL level"@en ;
+    rdfs:comment """The level of an ITL region: 1, 2 or 3."""@en .
+
+ukpp:inITL1Region a owl:ObjectProperty ;
+    rdfs:domain ukpp:LocalAuthorityDistrict ; rdfs:range ukpp:ITLRegion ;
+    rdfs:label "in ITL level 1 region"@en .
+
+ukpp:inITL2Region a owl:ObjectProperty ;
+    rdfs:domain ukpp:LocalAuthorityDistrict ; rdfs:range ukpp:ITLRegion ;
+    rdfs:label "in ITL level 2 region"@en .
+
+ukpp:inITL3Region a owl:ObjectProperty ;
+    rdfs:domain ukpp:LocalAuthorityDistrict ; rdfs:range ukpp:ITLRegion ;
+    rdfs:label "in ITL level 3 region"@en .
+
+ukpp:nuts3BestEffort a owl:ObjectProperty ;
+    rdfs:label "NUTS-3 region (best effort)"@en ;
+    rdfs:comment """The NUTS3 IRI mirrored from the ITL3 code. Measured against the GISCO NUTS 2021 list, only 122 of 182 ITL3 codes (67.0 percent) map to an existing NUTS3 concept, while at ITL1/NUTS1 it is 12 of 12 (100 percent); only the NUTS1 level therefore carries realign:nutsRegion. No rdfs:range is declared, since the target vocabulary supplies its own instances."""@en ;
+    rdfs:seeAlso <http://data.europa.eu/nuts> .
+
+ukpp:ladShare a owl:DatatypeProperty ;
+    rdfs:domain ukpp:PostcodeDistrict ; rdfs:range xsd:decimal ;
+    rdfs:label "share of postcodes in the assigned local authority"@en ;
+    rdfs:comment """Quality measure of the best-fit mapping: 1.0 means the district lies entirely within one LAD, while a value below 1.0 means it spans several, making the regional assignment correspondingly imprecise."""@en .
+
+ukpp:vintage a owl:DatatypeProperty ;
+    rdfs:range xsd:gYear ; rdfs:label "source file vintage"@en .

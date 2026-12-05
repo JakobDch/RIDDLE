@@ -1,0 +1,20 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Equipment variant
+# comment: equipment variants which are build into a specific vehicle
+cx:EquipmentVariant a owl:Class ;
+    cx:equipmentCode xsd:string ;
+    cx:equipmentDescription xsd:string ;
+    cx:equipmentGroup xsd:string .
+
+# cx:equipmentCode
+#   label: code
+#   comment: The equipment variants code
+# cx:equipmentDescription
+#   label: description
+#   comment: The equipment variants description
+# cx:equipmentGroup
+#   label: group
+#   comment: The equipment variants group

@@ -1,0 +1,66 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: linked charity
+# comment: A subsidiary charity sharing the registered charity number of a main charity but carrying its own linked charity number (> 0).
+# every ccew:LinkedCharity is also a: ccew:Charity, foaf:Agent, foaf:Organization, org:FormalOrganization, org:Organization, org:OrganizationalUnit
+ccew:LinkedCharity a owl:Class ;
+    ccew:areaOfBenefit xsd:string ;
+    ccew:charitableObjects xsd:string ;
+    ccew:governingDocument xsd:string ;
+    ccew:linkedCharityNumber xsd:integer ;
+    ccew:previousName xsd:string ;
+    ccew:registeredCharityNumber xsd:string ;
+    ccew:registrationStatus xsd:string ;
+    ccew:workingName xsd:string ;
+    org:identifier xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    ccew:hasPolicy skos:Concept ;
+    ccew:hasRegisterEvent prov:Activity ;
+    org:subOrganizationOf foaf:Agent ;
+    org:transitiveSubOrganizationOf foaf:Agent .
+
+# ccew:areaOfBenefit
+#   label: area of benefit
+#   comment: The area of benefit stated in the governing document.
+# ccew:charitableObjects
+#   label: charitable objects
+#   comment: The charity's objects (purposes) as set out in its governing document.
+# ccew:governingDocument
+#   label: governing document
+#   comment: Description of the charity's governing document (type, date, amendments).
+# ccew:linkedCharityNumber
+#   label: linked charity number
+# ccew:previousName
+#   label: previous name
+#   comment: A name the charity was registered under before.
+# ccew:registeredCharityNumber
+#   label: registered charity number
+#   comment: The Charity Commission registration number. This is the value registered under GLEIF Registration Authority RA000589; see ccew:gleifRegistryId.
+# ccew:registrationStatus
+#   label: registration status
+#   comment: 'Registered' or 'Removed'.
+# ccew:workingName
+#   label: working name
+#   comment: A name the charity works under besides its registered name.
+# org:identifier
+#   label: identifier
+#   comment: Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.
+# ccew:hasPolicy
+#   label: has policy
+#   comment: A written policy the charity reports having.
+# ccew:hasRegisterEvent
+#   label: has register event
+# org:subOrganizationOf
+#   label: subOrganization of
+#   comment: Represents hierarchical containment of Organizations or OrganizationalUnits; indicates an Organization which contains this Organization. Inverse of `org:hasSubOrganization`.
+# org:transitiveSubOrganizationOf
+#   label: transitive sub-organization
+#   comment: The transitive closure of subOrganizationOf, giving a representation of all organizations that contain this one. Note that technically this is a super property of the transitive closure so it could contain additional assertions but such usage is discouraged.

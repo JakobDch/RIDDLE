@@ -1,0 +1,9 @@
+@prefix ecfo: <https://w3id.org/ecfo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Chemical compound
+# comment: Pure chemical substance consisting of two or more different chemical elements (source: https://www.wikidata.org/wiki/Q11173)
+ecfo:ChemicalCompound a owl:Class ;
+    rdfs:label xsd:string .

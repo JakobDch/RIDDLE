@@ -1,0 +1,18 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellboreOilSample is also a: n11:Entity, snap:Continuant
+npdv:WellboreOilSample a owl:Class ;
+    npdv:dateOilSampleReceived xsd:date ;
+    npdv:dateOilSampleTest xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:oilSampleBottomDepth xsd:decimal ;
+    npdv:oilSampleFluidType xsd:string ;
+    npdv:oilSampleTestNumber xsd:string ;
+    npdv:oilSampleTestType xsd:string ;
+    npdv:oilSampleTopDepth xsd:decimal ;
+    npdv:oilSampleTestForWellbore n11:Entity .

@@ -1,0 +1,283 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix oriont:  <https://orienting.eu/oriont#> .
+@prefix ext:     <https://orienting.eu/oriont-ext#> .
+@prefix agriext: <https://orienting.eu/oriont-agri-ext#> .
+
+# R2RML: Agribalyse 3.1 (ADEME) -> ORIONT
+# Source : sources/agribalyse/mapping/schema.sql (unpivoted from three open CSV distributions)
+# Target : ORIONT + oriont-ext (KG4S2026) + oriont-agri-ext (this dataset)
+# Engine : Ontop (PostgreSQL)
+#
+# Role in the benchmark — the alignment case
+# Deliberately not joined to uslci or traci by identifier: Agribalyse
+# uses the EF 3.0 method, French labels and CIQUAL/AGB codes, none of which map
+# onto FEDEFL UUIDs. Answering "compare the climate impact of X across the two
+# databases" therefore requires semantic alignment across impact categories, not
+# a key join. That is the harder and more realistic federation case.
+#
+# The one soft anchor is `lci_name`, which is English in the source and names the
+# underlying inventory process.
+#
+# IRI strategy
+#   FoodProduct       https://agribalyse.ademe.fr/data/product/{code_agb}
+#   CharacterisedResult .../data/result/{code_agb}/{category_code}[/{stage_code}]
+#   ImpactCategory    .../data/impactcategory/{category_code}
+#   LCStage           .../data/lcstage/{stage_code}
+#   Ingredient        .../data/ingredient/{code_agb}/{ingredient_seq}
+
+
+# 1. Food product (an ORIONT Activity)
+
+<#ProductMap>
+    rr:logicalTable [ rr:tableName "agb_product" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ;
+        rr:class agriext:FoodProduct
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasAgbCode ;
+        rr:objectMap [ rr:column "code_agb" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasCiqualCode ;
+        rr:objectMap [ rr:column "code_ciqual" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasActivityName ;
+        rr:objectMap [ rr:column "nom_produit_francais" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "nom_produit_francais" ; rr:language "fr" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "lci_name" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasLciName ;
+        rr:objectMap [ rr:column "lci_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasFoodGroup ;
+        rr:objectMap [ rr:column "groupe_aliment" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasFoodSubGroup ;
+        rr:objectMap [ rr:column "sous_groupe_aliment" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasDataQualityRating ;
+        rr:objectMap [ rr:column "dqr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasSeasonCode ;
+        rr:objectMap [ rr:column "code_saison" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasPackagingApproach ;
+        rr:objectMap [ rr:column "approche_emballage" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasPreparationMode ;
+        rr:objectMap [ rr:column "preparation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasDeliveryMode ;
+        rr:objectMap [ rr:column "livraison" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Impact categories and life cycle stages
+
+# Air freight as boolean (the source holds the code string "0"/"1") and the
+# four DQR criteria from the stage file. Not mapped: score_unique_ef (copy of the
+# ef_single_score result), dqr_global (DQR at full precision; the two-decimal
+# value from the synthesis file is agriext:hasDataQualityRating).
+<#ProductDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code_agb, dqr_p, dqr_tir, dqr_gr, dqr_ter,
+               CASE WHEN code_avion = '1' THEN TRUE WHEN code_avion = '0' THEN FALSE END AS air_freighted
+        FROM agb_product
+    """ ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:isAirFreighted ;
+        rr:objectMap [ rr:column "air_freighted" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasDqrPrecision ;
+        rr:objectMap [ rr:column "dqr_p" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasDqrTimeRepresentativeness ;
+        rr:objectMap [ rr:column "dqr_tir" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasDqrGeographicalRepresentativeness ;
+        rr:objectMap [ rr:column "dqr_gr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasDqrTechnologicalRepresentativeness ;
+        rr:objectMap [ rr:column "dqr_ter" ; rr:datatype xsd:double ]
+    ] .
+
+<#ImpactCategoryMap>
+    rr:logicalTable [ rr:tableName "agb_impact_category" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/impactcategory/{category_code}" ;
+        rr:class oriont:ImpactCategory
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_fr" ; rr:language "fr" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasCategoryNameFrench ;
+        rr:objectMap [ rr:column "name_fr" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasCategoryUnit ;
+        rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ]
+    ] .
+
+<#LCStageMap>
+    rr:logicalTable [ rr:tableName "agb_stage" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/lcstage/{stage_code}" ;
+        rr:class oriont:LCStage
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasStageNameFrench ;
+        rr:objectMap [ rr:column "name_fr" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Characterised results
+
+# Total per product and category (no stage)
+<#ProductImpactMap>
+    rr:logicalTable [ rr:tableName "agb_product_impact" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/result/{code_agb}/{category_code}" ;
+        rr:class agriext:CharacterisedResult
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasResultValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:resultOf ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:forImpactCategory ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/impactcategory/{category_code}" ]
+    ] .
+
+# Reverse direction: product -> result (ORIONT hasLCIAResult)
+<#ProductResultLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code_agb, category_code FROM agb_product_impact
+    """ ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasLCIAResult ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/result/{code_agb}/{category_code}" ]
+    ] .
+
+# Per life cycle stage
+<#StageImpactMap>
+    rr:logicalTable [ rr:tableName "agb_product_stage_impact" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/result/{code_agb}/{category_code}/{stage_code}" ;
+        rr:class agriext:CharacterisedResult
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasResultValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:resultOf ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:forImpactCategory ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/impactcategory/{category_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:forLifeCycleStage ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/lcstage/{stage_code}" ]
+    ] .
+
+<#ProductStageLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT code_agb, stage_code FROM agb_product_stage_impact
+    """ ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasLCStage ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/lcstage/{stage_code}" ]
+    ] .
+
+
+# 4. Ingredients
+
+<#IngredientMap>
+    rr:logicalTable [ rr:tableName "agb_ingredient" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/ingredient/{code_agb}/{ingredient_seq}" ;
+        rr:class agriext:Ingredient
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasIngredientName ;
+        rr:objectMap [ rr:column "ingredient_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "ingredient_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasLciName ;
+        rr:objectMap [ rr:column "lci_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProductIngredientMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT code_agb, ingredient_seq FROM agb_ingredient
+    """ ] ;
+    rr:subjectMap [ rr:template "https://agribalyse.ademe.fr/data/product/{code_agb}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasIngredient ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/ingredient/{code_agb}/{ingredient_seq}" ]
+    ] .
+
+<#IngredientImpactMap>
+    rr:logicalTable [ rr:tableName "agb_ingredient_impact" ] ;
+    rr:subjectMap [
+        rr:template "https://agribalyse.ademe.fr/data/result/{code_agb}/ing{ingredient_seq}/{category_code}" ;
+        rr:class agriext:CharacterisedResult
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:hasResultValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agriext:forImpactCategory ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/impactcategory/{category_code}" ]
+    ] ;
+    # Which ingredient the result belongs to
+    rr:predicateObjectMap [
+        rr:predicate agriext:resultOfIngredient ;
+        rr:objectMap [ rr:template "https://agribalyse.ademe.fr/data/ingredient/{code_agb}/{ingredient_seq}" ]
+    ] .

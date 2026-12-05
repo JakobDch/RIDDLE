@@ -1,0 +1,98 @@
+@prefix cms: <https://data.cms.gov/ontology/medicare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Organization
+# comment: A healthcare provider organisation (hospital, practice).
+syn:Organization a owl:Class ;
+    cms:addressLine1 xsd:string ;
+    cms:addressLine2 xsd:string ;
+    cms:associateId xsd:string ;
+    cms:ccn xsd:string ;
+    cms:city xsd:string ;
+    cms:convertedToRuralEmergencyHospital xsd:string ;
+    cms:doingBusinessAsName xsd:string ;
+    cms:enrollmentId xsd:string ;
+    cms:enrollmentState xsd:string ;
+    cms:formerCcn xsd:string ;
+    cms:hasMultipleNpis xsd:string ;
+    cms:hospitalSubgroup xsd:string ;
+    cms:incorporationDate xsd:date ;
+    cms:incorporationState xsd:string ;
+    cms:locationOtherTypeText xsd:string ;
+    cms:npi xsd:string ;
+    cms:organizationOtherTypeText xsd:string ;
+    cms:organizationTypeStructure xsd:string ;
+    cms:practiceLocationType xsd:string ;
+    cms:proprietaryNonprofit xsd:string ;
+    cms:providerTypeCode xsd:string ;
+    cms:providerTypeText xsd:string ;
+    cms:rehConversionDate xsd:date ;
+    cms:state xsd:string ;
+    cms:subgroupOtherText xsd:string ;
+    cms:zipCode xsd:string ;
+    rdfs:label xsd:string ;
+    cms:hasOwnershipInterest cms:OwnershipInterest .
+
+# cms:addressLine1
+#   label: address line 1
+# cms:addressLine2
+#   label: address line 2
+# cms:associateId
+#   label: PECOS associate ID
+#   comment: Identifier of the enrolled organisation in the Medicare enrollment system (PECOS); one organisation can hold several enrollments.
+# cms:ccn
+#   label: CMS certification number
+#   comment: The CCN (CMS Certification Number), the key linking enrollment and care aggregate records.
+# cms:city
+#   label: city
+# cms:convertedToRuralEmergencyHospital
+#   label: converted to rural emergency hospital
+# cms:doingBusinessAsName
+#   label: doing-business-as name
+# cms:enrollmentId
+#   label: enrollment ID
+# cms:enrollmentState
+#   label: enrollment state
+# cms:formerCcn
+#   label: CCN before rural emergency hospital conversion
+#   comment: CMS Certification Number of the critical access hospital or hospital before it converted to a rural emergency hospital.
+# cms:hasMultipleNpis
+#   label: has multiple NPIs
+#   comment: True if the enrollment is associated with more than one National Provider Identifier.
+# cms:hospitalSubgroup
+#   label: hospital subgroup
+#   comment: Hospital subgroup, resolved from the 13 Y/N columns via UNION; a hospital can carry several values.
+# cms:incorporationDate
+#   label: incorporation date
+# cms:incorporationState
+#   label: incorporation state
+# cms:locationOtherTypeText
+#   label: other practice location type
+# cms:npi
+#   label: national provider identifier
+# cms:organizationOtherTypeText
+#   label: other organisation type
+# cms:organizationTypeStructure
+#   label: organization type structure
+# cms:practiceLocationType
+#   label: practice location type
+# cms:proprietaryNonprofit
+#   label: proprietary or non-profit code
+#   comment: P = proprietary, N = non-profit, as recorded in the enrollment.
+# cms:providerTypeCode
+#   label: provider type code
+# cms:providerTypeText
+#   label: provider type
+# cms:rehConversionDate
+#   label: rural emergency hospital conversion date
+# cms:state
+#   label: state
+# cms:subgroupOtherText
+#   label: other hospital subgroup
+# cms:zipCode
+#   label: ZIP code
+# cms:hasOwnershipInterest
+#   label: has ownership interest

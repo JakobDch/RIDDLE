@@ -1,0 +1,44 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Provider
+# comment: An individual clinician working for an organisation.
+syn:Provider a owl:Class ;
+    syn:hasAddress xsd:string ;
+    syn:hasCity xsd:string ;
+    syn:hasEncounterCount xsd:integer ;
+    syn:hasGender xsd:string ;
+    syn:hasLatitude xsd:double ;
+    syn:hasLongitude xsd:double ;
+    syn:hasName xsd:string ;
+    syn:hasProcedureCount xsd:integer ;
+    syn:hasSpeciality xsd:string ;
+    syn:hasState xsd:string ;
+    syn:hasZip xsd:string ;
+    syn:hasOrganization syn:Organization .
+
+# syn:hasAddress
+#   label: has address
+# syn:hasCity
+#   label: has city
+# syn:hasEncounterCount
+#   label: has number of encounters
+# syn:hasGender
+#   label: has gender
+# syn:hasLatitude
+#   label: has latitude
+# syn:hasLongitude
+#   label: has longitude
+# syn:hasName
+#   label: has name
+# syn:hasProcedureCount
+#   label: has number of procedures
+# syn:hasSpeciality
+#   label: has speciality
+# syn:hasState
+#   label: has state
+# syn:hasZip
+#   label: has ZIP code
+# syn:hasOrganization
+#   label: has organization

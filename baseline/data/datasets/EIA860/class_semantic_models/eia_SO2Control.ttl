@@ -1,0 +1,86 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: sulfur dioxide control
+# comment: A sulfur dioxide control (flue gas desulfurization unit, including dry sorbent injection) of a plant, identified per plant by its control ID.
+eia:SO2Control a owl:Class ;
+    eia:byproductRecovery xsd:string ;
+    eia:coalAshSpecification xsd:double ;
+    eia:coalSulfurSpecification xsd:double ;
+    eia:controlId xsd:string ;
+    eia:disposalCostThousandUSD xsd:double ;
+    eia:fgdTrainsFullLoad xsd:integer ;
+    eia:fgdTrainsTotal xsd:integer ;
+    eia:flueGasBypass xsd:string ;
+    eia:flueGasEnteringPercent xsd:double ;
+    eia:gasExitRateCFM xsd:double ;
+    eia:gasExitTemperatureF xsd:double ;
+    eia:otherCostThousandUSD xsd:double ;
+    eia:pondLandfillRequirement xsd:double ;
+    eia:sludgePond xsd:string ;
+    eia:sludgePondLined xsd:string ;
+    eia:so2ControlType xsd:string ;
+    eia:sorbentType xsd:string ;
+    eia:structureCostThousandUSD xsd:double ;
+    eia:sulfurEmissionRateLbPerHour xsd:double ;
+    eia:sulfurRemovalEfficiency xsd:double ;
+    eia:totalCostThousandUSD xsd:double ;
+    eia:atPlant eia:Plant .
+
+# eia:byproductRecovery
+#   label: byproduct recovery
+#   comment: "Y" if the desulfurization unit recovers a salable byproduct, "N" if not.
+# eia:coalAshSpecification
+#   label: design coal ash content (percent)
+#   comment: Design fuel specification for ash when burning coal or petroleum coke, percent by weight.
+# eia:coalSulfurSpecification
+#   label: design coal sulfur content (percent)
+#   comment: Design fuel specification for sulfur when burning coal or petroleum coke, percent by weight.
+# eia:controlId
+#   label: control ID
+#   comment: Identifier of a particulate matter, sulfur dioxide, nitrogen oxide or mercury control within its plant.
+# eia:disposalCostThousandUSD
+#   label: cost of disposal facilities (thousand dollars)
+# eia:fgdTrainsFullLoad
+#   label: scrubber trains operated at full load
+# eia:fgdTrainsTotal
+#   label: scrubber trains (total)
+#   comment: Total number of scrubber trains of the desulfurization unit.
+# eia:flueGasBypass
+#   label: flue gas can bypass the desulfurization unit
+#   comment: "Y"/"N" as reported (the source also uses lower-case "y"/"n").
+# eia:flueGasEnteringPercent
+#   label: flue gas entering the unit (percent of total)
+# eia:gasExitRateCFM
+#   label: flue gas exit rate (cubic feet per minute)
+# eia:gasExitTemperatureF
+#   label: flue gas exit temperature (Fahrenheit)
+# eia:otherCostThousandUSD
+#   label: other costs (thousand dollars)
+# eia:pondLandfillRequirement
+#   label: pond and landfill requirement (acre-feet per year)
+# eia:sludgePond
+#   label: sludge pond
+#   comment: "Y" if the desulfurization unit has a sludge pond, "N" if not.
+# eia:sludgePondLined
+#   label: sludge pond lined
+#   comment: "Y" if the sludge pond is lined, "N" if not, "NA" not applicable.
+# eia:so2ControlType
+#   label: sulfur dioxide control type code
+#   comment: Type of a sulfur dioxide control, e.g. "SP" spray type wet scrubber, "SD" spray dryer, "DSI" dry sorbent injection (up to four per control).
+# eia:sorbentType
+#   label: sorbent type code
+#   comment: Sorbent used by a sulfur dioxide control, e.g. "LS" limestone, "LI" lime, "TR" trona (up to four per control).
+# eia:structureCostThousandUSD
+#   label: cost of structures (thousand dollars)
+# eia:sulfurEmissionRateLbPerHour
+#   label: sulfur dioxide emission rate (pounds per hour)
+# eia:sulfurRemovalEfficiency
+#   label: sulfur dioxide removal efficiency (percent)
+#   comment: Design sulfur dioxide removal efficiency at full load, in percent.
+# eia:totalCostThousandUSD
+#   label: total cost (thousand dollars)
+#   comment: Total installed cost of the cooling system, flue gas desulfurization unit or emission control equipment, in thousands of US dollars.
+# eia:atPlant
+#   label: at plant

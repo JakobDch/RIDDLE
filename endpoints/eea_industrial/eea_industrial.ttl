@@ -1,0 +1,714 @@
+@prefix eea:   <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+@prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix dd:    <http://dd.eionet.europa.eu/vocabulary/> .
+
+# EEA Industrial Reporting (E-PRTR + IED/LCP) — Ontology
+# Approach: a lean TBox of our own for the structure, maximum reuse of
+# external SKOS vocabularies for the VALUES.
+#
+# There is no official E-PRTR/IED OWL ontology. The data model of the
+# Commission Implementing Decision (EU) 2018/1135 exists only as an XML schema.
+# The associated code lists, however, are published as SKOS/RDF
+# (Eionet Data Dictionary) — and exactly those are used here.
+#
+# Decisive point: pollutants, media, waste treatments and
+#    activities are not strings but IRIs into the Eionet code lists:
+#
+#      eea:pollutant  -> dd:EPRTRandLCP/EPRTRPollutantCodeValue/SOX
+#      eea:medium     -> dd:EPRTRandLCP/MediumCodeValue/AIR
+#      eea:wasteTreatment -> dd:EPRTRandLCP/WasteTreatmentValue/D
+#      eea:iedActivity    -> dd:ied/annex1/4_1
+#
+#    This makes "all mercury emitters" answerable across sources
+#    without having to compare character strings.
+#    Countries go through the same countries SKOS IRIs as `eu_vocabularies`
+#    (data.europa.eu/resource/authority/country/DEU).
+#
+# Structure: the four-level INSPIRE hierarchy of the theme "Production and
+# Industrial Facilities" (PF) is replicated, but not imported — the
+# INSPIRE PF schema is GML-based and carries no OWL classes that could
+# sensibly be hooked in here as superclasses. The names, however, follow it
+# deliberately (ProductionSite / ProductionFacility /
+# ProductionInstallation / ProductionInstallationPart).
+#
+# Properties that occur on several classes (eea:reportingYear,
+#    eea:inCountry, geo:lat, ...) deliberately get no rdfs:domain
+#    (a domain would silently create
+#    instances via OWL inheritance and distort
+#    counts).
+
+<https://www.eea.europa.eu/ontology/industrial#>
+    a owl:Ontology ;
+    dct:title "EEA Industrial Reporting Ontology (E-PRTR / IED / LCP)"@en ;
+    dct:description """Vocabulary for the European industrial emissions
+        register: the four-level INSPIRE hierarchy of production sites,
+        facilities, installations and installation parts, together with
+        pollutant releases, off-site transfers, waste transfers, energy
+        inputs of large combustion plants, permits and inspections.
+        Coded values are NOT modelled here — they are reused as IRIs from
+        the Eionet Data Dictionary SKOS vocabularies."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source <https://doi.org/10.2909/657ac3cb-affa-4295-a4a9-27b4f539adab> ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/> ,
+                 <http://inspire.ec.europa.eu/theme/pf> ,
+                 <http://publications.europa.eu/resource/authority/country> ;
+    owl:versionInfo "1.0 (2026-08-07), source data version 16.0 (Feb 2026)" .
+
+
+# 1. The four INSPIRE levels
+# The difference from eia860 (Utility -> Plant -> Generator) is not only the
+# number of levels: here identity itself is handled differently. Each level
+# carries an INSPIRE ID, a URI-like string assigned by the member-state
+# authority. There is no central number assignment.
+
+eea:ProductionSite a owl:Class ;
+    rdfs:label "production site"@en ;
+    rdfs:comment """Outermost level: the geographic site. Groups facilities that share a location."""@en .
+
+eea:ProductionFacility a owl:Class ;
+    rdfs:label "production facility"@en ;
+    rdfs:comment """The E-PRTR reporting unit — the entity whose pollutant releases are published."""@en .
+
+eea:ProductionInstallation a owl:Class ;
+    rdfs:label "production installation"@en ;
+    rdfs:comment """The IED permitting unit. One facility can hold several installations, each with its own permit, BAT conclusions and inspection schedule."""@en .
+
+eea:ProductionInstallationPart a owl:Class ;
+    rdfs:label "production installation part"@en ;
+    rdfs:comment """Innermost level: large combustion plants (LCP) and waste
+        incineration plants. Reported separately because sector-specific
+        directives apply to them."""@en .
+
+eea:LargeCombustionPlant a owl:Class ;
+    rdfs:subClassOf eea:ProductionInstallationPart ;
+    rdfs:label "large combustion plant"@en ;
+    rdfs:comment "Installation part reported under IED Chapter III (LCP)."@en .
+
+eea:WasteIncinerationPlant a owl:Class ;
+    rdfs:subClassOf eea:ProductionInstallationPart ;
+    rdfs:label "waste incineration or co-incineration plant"@en ;
+    rdfs:comment "Installation part reported under IED Chapter IV."@en .
+
+# Relations between the levels
+eea:withinSite a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range eea:ProductionSite ;
+    rdfs:label "within production site"@en .
+
+eea:atFacility a owl:ObjectProperty ;
+    rdfs:range eea:ProductionFacility ;
+    rdfs:label "at production facility"@en ;
+    rdfs:comment """Links an installation, release, transfer or installation part to its facility. No rdfs:domain is declared."""@en .
+
+eea:withinInstallation a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionInstallationPart ;
+    rdfs:range eea:ProductionInstallation ;
+    rdfs:label "within installation"@en .
+
+eea:atInstallationPart a owl:ObjectProperty ;
+    rdfs:range eea:ProductionInstallationPart ;
+    rdfs:label "at installation part"@en ;
+    rdfs:comment """Links an LCP observation (energy input, emission, plant characteristic) to its installation part."""@en .
+
+
+# 2. Quantities — three kinds, three units, one process
+# The core of this dataset's ambiguity: what a facility "emits" is
+# spread across three classes with three units in the source:
+#
+#   PollutantRelease  = release into the environment     (kg/year)
+#   PollutantTransfer = transfer in waste water to others (kg/year)
+#   WasteTransfer     = transfer of waste to others       (tonnes/year)
+#
+# "How much did facility X emit in 2023?" thus has at least three legitimate
+# readings — and a naive SUM over all three adds kg to tonnes.
+
+eea:PollutantRelease a owl:Class ;
+    rdfs:label "pollutant release"@en ;
+    rdfs:comment """Release of one pollutant by one facility in one reporting year into one medium (air, water or land), distinguished by eea:medium; quantity in kg/year."""@en .
+
+eea:PollutantTransfer a owl:Class ;
+    rdfs:label "off-site pollutant transfer"@en ;
+    rdfs:comment """Pollutant leaving the facility in waste water for treatment elsewhere; legally not a release, although the pollutant list and the unit (kg/year) are identical to a release."""@en .
+
+eea:WasteTransfer a owl:Class ;
+    rdfs:label "off-site waste transfer"@en ;
+    rdfs:comment """Waste handed over for disposal or recovery. Reported in
+        TONNES, not kilograms — the only quantity in this dataset that is
+        not in kg."""@en .
+
+# Shared properties of the three quantity classes
+eea:pollutant a owl:ObjectProperty ;
+    rdfs:label "pollutant"@en ;
+    rdfs:comment """Pollutant of a release or transfer, as an Eionet SKOS concept dd:EPRTRandLCP/EPRTRPollutantCodeValue/{code}."""@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/> .
+
+eea:medium a owl:ObjectProperty ;
+    rdfs:label "receiving medium"@en ;
+    rdfs:comment "Eionet MediumCodeValue (AIR / WATER / LAND)."@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/MediumCodeValue/> .
+
+eea:wasteTreatment a owl:ObjectProperty ;
+    rdfs:label "waste treatment"@en ;
+    rdfs:comment "Eionet WasteTreatmentValue: D (disposal) / R (recovery)."@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/WasteTreatmentValue/> .
+
+eea:wasteClassification a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "waste classification"@en ;
+    rdfs:comment "HW = hazardous, NONHW = non-hazardous."@en ;
+    skos:notation "wasteClassification" .
+
+eea:quantity a owl:DatatypeProperty ;
+    rdfs:label "reported quantity"@en ;
+    rdfs:comment """Umbrella property of eea:quantityKg and eea:quantityTonnes, which differ in unit."""@en .
+
+eea:quantityKg a owl:DatatypeProperty ;
+    rdfs:subPropertyOf eea:quantity ; rdfs:range xsd:decimal ;
+    qudt:hasUnit unit:KiloGM ;
+    rdfs:label "quantity (kg/year)"@en ;
+    skos:notation "Releases" .
+
+eea:quantityTonnes a owl:DatatypeProperty ;
+    rdfs:subPropertyOf eea:quantity ; rdfs:range xsd:decimal ;
+    qudt:hasUnit unit:TONNE ;
+    rdfs:label "quantity (tonnes/year)"@en ;
+    rdfs:comment "Only on WasteTransfer — three orders of magnitude apart."@en ;
+    skos:notation "wasteTransfers" .
+
+
+# How a release quantity was determined
+eea:methodCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "method code"@en ;
+    rdfs:comment "How the reported quantity was determined: M (measured), C (calculated) or E (estimated)."@en ;
+    skos:notation "methodCode" .
+
+eea:methodName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "method name"@en ;
+    skos:notation "methodName" .
+
+eea:methodDetails a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "method details"@en ;
+    rdfs:comment "Free-text details on the method by which the quantity was determined."@en ;
+    skos:notation "furtherDetails" .
+
+eea:MethodClassification a owl:Class ;
+    rdfs:label "method classification"@en ;
+    rdfs:comment """Measurement or calculation methodology used for one reported release quantity, e.g. an internationally approved standard (CEN-ISO), a methodology prescribed in the permit (PER) or the EU ETS monitoring guidelines (ETS)."""@en .
+
+eea:hasMethodClassification a owl:ObjectProperty ;
+    rdfs:range eea:MethodClassification ;
+    rdfs:label "has method classification"@en .
+
+eea:methodClassificationCode a owl:DatatypeProperty ;
+    rdfs:domain eea:MethodClassification ; rdfs:range xsd:string ;
+    rdfs:label "method classification code"@en ;
+    skos:notation "methodClassificationCode" .
+
+eea:methodClassificationName a owl:DatatypeProperty ;
+    rdfs:domain eea:MethodClassification ; rdfs:range xsd:string ;
+    rdfs:label "method classification name"@en ;
+    skos:notation "methodClassificationName" .
+
+eea:methodClassificationDetails a owl:DatatypeProperty ;
+    rdfs:domain eea:MethodClassification ; rdfs:range xsd:string ;
+    rdfs:label "method classification details"@en ;
+    skos:notation "furtherDetails" .
+
+
+# 3. LCP figures — energy input and emissions of large combustion plants
+# The source delivers F5_2 as an entity-attribute-value table: a column
+# `featureType` decides whether the value is a fuel, a pollutant or
+# a plant characteristic. The mapping resolves this via CROSS JOIN LATERAL into
+# three semantically separate classes.
+
+eea:EnergyInput a owl:Class ;
+    rdfs:label "energy input"@en ;
+    rdfs:comment """Annual energy input of a large combustion plant by fuel
+        type, in terajoules. The fuel is an Eionet FuelInputValue IRI."""@en .
+
+eea:EmissionToAir a owl:Class ;
+    rdfs:label "LCP emission to air"@en ;
+    rdfs:comment """SO2, NOx or dust emitted by a large combustion plant, in tonnes, as reported at the level of the installation part under the Industrial Emissions Directive."""@en .
+
+eea:PlantCharacteristic a owl:Class ;
+    rdfs:label "plant characteristic"@en ;
+    rdfs:comment "Installed capacity (MW) or operating hours of an LCP."@en .
+
+eea:fuel a owl:ObjectProperty ;
+    rdfs:domain eea:EnergyInput ;
+    rdfs:label "fuel"@en ;
+    rdfs:comment "Eionet FuelInputValue (Coal, Lignite, Biomass, ...)."@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/FuelInputValue/> .
+
+eea:energyInputTJ a owl:DatatypeProperty ;
+    rdfs:domain eea:EnergyInput ; rdfs:range xsd:decimal ;
+    qudt:hasUnit unit:TeraJ ;
+    rdfs:label "energy input (TJ)"@en ; skos:notation "TJ" .
+
+eea:emissionTonnes a owl:DatatypeProperty ;
+    rdfs:domain eea:EmissionToAir ; rdfs:range xsd:decimal ;
+    qudt:hasUnit unit:TONNE ;
+    rdfs:label "emission (tonnes/year)"@en .
+
+eea:featureType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "reported feature type"@en ;
+    rdfs:comment "Raw EAV discriminator of the source, kept for traceability."@en ;
+    skos:notation "featureType" .
+
+eea:featureValue a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "reported feature value"@en ;
+    skos:notation "featureValue" .
+
+eea:unitOfMeasure a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "unit of measure"@en ;
+    rdfs:comment "MW / TJ / hours / tonnes — four units in ONE value column."@en ;
+    skos:notation "unit" .
+
+eea:installedCapacityMW a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "installed capacity (MW)"@en ;
+    rdfs:comment """Installed rated thermal input of the large combustion plant, in MW."""@en .
+
+eea:operatingHours a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ; qudt:hasUnit unit:HR ;
+    rdfs:label "operating hours per year"@en .
+
+# Permitted capacities of the incineration plants
+eea:totalNominalCapacityAnyWaste a owl:DatatypeProperty ;
+    rdfs:domain eea:WasteIncinerationPlant ; rdfs:range xsd:decimal ;
+    rdfs:label "total nominal capacity for any waste (t/h)"@en ;
+    skos:notation "totalNominalCapacityAnyWaste" .
+
+eea:permittedCapacityHazardous a owl:DatatypeProperty ;
+    rdfs:domain eea:WasteIncinerationPlant ; rdfs:range xsd:decimal ;
+    rdfs:label "permitted capacity for hazardous waste (t/h)"@en ;
+    skos:notation "permittedCapacityHazardous" .
+
+eea:permittedCapacityNonHazardous a owl:DatatypeProperty ;
+    rdfs:domain eea:WasteIncinerationPlant ; rdfs:range xsd:decimal ;
+    rdfs:label "permitted capacity for non-hazardous waste (t/h)"@en ;
+    skos:notation "permittedCapacityNonHazardous" .
+
+
+# 4. Compliance — permit, BAT, inspection
+# The part missing from every US register. It turns a pure
+# emissions register into an enforcement register.
+
+eea:PermitDetail a owl:Class ;
+    rdfs:label "permit detail"@en ;
+    rdfs:comment """Permit status of one installation in one reporting year:
+        granted, reconsidered, updated, with dates and a public URL."""@en .
+
+eea:Inspection a owl:Class ;
+    rdfs:label "inspection record"@en ;
+    rdfs:comment """Number of on-site environmental inspections of one
+        installation in one reporting year (IED Art. 23). A count, not a
+        list of individual visits."""@en .
+
+eea:CompetentAuthority a owl:Class ;
+    rdfs:label "competent authority"@en ;
+    rdfs:comment "The national or regional body that inspects an installation."@en .
+
+eea:BATConclusion a owl:Class ;
+    rdfs:label "BAT conclusion reference"@en ;
+    rdfs:comment """Best Available Techniques reference document applying to
+        the installation (e.g. "LVOC"), plus whether an emission level
+        derogation or a stricter condition was set."""@en .
+
+eea:hasPermitDetail a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range eea:PermitDetail ;
+    rdfs:label "has permit detail"@en .
+
+eea:hasInspection a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range eea:Inspection ;
+    rdfs:label "has inspection record"@en .
+
+eea:inspectedBy a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range eea:CompetentAuthority ;
+    rdfs:label "inspected by competent authority"@en .
+
+eea:hasBATConclusion a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range eea:BATConclusion ;
+    rdfs:label "has BAT conclusion"@en .
+
+eea:permitGranted a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "permit granted"@en ;
+    skos:notation "permitGranted" .
+
+eea:permitReconsidered a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "permit reconsidered"@en ;
+    skos:notation "permitReconsidered" .
+
+eea:permitUpdated a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "permit updated"@en ;
+    skos:notation "permitUpdated" .
+
+eea:permitURL a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "permit URL"@en ;
+    skos:notation "permitURL" .
+
+eea:siteVisitNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "number of site visits"@en ;
+    rdfs:comment "Inspections carried out in the reporting year."@en ;
+    skos:notation "siteVisitNumber" .
+
+eea:baselineReportIndicator a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "baseline report indicator"@en ;
+    rdfs:comment "REPORT / NOREPORT / NOTREQUIRED (IED Art. 22)."@en ;
+    skos:notation "baselineReportIndicator" .
+
+eea:batConclusionCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "BAT conclusion code"@en ;
+    skos:notation "BATConclusion" .
+
+eea:batAEL a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "BAT associated emission level derogation"@en ;
+    skos:notation "BATAEL" .
+
+eea:relevantChapter a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "relevant IED chapter"@en ;
+    rdfs:comment """IED chapters applying to the installation; several chapters in one comma-separated cell (e.g. 'ChapterIII, ChapterIV')."""@en ;
+    skos:notation "RelevantChapter" .
+
+eea:organisationName a owl:DatatypeProperty ;
+    rdfs:domain eea:CompetentAuthority ; rdfs:range xsd:string ;
+    rdfs:label "organisation name"@en ; skos:notation "organisationName" .
+
+
+# 5. National aggregates — the same figure at another level
+eea:NationalRelease a owl:Class ;
+    rdfs:label "national aggregate release"@en ;
+    rdfs:comment """Pre-computed national total per pollutant, medium and year, as published by the EEA itself; kept alongside the facility-level records, and because of confidentiality thresholds the two need not agree with a sum over the facilities."""@en .
+
+
+eea:NationalTransfer a owl:Class ;
+    rdfs:label "national aggregate pollutant transfer"@en ;
+    rdfs:comment """Pre-computed national total of off-site pollutant transfers in waste water per pollutant and year, as published by the EEA itself; quantity in kg/year."""@en .
+
+eea:NationalWasteTransfer a owl:Class ;
+    rdfs:label "national aggregate waste transfer"@en ;
+    rdfs:comment """Pre-computed national total of off-site waste transfers per waste treatment, waste classification and year, as published by the EEA itself; quantity in tonnes/year."""@en .
+
+eea:NationalLCPTotal a owl:Class ;
+    rdfs:label "national aggregate of large combustion plants"@en ;
+    rdfs:comment """Pre-computed national total for large combustion plants per year: energy input by fuel type (TJ), emissions of SO2, NOx and dust (tonnes) or installed capacity (MW), as published by the EEA itself. eea:featureType and eea:unitOfMeasure state what the value is."""@en .
+
+
+# 6. Pollutant master data + CAS bridge
+# The Eionet code list carries no CAS numbers (checked against the RDF).
+# They are in Annex II of Regulation (EC) 166/2006. The crosswalk attaches the
+# CAS number directly to the Eionet concept — this makes the join to
+# `uslci.lci_flow.cas` and to US-TRI possible without having to introduce
+# a second notion of identity for the pollutant.
+
+eea:casNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "CAS registry number"@en ;
+    rdfs:comment """CAS Registry Number of the pollutant, attached to the Eionet pollutant concept; taken from Annex II of Regulation (EC) No 166/2006. Substance groups ('Zinc and compounds') have none."""@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2006/166/oj> .
+
+eea:annexIINumber a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Annex II item number"@en ;
+    rdfs:comment "Position 1-91 in Annex II of Regulation (EC) No 166/2006."@en .
+
+
+# 7. Activities and economic sector
+eea:eprtrActivity a owl:ObjectProperty ;
+    rdfs:label "E-PRTR Annex I main activity"@en ;
+    rdfs:comment """Eionet eprtr/activity concept; the CSVs print the code as '1(c)' while the vocabulary uses notation '1.(c)' on an opaque numeric identifier, and the mapping normalises this difference."""@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/eprtr/activity/> .
+
+eea:iedActivity a owl:ObjectProperty ;
+    rdfs:label "IED Annex I main activity"@en ;
+    rdfs:comment "Eionet ied/annex1 concept (e.g. 4_1 for 4.1(b))."@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/ied/annex1/> .
+
+eea:eprtrActivityCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "E-PRTR Annex I activity code"@en ;
+    rdfs:comment "Raw code as printed by the source, e.g. \"1(c)\"."@en ;
+    skos:notation "EPRTRAnnexIMainActivity" .
+
+eea:iedActivityCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "IED Annex I activity code"@en ;
+    skos:notation "IEDAnnexIMainActivity" .
+
+eea:sectorCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "E-PRTR sector code"@en ;
+    skos:notation "EPRTR_SectorCode" .
+
+eea:sectorName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "E-PRTR sector name"@en ;
+    skos:notation "EPRTR_SectorName" .
+
+eea:naceCode a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "NACE main economic activity code"@en ;
+    rdfs:comment """NACE Rev. 2 code as skos:notation, e.g. '31.09', stored as a literal rather than an IRI because the source does not state which NACE revision applies."""@en ;
+    skos:notation "NACEMainEconomicActivityCode" .
+
+eea:naceName a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "NACE main economic activity name"@en ;
+    skos:notation "NACEMainEconomicActivityName" .
+
+
+# 8. Space and time — the join axes into the rest of the benchmark
+eea:inCountry a owl:ObjectProperty ;
+    rdfs:label "in country"@en ;
+    rdfs:comment """Country of the facility, as a concept of the EU Publications Office country authority table (publications.europa.eu/resource/authority/country/DEU)."""@en ;
+    rdfs:seeAlso <http://publications.europa.eu/resource/authority/country> .
+
+eea:countryName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "country name"@en ;
+    rdfs:comment """Country name as printed in the published CSVs."""@en ;
+    skos:notation "countryName" .
+
+eea:countryCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "ISO 3166-1 alpha-2 country code"@en ;
+    skos:notation "countryCode" .
+
+eea:nutsCode a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "NUTS region code"@en ;
+    rdfs:comment """NUTS region code of the facility (NUTSRegionSourceCode)."""@en ;
+    skos:notation "NUTSRegionSourceCode" .
+
+eea:nutsName a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "NUTS region name"@en ; skos:notation "NUTSRegionSourceName" .
+
+eea:riverBasinDistrictCode a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "river basin district code"@en ;
+    rdfs:comment "Water Framework Directive unit — a second spatial axis."@en ;
+    skos:notation "RBDSourceCode" .
+
+eea:reportingYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "reporting year"@en ;
+    rdfs:comment """2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for
+        LCP. Occurs on every observation class -> no rdfs:domain."""@en ;
+    skos:notation "reportingYear" .
+
+eea:dateOfStartOfOperation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "date of start of operation"@en ;
+    skos:notation "dateOfStartOfOperation" .
+
+eea:publicationDate a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "publication date"@en ;
+    skos:notation "PublicationDate" .
+
+
+# 9. Facility master data
+eea:inspireId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "INSPIRE identifier"@en ;
+    rdfs:comment """The key used at every level; not always a real national identifier, since unmatched pre-2017 records were given dummy IDs in the namespace <CC>.EEA during the historical mapping exercise."""@en ;
+    skos:notation "Facility_INSPIRE_ID" .
+
+eea:facilityType a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "facility type"@en ;
+    rdfs:comment "EPRTR (85,451) or NONEPRTR (13,824) — IED-only facilities."@en ;
+    skos:notation "facilityType" .
+
+eea:FacilityDetail a owl:Class ;
+    rdfs:label "facility details"@en ;
+    rdfs:comment """Details reported for one facility in one reporting year: operational status, number of employees, operating hours and stack height."""@en .
+
+eea:hasFacilityDetail a owl:ObjectProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range eea:FacilityDetail ;
+    rdfs:label "has facility details"@en .
+
+eea:facilityStatus a owl:DatatypeProperty ;
+    rdfs:domain eea:FacilityDetail ; rdfs:range xsd:string ;
+    rdfs:label "facility status"@en ;
+    rdfs:comment "functional / disused / decommissioned / notRegulated."@en ;
+    skos:notation "status" .
+
+eea:numberOfEmployees a owl:DatatypeProperty ;
+    rdfs:domain eea:FacilityDetail ; rdfs:range xsd:integer ;
+    rdfs:label "number of employees"@en ;
+    skos:notation "numberOfEmployees" .
+
+eea:numberOfOperatingHours a owl:DatatypeProperty ;
+    rdfs:domain eea:FacilityDetail ; rdfs:range xsd:integer ;
+    rdfs:label "number of operating hours"@en ;
+    skos:notation "numberOfOperatingHours" .
+
+eea:stackHeightClass a owl:DatatypeProperty ;
+    rdfs:domain eea:FacilityDetail ; rdfs:range xsd:string ;
+    rdfs:label "stack height class"@en ;
+    skos:notation "stackHeightClass" .
+
+eea:representativeStackHeightM a owl:DatatypeProperty ;
+    rdfs:domain eea:FacilityDetail ; rdfs:range xsd:integer ;
+    qudt:hasUnit unit:M ;
+    rdfs:label "representative stack height (m)"@en ;
+    skos:notation "representativeStackHeightM" .
+
+eea:remarks a owl:DatatypeProperty ;
+    rdfs:domain eea:FacilityDetail ; rdfs:range xsd:string ;
+    rdfs:label "remarks"@en ;
+    skos:notation "remarks" .
+
+eea:etsIdentifier a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range xsd:string ;
+    rdfs:label "EU ETS identifier"@en ;
+    rdfs:comment "Identifier of the installation in the EU Emissions Trading System."@en ;
+    skos:notation "ETSIdentifier" .
+
+eea:espirsIdentifier a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range xsd:string ;
+    rdfs:label "eSPIRS identifier"@en ;
+    rdfs:comment "Identifier of the installation in eSPIRS, the EU register of Seveso establishments."@en ;
+    skos:notation "eSPIRSIdentifier" .
+
+eea:installationStatus a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range xsd:string ;
+    rdfs:label "installation status"@en ;
+    rdfs:comment "functional / disused / decommissioned / notRegulated."@en ;
+    skos:notation "installationStatus" .
+
+eea:parentCompanyName a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "parent company name"@en ;
+    rdfs:comment """The parent company name as a string; there is no LEI and no national register number given, so linking to a company register requires name matching rather than a key join."""@en ;
+    skos:notation "parentCompanyName" .
+
+# Further source columns
+eea:thematicId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "thematic identifier"@en ;
+    rdfs:comment "National identifier of the site or facility in the reporting country's own register (thematicId)."@en ;
+    skos:notation "thematicId" .
+
+eea:thematicIdScheme a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "thematic identifier scheme"@en ;
+    rdfs:comment "Scheme of the thematic identifier, e.g. NATIONAL IDENTIFIER."@en ;
+    skos:notation "thematicIdScheme" .
+
+eea:parentCompanyURL a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "parent company URL"@en ;
+    skos:notation "parentCompanyURL" .
+
+eea:buildingNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "building number"@en ;
+    skos:notation "buildingNumber" .
+
+eea:eprtrActivityName a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "E-PRTR main activity name"@en ;
+    rdfs:comment "Name of the E-PRTR Annex I main activity of the facility."@en ;
+    skos:notation "mainActivityName" .
+
+eea:riverBasinDistrictName a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "river basin district name"@en ;
+    skos:notation "RBDSourceName" .
+
+eea:parentCompanyConfidentialityReason a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "parent company confidentiality reason"@en ;
+    rdfs:comment "Article of Directive 2003/4/EC under which the parent company name is withheld, e.g. Article4(2)(f)."@en ;
+    skos:notation "parentCompany_confidentialityReasonCode" .
+
+eea:facilityNameConfidentialityReason a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "facility name confidentiality reason"@en ;
+    rdfs:comment "Article of Directive 2003/4/EC under which the facility name is withheld."@en ;
+    skos:notation "facilityName_confidentialityReasonCode" .
+
+eea:addressConfidentialityReason a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "address confidentiality reason"@en ;
+    rdfs:comment "Article of Directive 2003/4/EC under which the address is withheld."@en ;
+    skos:notation "addressDetails_confidentialityReasonCode" .
+
+eea:iedActivityName a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionInstallation ; rdfs:range xsd:string ;
+    rdfs:label "IED main activity name"@en ;
+    skos:notation "IEDMainActivityName" .
+
+eea:publicEmissionMonitoring a owl:DatatypeProperty ;
+    rdfs:domain eea:PermitDetail ; rdfs:range xsd:string ;
+    rdfs:label "public emission monitoring"@en ;
+    rdfs:comment "How the results of emission monitoring are made available to the public (free text)."@en ;
+    skos:notation "publicEmissionMonitoring" .
+
+eea:publicEmissionMonitoringURL a owl:DatatypeProperty ;
+    rdfs:domain eea:PermitDetail ; rdfs:range xsd:string ;
+    rdfs:label "public emission monitoring URL"@en ;
+    skos:notation "publicEmissionMonitoringURL" .
+
+eea:dateOfGranting a owl:DatatypeProperty ;
+    rdfs:domain eea:PermitDetail ; rdfs:range xsd:date ;
+    rdfs:label "date of permit granting"@en ;
+    skos:notation "dateOfGranting" .
+
+eea:dateOfLastUpdate a owl:DatatypeProperty ;
+    rdfs:domain eea:PermitDetail ; rdfs:range xsd:date ;
+    rdfs:label "date of last permit update"@en ;
+    skos:notation "dateOfLastUpdate" .
+
+eea:siteVisitURL a owl:DatatypeProperty ;
+    rdfs:domain eea:Inspection ; rdfs:range xsd:string ;
+    rdfs:label "site visit report URL"@en ;
+    skos:notation "siteVisitURL" .
+
+eea:batAELStricterCondition a owl:DatatypeProperty ;
+    rdfs:domain eea:BATConclusion ; rdfs:range xsd:string ;
+    rdfs:label "BAT-AEL stricter permit condition"@en ;
+    rdfs:comment "BAT-associated emission level for which the permit sets a stricter condition, e.g. GLS-NO2-BAT17-I."@en ;
+    skos:notation "BATAELStricterCondition" .
+
+eea:telephoneNumber a owl:DatatypeProperty ;
+    rdfs:domain eea:CompetentAuthority ; rdfs:range xsd:string ;
+    rdfs:label "telephone number"@en ;
+    skos:notation "telephoneNo" .
+
+eea:authorityPostalCode a owl:DatatypeProperty ;
+    rdfs:domain eea:CompetentAuthority ; rdfs:range xsd:string ;
+    rdfs:label "postal code of the competent authority"@en ;
+    skos:notation "postalCode" .
+
+eea:city a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "city"@en ; skos:notation "city" .
+
+eea:postalCode a owl:DatatypeProperty ;
+    rdfs:domain eea:ProductionFacility ; rdfs:range xsd:string ;
+    rdfs:label "postal code"@en ; skos:notation "postalCode" .
+
+eea:streetName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "street name"@en ;
+    skos:notation "streetName" .
+
+eea:confidentialityReason a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "confidentiality reason"@en ;
+    rdfs:comment """Reason (article of Directive 2003/4/EC) for which a reported value was withheld."""@en ;
+    skos:notation "confidentialityReason" .

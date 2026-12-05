@@ -1,0 +1,25 @@
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix irs: <https://www.irs.gov/charities-non-profits/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: financial item
+# comment: One reported financial line of a Form 990 filing: a monetary amount qualified by the position it belongs to.
+# every irs:FinancialItem is also a: fibo-fnd-acc-cur:MonetaryAmount
+irs:FinancialItem a owl:Class ;
+    fibo-fnd-acc-cur:hasAmount xsd:decimal ;
+    fibo-fnd-acc-cur:hasCurrency fibo-fnd-acc-cur:CurrencyIdentifier ;
+    irs:financialItemOf irs:Form990Filing ;
+    irs:position skos:Concept .
+
+# fibo-fnd-acc-cur:hasAmount
+#   label: has amount
+#   comment: total number or quantity
+# fibo-fnd-acc-cur:hasCurrency
+#   label: has currency
+#   comment: specifies the medium of exchange value in which something, such as a monetary amount is denominated
+# irs:financialItemOf
+#   label: financial item of
+# irs:position
+#   label: financial position

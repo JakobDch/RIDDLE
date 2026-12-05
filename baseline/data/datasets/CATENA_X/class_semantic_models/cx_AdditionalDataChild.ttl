@@ -1,0 +1,12 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Additional data child
+# comment: Children of the hierarchy.
+cx:AdditionalDataChild a owl:Class ;
+    cx:dataType xsd:string .
+
+# cx:dataType
+#   label: Data Type
+#   comment: Data type that describe the content of the attributes children and data. In case "object" is selected in the enumeration, the children field will be used in the AdditionalDataEntity instead of the "data" property. If it is an other type, the content will be specified in "data" as a string.

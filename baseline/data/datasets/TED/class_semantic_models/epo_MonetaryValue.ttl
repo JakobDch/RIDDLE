@@ -1,0 +1,15 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: A number of monetary units specified using a given unit of currency. Additional information: In the pre-award phase of the procurement, all monetary values are considered to exclude VAT based on the Directive 2014/24/EU.
+# every epo:MonetaryValue is also a: epo:MaskableObject
+epo:MonetaryValue a owl:Class ;
+    epox:hasAmountValue xsd:double ;
+    epox:hasCurrencyCode xsd:string .
+
+# epox:hasAmountValue
+#   label: has amount value
+# epox:hasCurrencyCode
+#   label: has currency code

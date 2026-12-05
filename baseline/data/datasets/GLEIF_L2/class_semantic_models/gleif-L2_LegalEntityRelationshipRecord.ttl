@@ -1,0 +1,59 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-L2: <https://www.gleif.org/ontology/L2/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: legal entity relationship record
+# comment: The Registration container element contains information specifying the LOU's administration of the relationship record.
+# every gleif-L2:LegalEntityRelationshipRecord is also a: gleif-base:RegistryEntry
+gleif-L2:LegalEntityRelationshipRecord a owl:Class ;
+    dcterms:created xsd:dateTime ;
+    dcterms:modified xsd:dateTime ;
+    gleif-L2:hasValidationReference xsd:string ;
+    gleif-base:hasInitialRegistrationDate xsd:dateTime ;
+    gleif-base:hasLastUpdateDate xsd:dateTime ;
+    gleif-base:hasNextRenewalDate xsd:dateTime ;
+    gleif-L2:hasAccountingPeriod gleif-base:Period ;
+    gleif-L2:hasDocumentFilingPeriod gleif-base:Period ;
+    gleif-L2:hasValidationDocuments gleif-L2:RelationshipValidationDocumentsKind ;
+    gleif-L2:hasValidationSources gleif-L1:ValidationSourceKind ;
+    gleif-base:hasRegistrationStatus gleif-base:RegistrationStatus ;
+    gleif-base:isManagedBy rdfs:Resource ;
+    gleif-base:records gleif-base:LegalEntityRelationship .
+
+# gleif-L2:hasValidationReference
+#   label: has validation reference
+#   comment: A reference to a specific document or other source used as the basis of relationship validation for this relationship record.
+# gleif-base:hasInitialRegistrationDate
+#   label: has initial registration date
+#   comment: The date on which an identifier or other registered item was first registered.
+# gleif-base:hasLastUpdateDate
+#   label: has last modification date
+#   comment: The date that the detail of a specific registration in the registry was last revised.
+# gleif-base:hasNextRenewalDate
+#   label: has next renewal date
+#   comment: The date by which a specific registration in the registry must be renewed or updated.
+# gleif-L2:hasAccountingPeriod
+#   label: has accounting period
+#   comment: The dates in this Period indicate the accounting period covered by the most recent validation documents for this relationship.
+# gleif-L2:hasDocumentFilingPeriod
+#   label: has document filing period
+#   comment: The dates in this instance of Period indicate the validity period of a regulatory filing, accounting document, or other document demonstrating the relationship's validity
+# gleif-L2:hasValidationDocuments
+#   label: has validation documents
+#   comment: Type of source document(s) used for validating the relationship.
+# gleif-L2:hasValidationSources
+#   label: has validation sources
+#   comment: Level of relationship validation.
+# gleif-base:hasRegistrationStatus
+#   label: has registration status
+#   comment: indicates the status of a specific registration, such as for an identifier or license
+# gleif-base:isManagedBy
+#   label: is managed by
+#   comment: Relates something to another thing that has some role in directing its affairs.
+# gleif-base:records
+#   label: records
+#   comment: The thing which the registry entry is a record of.

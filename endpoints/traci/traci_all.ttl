@@ -1,0 +1,1147 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://orienting.eu/oriont> a owl:Ontology ;
+    rdfs:label "ORIENTING LCSA ontology" ;
+    rdfs:comment """The ORIONT ontology was developed within the ORIENTING project (https://orienting.eu/), which integrates different life cycle sustainability topics into a single life cycle sustainability assessment (LCSA) methodology. The main role of ORIONT within ORIENTING was the content explication in order to align data structure and conceptually integrate data across sustainability topics. This was mainly achieved by an ontology visualisation, which was discussed with topic experts within the project, and is described in project deliverable D3.1 (https://cordis.europa.eu/project/id/958231/results). ORIONT builds on the BONSAI ontology (BONT, Ghose et al., 2021) and is aligned with the ORIENTING methodology. This technical implementation of ORIONT should be considered a draft suggestion as technical details might still be missing, and the ontology would need to be tested in applications.
+Ghose, A., Lissandrini, M., Hansen, E. R., & Weidema, B. P. (2021). A core ontology for modeling life cycle sustainability assessment on the Semantic Web. Journal of Industrial Ecology, 1–17. https://doi.org/10.1111/jiec.13220""" .
+
+<https://orienting.eu/oriont#Access%20to%20material,%20immaterial%20resources%20and%20cultural%20heritage> a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Access to material, immaterial resources and cultural heritage"@en .
+
+oriont:Accessibility a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Accessibility"@en .
+
+oriont:Acidification a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Acidification"@en .
+
+oriont:Affordability a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Affordability"@en .
+
+oriont:CTUe a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "CTUe"@en .
+
+oriont:CTUh a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "CTUh"@en .
+
+oriont:Child%20labour a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Child labour"@en .
+
+oriont:Climate%20change a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Climate change"@en .
+
+<https://orienting.eu/oriont#Climate%20change:%20Biogenic> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Climate change: Biogenic"@en .
+
+<https://orienting.eu/oriont#Climate%20change:%20Fossil> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Climate change: Fossil"@en .
+
+<https://orienting.eu/oriont#Climate%20change:%20Land%20use%20and%20land%20use%20change> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Climate change: Land use and land use change"@en .
+
+oriont:Community%20engagement a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Community engagement"@en .
+
+oriont:Contribution%20to%20economic%20development%20\(including%20local%20employment\) a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Contribution to economic development (including local employment)"@en .
+
+oriont:Corruption a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Corruption"@en .
+
+oriont:Delocalization%20and%20migration a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Delocalization and migration"@en .
+
+<https://orienting.eu/oriont#Design%20-%20R&D> a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "Design - R&D"@en .
+
+oriont:Discrimination%20and%20equal%20opportunities a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Discrimination and equal opportunities"@en .
+
+oriont:EUCRM a owl:NamedIndividual,
+        oriont:IndicatorName ;
+    rdfs:label "EUCRM"@en .
+
+oriont:EUCRM%20EI a owl:NamedIndividual,
+        oriont:IndicatorName ;
+    rdfs:label "EUCRM EI"@en .
+
+oriont:EUCRM%20SR a owl:NamedIndividual,
+        oriont:IndicatorName ;
+    rdfs:label "EUCRM SR"@en .
+
+oriont:Economic%20Importance a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Economic Importance"@en .
+
+<https://orienting.eu/oriont#Ecotoxicity,%20freshwater> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Ecotoxicity, freshwater"@en .
+
+oriont:Effectiveness%20and%20comfort a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Effectiveness and comfort"@en .
+
+oriont:End-of-life a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "End-of-life"@en .
+
+oriont:End-of-life%20responsibility a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "End-of-life responsibility"@en .
+
+oriont:Ethical%20treatment%20of%20animals a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Ethical treatment of animals"@en .
+
+<https://orienting.eu/oriont#Eutrophication,%20freshwater> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Eutrophication, freshwater"@en .
+
+<https://orienting.eu/oriont#Eutrophication,%20marine> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Eutrophication, marine"@en .
+
+<https://orienting.eu/oriont#Eutrophication,%20terrestrial> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Eutrophication, terrestrial"@en .
+
+oriont:Fair%20competition a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Fair competition"@en .
+
+oriont:Forced%20labour a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Forced labour"@en .
+
+oriont:Freedom%20of%20association%20and%20collective%20bargaining a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Freedom of association and collective bargaining"@en .
+
+oriont:GeoPolRisk a owl:NamedIndividual,
+        oriont:IndicatorName ;
+    rdfs:label "GeoPolRisk"@en .
+
+oriont:Health%20and%20safety a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Health and safety"@en .
+
+<https://orienting.eu/oriont#Human%20toxicity,%20cancer> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Human toxicity, cancer"@en .
+
+<https://orienting.eu/oriont#Human%20toxicity,%20non-cancer> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Human toxicity, non-cancer"@en .
+
+oriont:Input a owl:NamedIndividual,
+        oriont:FlowDirection ;
+    rdfs:label "Input"@en .
+
+<https://orienting.eu/oriont#Installation/distribution/retail> a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "Installation/distribution/retail"@en .
+
+<https://orienting.eu/oriont#Ionising%20radiation,%20human%20health> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Ionising radiation, human health"@en .
+
+oriont:LCA a owl:NamedIndividual,
+        oriont:SustainabilityTopic .
+
+oriont:LCC a owl:NamedIndividual,
+        oriont:SustainabilityTopic .
+
+oriont:Land%20use%20Biodiversity a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Land use Biodiversity"@en .
+
+<https://orienting.eu/oriont#Land%20use,%20Biotic%20resources> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Land use, Biotic resources"@en .
+
+<https://orienting.eu/oriont#Land%20use,%20Soil%20Quality> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Land use, Soil Quality"@en .
+
+<https://orienting.eu/oriont#Land%20use,%20total> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Land use, total"@en .
+
+oriont:Local%20community a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "Local community"@en .
+
+<https://orienting.eu/oriont#Maintenance,%20repair,%20refurbishment> a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "Maintenance, repair, refurbishment"@en .
+
+oriont:Manufacturing a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "Manufacturing"@en .
+
+oriont:Material%20Circularity%20Indicator a owl:NamedIndividual,
+        oriont:IndicatorName ;
+    rdfs:label "Material Circularity Indicator"@en .
+
+oriont:Material%20circularity a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:SustainabilityTopic .
+
+oriont:Material%20criticality a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:SustainabilityTopic .
+
+oriont:Net%20Present%20Value a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:IndicatorName ;
+    rdfs:label "Net Present Value"@en .
+
+oriont:Output a owl:NamedIndividual,
+        oriont:FlowDirection ;
+    rdfs:label "Output"@en .
+
+oriont:Ozone%20depletion a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Ozone depletion"@en .
+
+oriont:Particulate%20Matter a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Particulate Matter"@en .
+
+oriont:Percent a owl:NamedIndividual,
+        oriont:IndicatorUnit .
+
+oriont:Percent%20Circularity a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:IndicatorName ;
+    rdfs:label "% Circularity"@en .
+
+oriont:Photochemical%20ozone%20formation%20-%20human%20health a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Photochemical ozone formation - human health"@en .
+
+oriont:Present%20Costs a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:IndicatorName ;
+    rdfs:label "Present Costs"@en .
+
+oriont:Prevention%20and%20mitigation%20of%20armed%20conflicts a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Prevention and mitigation of armed conflicts"@en .
+
+oriont:Privacy a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Privacy"@en .
+
+oriont:Promoting%20social%20responsibility%20and%20public%20commitments%20to%20sustainability%20issues a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Promoting social responsibility and public commitments to sustainability issues"@en .
+
+oriont:Pt a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "Pt"@en .
+
+oriont:Raw%20material%20acquisition a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "Raw material acquisition"@en .
+
+oriont:ReferenceYear a owl:Class ;
+    rdfs:label "Reference year"@en ;
+    rdfs:comment "Start year of the time period for which the data set is valid (until ValidityYear). For data sets that combine data from different years, the most representative year is given regarding the overall environmental impact. In that case, the reference year is derived by expert judgement. (eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Remuneration%20and%20social%20benefits a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Remuneration and social benefits"@en .
+
+<https://orienting.eu/oriont#Resource%20use,%20fossils> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Resource use, fossils"@en .
+
+<https://orienting.eu/oriont#Resource%20use,%20minerals%20and%20metals> a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Resource use, minerals and metals"@en .
+
+oriont:Respect%20of%20indigenous%20rights%20and%20land%20rights a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Respect of indigenous rights and land rights"@en .
+
+oriont:Respect%20of%20intellectual%20property%20rights a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Respect of intellectual property rights"@en .
+
+oriont:Responsible%20communication%20and%20feedback%20mechanisms a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Responsible communication and feedback mechanisms"@en .
+
+oriont:S-LCA a owl:NamedIndividual,
+        oriont:SustainabilityTopic .
+
+oriont:Skill%20development%20and%20technology%20development a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Skill development and technology development"@en .
+
+oriont:Supplier%20relationships%20and%20fair%20trading a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Supplier relationships and fair trading"@en .
+
+oriont:Supply%20risk a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Supply risk"@en .
+
+oriont:Total%20Undiscounted%20Costs a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:IndicatorName ;
+    rdfs:label "Total Undiscounted Costs"@en .
+
+oriont:Total%20Undiscounted%20Value a owl:NamedIndividual,
+        oriont:ImpactCategoryName,
+        oriont:IndicatorName ;
+    rdfs:label "Total Undiscounted Value"@en .
+
+oriont:Use a owl:NamedIndividual,
+        oriont:LCStage ;
+    rdfs:label "Use"@en .
+
+<https://orienting.eu/oriont#User/consumer> a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "User/consumer"@en .
+
+oriont:ValidityYear a owl:Class ;
+    rdfs:label "Validity year"@en ;
+    rdfs:comment "End year of the time period for which the data set is still valid / sufficiently representative. This date also determines when a data set revision / remodelling is required or recommended due to expected relevant changes in environmentally or technically relevant inventory values, including in the background system. (eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Water%20use a owl:NamedIndividual,
+        oriont:ImpactCategoryName ;
+    rdfs:label "Water use"@en .
+
+<https://orienting.eu/oriont#Women’s%20empowerment> a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Women’s empowerment"@en .
+
+oriont:Work%20life%20balance%20and%20working%20hours a owl:NamedIndividual,
+        oriont:SocialTopicName ;
+    rdfs:label "Work life balance and working hours"@en .
+
+oriont:Worker a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "Worker"@en .
+
+oriont:affectsStakeholder a owl:ObjectProperty ;
+    rdfs:label "affects stakeholder"@en ;
+    rdfs:comment "Specifies the stakeholder that is affected by an impact category/social topic"@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range oriont:Stakeholder .
+
+oriont:assessesImpactCategory a owl:ObjectProperty ;
+    rdfs:label "assesses impact category"@en ;
+    rdfs:comment "Specifies the impact category that is assessed by an impact category indicator"@en ;
+    rdfs:domain oriont:ImpactCategoryIndicator ;
+    rdfs:range oriont:ImpactCategory ;
+    owl:inverseOf oriont:isAssessedByIndicator .
+
+oriont:assessesTopic a owl:ObjectProperty ;
+    rdfs:label "assesses sustainability topic"@en ;
+    rdfs:comment "Specifies the sustainability topic that is assessed by a method or methodology"@en ;
+    rdfs:domain oriont:Methodology ;
+    owl:inverseOf oriont:isAssessedByMethod,
+        oriont:isAssessedByMethodology .
+
+oriont:behavesTowards a owl:ObjectProperty ;
+    rdfs:label "behaves towards"@en ;
+    rdfs:comment "Specifies the social topic/impact category towards which an agent behaves"@en ;
+    rdfs:domain oriont:Agent ;
+    rdfs:range oriont:ImpactCategory .
+
+oriont:belongsToSector a owl:ObjectProperty ;
+    rdfs:label "belongs to sector"@en ;
+    rdfs:comment "Specifies the sector to which an activity of flow belongs"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:Activity oriont:Flow ) ] ;
+    rdfs:range oriont:Sector .
+
+oriont:calculates a owl:ObjectProperty ;
+    rdfs:label "calculates"@en ;
+    rdfs:comment "Specifies the characterisation factor that is calculated by a characterisation model"@en ;
+    rdfs:domain oriont:CharacterisationModel ;
+    rdfs:range oriont:CF .
+
+oriont:children a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "children"@en .
+
+oriont:containsMethod a owl:ObjectProperty ;
+    rdfs:label "contains method"@en ;
+    rdfs:comment "Specifies the methods contained in a methodology"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:Methodology oriont:LCSAMethodology ) ] ;
+    rdfs:range oriont:Method ;
+    owl:inverseOf oriont:isUsedByLCSAMethodology,
+        oriont:isUsedByMethodology .
+
+oriont:containsMethodology a owl:ObjectProperty ;
+    rdfs:label "contains methodology"@en ;
+    rdfs:comment "Specifies the methodologies contained in an LCSA methodology"@en ;
+    rdfs:domain oriont:LCSAMethodology ;
+    rdfs:range oriont:Methodology ;
+    owl:inverseOf oriont:isUsedByLCSAMethodology .
+
+oriont:hasActivityType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has activity type"@en ;
+    rdfs:comment "Specifies the type of the Activity"@en ;
+    rdfs:domain oriont:Activity ;
+    rdfs:range oriont:ActivityType .
+
+oriont:hasBalanceableProperty a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has balanceable property"@en ;
+    rdfs:comment "Specifies the Measure of a Flow when this Measure is a BalanceableProperty, that is, when it follows a conservation law"@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range oriont:BalanceableProperty .
+
+oriont:hasCFUnit a owl:ObjectProperty ;
+    rdfs:label "has characterisation factor unit"@en ;
+    rdfs:comment "Specifies the unit of a characterisation factor"@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range oriont:CFUnit .
+
+oriont:hasDeterminingFlow a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has determining flow"@en ;
+    rdfs:comment "Specifies a flow object produced or consumed by an activity for which a change in demand or supply will affect the activity level (such as its production volume or extent)"@en ;
+    rdfs:domain oriont:Activity ;
+    rdfs:range oriont:Flow .
+
+oriont:hasEFCategories a owl:ObjectProperty ;
+    rdfs:label "has elementary flow categories"@en ;
+    rdfs:comment "Specifies the categories of an elementary flow categorisation system"@en ;
+    rdfs:domain oriont:EFCategorisation ;
+    rdfs:range oriont:EFCategories .
+
+oriont:hasEFCategorisation a owl:ObjectProperty ;
+    rdfs:label "has elementary flow categorisation"@en ;
+    rdfs:comment "Specifies the categorisation of an elementary flow"@en ;
+    rdfs:domain oriont:ElementaryFlow ;
+    rdfs:range oriont:EFCategorisation .
+
+oriont:hasFlowClasses a owl:ObjectProperty ;
+    rdfs:label "has flow classes"@en ;
+    rdfs:comment "Specifies the classes of a flow classification"@en ;
+    rdfs:domain oriont:FlowClassification ;
+    rdfs:range oriont:FlowClasses .
+
+oriont:hasFlowClassification a owl:ObjectProperty ;
+    rdfs:label "has flow classification"@en ;
+    rdfs:comment "Specifies the classification of a product, waste, or other flow"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:OtherFlow oriont:ProductFlow oriont:WasteFlow ) ] ;
+    rdfs:range oriont:FlowClassification .
+
+oriont:hasFlowDirection a owl:ObjectProperty ;
+    rdfs:label "has flow direction"@en ;
+    rdfs:comment "Specifies the direction of a flow (input or output)"@en ;
+    rdfs:domain oriont:Flow .
+
+oriont:hasImpactCategoryName a owl:ObjectProperty ;
+    rdfs:label "has impact category name"@en ;
+    rdfs:comment "Specifies the name of an impact category"@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range oriont:ImpactCategoryName .
+
+oriont:hasIndicatorName a owl:ObjectProperty ;
+    rdfs:label "has indicator name"@en ;
+    rdfs:comment "Specifies the name of an impact category indicator"@en ;
+    rdfs:domain oriont:ImpactCategoryIndicator ;
+    rdfs:range oriont:IndicatorName .
+
+oriont:hasIndicatorUnit a owl:ObjectProperty ;
+    rdfs:label "has impact category indicator unit"@en ;
+    rdfs:comment "Specifies the unit of an impact category indicator"@en ;
+    rdfs:domain oriont:ImpactCategoryIndicator ;
+    rdfs:range oriont:IndicatorUnit .
+
+oriont:hasLCIAResult a owl:ObjectProperty ;
+    rdfs:label "has life cycle impact assessment result"@en ;
+    rdfs:comment "Specifies the life cycle impact assessment results of an activity"@en ;
+    rdfs:domain oriont:Activity ;
+    rdfs:range oriont:LCIAResult .
+
+oriont:hasLCSAMethodologyName a owl:ObjectProperty ;
+    rdfs:label "has LCSA methodology name"@en ;
+    rdfs:comment "Specifies the name of an LCSA methodology"@en ;
+    rdfs:domain oriont:LCSAMethodology ;
+    rdfs:range oriont:LCSAMethodologyName .
+
+oriont:hasLCStage a owl:ObjectProperty ;
+    rdfs:label "has life cycle stage"@en ;
+    rdfs:comment "Specifies the life cycle stage to which an activity belongs"@en ;
+    rdfs:domain oriont:Activity ;
+    rdfs:range oriont:LCStage .
+
+oriont:hasLocation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has location"@en ;
+    rdfs:comment "Specifies the location of an Activity, Agent, Flow or Characterization Factor (CF)"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:Agent oriont:Activity oriont:Flow oriont:CF ) ] ;
+    rdfs:range oriont:Location .
+
+oriont:hasMethodName a owl:ObjectProperty ;
+    rdfs:label "has method name"@en ;
+    rdfs:comment "Specifies the name of a method"@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range oriont:MethodName .
+
+oriont:hasMethodologyName a owl:ObjectProperty ;
+    rdfs:label "has methodology name"@en ;
+    rdfs:comment "Specifies the name of a methodology"@en ;
+    rdfs:domain oriont:Methodology ;
+    rdfs:range oriont:MethodologyName .
+
+oriont:hasObjectType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has object type"@en ;
+    rdfs:comment "Specifies the Flow Object consumed or produced"@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range oriont:FlowObject .
+
+oriont:hasOtherProperty a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has other property"@en ;
+    rdfs:comment "Specifies the Measure of a Flow when this Measure is a UnBalanceableProperty, that is, when it follows a conservation law"@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range oriont:OtherProperty .
+
+oriont:hasOtherPropertyType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has other property type"@en ;
+    rdfs:comment "Specifies the dimension (Quantity) of a Measure that is classified as a UnBalanceableProperty"@en ;
+    rdfs:domain oriont:OtherProperty ;
+    rdfs:range oriont:OtherPropertyType .
+
+oriont:hasPropertyType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has property type"@en ;
+    rdfs:comment "Specifies the dimension (Quantity) of a Measure that is classified as a BalanceableProperty"@en ;
+    rdfs:domain oriont:BalanceableProperty ;
+    rdfs:range oriont:BalanceablePropertyType .
+
+oriont:hasReferenceFlow a owl:ObjectProperty ;
+    rdfs:label "has reference flow"@en ;
+    rdfs:comment "Specifies the reference flow of a characterisation factor"@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range oriont:ElementaryFlow .
+
+oriont:hasReferenceFlowObject a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has reference flow object"@en ;
+    rdfs:comment "Specifies a FlowObject that functions as the ReferenceUnit for a BalanceableProperty measure"@en ;
+    rdfs:domain oriont:ReferenceUnit ;
+    rdfs:range oriont:FlowObject .
+
+oriont:hasReferenceProperty a owl:ObjectProperty ;
+    rdfs:label "has reference property"@en ;
+    rdfs:comment "Specifies the property that is assessed by a CF"@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range oriont:BalanceableProperty .
+
+oriont:hasReferenceYear a owl:DatatypeProperty ;
+    rdfs:label "has reference year"@en ;
+    rdfs:comment "Specifies the reference year (start year) for which and activity dataset is valid"@en ;
+    rdfs:domain oriont:Activity .
+
+oriont:hasValidityYear a owl:DatatypeProperty ;
+    rdfs:label "has validity year"@en ;
+    rdfs:comment "Specifies the last year for which and activity dataset is valid"@en ;
+    rdfs:domain oriont:Activity .
+
+oriont:isInputOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is input of"@en ;
+    rdfs:comment "Specifies the Activity that a Flow is an input to"@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range oriont:Activity .
+
+oriont:isOutputOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is output of"@en ;
+    rdfs:comment "Specifies the Activity that a Flow is an output of"@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range oriont:Activity .
+
+oriont:isPartOfBOM a owl:ObjectProperty ;
+    rdfs:label "is part of bill of materials"@en ;
+    rdfs:comment "Specifies the properties (elemental masses) that constitute the bill of materials"@en ;
+    rdfs:domain oriont:BalanceableProperty ;
+    rdfs:range oriont:BillOfMaterials .
+
+oriont:isPartOfSystem a owl:ObjectProperty ;
+    rdfs:label "is part of system"@en ;
+    rdfs:comment "Specifies the ProductSystem that an activity or flow belongs to"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:Activity oriont:Flow ) ] ;
+    rdfs:range oriont:ProductSystem .
+
+oriont:isProportionalTo a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is proportional to"@en ;
+    rdfs:comment "Specifies the reference unit that the amount of a BalanceableProperty of a Flow is proportional to"@en ;
+    rdfs:domain oriont:BalanceableProperty ;
+    rdfs:range oriont:ReferenceUnit .
+
+oriont:kg%20CFC-11%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg CFC-11 eq"@en .
+
+oriont:kg%20CO2%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg CO2 eq"@en .
+
+oriont:kg%20NMVOC%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg NMVOC eq"@en .
+
+oriont:kg%20P%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg P eq"@en .
+
+oriont:kg%20PM2.5%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg PM2.5 eq"@en .
+
+oriont:kg%20Sb%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg Sb eq"@en .
+
+oriont:kg%20U235%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "kg U235 eq"@en .
+
+oriont:m3 a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "m3"@en .
+
+<https://orienting.eu/oriont#mol%20H+%20eq> a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "mol H+ eq"@en .
+
+oriont:mol%20N%20eq a owl:NamedIndividual,
+        oriont:IndicatorUnit ;
+    rdfs:label "mol N eq"@en .
+
+oriont:performs a owl:ObjectProperty ;
+    rdfs:label "performs"@en ;
+    rdfs:comment "Specifies the Activity that an Agent performs"@en ;
+    rdfs:domain oriont:Agent ;
+    rdfs:range oriont:Activity .
+
+oriont:quantifiesImpactIndicator a owl:ObjectProperty ;
+    rdfs:label "quantifies impact category indicator"@en ;
+    rdfs:comment "Specifies the impact category indicator which is quantified by a CF"@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range oriont:ImpactCategoryIndicator .
+
+oriont:small%20scale%20entrepreneur a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "small scale entrepreneur"@en .
+
+oriont:society a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "society"@en .
+
+oriont:usesModel a owl:ObjectProperty ;
+    rdfs:label "uses characterisation model"@en ;
+    rdfs:comment "Specifiecs the characterisation model used by a method to calculate characterisation factors"@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range oriont:CharacterisationModel .
+
+oriont:value%20chain%20actor a owl:NamedIndividual,
+        oriont:Stakeholder ;
+    rdfs:label "value chain actor"@en .
+
+<https://orienting.eu/oriont-ext> a owl:Ontology ;
+    rdfs:label "ORIONT Extension"@en ;
+    rdfs:comment "Extension of the ORIONT ontology with additional datatype properties for LCA data modeling."@en .
+
+ext:hasActivityName a owl:DatatypeProperty ;
+    rdfs:label "hat Aktivitätsname"@de,
+        "has activity name"@en ;
+    rdfs:comment "Name or label of the activity or process. Extension property."@en ;
+    rdfs:domain oriont:Activity ;
+    rdfs:range xsd:string .
+
+ext:hasCFUnitLabel a owl:DatatypeProperty ;
+    rdfs:label "hat CF-Einheitslabel"@de,
+        "has CF unit label"@en ;
+    rdfs:comment "Label for the characterisation factor unit (e.g., kg CO2 eq/kg). Extension property."@en ;
+    rdfs:domain oriont:CFUnit ;
+    rdfs:range xsd:string .
+
+ext:hasCFValue a owl:DatatypeProperty ;
+    rdfs:label "hat CF-Wert"@de,
+        "has CF value"@en ;
+    rdfs:comment "Numeric value of the characterisation factor. Extension property."@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range xsd:decimal .
+
+ext:hasCategoryPath a owl:DatatypeProperty ;
+    rdfs:label "hat Kategoriepfad"@de,
+        "has category path"@en ;
+    rdfs:comment "Hierarchical category path string. Extension property."@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:EFCategorisation oriont:FlowClassification ) ] ;
+    rdfs:range xsd:string .
+
+ext:hasFlowName a owl:DatatypeProperty ;
+    rdfs:label "hat Flow-Name"@de,
+        "has flow name"@en ;
+    rdfs:comment "Name or label of the flow (material, energy, emission). Extension property."@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range xsd:string .
+
+ext:hasFlowObjectName a owl:DatatypeProperty ;
+    rdfs:label "hat FlowObject-Name"@de,
+        "has flow object name"@en ;
+    rdfs:comment "Name of the flow object. Extension property."@en ;
+    rdfs:domain oriont:FlowObject ;
+    rdfs:range xsd:string .
+
+ext:hasMeasureUnit a owl:DatatypeProperty ;
+    rdfs:label "hat Mengeneinheit"@de,
+        "has measure unit"@en ;
+    rdfs:comment "Unit of the flow measure (e.g., kg, MJ, m3). Extension property."@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range xsd:string .
+
+ext:hasMeasureValue a owl:DatatypeProperty ;
+    rdfs:label "hat Mengenwert"@de,
+        "has measure value"@en ;
+    rdfs:comment "Quantitative measure value of the flow exchange. Extension property."@en ;
+    rdfs:domain oriont:Flow ;
+    rdfs:range xsd:decimal .
+
+lciaext: a owl:Ontology ;
+    rdfs:label "ORIONT Life Cycle Impact Assessment Extension"@en ;
+    rdfs:comment """Operational extension of ORIONT for characterisation factor
+databases: method metadata, impact category direction, regionalised factors and
+raw compartment paths. Extension-only."""@en .
+
+lciaext:characterisesFlowIn a owl:ObjectProperty ;
+    rdfs:label "characterises flow in"@en ;
+    rdfs:comment """The impact category this factor belongs to. ORIONT routes
+this via quantifiesImpactIndicator -> ImpactCategoryIndicator ->
+assessesImpactCategory; both are asserted, this one is the shortcut."""@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range oriont:ImpactCategory .
+
+lciaext:definesImpactCategory a owl:ObjectProperty ;
+    rdfs:label "defines impact category"@en ;
+    rdfs:comment """Links an LCIA method to the impact categories it defines.
+ORIONT has containsMethod (Methodology -> Method) but no method -> category
+edge, which is what a factor database needs."""@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range oriont:ImpactCategory .
+
+lciaext:hasCategoryDescription a owl:DatatypeProperty ;
+    rdfs:label "has category description"@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range xsd:string .
+
+lciaext:hasCategoryVersion a owl:DatatypeProperty ;
+    rdfs:label "has category version"@en ;
+    rdfs:comment "Version of the impact category record in the source."@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range xsd:string .
+
+lciaext:hasCompartmentPath a owl:DatatypeProperty ;
+    rdfs:label "has compartment path"@en ;
+    rdfs:comment """Raw environmental compartment of the characterised flow,
+e.g. 'emission/air', 'resource/ground'. The EFCategorisation instance carries
+the same information as an object; this is the literal form."""@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range xsd:string .
+
+lciaext:hasDirection a owl:DatatypeProperty ;
+    rdfs:label "has direction"@en ;
+    rdfs:comment """INPUT for resource-use categories, OUTPUT for emission
+categories. Determines whether input or output flows are characterised."""@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range xsd:string .
+
+lciaext:hasFactorUnitLabel a owl:DatatypeProperty ;
+    rdfs:label "has factor unit label"@en ;
+    rdfs:comment "Unit of the characterised flow amount, e.g. 'kg'."@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range xsd:string .
+
+lciaext:hasFlowUuid a owl:DatatypeProperty ;
+    rdfs:label "has flow UUID"@en ;
+    rdfs:comment "The Federal Elementary Flow List (FEDEFL) UUID of a flow."@en ;
+    rdfs:domain oriont:FlowObject ;
+    rdfs:range xsd:string .
+
+lciaext:hasLastChange a owl:DatatypeProperty ;
+    rdfs:label "has last change"@en ;
+    rdfs:comment "Time of the last change of the record in the source."@en ;
+    rdfs:range xsd:dateTime .
+
+lciaext:hasLatitude a owl:DatatypeProperty ;
+    rdfs:label "has latitude"@en ;
+    rdfs:comment "Latitude of a representative point of the location (WGS 84)."@en ;
+    rdfs:domain oriont:Location ;
+    rdfs:range xsd:double .
+
+lciaext:hasLocationCategory a owl:DatatypeProperty ;
+    rdfs:label "has location category"@en ;
+    rdfs:comment "Kind of location, e.g. 'Country' or 'Subdivision/United States of America'."@en ;
+    rdfs:domain oriont:Location ;
+    rdfs:range xsd:string .
+
+lciaext:hasLocationCode a owl:DatatypeProperty ;
+    rdfs:label "has location code"@en ;
+    rdfs:comment "ISO 3166 code of the location, e.g. 'US' or 'US-AL'."@en ;
+    rdfs:domain oriont:Location ;
+    rdfs:range xsd:string .
+
+lciaext:hasLongitude a owl:DatatypeProperty ;
+    rdfs:label "has longitude"@en ;
+    rdfs:comment "Longitude of a representative point of the location (WGS 84)."@en ;
+    rdfs:domain oriont:Location ;
+    rdfs:range xsd:double .
+
+lciaext:hasMethodDescription a owl:DatatypeProperty ;
+    rdfs:label "has method description"@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range xsd:string .
+
+lciaext:hasMethodVersion a owl:DatatypeProperty ;
+    rdfs:label "has method version"@en ;
+    rdfs:comment "Version of the LCIA method, e.g. 'TRACI 2.2'."@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range xsd:string .
+
+lciaext:hasReferenceUnitLabel a owl:DatatypeProperty ;
+    rdfs:label "has reference unit label"@en ;
+    rdfs:comment """Unit of the category indicator result, e.g. 'kg CO2 eq',
+'PM 2.5 eq', 'CTUh'. Complements oriont-ext:hasCFUnitLabel, which carries the
+unit of the individual factor."""@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range xsd:string .
+
+lciaext:hasSource a owl:ObjectProperty ;
+    rdfs:label "has source"@en ;
+    rdfs:comment "The publication on which an LCIA method is based."@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range lciaext:Source .
+
+lciaext:hasSourceCitation a owl:DatatypeProperty ;
+    rdfs:label "has source citation"@en ;
+    rdfs:comment "Bibliographic citation of a source."@en ;
+    rdfs:domain lciaext:Source ;
+    rdfs:range xsd:string .
+
+lciaext:hasSourceYear a owl:DatatypeProperty ;
+    rdfs:label "has source year"@en ;
+    rdfs:comment "Publication year of a source."@en ;
+    rdfs:domain lciaext:Source ;
+    rdfs:range xsd:integer .
+
+lciaext:hasValidLocation a owl:ObjectProperty ;
+    rdfs:label "has valid location"@en ;
+    rdfs:comment """Region for which a regionalised factor is valid. Absent for
+global factors."""@en ;
+    rdfs:domain oriont:CF ;
+    rdfs:range oriont:Location .
+
+oriont:ActivityType a owl:Class ;
+    rdfs:label "Activity type"@en ;
+    rdfs:comment "The type of an activity, e.g, stock accumulation, steel production, etc. This class includes the labels of activities. Includes both human activities and environmental mechanisms. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf skos:ConceptScheme .
+
+oriont:BalanceablePropertyType a owl:Class ;
+    rdfs:label "Balanceable property type"@en ;
+    rdfs:comment "Contains the labels of BalanceableProperty such as dry mass, wet mass, elemental mass, person-time, monetary value. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf <http://www.ontology-of-units-of-measure.org/resource/om-2/Quantity>,
+        skos:ConceptScheme .
+
+oriont:BillOfMaterials a owl:Class ;
+    rdfs:label "Bill of materials"@en ;
+    rdfs:comment "A bill of materials or product structure (sometimes bill of material, BOM or associated list) is a list of the raw materials, sub-assemblies, intermediate assemblies, sub-components, parts and the quantities of each needed to manufacture an end product (European Commission 2018)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:EFCategories a owl:Class ;
+    rdfs:label "Elementary flow categories"@en ;
+    rdfs:comment "Categories used in the elementary flow categorisation system. (ORIONT)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:FlowClasses a owl:Class ;
+    rdfs:label "Flow classes"@en ;
+    rdfs:comment "Classes used in the flow classification system. (ORIONT)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:LCIAResult a owl:Class ;
+    rdfs:label "LCIA result"@en ;
+    rdfs:comment "LCIA results provided for an activity. (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:LCSAMethodologyName a owl:Class ;
+    rdfs:label "LCSA methodology name"@en ;
+    rdfs:comment "Name of the LCSA methodology. (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:MethodName a owl:Class ;
+    rdfs:label "MethodName"@en ;
+    rdfs:comment "Name of the method. Composed as follows \"LCIA methodology short name; Impact category/ies; midpoint/endpoint; Impact indicator; Source short name\". Not applicable components are left out. Examples: \"Impacts2007+; Climate change; midpoint; Global Warming Potential; IPCC 2001\"; \"ABC 2006; Acidification; endpoint; Species diversity loss; John Doe 2006\"; \"My-indicator2009; combined; endpoint; Ecopoints; various\". (based on eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:MethodologyName a owl:Class ;
+    rdfs:label "Methodology name"@en ;
+    rdfs:comment "Name of the LCIA methodology/ies the method belongs to, if any. (based on eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:OtherPropertyType a owl:Class ;
+    rdfs:label "Other property type"@en ;
+    rdfs:comment "Contains the labels of UnbalanceableProperty such as product lifetime or recycled content. (ORIONT)"@en ;
+    rdfs:subClassOf <http://www.ontology-of-units-of-measure.org/resource/om-2/Quantity>,
+        skos:ConceptScheme .
+
+oriont:ProductSystem a owl:Class ;
+    rdfs:label "Product system"@en ;
+    rdfs:comment "Product system: Collection of unit processes with elementary and product flows, performing one or more defined functions, and which models the life cycle of a product. (ISO 14040)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Sector a owl:Class ;
+    rdfs:label "Sector"@en ;
+    rdfs:comment "Sector refers to economic/industry sectors as used in input-output models to consider transactions between these different sectors of a national economy or different regional economies (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:SocialTopic a owl:Class ;
+    rdfs:label "Social topic" ;
+    rdfs:comment "A generic terminology used to describe more generically social issues of concern, both positive and negative. They can include social risks, or can be measured with reference to performances, or give rise to social impacts. (ORIENTING)" .
+
+oriont:isAssessedByIndicator a owl:ObjectProperty ;
+    rdfs:label "is assessed by indicator"@en ;
+    rdfs:comment "Specifies the impact category assessed by an impact category indicator"@en ;
+    rdfs:domain oriont:ImpactCategory ;
+    rdfs:range oriont:ImpactCategoryIndicator .
+
+oriont:isAssessedByMethod a owl:ObjectProperty ;
+    rdfs:label "is assessed by method"@en ;
+    rdfs:comment "Specifies the sustainability topic assessed by a method"@en ;
+    rdfs:domain oriont:SustainabilityTopic ;
+    rdfs:range oriont:Method .
+
+oriont:isAssessedByMethodology a owl:ObjectProperty ;
+    rdfs:label "is assessed by methodology"@en ;
+    rdfs:comment "Specifies the sustainability topic assessed by a methodology"@en ;
+    rdfs:domain oriont:SustainabilityTopic ;
+    rdfs:range oriont:Methodology .
+
+oriont:isUsedByMethodology a owl:ObjectProperty ;
+    rdfs:label "is used by methodology"@en ;
+    rdfs:comment "Specifies the methods used by a methodology"@en ;
+    rdfs:domain oriont:Method ;
+    rdfs:range oriont:Methodology .
+
+<http://www.ontology-of-units-of-measure.org/resource/om-2/Quantity> a owl:Class .
+
+oriont:CFUnit a owl:Class ;
+    rdfs:label "Characterisation flow unit"@en ;
+    rdfs:comment "Units of characterisation factors are given in the unit of the indicator quantified divided by the unit of the reference flow or property (if any); otherwise it is equivalent to the indicator unit. (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:CharacterisationModel a owl:Class ;
+    rdfs:label "Characterisation model"@en ;
+    rdfs:comment "A model underlying an LCIA method used to calculate characterization factors (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:ElementaryFlow a owl:Class ;
+    rdfs:label "Elementary flow"@en ;
+    rdfs:comment "(a) material or energy flow that has been drawn from the environment without previous human transformation and that enters the system being studied; or (b) material or energy flow that leaves the system being studied and is released into the environment without subsequent human transformation. (ISO 14040)"@en ;
+    rdfs:subClassOf oriont:Flow ;
+    owl:disjointWith oriont:OtherFlow,
+        oriont:ProductFlow,
+        oriont:WasteFlow .
+
+oriont:FlowDirection a owl:Class ;
+    rdfs:label "Flow direction"@en ;
+    rdfs:comment "Direction of Input or Output flow. (eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:OtherFlow a owl:Class ;
+    rdfs:label "Other flow"@en ;
+    rdfs:comment "Exchange of a type other than elementary/product/waste, e.g. dummy or modelling support flows. (based on eILCD)"@en ;
+    rdfs:subClassOf oriont:Flow .
+
+oriont:ProductFlow a owl:Class ;
+    rdfs:label "Product flow"@en ;
+    rdfs:comment "Products entering from or leaving to another product system. (ISO 14040)"@en ;
+    rdfs:subClassOf oriont:Flow .
+
+oriont:ReferenceUnit a owl:Class ;
+    rdfs:label "Reference unit"@en ;
+    rdfs:comment "Quantified performance of a product system to which LCSA data and impacts are referred. (ORIENTING)"@en ;
+    rdfs:subClassOf <http://www.ontology-of-units-of-measure.org/resource/om-2/Measure>,
+        skos:ConceptScheme .
+
+oriont:WasteFlow a owl:Class ;
+    rdfs:label "Waste flow"@en ;
+    rdfs:comment "Substances or objects which the holder intends or is required to dispose of. (ISO 14040)"@en ;
+    rdfs:subClassOf oriont:Flow .
+
+oriont:isUsedByLCSAMethodology a owl:ObjectProperty ;
+    rdfs:label "is used by LCSA methodology"@en ;
+    rdfs:comment "Specifies the methods and methodologies used by an LCSA methodology"@en ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( oriont:Methodology oriont:Method ) ] ;
+    rdfs:range oriont:LCSAMethodology .
+
+oriont:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "An entity (person or thing) that performs an activity, usually it has a specific location. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf skos:ConceptScheme .
+
+oriont:EFCategorisation a owl:Class ;
+    rdfs:label "Elementary flow categorisation"@en ;
+    rdfs:comment "Identifying category/compartment information exclusively used for elementary flows. E.g. \"Emission to air\", \"Renewable resource\", etc. (eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:FlowClassification a owl:Class ;
+    rdfs:label "Flow classification"@en ;
+    rdfs:comment "Optional statistical or other classification of the data set. Typically, also used for structuring LCA databases. (eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:OtherProperty a owl:Class ;
+    rdfs:label "Other property"@en ;
+    rdfs:comment "A quantity for which the sum for all input flows does not balance with the sum for all output flows. (ORIONT)"@en ;
+    rdfs:subClassOf <http://www.ontology-of-units-of-measure.org/resource/om-2/Measure>,
+        skos:ConceptScheme .
+
+lciaext:Source a owl:Class ;
+    rdfs:label "Source"@en ;
+    rdfs:comment "A publication on which an LCIA method is based."@en .
+
+<http://www.ontology-of-units-of-measure.org/resource/om-2/Measure> a owl:Class .
+
+oriont:FlowObject a owl:Class ;
+    rdfs:label "Flow object"@en ;
+    rdfs:comment "This class includes the labels of entities that are produced or consumed by an activity or added to or removed from a stock accumulation. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf skos:ConceptScheme .
+
+oriont:LCSAMethodology a owl:Class ;
+    rdfs:label "LCSA methodology"@en ;
+    rdfs:comment "LCSA methodology is understood as a set of different methods to perform a life cycle sustainability assessment. (ORIONT)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:BalanceableProperty a owl:Class ;
+    rdfs:label "Balanceable property"@en ;
+    rdfs:comment "A quantity for which the sum for all input flows must equal the sum for all output flows. A quantity that follows a conservation law. Balanceable properties are particularly relevant for validating the completeness and consistency of an Activity description or a database of such activities. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf <http://www.ontology-of-units-of-measure.org/resource/om-2/Measure>,
+        skos:ConceptScheme ;
+    owl:disjointWith oriont:OtherProperty .
+
+oriont:ImpactCategoryIndicator a owl:Class ;
+    rdfs:label "Impact category indicator"@en ;
+    rdfs:comment "Quantifiable representation of an impact category. (ISO 14040)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Location a owl:Class ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "Location, country or region the data set represents. (eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Methodology a owl:Class ;
+    rdfs:label "Methodology"@en ;
+    rdfs:comment "Methodology is understood as a set of different methods (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:SustainabilityTopic a owl:Class ;
+    rdfs:label "Sustainability topic"@en ;
+    rdfs:comment "Sustainability topics in ORIENTING include the three classic sustainability domains or pillars (LCA, social LCA and Life Cycle Costing) as well as (material) Criticality and (material) Circularity (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:LCStage a owl:Class ;
+    rdfs:label "Life cycle stage"@en ;
+    rdfs:comment "Stage of a product system; the stages defined in ORIENTING are “Design - R&D”, “Raw material acquisition”, “Manufacturing”, “Installation/distribution/retail”, “Use”, “Maintenance, repair, refurbishment”, and “End-of-life”; “Design - R&D” and “Maintenance, repair, refurbishment” are additional to the minimum stages defined in the PEFCR guidance (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Stakeholder a owl:Class ;
+    rdfs:label "Stakeholder"@en ;
+    rdfs:comment "Person or organisation that can affect, be affected by, or perceive itself to be affected by a decision or activity”. (ISO 14050:2020)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+skos:ConceptScheme a owl:Class .
+
+oriont:Method a owl:Class ;
+    rdfs:label "Method"@en ;
+    rdfs:comment "Method refers to a procedure, e.g. evaluating the sustainability performance of products regarding an individual aspect (e.g. climate change, child labour, investment costs) under a life cycle perspective (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:CF a owl:Class ;
+    rdfs:label "Characterisation factor"@en ;
+    rdfs:comment "Factor derived from a characterization model which is applied to convert an assigned life cycle inventory analysis result to the common unit of the category indicator. (ISO 14040)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:ImpactCategory a owl:Class ;
+    rdfs:label "Impact category"@en ;
+    rdfs:comment "Class representing environmental issues of concern to which life cycle inventory analysis results may be assigned; for example climate change or acidification. (ISO 14040)"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass oriont:SocialTopic .
+
+oriont:IndicatorName a owl:Class ;
+    rdfs:label "Indicator name"@en ;
+    rdfs:comment "Description of the meaning of the impact indicator. (based on eILCD)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Activity a owl:Class ;
+    rdfs:label "Activity"@en ;
+    rdfs:comment "Activity is the act of making or doing something which is defined both spatially and temporally. This is one of the identifying dimensions of a datapoint. This class defines multiple properties on the type and direction of flows. ‘Process’ is a commonly used synonym in other LCA databases. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf skos:ConceptScheme .
+
+oriont:IndicatorUnit a owl:Class ;
+    rdfs:label "Impact category indicator unit"@en ;
+    rdfs:comment "Special units used for impact category indicators such as \"kg CO2 equivalent\" or \"mol N equivalent\". (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:Flow a owl:Class ;
+    rdfs:label "Flow"@en ;
+    rdfs:comment "An input or output of an entity to or from an instance of an Activity or a directional exchange of an entity between two instances of Activity. This class contains the quantity of the entity (Flow Object) that is consumed as input or produced as output of an Activity. (Ghose et al. 2021)"@en ;
+    rdfs:subClassOf <http://www.ontology-of-units-of-measure.org/resource/om-2/Measure>,
+        skos:ConceptScheme .
+
+oriont:SocialTopicName a owl:Class ;
+    rdfs:label "Social topic name"@en ;
+    rdfs:comment "Description of the meaning of the social topic. (ORIONT)"@en ;
+    rdfs:subClassOf owl:Thing .
+
+oriont:ImpactCategoryName a owl:Class ;
+    rdfs:label "Impact category name"@en ;
+    rdfs:comment "Name of the impact category. (ORIENTING)"@en ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass oriont:SocialTopicName .
+

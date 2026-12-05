@@ -1,0 +1,25 @@
+@prefix cwdx: <https://cwd.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Fire claim record
+# comment: A record of fire-claim risk features of an insured building: loss ratio, distance to and staffing of the nearest fire station, fireplace and year built. Not linked to a policy or claim.
+cwdx:FireClaimRecord a owl:Class ;
+    cwdx:hasFireplace xsd:boolean ;
+    cwdx:lossRatio xsd:decimal ;
+    cwdx:nearestFireStationMiles xsd:decimal ;
+    cwdx:numberOfFirefighters xsd:integer ;
+    cwdx:yearBuilt xsd:integer .
+
+# cwdx:hasFireplace
+#   label: has fireplace
+# cwdx:lossRatio
+#   label: loss ratio
+#   comment: Losses divided by premium.
+# cwdx:nearestFireStationMiles
+#   label: distance to nearest fire station (miles)
+# cwdx:numberOfFirefighters
+#   label: number of firefighters
+#   comment: Firefighters at the nearest fire station.
+# cwdx:yearBuilt
+#   label: year built

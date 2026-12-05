@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Code list for Sex (SEX) - codelist class
+# comment: This code list provides the gender.
+# every sdmx-code:Sex is also a: skos:Concept
+sdmx-code:Sex a owl:Class .

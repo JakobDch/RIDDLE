@@ -1,0 +1,27 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: plant characteristic
+# comment: Installed capacity (MW) or operating hours of an LCP.
+eea:PlantCharacteristic a owl:Class ;
+    eea:installedCapacityMW xsd:decimal ;
+    eea:operatingHours xsd:decimal ;
+    eea:reportingYear xsd:integer ;
+    eea:unitOfMeasure xsd:string ;
+    eea:atInstallationPart eea:ProductionInstallationPart .
+
+# eea:installedCapacityMW
+#   label: installed capacity (MW)
+#   comment: Installed rated thermal input of the large combustion plant, in MW.
+# eea:operatingHours
+#   label: operating hours per year
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:unitOfMeasure
+#   label: unit of measure
+#   comment: MW / TJ / hours / tonnes — four units in ONE value column.
+# eea:atInstallationPart
+#   label: at installation part
+#   comment: Links an LCP observation (energy input, emission, plant characteristic) to its installation part.

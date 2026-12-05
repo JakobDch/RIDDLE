@@ -1,0 +1,72 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix eiastat: <https://www.eia.gov/ontology/eia-stats#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scovo: <http://purl.org/NET/scovo#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
+@prefix sdmx-measure: <http://purl.org/linked-data/sdmx/2009/measure#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every scovo:Item is also a: qb:Attachable, qb:Observation
+scovo:Item a owl:Class ;
+    eiastat:refMonth xsd:gYearMonth ;
+    eiastat:refYear xsd:gYear ;
+    sdmx-attribute:unitMeasure xsd:string ;
+    sdmx-measure:obsValue xsd:decimal ;
+    eiastat:energySource skos:Concept ;
+    eiastat:fuelType skos:Concept ;
+    eiastat:plant eia:Plant ;
+    eiastat:primeMover skos:Concept ;
+    eiastat:producerType skos:Concept ;
+    eiastat:sector skos:Concept ;
+    qb:dataSet qb:Attachable ;
+    qb:measureType rdf:Property, skos:Concept ;
+    sdmx-dimension:refArea skos:Concept ;
+    sdmx-dimension:refPeriod rdfs:Resource .
+
+# eiastat:refMonth
+#   label: reference month
+#   comment: Reporting month of a monthly observation as a year-month literal (for example 2025-12). Monthly observations carry this property instead of eiastat:refYear.
+# eiastat:refYear
+#   label: reference year
+#   comment: Reporting year of the observation as a literal, complementing sdmx-dimension:refPeriod (which requires an IRI) with a directly comparable numeric value.
+# sdmx-attribute:unitMeasure
+#   label: Unit of Measure
+#   comment: The unit in which the data values are measured.
+# sdmx-measure:obsValue
+#   label: Observation
+#   comment: The value of a particular variable at a particular period.
+# eiastat:energySource
+#   label: energy source
+#   comment: Energy source of the capability route (14 groups: COL, PET, NG, OOG, NUC, HYC, WND, SOL, GEO, WOO, OBM, HPS, OT, ALL). The mapping to the eia860 register's finer-grained fuel codes is given as skos:closeMatch/exactMatch/broadMatch in the crosswalk.
+# eiastat:fuelType
+#   label: fuel type
+#   comment: Fuel type of the EIA-923 route (45 codes), the finest fuel breakdown in the dataset; includes the code DPV (estimated small-scale photovoltaic).
+# eiastat:plant
+#   label: plant
+#   comment: The plant the observation refers to; the value is the plant IRI of the eia860 register (https://www.eia.gov/data/plant/{plant_code}), which ties the aggregate observation to the register plant without string heuristics.
+# eiastat:primeMover
+#   label: prime mover
+#   comment: Prime mover type of the facility-fuel route (e.g. steam turbine ST, gas turbine GT, PV installation PV), using the same code list as the prime_mover column of the eia860 register.
+# eiastat:producerType
+#   label: producer type
+#   comment: Producer type of the capability route (8 categories): electric utility (EU), independent power producer (IPP), combined heat and power by sector (CHP_ELEC/CHP_COM/CHP_IND), commercial and industrial self-generation (COM/IND), and total industry (TOT).
+# eiastat:sector
+#   label: sector
+#   comment: Economic sector of the EIA-923 route (15 codes); codes 1-8 denote individual sectors, while 90 and 94-99 denote aggregates (e.g. 99 = All Sectors, 98 = Electric Power).
+# qb:dataSet
+#   label: data set
+#   comment: indicates the data set of which this observation is a part
+# qb:measureType
+#   label: measure type
+#   comment: Generic measure dimension, the value of this dimension indicates which measure (from the set of measures in the DSD) is being given by the obsValue (or other primary measure)
+# sdmx-dimension:refArea
+#   label: Reference Area
+#   comment: The country or geographic area to which the measured statistical phenomenon relates.
+# sdmx-dimension:refPeriod
+#   label: Reference Period
+#   comment: The period of time or point in time to which the measured observation is intended to refer.

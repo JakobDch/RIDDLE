@@ -1,0 +1,31 @@
+@prefix contracts: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix corporatebodies: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: contract
+contracts:Contract a owl:Class ;
+    fiben:hasEffectivedate xsd:dateTime ;
+    fiben:hasExpirationdate xsd:dateTime ;
+    fiben:hasPosition xsd:string ;
+    fiben:hasTitle xsd:string ;
+    fiben:hasContractparty contracts:ContractParty ;
+    fiben:isManagedby corporatebodies:Corporation .
+
+# fiben:hasEffectivedate
+#   label: hasEffectivedate
+#   comment: Maps FIBEN column 'HASEFFECTIVEDATE'.
+# fiben:hasExpirationdate
+#   label: hasExpirationdate
+#   comment: Maps FIBEN column 'HASEXPIRATIONDATE'.
+# fiben:hasPosition
+#   label: hasPosition
+#   comment: Maps FIBEN column 'HASPOSITION'.
+# fiben:hasTitle
+#   label: hasTitle
+#   comment: Maps FIBEN column 'HASTITLE'.
+# fiben:hasContractparty
+#   label: hasContractparty
+# fiben:isManagedby
+#   label: isManagedby

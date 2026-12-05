@@ -1,0 +1,2115 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+
+# R2RML: NSTA UKCS Open Data  ->  nsta ontology (built on top of npd-v2)
+# IRI strategy
+#   Wellbore       .../data/wellbore/{crs}/{objectid}   <- CRS in the IRI!
+#   Field          .../data/field/{objectid}
+#   Field name     .../data/fieldname/{name}            <- nsta:FieldName, join target
+#   Surface inst.  .../data/surfaceinstallation/{removed}/{objectid}
+#   Licence        .../data/licence/{licref}            <- business key
+#   Block          .../data/block/{blockref}
+#   Relinquishment .../data/relinquishment/{objectid}
+#   Equity         .../data/equity/{objectid}/{n}       <- n = slot 1..20
+#   Organisation   .../data/org/{name}                  <- name-based!
+#   Corporate group .../data/orggroup/{group}
+#
+# Why name-based organisation IRIs?
+#   The source carries no organisation key (only ADMORGNO on the
+#   licence). The join to npd/bsee runs via corporate brand names. The fragility
+#   is intentional and documented — it is the same case as
+#   ghg_factors:hasEmissionSource.
+#
+# rr:datatype is set explicitly everywhere (Ontop raises
+# UnknownDatatypeException otherwise).
+
+
+# 1. Wellbores
+# Both CRS variants are mapped. The CRS is part of the IRI so that the ED50 and
+# WGS84 instances remain distinguishable. A count over nsta:Wellbore
+# therefore returns 26,748 instead of 13,374 — correct and intended.
+<#WellboreMap>
+    rr:logicalTable [ rr:tableName "nsta_wellbore" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ;
+        rr:class nsta:Wellbore
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:coordinateReferenceSystem ;
+        rr:objectMap [ rr:column "crs" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:spudDate ;
+        rr:objectMap [ rr:column "spuddate" ; rr:datatype xsd:date ]
+    ] ;
+    # Dual units: both variants are materialised
+    rr:predicateObjectMap [
+        rr:predicate nsta:totalDepthMDFeet ;
+        rr:objectMap [ rr:column "tdmddepf" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:totalDepthMDMetres ;
+        rr:objectMap [ rr:column "tdmddepm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterDepthFeet ;
+        rr:objectMap [ rr:column "watdep_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterDepthMetres ;
+        rr:objectMap [ rr:column "watdep_m" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:maxTemperatureCelsius ;
+        rr:objectMap [ rr:column "mxtdtempc" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:maxTemperatureFahrenheit ;
+        rr:objectMap [ rr:column "mxtdtempf" ; rr:datatype xsd:double ]
+    ] ;
+    # Status fields
+    rr:predicateObjectMap [
+        rr:predicate npdv:currentStatus ;
+        rr:objectMap [ rr:column "wellbrstat" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceType ;
+        rr:objectMap [ rr:column "lictype" ; rr:datatype xsd:string ]
+    ] .
+
+# Wellbore -> field (only where a field name is set)
+<#WellboreFieldMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, targetfld FROM nsta_wellbore
+        WHERE targetfld IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:targetField ;
+        rr:objectMap [
+            rr:template "https://www.nstauthority.co.uk/data/fieldname/{targetfld}"
+        ]
+    ] .
+
+# The four operator roles
+# npd knows only one. Each role is materialised as a separate edge so that
+# "who operates the wellbore?" is visibly ambiguous in the graph.
+<#WellboreSubareaOpMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, subareaop FROM nsta_wellbore
+        WHERE subareaop IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:subareaOperator ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/org/{subareaop}" ]
+    ] .
+
+<#WellboreTdOpMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, tdoperator FROM nsta_wellbore
+        WHERE tdoperator IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:tdOperator ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/org/{tdoperator}" ]
+    ] .
+
+<#WellboreResWOpMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, reswop FROM nsta_wellbore WHERE reswop IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleWellOperator ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/org/{reswop}" ]
+    ] .
+
+<#WellboreResDOpMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, resdop FROM nsta_wellbore WHERE resdop IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleDataOperator ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/org/{resdop}" ]
+    ] .
+
+# Corporate group of the wellbore (join axis to npd/bsee)
+# Corporate groups come from several columns (wellbore, field, the group lists
+# of the licences, ...).
+# A UNION yields exactly one node per group — otherwise groups that
+# only appear as field operators would be untyped.
+<#OrganisationGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT grp FROM (
+            SELECT subopgrp AS grp FROM nsta_wellbore
+              WHERE subopgrp IS NOT NULL AND subopgrp <> 'No Data Available'
+            UNION
+            SELECT curr_oper FROM nsta_field WHERE curr_oper IS NOT NULL
+            UNION
+            SELECT org_group FROM nsta_licence_group
+            -- added 2026-11-03: every further group column that is linked
+            UNION SELECT tdopgrp FROM nsta_wellbore WHERE tdopgrp IS NOT NULL
+            UNION SELECT reswopgrp FROM nsta_wellbore WHERE reswopgrp IS NOT NULL
+            UNION SELECT resdopgrp FROM nsta_wellbore WHERE resdopgrp IS NOT NULL
+            UNION SELECT orggrpnm FROM nsta_field_production WHERE orggrpnm IS NOT NULL
+            UNION SELECT admorggrp FROM nsta_licence WHERE admorggrp IS NOT NULL
+            UNION SELECT admorggrp FROM nsta_licence_block WHERE admorggrp IS NOT NULL
+            UNION SELECT oporggrp FROM nsta_licence_block WHERE oporggrp IS NOT NULL
+            UNION SELECT admorggrp FROM nsta_relinquishment WHERE admorggrp IS NOT NULL
+            UNION SELECT sareaorgrp FROM nsta_relinquishment WHERE sareaorgrp IS NOT NULL
+            UNION SELECT rep_group FROM nsta_pipeline WHERE rep_group IS NOT NULL
+            UNION SELECT rep_group FROM nsta_subsea_point WHERE rep_group IS NOT NULL
+            UNION SELECT rep_group FROM nsta_surface_installation WHERE rep_group IS NOT NULL
+        ) g
+        WHERE grp NOT IN ('No Data Available', 'NO OPERATOR', 'unknown')
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/orggroup/{grp}" ;
+        rr:class nsta:OrganisationGroup
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "grp" ; rr:datatype xsd:string ]
+    ] .
+
+<#WellboreToGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, subopgrp FROM nsta_wellbore
+        WHERE subopgrp IS NOT NULL AND subopgrp <> 'No Data Available'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:belongsToGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{subopgrp}" ]
+    ] .
+
+# Link between the two CRS instances of the same wellbore
+<#WellboreSameAsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.crs AS crs_a, a.objectid AS oid_a,
+               b.crs AS crs_b, b.objectid AS oid_b
+        FROM nsta_wellbore a
+        JOIN nsta_wellbore b
+          ON a.wellregno = b.wellregno AND a.crs <> b.crs
+        WHERE a.wellregno IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs_a}/{oid_a}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sameWellboreAs ;
+        rr:objectMap [
+            rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs_b}/{oid_b}"
+        ]
+    ] .
+
+
+# 2. Fields
+<#FieldMap>
+    rr:logicalTable [ rr:tableName "nsta_field" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/field/{objectid}" ;
+        rr:class nsta:Field
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "fieldname" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:currentStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:belongsToGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{curr_oper}" ]
+    ] .
+
+# Name-based field node (join target for wellbore, production, licence) --
+# Wellbore targets, production reports and licence field lists carry the field
+# name, not the field record. The name node has its own class (nsta:FieldName,
+# not a second nsta:Field node per field) and links
+# to the field record of the same name via nsta:refersToField. Names that occur
+# only in wellbores, production or licences (e.g. sub-areas such as
+# "BRAE-SOUTH [Part of BRAE]", onshore fields) have no field record.
+<#FieldNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT fieldname FROM (
+            SELECT fieldname FROM nsta_field WHERE fieldname IS NOT NULL
+            UNION SELECT targetfld FROM nsta_wellbore WHERE targetfld IS NOT NULL
+            UNION SELECT fieldname FROM nsta_field_production WHERE fieldname IS NOT NULL
+            UNION SELECT fieldname FROM nsta_licence_field
+        ) n
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/fieldname/{fieldname}" ;
+        rr:class nsta:FieldName
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "fieldname" ; rr:datatype xsd:string ]
+    ] .
+
+<#FieldNameFieldMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, fieldname FROM nsta_field WHERE fieldname IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/fieldname/{fieldname}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:refersToField ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/field/{objectid}" ]
+    ] .
+
+# The repeating group: CURRLIC1..20 / EQUITY1..20 unfolded via UNION
+# Core of the dataset. The source stores up to 20 equity interests wide in
+# a single row; npd uses a normalised history table for this.
+# The UNION turns this into uniform triples without altering the source.
+# Note: the shares do not always sum to 100 (e.g. ALBA 8+0+36) —
+# deliberately not cleaned, this is a genuine data quality property.
+<#FieldEquityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, 1 AS slot, currlic   AS holder, equity   AS pct FROM nsta_field WHERE currlic   IS NOT NULL
+        UNION ALL SELECT objectid,  2, currlic2,  equity2  FROM nsta_field WHERE currlic2  IS NOT NULL
+        UNION ALL SELECT objectid,  3, currlic3,  equity3  FROM nsta_field WHERE currlic3  IS NOT NULL
+        UNION ALL SELECT objectid,  4, currlic4,  equity4  FROM nsta_field WHERE currlic4  IS NOT NULL
+        UNION ALL SELECT objectid,  5, currlic5,  equity5  FROM nsta_field WHERE currlic5  IS NOT NULL
+        UNION ALL SELECT objectid,  6, currlic6,  equity6  FROM nsta_field WHERE currlic6  IS NOT NULL
+        UNION ALL SELECT objectid,  7, currlic7,  equity7  FROM nsta_field WHERE currlic7  IS NOT NULL
+        UNION ALL SELECT objectid,  8, currlic8,  equity8  FROM nsta_field WHERE currlic8  IS NOT NULL
+        UNION ALL SELECT objectid,  9, currlic9,  equity9  FROM nsta_field WHERE currlic9  IS NOT NULL
+        UNION ALL SELECT objectid, 10, currlic10, equity10 FROM nsta_field WHERE currlic10 IS NOT NULL
+        UNION ALL SELECT objectid, 11, currlic11, equity11 FROM nsta_field WHERE currlic11 IS NOT NULL
+        UNION ALL SELECT objectid, 12, currlic12, equity12 FROM nsta_field WHERE currlic12 IS NOT NULL
+        UNION ALL SELECT objectid, 13, currlic13, equity13 FROM nsta_field WHERE currlic13 IS NOT NULL
+        UNION ALL SELECT objectid, 14, currlic14, equity14 FROM nsta_field WHERE currlic14 IS NOT NULL
+        UNION ALL SELECT objectid, 15, currlic15, equity15 FROM nsta_field WHERE currlic15 IS NOT NULL
+        UNION ALL SELECT objectid, 16, currlic16, equity16 FROM nsta_field WHERE currlic16 IS NOT NULL
+        UNION ALL SELECT objectid, 17, currlic17, equity17 FROM nsta_field WHERE currlic17 IS NOT NULL
+        UNION ALL SELECT objectid, 18, currlic18, equity18 FROM nsta_field WHERE currlic18 IS NOT NULL
+        UNION ALL SELECT objectid, 19, currlic19, equity19 FROM nsta_field WHERE currlic19 IS NOT NULL
+        UNION ALL SELECT objectid, 20, currlic20, equity20 FROM nsta_field WHERE currlic20 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/equity/{objectid}/{slot}" ;
+        rr:class nsta:EquityInterest
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:equityPercentage ;
+        rr:objectMap [ rr:column "pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:interestHolder ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/org/{holder}" ]
+    ] .
+
+<#FieldHasEquityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, 1 AS slot FROM nsta_field WHERE currlic   IS NOT NULL
+        UNION ALL SELECT objectid,  2 FROM nsta_field WHERE currlic2  IS NOT NULL
+        UNION ALL SELECT objectid,  3 FROM nsta_field WHERE currlic3  IS NOT NULL
+        UNION ALL SELECT objectid,  4 FROM nsta_field WHERE currlic4  IS NOT NULL
+        UNION ALL SELECT objectid,  5 FROM nsta_field WHERE currlic5  IS NOT NULL
+        UNION ALL SELECT objectid,  6 FROM nsta_field WHERE currlic6  IS NOT NULL
+        UNION ALL SELECT objectid,  7 FROM nsta_field WHERE currlic7  IS NOT NULL
+        UNION ALL SELECT objectid,  8 FROM nsta_field WHERE currlic8  IS NOT NULL
+        UNION ALL SELECT objectid,  9 FROM nsta_field WHERE currlic9  IS NOT NULL
+        UNION ALL SELECT objectid, 10 FROM nsta_field WHERE currlic10 IS NOT NULL
+        UNION ALL SELECT objectid, 11 FROM nsta_field WHERE currlic11 IS NOT NULL
+        UNION ALL SELECT objectid, 12 FROM nsta_field WHERE currlic12 IS NOT NULL
+        UNION ALL SELECT objectid, 13 FROM nsta_field WHERE currlic13 IS NOT NULL
+        UNION ALL SELECT objectid, 14 FROM nsta_field WHERE currlic14 IS NOT NULL
+        UNION ALL SELECT objectid, 15 FROM nsta_field WHERE currlic15 IS NOT NULL
+        UNION ALL SELECT objectid, 16 FROM nsta_field WHERE currlic16 IS NOT NULL
+        UNION ALL SELECT objectid, 17 FROM nsta_field WHERE currlic17 IS NOT NULL
+        UNION ALL SELECT objectid, 18 FROM nsta_field WHERE currlic18 IS NOT NULL
+        UNION ALL SELECT objectid, 19 FROM nsta_field WHERE currlic19 IS NOT NULL
+        UNION ALL SELECT objectid, 20 FROM nsta_field WHERE currlic20 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/field/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:hasEquityInterest ;
+        rr:objectMap [
+            rr:template "https://www.nstauthority.co.uk/data/equity/{objectid}/{slot}"
+        ]
+    ] .
+
+
+# 3. Field production (monthly)
+<#FieldProductionMap>
+    rr:logicalTable [ rr:tableName "nsta_field_production" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/production/{objectid}" ;
+        rr:class nsta:FieldProductionRecord
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:productionYear ;
+        rr:objectMap [ rr:column "periodyr" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:productionMonth ;
+        rr:objectMap [ rr:column "periodmnth" ; rr:datatype xsd:integer ]
+    ] ;
+    # The same oil quantity in three units — intended underspecification
+    rr:predicateObjectMap [
+        rr:predicate nsta:oilProductionMass ;
+        rr:objectMap [ rr:column "oilprodmas" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:oilProductionVolume ;
+        rr:objectMap [ rr:column "oilprodm3" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:oilProductionMBD ;
+        rr:objectMap [ rr:column "oilprodmbd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasFlared ;
+        rr:objectMap [ rr:column "gasflarvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasVented ;
+        rr:objectMap [ rr:column "gasventvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:producedByField ;
+        rr:objectMap [
+            rr:template "https://www.nstauthority.co.uk/data/fieldname/{fieldname}"
+        ]
+    ] .
+
+
+# 4. Licences
+<#LicenceMap>
+    rr:logicalTable [ rr:tableName "nsta_licence" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ;
+        rr:class nsta:ProductionLicence
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceReference ;
+        rr:objectMap [ rr:column "licref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceStatus ;
+        rr:objectMap [ rr:column "licstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceType ;
+        rr:objectMap [ rr:column "lictype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:dateLicenceGranted ;
+        rr:objectMap [ rr:column "licstartdt" ; rr:datatype xsd:date ]
+    ] ;
+    # Bridge to GLEIF (Companies House, RA000585)
+    rr:predicateObjectMap [
+        rr:predicate nsta:companiesHouseNumber ;
+        rr:objectMap [ rr:column "admorgno" ; rr:datatype xsd:string ]
+    ] .
+
+# Historic licences: 2,797 of the licences referenced in relinquishments are
+# not in the current stock (349). Without this map they would stay untyped
+# and "which licence was relinquished?" would come up empty. Precisely this gap
+# between active stock and history is an anti-join case.
+<#HistoricLicenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT licref FROM (
+            SELECT licref FROM nsta_relinquishment WHERE licref IS NOT NULL
+            UNION
+            SELECT licref FROM nsta_licence_block  WHERE licref IS NOT NULL
+            UNION
+            SELECT licref FROM nsta_licence_party
+        ) l
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ;
+        rr:class nsta:ProductionLicence
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceReference ;
+        rr:objectMap [ rr:column "licref" ; rr:datatype xsd:string ]
+    ] .
+
+<#LicencePartyMap>
+    rr:logicalTable [ rr:tableName "nsta_licence_party" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/licenceparty/{licref}/{role}/{seq}" ;
+        rr:class nsta:LicenceParty
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "org_name" ; rr:datatype xsd:string ]
+    ] .
+
+# Licence parties carry no corporate group: the source
+# lists the groups of a licence de-duplicated (LICORGGRP/SUBOPGRPS), so a name
+# cannot be paired with its group by position. The group lists are mapped as
+# literals on the licence (nsta:licenseeGroupNames, nsta:operatorGroupNames).
+
+<#LicenceHasPartyMap>
+    rr:logicalTable [ rr:tableName "nsta_licence_party" ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceParty ;
+        rr:objectMap [
+            rr:template "https://www.nstauthority.co.uk/data/licenceparty/{licref}/{role}/{seq}"
+        ]
+    ] .
+
+<#LicenceFieldMap>
+    rr:logicalTable [ rr:tableName "nsta_licence_field" ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:targetField ;
+        rr:objectMap [
+            rr:template "https://www.nstauthority.co.uk/data/fieldname/{fieldname}"
+        ]
+    ] .
+
+# Organisations (name-based; fragility is documented)
+<#OrganisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT org_name FROM nsta_licence_party WHERE org_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/org/{org_name}" ;
+        rr:class nsta:Organisation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "org_name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 5. Licence blocks  (UK-specific: quadrant/block instead of area)
+<#LicenceBlockMap>
+    rr:logicalTable [ rr:tableName "nsta_licence_block" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/block/{objectid}" ;
+        rr:class nsta:LicenceBlock
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockReference ;
+        rr:objectMap [ rr:column "blockref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:quadrantNumber ;
+        rr:objectMap [ rr:column "quadno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceStatus ;
+        rr:objectMap [ rr:column "licstatus" ; rr:datatype xsd:string ]
+    ] .
+
+<#BlockToLicenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, licref FROM nsta_licence_block WHERE licref IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/block/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockForLicence ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ]
+    ] .
+
+<#UnlicensedBlockMap>
+    rr:logicalTable [ rr:tableName "nsta_unlicensed_block" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/unlicensedblock/{objectid}" ;
+        rr:class nsta:UnlicensedBlock
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockReference ;
+        rr:objectMap [ rr:column "blockref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:quadrantNumber ;
+        rr:objectMap [ rr:column "quadno" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 6. Relinquishments — the counterpart to npd's phase history
+<#RelinquishmentMap>
+    rr:logicalTable [ rr:tableName "nsta_relinquishment" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/relinquishment/{objectid}" ;
+        rr:class nsta:Relinquishment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:relinquishmentDate ;
+        rr:objectMap [ rr:column "reldate" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockReference ;
+        rr:objectMap [ rr:column "blockref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "rel_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#RelinquishmentLicenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, licref FROM nsta_relinquishment WHERE licref IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/relinquishment/{objectid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:relinquishedFrom ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ]
+    ] .
+
+
+# 7. CO2 storage licences — aspect without an npd counterpart
+<#CarbonStorageLicenceMap>
+    rr:logicalTable [ rr:tableName "nsta_carbon_storage_licence" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/cslicence/{objectid}" ;
+        rr:class nsta:CarbonStorageLicence
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceReference ;
+        rr:objectMap [ rr:column "licref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceStatus ;
+        rr:objectMap [ rr:column "licstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:dateLicenceGranted ;
+        rr:objectMap [ rr:column "licstartdt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "licname" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 8. Pipelines (active + removed)  — decommissioning anchor
+<#PipelineMap>
+    rr:logicalTable [ rr:tableName "nsta_pipeline" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/pipeline/{removed}/{objectid}" ;
+        rr:class nsta:Pipeline
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "pipe_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:removed ;
+        rr:objectMap [ rr:column "removed" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineEndDate ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineEndReason ;
+        rr:objectMap [ rr:column "end_reas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:currentStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] .
+
+<#SubseaPointMap>
+    rr:logicalTable [ rr:tableName "nsta_subsea_point" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/subsea/{objectid}" ;
+        rr:class nsta:SubseaPoint
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineEndDate ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:date ]
+    ] .
+
+
+# Surface installations
+# Platforms, FPSOs, buoys, terminals, ... from the current and the removed
+# surface-points layer (both WGS84). removed = from the removed layer; the
+# source status (npdv:currentStatus) can also be removed in the current layer.
+# The 18 terminals carry the reporting group "unknown" (no group link).
+<#SurfaceInstallationMap>
+    rr:logicalTable [ rr:tableName "nsta_surface_installation" ] ;
+    rr:subjectMap [
+        rr:template "https://www.nstauthority.co.uk/data/surfaceinstallation/{removed}/{objectid}" ;
+        rr:class nsta:SurfaceInstallation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:removed ;
+        rr:objectMap [ rr:column "removed" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:featureId ;
+        rr:objectMap [ rr:column "feature_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:infrastructureType ;
+        rr:objectMap [ rr:column "inf_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:description ;
+        rr:objectMap [ rr:column "descriptio" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineSystem ;
+        rr:objectMap [ rr:column "pipe_sys" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pointDescription ;
+        rr:objectMap [ rr:column "point_desc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sourceCrsCode ;
+        rr:objectMap [ rr:column "crs_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sourceCrsName ;
+        rr:objectMap [ rr:column "crs_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalX ;
+        rr:objectMap [ rr:column "orig_x_lon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalY ;
+        rr:objectMap [ rr:column "orig_y_lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:longitude ;
+        rr:objectMap [ rr:column "longitude_wgs84" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:latitude ;
+        rr:objectMap [ rr:column "latitude_wgs84" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:currentStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:remarks ;
+        rr:objectMap [ rr:column "comments" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:startDate ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineEndDate ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineEndReason ;
+        rr:objectMap [ rr:column "end_reas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:legacyId ;
+        rr:objectMap [ rr:column "legacy_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#SurfaceInstallationReportingGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT removed, objectid, rep_group FROM nsta_surface_installation
+        WHERE rep_group IS NOT NULL AND rep_group <> 'unknown'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/surfaceinstallation/{removed}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{rep_group}" ]
+    ] .
+
+
+# 9. Further source columns
+# One detail map per table, same subject IRIs as above (no class assertion).
+
+<#WellboreDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs,
+               objectid,
+               wellregno,
+               wellorigin,
+               originstat,
+               parentwell,
+               wellalias,
+               wellsuffix,
+               slotno,
+               multilat,
+               designated,
+               datetdreac,
+               completedate,
+               releasedat,
+               origintent,
+               currwellin,
+               devtype,
+               complestat,
+               wellopstat,
+               primarytar,
+               prospect,
+               subopprev,
+               tdopprev,
+               reswopprev,
+               resdopprev,
+               reswopres,
+               resdopreas,
+               deviattyp,
+               datumtype,
+               datelev_f,
+               datelev_m,
+               tdtvdssf,
+               tdtvdssm,
+               tddatdep_f,
+               tddatdep_m,
+               stmddepf,
+               stmddepm,
+               sttvdssf,
+               sttvdssm,
+               grndelev_f,
+               grndelev_m,
+               mntdtempc,
+               mntdtempf,
+               td_age,
+               sdtrktype,
+               parentrole,
+               fluidtypes,
+               flowclass,
+               otherclass,
+               wellconven,
+               uncweltyp,
+               tempclass,
+               pressclass,
+               platform,
+               facility,
+               factype,
+               facstatus,
+               fixmobile,
+               CAST(topholexdd AS DOUBLE PRECISION) AS x56,
+               CAST(topholeydd AS DOUBLE PRECISION) AS x57,
+               CAST(botholexdd AS DOUBLE PRECISION) AS x58,
+               CAST(botholeydd AS DOUBLE PRECISION) AS x59,
+               topholedtm,
+               botholedtm
+        FROM nsta_wellbore
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wellRegistrationNumber ;
+        rr:objectMap [ rr:column "wellregno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wellOrigin ;
+        rr:objectMap [ rr:column "wellorigin" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wellOriginStatus ;
+        rr:objectMap [ rr:column "originstat" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:parentWellboreNumber ;
+        rr:objectMap [ rr:column "parentwell" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wellAlias ;
+        rr:objectMap [ rr:column "wellalias" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wellSuffix ;
+        rr:objectMap [ rr:column "wellsuffix" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:slotNumber ;
+        rr:objectMap [ rr:column "slotno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:multilateral ;
+        rr:objectMap [ rr:column "multilat" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:designated ;
+        rr:objectMap [ rr:column "designated" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:totalDepthDate ;
+        rr:objectMap [ rr:column "datetdreac" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:completionDate ;
+        rr:objectMap [ rr:column "completedate" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:dataReleaseDate ;
+        rr:objectMap [ rr:column "releasedat" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalIntent ;
+        rr:objectMap [ rr:column "origintent" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:currentIntent ;
+        rr:objectMap [ rr:column "currwellin" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:developmentWellType ;
+        rr:objectMap [ rr:column "devtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:completionStatus ;
+        rr:objectMap [ rr:column "complestat" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wellOperationalStatus ;
+        rr:objectMap [ rr:column "wellopstat" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:primaryTarget ;
+        rr:objectMap [ rr:column "primarytar" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:prospect ;
+        rr:objectMap [ rr:column "prospect" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:subareaOperatorPreviousNames ;
+        rr:objectMap [ rr:column "subopprev" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:tdOperatorPreviousNames ;
+        rr:objectMap [ rr:column "tdopprev" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleWellOperatorPreviousNames ;
+        rr:objectMap [ rr:column "reswopprev" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleDataOperatorPreviousNames ;
+        rr:objectMap [ rr:column "resdopprev" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleWellOperatorReason ;
+        rr:objectMap [ rr:column "reswopres" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleDataOperatorReason ;
+        rr:objectMap [ rr:column "resdopreas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:deviationType ;
+        rr:objectMap [ rr:column "deviattyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:depthDatumType ;
+        rr:objectMap [ rr:column "datumtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:datumElevationFeet ;
+        rr:objectMap [ rr:column "datelev_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:datumElevationMetres ;
+        rr:objectMap [ rr:column "datelev_m" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:totalDepthTVDSSFeet ;
+        rr:objectMap [ rr:column "tdtvdssf" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:totalDepthTVDSSMetres ;
+        rr:objectMap [ rr:column "tdtvdssm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:tdDatumElevationFeet ;
+        rr:objectMap [ rr:column "tddatdep_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:tdDatumElevationMetres ;
+        rr:objectMap [ rr:column "tddatdep_m" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sidetrackStartDepthMDFeet ;
+        rr:objectMap [ rr:column "stmddepf" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sidetrackStartDepthMDMetres ;
+        rr:objectMap [ rr:column "stmddepm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sidetrackStartDepthTVDSSFeet ;
+        rr:objectMap [ rr:column "sttvdssf" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sidetrackStartDepthTVDSSMetres ;
+        rr:objectMap [ rr:column "sttvdssm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:groundElevationFeet ;
+        rr:objectMap [ rr:column "grndelev_f" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:groundElevationMetres ;
+        rr:objectMap [ rr:column "grndelev_m" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:minTemperatureCelsius ;
+        rr:objectMap [ rr:column "mntdtempc" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:minTemperatureFahrenheit ;
+        rr:objectMap [ rr:column "mntdtempf" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:ageAtTotalDepth ;
+        rr:objectMap [ rr:column "td_age" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sidetrackType ;
+        rr:objectMap [ rr:column "sdtrktype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:parentRelation ;
+        rr:objectMap [ rr:column "parentrole" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:fluidTypes ;
+        rr:objectMap [ rr:column "fluidtypes" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:flowClassification ;
+        rr:objectMap [ rr:column "flowclass" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:otherClassification ;
+        rr:objectMap [ rr:column "otherclass" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:conventionality ;
+        rr:objectMap [ rr:column "wellconven" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:unconventionalWellType ;
+        rr:objectMap [ rr:column "uncweltyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:temperatureClass ;
+        rr:objectMap [ rr:column "tempclass" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pressureClass ;
+        rr:objectMap [ rr:column "pressclass" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:platformCode ;
+        rr:objectMap [ rr:column "platform" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:facilityName ;
+        rr:objectMap [ rr:column "facility" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:facilityType ;
+        rr:objectMap [ rr:column "factype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:facilityStatus ;
+        rr:objectMap [ rr:column "facstatus" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:rigType ;
+        rr:objectMap [ rr:column "fixmobile" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:topHoleLongitude ;
+        rr:objectMap [ rr:column "x56" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:topHoleLatitude ;
+        rr:objectMap [ rr:column "x57" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:bottomHoleLongitude ;
+        rr:objectMap [ rr:column "x58" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:bottomHoleLatitude ;
+        rr:objectMap [ rr:column "x59" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:topHoleDatum ;
+        rr:objectMap [ rr:column "topholedtm" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:bottomHoleDatum ;
+        rr:objectMap [ rr:column "botholedtm" ; rr:datatype xsd:string ]
+    ] .
+
+<#FieldDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               name_short,
+               fieldtype,
+               stat_code,
+               REPLACE(disc_date, '/', '-') AS x3,
+               REPLACE(prod_date, '/', '-') AS x4,
+               disc_well,
+               depth_m,
+               det_status,
+               orig_op
+        FROM nsta_field
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/field/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:shortName ;
+        rr:objectMap [ rr:column "name_short" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:fieldType ;
+        rr:objectMap [ rr:column "fieldtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:statusCode ;
+        rr:objectMap [ rr:column "stat_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:discoveryMonth ;
+        rr:objectMap [ rr:column "x3" ; rr:datatype xsd:gYearMonth ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:productionStartMonth ;
+        rr:objectMap [ rr:column "x4" ; rr:datatype xsd:gYearMonth ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:discoveryWellNumber ;
+        rr:objectMap [ rr:column "disc_well" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterDepthMetres ;
+        rr:objectMap [ rr:column "depth_m" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:determinationStatus ;
+        rr:objectMap [ rr:column "det_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalOperatorName ;
+        rr:objectMap [ rr:column "orig_op" ; rr:datatype xsd:string ]
+    ] .
+
+<#FieldProductionDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               fieldarea,
+               location,
+               unitname,
+               unittypcod,
+               unittypdes,
+               perioddate,
+               oilprddens,
+               agasprodma,
+               agasproksm,
+               agaspromms,
+               agasproden,
+               dgasprodma,
+               dgasproksm,
+               dgaspromms,
+               dgasproden,
+               gcondmass,
+               gcondvol,
+               gcondmbd,
+               gcondden,
+               gasinjcv,
+               gasinjvol,
+               gaspipcv,
+               gaspipvol,
+               gaspipvolm,
+               gaspipdens,
+               gasflarden,
+               gasflarnh,
+               gasventden,
+               gasventnh,
+               injwatvol,
+               injwatmbd,
+               watprodvol,
+               watprodmbd,
+               reinjwatvo
+        FROM nsta_field_production
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/production/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:fieldArea ;
+        rr:objectMap [ rr:column "fieldarea" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:onshoreOffshore ;
+        rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingUnitName ;
+        rr:objectMap [ rr:column "unitname" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingUnitTypeCode ;
+        rr:objectMap [ rr:column "unittypcod" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingUnitType ;
+        rr:objectMap [ rr:column "unittypdes" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:productionPeriodDate ;
+        rr:objectMap [ rr:column "perioddate" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:oilDensity ;
+        rr:objectMap [ rr:column "oilprddens" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:associatedGasProductionMass ;
+        rr:objectMap [ rr:column "agasprodma" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:associatedGasProductionVolume ;
+        rr:objectMap [ rr:column "agasproksm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:associatedGasProductionMMSCFD ;
+        rr:objectMap [ rr:column "agaspromms" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:associatedGasDensity ;
+        rr:objectMap [ rr:column "agasproden" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:dryGasProductionMass ;
+        rr:objectMap [ rr:column "dgasprodma" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:dryGasProductionVolume ;
+        rr:objectMap [ rr:column "dgasproksm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:dryGasProductionMMSCFD ;
+        rr:objectMap [ rr:column "dgaspromms" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:dryGasDensity ;
+        rr:objectMap [ rr:column "dgasproden" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:condensateProductionMass ;
+        rr:objectMap [ rr:column "gcondmass" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:condensateProductionVolume ;
+        rr:objectMap [ rr:column "gcondvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:condensateProductionMBD ;
+        rr:objectMap [ rr:column "gcondmbd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:condensateDensity ;
+        rr:objectMap [ rr:column "gcondden" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasInjectedCalorificValue ;
+        rr:objectMap [ rr:column "gasinjcv" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasInjected ;
+        rr:objectMap [ rr:column "gasinjvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasExportedCalorificValue ;
+        rr:objectMap [ rr:column "gaspipcv" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasExported ;
+        rr:objectMap [ rr:column "gaspipvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasExportedMMSCFD ;
+        rr:objectMap [ rr:column "gaspipvolm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasExportedDensity ;
+        rr:objectMap [ rr:column "gaspipdens" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasFlaredDensity ;
+        rr:objectMap [ rr:column "gasflarden" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasFlaredNH ;
+        rr:objectMap [ rr:column "gasflarnh" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasVentedDensity ;
+        rr:objectMap [ rr:column "gasventden" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:gasVentedNH ;
+        rr:objectMap [ rr:column "gasventnh" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterInjected ;
+        rr:objectMap [ rr:column "injwatvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterInjectedMBD ;
+        rr:objectMap [ rr:column "injwatmbd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterProduced ;
+        rr:objectMap [ rr:column "watprodvol" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:waterProducedMBD ;
+        rr:objectMap [ rr:column "watprodmbd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:producedWaterReinjected ;
+        rr:objectMap [ rr:column "reinjwatvo" ; rr:datatype xsd:double ]
+    ] .
+
+<#LicenceDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT licref,
+               licno,
+               blockref,
+               regions,
+               licexpdt,
+               agreed_km2,
+               calc_km2,
+               ph_a_start,
+               ph_a_end,
+               ph_b_start,
+               ph_b_end,
+               ph_c_start,
+               ph_c_end,
+               cur_phase,
+               tm_1_start,
+               tm_1_end,
+               tm_2_start,
+               tm_2_end,
+               tm_3_start,
+               tm_3_end,
+               cur_term,
+               no_extns,
+               hastm1,
+               rndtype,
+               rndno,
+               rndstartdt,
+               rndenddt,
+               admorg,
+               admhistnme,
+               admprvnams,
+               url,
+               location,
+               licorggrp,
+               subopgrps
+        FROM nsta_licence
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceNumber ;
+        rr:objectMap [ rr:column "licno" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockList ;
+        rr:objectMap [ rr:column "blockref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:region ;
+        rr:objectMap [ rr:column "regions" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceExpiryDate ;
+        rr:objectMap [ rr:column "licexpdt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:agreedAreaKm2 ;
+        rr:objectMap [ rr:column "agreed_km2" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:calculatedAreaKm2 ;
+        rr:objectMap [ rr:column "calc_km2" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:phaseAStartDate ;
+        rr:objectMap [ rr:column "ph_a_start" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:phaseAEndDate ;
+        rr:objectMap [ rr:column "ph_a_end" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:phaseBStartDate ;
+        rr:objectMap [ rr:column "ph_b_start" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:phaseBEndDate ;
+        rr:objectMap [ rr:column "ph_b_end" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:phaseCStartDate ;
+        rr:objectMap [ rr:column "ph_c_start" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:phaseCEndDate ;
+        rr:objectMap [ rr:column "ph_c_end" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:currentPhase ;
+        rr:objectMap [ rr:column "cur_phase" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:term1StartDate ;
+        rr:objectMap [ rr:column "tm_1_start" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:term1EndDate ;
+        rr:objectMap [ rr:column "tm_1_end" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:term2StartDate ;
+        rr:objectMap [ rr:column "tm_2_start" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:term2EndDate ;
+        rr:objectMap [ rr:column "tm_2_end" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:term3StartDate ;
+        rr:objectMap [ rr:column "tm_3_start" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:term3EndDate ;
+        rr:objectMap [ rr:column "tm_3_end" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:currentTerm ;
+        rr:objectMap [ rr:column "cur_term" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:numberOfExtensions ;
+        rr:objectMap [ rr:column "no_extns" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:hasTerm1 ;
+        rr:objectMap [ rr:column "hastm1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundType ;
+        rr:objectMap [ rr:column "rndtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundNumber ;
+        rr:objectMap [ rr:column "rndno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundStartDate ;
+        rr:objectMap [ rr:column "rndstartdt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundEndDate ;
+        rr:objectMap [ rr:column "rndenddt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorName ;
+        rr:objectMap [ rr:column "admorg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorHistoricName ;
+        rr:objectMap [ rr:column "admhistnme" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorPreviousNames ;
+        rr:objectMap [ rr:column "admprvnams" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceDocumentUrl ;
+        rr:objectMap [ rr:column "url" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:onshoreOffshore ;
+        rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenseeGroupNames ;
+        rr:objectMap [ rr:column "licorggrp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:operatorGroupNames ;
+        rr:objectMap [ rr:column "subopgrps" ; rr:datatype xsd:string ]
+    ] .
+
+<#LicenceBlockDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               licblockid,
+               blockno,
+               blocksuffi,
+               blckstrtdt,
+               agreed_km2,
+               calc_km2,
+               initenddt,
+               secenddt,
+               licenddt,
+               rndtype,
+               rndno,
+               licsubtype,
+               origidatum,
+               admorg,
+               oporg,
+               region,
+               location
+        FROM nsta_licence_block
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/block/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceBlockId ;
+        rr:objectMap [ rr:column "licblockid" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockNumber ;
+        rr:objectMap [ rr:column "blockno" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockSuffix ;
+        rr:objectMap [ rr:column "blocksuffi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockStartDate ;
+        rr:objectMap [ rr:column "blckstrtdt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:agreedAreaKm2 ;
+        rr:objectMap [ rr:column "agreed_km2" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:calculatedAreaKm2 ;
+        rr:objectMap [ rr:column "calc_km2" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:initialTermEndDate ;
+        rr:objectMap [ rr:column "initenddt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:secondTermEndDate ;
+        rr:objectMap [ rr:column "secenddt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceEndDate ;
+        rr:objectMap [ rr:column "licenddt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundType ;
+        rr:objectMap [ rr:column "rndtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundNumber ;
+        rr:objectMap [ rr:column "rndno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceSubtype ;
+        rr:objectMap [ rr:column "licsubtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalDatum ;
+        rr:objectMap [ rr:column "origidatum" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorName ;
+        rr:objectMap [ rr:column "admorg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockOperatorName ;
+        rr:objectMap [ rr:column "oporg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:region ;
+        rr:objectMap [ rr:column "region" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:onshoreOffshore ;
+        rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ]
+    ] .
+
+<#RelinquishmentDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               quadno,
+               blockno,
+               blocksuff,
+               lictype,
+               licno,
+               rndtype,
+               rndno,
+               admorg,
+               licorg,
+               licorggrp,
+               subareaorg,
+               location,
+               origdatum,
+               relreport,
+               blckstrtdt,
+               rel_check
+        FROM nsta_relinquishment
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/relinquishment/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:quadrantNumber ;
+        rr:objectMap [ rr:column "quadno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockNumber ;
+        rr:objectMap [ rr:column "blockno" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockSuffix ;
+        rr:objectMap [ rr:column "blocksuff" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceType ;
+        rr:objectMap [ rr:column "lictype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceNumber ;
+        rr:objectMap [ rr:column "licno" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundType ;
+        rr:objectMap [ rr:column "rndtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundNumber ;
+        rr:objectMap [ rr:column "rndno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorName ;
+        rr:objectMap [ rr:column "admorg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenseeNames ;
+        rr:objectMap [ rr:column "licorg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenseeGroupNames ;
+        rr:objectMap [ rr:column "licorggrp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:subareaOperatorName ;
+        rr:objectMap [ rr:column "subareaorg" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:onshoreOffshore ;
+        rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalDatum ;
+        rr:objectMap [ rr:column "origdatum" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:relinquishmentReportUrl ;
+        rr:objectMap [ rr:column "relreport" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockStartDate ;
+        rr:objectMap [ rr:column "blckstrtdt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:relinquishmentExtent ;
+        rr:objectMap [ rr:column "rel_check" ; rr:datatype xsd:string ]
+    ] .
+
+<#CarbonStorageLicenceDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               lictype,
+               rndno,
+               explo_opr,
+               licawrdpro,
+               licdocurl,
+               pubregurl,
+               pmit_aprv,
+               pmit_st_dt,
+               pmitdocurl,
+               store_opr
+        FROM nsta_carbon_storage_licence
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/cslicence/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceType ;
+        rr:objectMap [ rr:column "lictype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licensingRoundNumber ;
+        rr:objectMap [ rr:column "rndno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:explorationOperatorName ;
+        rr:objectMap [ rr:column "explo_opr" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:awardProcess ;
+        rr:objectMap [ rr:column "licawrdpro" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:licenceDocumentUrl ;
+        rr:objectMap [ rr:column "licdocurl" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:publicRegisterUrl ;
+        rr:objectMap [ rr:column "pubregurl" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:storagePermitApproved ;
+        rr:objectMap [ rr:column "pmit_aprv" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:storagePermitStartDate ;
+        rr:objectMap [ rr:column "pmit_st_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:storagePermitDocumentUrl ;
+        rr:objectMap [ rr:column "pmitdocurl" ; rr:datatype xsd:anyURI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:storageOperatorName ;
+        rr:objectMap [ rr:column "store_opr" ; rr:datatype xsd:string ]
+    ] .
+
+<#PipelineDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT removed,
+               objectid,
+               feature_id,
+               inf_type,
+               descriptio,
+               crs_code,
+               crs_name,
+               start_date,
+               legacy_id,
+               nstapipno,
+               rep_owner,
+               rep_opertr,
+               rep_holder,
+               fluid,
+               pipe_sys,
+               diametermm,
+               length_m,
+               int_diam,
+               mx_op_pres,
+               thickness,
+               insul_type,
+               bundle,
+               untrenched,
+               exposed,
+               upd_date
+        FROM nsta_pipeline
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/pipeline/{removed}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:featureId ;
+        rr:objectMap [ rr:column "feature_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:infrastructureType ;
+        rr:objectMap [ rr:column "inf_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:description ;
+        rr:objectMap [ rr:column "descriptio" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sourceCrsCode ;
+        rr:objectMap [ rr:column "crs_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sourceCrsName ;
+        rr:objectMap [ rr:column "crs_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:startDate ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:legacyId ;
+        rr:objectMap [ rr:column "legacy_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineNumber ;
+        rr:objectMap [ rr:column "nstapipno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reporterIsOwner ;
+        rr:objectMap [ rr:column "rep_owner" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reporterIsOperator ;
+        rr:objectMap [ rr:column "rep_opertr" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reporterIsHolder ;
+        rr:objectMap [ rr:column "rep_holder" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:fluid ;
+        rr:objectMap [ rr:column "fluid" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineSystem ;
+        rr:objectMap [ rr:column "pipe_sys" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:diameterMm ;
+        rr:objectMap [ rr:column "diametermm" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:lengthMetres ;
+        rr:objectMap [ rr:column "length_m" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:internalDiameterMm ;
+        rr:objectMap [ rr:column "int_diam" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:maxOperatingPressure ;
+        rr:objectMap [ rr:column "mx_op_pres" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:wallThicknessMm ;
+        rr:objectMap [ rr:column "thickness" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:insulationType ;
+        rr:objectMap [ rr:column "insul_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:bundleId ;
+        rr:objectMap [ rr:column "bundle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:trenchStatus ;
+        rr:objectMap [ rr:column "untrenched" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:exposureStatus ;
+        rr:objectMap [ rr:column "exposed" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:updateDate ;
+        rr:objectMap [ rr:column "upd_date" ; rr:datatype xsd:date ]
+    ] .
+
+<#SubseaPointDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               feature_id,
+               inf_type,
+               descriptio,
+               crs_code,
+               crs_name,
+               start_date,
+               legacy_id,
+               status,
+               comments,
+               orig_x_lon,
+               orig_y_lat,
+               point_desc,
+               protect_by,
+               end_reas
+        FROM nsta_subsea_point
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/subsea/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:featureId ;
+        rr:objectMap [ rr:column "feature_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:infrastructureType ;
+        rr:objectMap [ rr:column "inf_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:description ;
+        rr:objectMap [ rr:column "descriptio" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sourceCrsCode ;
+        rr:objectMap [ rr:column "crs_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:sourceCrsName ;
+        rr:objectMap [ rr:column "crs_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:startDate ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:legacyId ;
+        rr:objectMap [ rr:column "legacy_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:currentStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:remarks ;
+        rr:objectMap [ rr:column "comments" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalX ;
+        rr:objectMap [ rr:column "orig_x_lon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalY ;
+        rr:objectMap [ rr:column "orig_y_lat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pointDescription ;
+        rr:objectMap [ rr:column "point_desc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:protectedBy ;
+        rr:objectMap [ rr:column "protect_by" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:pipelineEndReason ;
+        rr:objectMap [ rr:column "end_reas" ; rr:datatype xsd:string ]
+    ] .
+
+<#UnlicensedBlockDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid,
+               CAST(blockno AS INTEGER) AS x0,
+               blocksuffi,
+               location
+        FROM nsta_unlicensed_block
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/unlicensedblock/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockNumber ;
+        rr:objectMap [ rr:column "x0" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockSuffix ;
+        rr:objectMap [ rr:column "blocksuffi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:onshoreOffshore ;
+        rr:objectMap [ rr:column "location" ; rr:datatype xsd:string ]
+    ] .
+
+<#WellboreParentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.crs, a.objectid, b.objectid AS parent_oid
+        FROM nsta_wellbore a
+        JOIN nsta_wellbore b ON b.wellregno = a.parentwell AND b.crs = a.crs
+        WHERE a.parentwell IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:parentWellbore ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{parent_oid}" ]
+    ] .
+
+<#WellboreOriginLicenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, licno FROM nsta_wellbore WHERE licno IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originLicence ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licno}" ]
+    ] .
+
+<#WellboreTdLicenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, tdlicno FROM nsta_wellbore WHERE tdlicno IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:tdLicence ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{tdlicno}" ]
+    ] .
+
+<#WellboreTdOperatorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, tdopgrp FROM nsta_wellbore
+        WHERE tdopgrp IS NOT NULL AND tdopgrp <> 'No Data Available'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:tdOperatorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{tdopgrp}" ]
+    ] .
+
+<#WellboreResponsibleWellOperatorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, reswopgrp FROM nsta_wellbore
+        WHERE reswopgrp IS NOT NULL AND reswopgrp <> 'No Data Available'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleWellOperatorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{reswopgrp}" ]
+    ] .
+
+<#WellboreResponsibleDataOperatorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT crs, objectid, resdopgrp FROM nsta_wellbore
+        WHERE resdopgrp IS NOT NULL AND resdopgrp <> 'No Data Available'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/wellbore/{crs}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:responsibleDataOperatorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{resdopgrp}" ]
+    ] .
+
+<#FieldOriginalLicenceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, orig_lic AS lic FROM nsta_field WHERE orig_lic IS NOT NULL
+        UNION ALL
+        SELECT objectid, orig_lic_2 AS lic FROM nsta_field WHERE orig_lic_2 IS NOT NULL
+        UNION ALL
+        SELECT objectid, orig_lic_3 AS lic FROM nsta_field WHERE orig_lic_3 IS NOT NULL
+        UNION ALL
+        SELECT objectid, orig_lic_4 AS lic FROM nsta_field WHERE orig_lic_4 IS NOT NULL
+        UNION ALL
+        SELECT objectid, orig_lic_5 AS lic FROM nsta_field WHERE orig_lic_5 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/field/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:originalLicence ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{lic}" ]
+    ] .
+
+<#ProductionReportingGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, orggrpnm FROM nsta_field_production WHERE orggrpnm IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/production/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{orggrpnm}" ]
+    ] .
+
+<#LicenceAdministratorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT licref, admorggrp FROM nsta_licence WHERE admorggrp IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/licence/{licref}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{admorggrp}" ]
+    ] .
+
+<#LicenceBlockAdministratorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, admorggrp FROM nsta_licence_block WHERE admorggrp IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/block/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{admorggrp}" ]
+    ] .
+
+<#RelinquishmentAdministratorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, admorggrp FROM nsta_relinquishment WHERE admorggrp IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/relinquishment/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:administratorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{admorggrp}" ]
+    ] .
+
+<#LicenceBlockOperatorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, oporggrp FROM nsta_licence_block
+        WHERE oporggrp IS NOT NULL AND oporggrp <> 'NO OPERATOR'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/block/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:blockOperatorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{oporggrp}" ]
+    ] .
+
+<#RelinquishmentOperatorGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, sareaorgrp FROM nsta_relinquishment
+        WHERE sareaorgrp IS NOT NULL AND sareaorgrp <> 'NO OPERATOR'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/relinquishment/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:subareaOperatorGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{sareaorgrp}" ]
+    ] .
+
+<#PipelineReportingGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT removed, objectid, rep_group FROM nsta_pipeline WHERE rep_group IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/pipeline/{removed}/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{rep_group}" ]
+    ] .
+
+<#SubseaReportingGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, rep_group FROM nsta_subsea_point WHERE rep_group IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/subsea/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:reportingGroup ;
+        rr:objectMap [ rr:template "https://www.nstauthority.co.uk/data/orggroup/{rep_group}" ]
+    ] .
+
+<#CarbonStoragePartnerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT objectid, part_org_1 AS partner FROM nsta_carbon_storage_licence WHERE part_org_1 IS NOT NULL
+        UNION ALL
+        SELECT objectid, part_org_2 AS partner FROM nsta_carbon_storage_licence WHERE part_org_2 IS NOT NULL
+        UNION ALL
+        SELECT objectid, part_org_3 AS partner FROM nsta_carbon_storage_licence WHERE part_org_3 IS NOT NULL
+        UNION ALL
+        SELECT objectid, part_org_4 AS partner FROM nsta_carbon_storage_licence WHERE part_org_4 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.nstauthority.co.uk/data/cslicence/{objectid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate nsta:partnerName ;
+        rr:objectMap [ rr:column "partner" ; rr:datatype xsd:string ]
+    ] .

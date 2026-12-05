@@ -1,0 +1,25 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sales territory assignment
+# comment: A time-bounded assignment of a sales person to a territory.
+aw:SalesTerritoryAssignment a owl:Class ;
+    aw:hasEndDate xsd:dateTime ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasStartDate xsd:dateTime ;
+    aw:hasSalesPerson aw:BusinessEntity ;
+    aw:hasTerritory aw:SalesTerritory .
+
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasSalesPerson
+#   label: has sales person
+# aw:hasTerritory
+#   label: has territory

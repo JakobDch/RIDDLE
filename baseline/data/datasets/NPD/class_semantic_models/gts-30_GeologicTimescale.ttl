@@ -1,0 +1,4 @@
+@prefix gts-30: <http://resource.geosciml.org/ontology/timescale/gts-30#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+gts-30:GeologicTimescale a owl:Class .

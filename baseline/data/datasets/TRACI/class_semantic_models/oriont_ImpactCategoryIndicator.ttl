@@ -1,0 +1,18 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Impact category indicator
+# comment: Quantifiable representation of an impact category. (ISO 14040)
+oriont:ImpactCategoryIndicator a owl:Class ;
+    rdfs:label xsd:string ;
+    oriont:assessesImpactCategory oriont:ImpactCategory ;
+    oriont:hasIndicatorUnit oriont:IndicatorUnit .
+
+# oriont:assessesImpactCategory
+#   label: assesses impact category
+#   comment: Specifies the impact category that is assessed by an impact category indicator
+# oriont:hasIndicatorUnit
+#   label: has impact category indicator unit
+#   comment: Specifies the unit of an impact category indicator

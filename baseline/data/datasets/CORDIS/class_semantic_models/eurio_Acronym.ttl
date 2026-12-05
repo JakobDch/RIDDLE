@@ -1,0 +1,16 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Acronym
+# comment: An abbreviation formed from the initial letters of other words and pronounced as a word. It can refer to any type of entities in the CORDIS conceptual framework, and may be stated explicitly or extracted automatically from text.
+eurio:Acronym a owl:Class ;
+    eurio:shortForm xsd:string ;
+    eurio:isAcronymOf eurio:Project .
+
+# eurio:shortForm
+#   label: short form
+#   comment: The value of the acronym.
+# eurio:isAcronymOf
+#   label: is acronym of
+#   comment: Relates the acronym to the entity or entities to which it belongs.

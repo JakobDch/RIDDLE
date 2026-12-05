@@ -1,0 +1,159 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: decommissioning cost estimate
+# comment: Decommissioning cost estimate. Costs are given as P50/P70/P90 percentiles of a cost distribution and, for some items, as a deterministic value, rather than as a single value.
+bsee:DecommissioningCostEstimate a owl:Class ;
+    bsee:areaCode xsd:string ;
+    bsee:authorizationNumber xsd:string ;
+    bsee:authorizationType xsd:string ;
+    bsee:blockMaximumWaterDepth xsd:double ;
+    bsee:blockNumber xsd:string ;
+    bsee:boreholeStatus xsd:string ;
+    bsee:costsAdjusted xsd:boolean ;
+    bsee:decommissioningCost xsd:double ;
+    bsee:decommissioningCostDeterministic xsd:double ;
+    bsee:decommissioningCostP50 xsd:double ;
+    bsee:decommissioningCostP70 xsd:double ;
+    bsee:decommissioningCostP90 xsd:double ;
+    bsee:effectiveDate xsd:date ;
+    bsee:estimateBasis xsd:string ;
+    bsee:installedPipelineCount xsd:integer ;
+    bsee:installedPlatformCount xsd:integer ;
+    bsee:installedSiteClearanceCount xsd:integer ;
+    bsee:installedWellCount xsd:integer ;
+    bsee:leaseStatus xsd:string ;
+    bsee:pipelineDecommissioningCostDeterministic xsd:double ;
+    bsee:pipelineDecommissioningCostP50 xsd:double ;
+    bsee:pipelineDecommissioningCostP70 xsd:double ;
+    bsee:pipelineDecommissioningCostP90 xsd:double ;
+    bsee:proposedPipelineCount xsd:integer ;
+    bsee:proposedPlatformCount xsd:integer ;
+    bsee:proposedSiteClearanceCount xsd:integer ;
+    bsee:proposedWellCount xsd:integer ;
+    bsee:removalCostDeterministic xsd:double ;
+    bsee:removalCostP50 xsd:double ;
+    bsee:removalCostP70 xsd:double ;
+    bsee:removalCostP90 xsd:double ;
+    bsee:segmentNumber xsd:string ;
+    bsee:siteClearanceCostDeterministic xsd:double ;
+    bsee:siteClearanceCostP50 xsd:double ;
+    bsee:siteClearanceCostP70 xsd:double ;
+    bsee:siteClearanceCostP90 xsd:double ;
+    bsee:updatedDate xsd:date ;
+    rdfs:label xsd:string ;
+    bsee:decommissioningCostOf npdv:Facility, npdv:Pipeline, npdv:Wellbore ;
+    bsee:onLease bsee:Lease ;
+    bsee:surfaceLease bsee:Lease .
+
+# bsee:areaCode
+#   label: OCS area code
+# bsee:authorizationNumber
+#   label: authorization number
+#   comment: Number of the lease, right-of-use and easement, or right-of-way under which the decommissioning obligation is held.
+# bsee:authorizationType
+#   label: authorization type
+#   comment: Kind of authorization under which the decommissioning obligation is held: "lease", "right-of-use and easement" or "right-of-way".
+# bsee:blockMaximumWaterDepth
+#   label: block maximum water depth (m)
+#   comment: Greatest vertical distance from mean sea level to the sea floor within the lease block, in metres.
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:boreholeStatus
+#   label: borehole status code
+#   comment: PA=Plugged&Abandoned, ST=Sidetrack, COM=Completed, TA, CNL ...
+# bsee:costsAdjusted
+#   label: costs adjusted by technical assessment
+#   comment: Whether the site clearance, platform removal and well plugging costs under the authorization were modified by the regulator's technical assessment.
+# bsee:decommissioningCost
+#   label: decommissioning cost
+#   comment: The generic decommissioning cost in US dollars; values are recorded only via its percentile and deterministic subproperties for wells and platforms.
+# bsee:decommissioningCostDeterministic
+#   label: well decommissioning cost (deterministic)
+#   comment: Deterministic well plugging and abandonment cost estimate in US dollars, given in addition to or instead of the percentile values.
+# bsee:decommissioningCostP50
+#   label: well decommissioning cost (P50)
+#   comment: Well plugging and abandonment cost in US dollars that the actual cost stays below with 50 % probability.
+# bsee:decommissioningCostP70
+#   label: well decommissioning cost (P70)
+#   comment: Well plugging and abandonment cost in US dollars that the actual cost stays below with 70 % probability.
+# bsee:decommissioningCostP90
+#   label: well decommissioning cost (P90)
+#   comment: Well plugging and abandonment cost in US dollars that the actual cost stays below with 90 % probability.
+# bsee:effectiveDate
+#   label: effective date
+#   comment: Date from which a record takes effect, such as a cost estimate or a lease ownership interest.
+# bsee:estimateBasis
+#   label: estimate basis
+#   comment: Whether the estimated item already exists ("installed": a drilled well or an installed platform) or is only planned ("proposed").
+# bsee:installedPipelineCount
+#   label: number of installed pipelines to decommission
+# bsee:installedPlatformCount
+#   label: number of installed platforms to remove
+# bsee:installedSiteClearanceCount
+#   label: number of site clearances for installed platforms
+# bsee:installedWellCount
+#   label: number of drilled wells to decommission
+# bsee:leaseStatus
+#   label: lease status
+# bsee:pipelineDecommissioningCostDeterministic
+#   label: pipeline decommissioning cost (deterministic)
+#   comment: Deterministic pipeline segment decommissioning cost estimate in US dollars, given in addition to or instead of the percentile values.
+# bsee:pipelineDecommissioningCostP50
+#   label: pipeline decommissioning cost (P50)
+#   comment: Pipeline segment decommissioning cost in US dollars that the actual cost stays below with 50 % probability.
+# bsee:pipelineDecommissioningCostP70
+#   label: pipeline decommissioning cost (P70)
+#   comment: Pipeline segment decommissioning cost in US dollars that the actual cost stays below with 70 % probability.
+# bsee:pipelineDecommissioningCostP90
+#   label: pipeline decommissioning cost (P90)
+#   comment: Pipeline segment decommissioning cost in US dollars that the actual cost stays below with 90 % probability.
+# bsee:proposedPipelineCount
+#   label: number of proposed pipelines to decommission
+# bsee:proposedPlatformCount
+#   label: number of proposed platforms to remove
+# bsee:proposedSiteClearanceCount
+#   label: number of site clearances for proposed platforms
+# bsee:proposedWellCount
+#   label: number of proposed wells to decommission
+# bsee:removalCostDeterministic
+#   label: platform removal cost (deterministic)
+#   comment: Deterministic platform removal cost estimate in US dollars, given in addition to or instead of the percentile values.
+# bsee:removalCostP50
+#   label: platform removal cost (P50)
+#   comment: Platform removal cost in US dollars that the actual cost stays below with 50 % probability.
+# bsee:removalCostP70
+#   label: platform removal cost (P70)
+#   comment: Platform removal cost in US dollars that the actual cost stays below with 70 % probability.
+# bsee:removalCostP90
+#   label: platform removal cost (P90)
+#   comment: Platform removal cost in US dollars that the actual cost stays below with 90 % probability.
+# bsee:segmentNumber
+#   label: pipeline segment number
+# bsee:siteClearanceCostDeterministic
+#   label: site clearance cost (deterministic)
+#   comment: Deterministic site clearance cost estimate in US dollars, given in addition to or instead of the percentile values.
+# bsee:siteClearanceCostP50
+#   label: site clearance cost (P50)
+#   comment: Cost in US dollars of clearing the seabed site of a platform that the actual cost stays below with 50 % probability.
+# bsee:siteClearanceCostP70
+#   label: site clearance cost (P70)
+#   comment: Cost in US dollars of clearing the seabed site of a platform that the actual cost stays below with 70 % probability.
+# bsee:siteClearanceCostP90
+#   label: site clearance cost (P90)
+#   comment: Cost in US dollars of clearing the seabed site of a platform that the actual cost stays below with 90 % probability.
+# bsee:updatedDate
+#   label: estimate update date
+#   comment: Date on which the decommissioning estimate of the authorization was last updated.
+# bsee:decommissioningCostOf
+#   label: decommissioning cost of
+#   comment: Links a cost record to the borehole or platform whose decommissioning it estimates.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.
+# bsee:surfaceLease
+#   label: surface lease
+#   comment: Lease on which the surface location of a well lies. bsee:onLease on boreholes and well cost records refers to the lease of the bottom-hole location.

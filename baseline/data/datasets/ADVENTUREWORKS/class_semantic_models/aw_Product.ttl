@@ -1,0 +1,81 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Product
+# comment: A sellable or manufacturable item, classified into a subcategory that belongs to a category.
+aw:Product a owl:Class ;
+    aw:hasColor xsd:string ;
+    aw:hasDaysToManufacture xsd:integer ;
+    aw:hasListPrice xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasNumber xsd:string ;
+    aw:hasProductClass xsd:string ;
+    aw:hasProductLine xsd:string ;
+    aw:hasReorderPoint xsd:integer ;
+    aw:hasSafetyStockLevel xsd:integer ;
+    aw:hasSellEndDate xsd:dateTime ;
+    aw:hasSellStartDate xsd:dateTime ;
+    aw:hasSize xsd:string ;
+    aw:hasStandardCost xsd:decimal ;
+    aw:hasStyle xsd:string ;
+    aw:hasWeight xsd:decimal ;
+    aw:isFinishedGood xsd:boolean ;
+    aw:isManufactured xsd:boolean ;
+    aw:hasModel aw:ProductModel ;
+    aw:hasSizeUnitMeasure aw:UnitMeasure ;
+    aw:hasSubcategory aw:ProductSubcategory ;
+    aw:hasWeightUnitMeasure aw:UnitMeasure .
+
+# aw:hasColor
+#   label: has colour
+# aw:hasDaysToManufacture
+#   label: has days to manufacture
+# aw:hasListPrice
+#   label: has list price
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasNumber
+#   label: has number
+# aw:hasProductClass
+#   label: has product class
+#   comment: H = high, M = medium, L = low.
+# aw:hasProductLine
+#   label: has product line
+#   comment: R = road, M = mountain, T = touring, S = standard.
+# aw:hasReorderPoint
+#   label: has reorder point
+# aw:hasSafetyStockLevel
+#   label: has safety stock level
+# aw:hasSellEndDate
+#   label: has sell end date
+# aw:hasSellStartDate
+#   label: has sell start date
+# aw:hasSize
+#   label: has size
+#   comment: Product size; numeric sizes are in the unit given by aw:hasSizeUnitMeasure.
+# aw:hasStandardCost
+#   label: has standard cost
+# aw:hasStyle
+#   label: has style
+#   comment: W = women's, M = men's, U = universal.
+# aw:hasWeight
+#   label: has weight
+#   comment: Product weight in the unit given by aw:hasWeightUnitMeasure.
+# aw:isFinishedGood
+#   label: is finished good
+#   comment: True if the product is salable, false if it is not.
+# aw:isManufactured
+#   label: is manufactured in-house
+#   comment: makeflag: true = made, false = bought.
+# aw:hasModel
+#   label: has model
+# aw:hasSizeUnitMeasure
+#   label: has size unit of measure
+# aw:hasSubcategory
+#   label: has subcategory
+# aw:hasWeightUnitMeasure
+#   label: has weight unit of measure

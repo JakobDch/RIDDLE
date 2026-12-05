@@ -1,0 +1,14 @@
+@prefix corporatebodies: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix financialinstruments: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: security
+financialinstruments:Security a owl:Class ;
+    fiben:isProvidedby corporatebodies:Corporation ;
+    fiben:isTradedon fiben:FINANCIALMARKET .
+
+# fiben:isProvidedby
+#   label: isProvidedby
+# fiben:isTradedon
+#   label: isTradedon

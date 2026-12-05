@@ -1,0 +1,20 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Spare part
+# comment: The list of spare parts available for the product from a supplier.
+cx:SparePart a owl:Class ;
+    cx:producerId xsd:string ;
+    cx:sparePartId xsd:string ;
+    cx:sparePartName xsd:string .
+
+# cx:producerId
+#   label: Producer Id
+#   comment: The identifier of the producer. In the CATENA-X network the BPN identification of the spare part producer is needed.
+# cx:sparePartId
+#   label: Part Id
+#   comment: The identification of spare parts available for the product.
+# cx:sparePartName
+#   label: name
+#   comment: The name of the product type.

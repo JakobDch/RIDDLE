@@ -1,0 +1,24 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Business partner
+# comment: A participant, identified by its BPNL.
+cx:BusinessPartner a owl:Class ;
+    cx:bpnl xsd:string ;
+    cx:isCustomer xsd:boolean ;
+    cx:isSupplier xsd:boolean ;
+    cx:twinCount xsd:integer .
+
+# cx:bpnl
+#   label: BPNL
+#   comment: Business Partner Number Legal.
+# cx:isCustomer
+#   label: is customer
+#   comment: True if the participant owns at least one twin that has a bill of materials as built.
+# cx:isSupplier
+#   label: is supplier
+#   comment: True if the participant is named as supplying business partner on at least one line of a bill of materials as built, including lines between its own parts.
+# cx:twinCount
+#   label: twin count
+#   comment: Number of digital twins owned by the participant in this data set.

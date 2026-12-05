@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Zone
+# comment: Zones are required if you want to provide fare information using gtfs:FareClass. It is a space within a stop for which a specific fare applies.
+# every gtfs:Zone is also a: gtfs:Location
+gtfs:Zone a owl:Class ;
+    dct:identifier xsd:string ;
+    gtfs:id xsd:string .
+
+# gtfs:id
+#   label: ID
+#   comment: Identifies a transit agency, a route, a shape, a set of dates when service is available, a location, a trip or a zone for a stop.

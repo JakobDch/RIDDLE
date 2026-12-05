@@ -1,0 +1,21 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: The description of the objectives related to a Procurement. Additional information: The description of the objectives includes the Subject Matter and Quantities. The quantification of the objectives related to a procurement. To be re-reviewed by the WG the soonest. (WG to be discussed, this was pointed out on the 09/04/2019 14:38:25 WG Meeting) The old definition read as follows: The description of the objectives related to a procurement.
+epo:Purpose a owl:Class ;
+    epox:hasCpvCode xsd:string ;
+    epox:isMainClassification xsd:boolean ;
+    rdfs:label xsd:string ;
+    epo:hasMainClassification rdfs:Resource .
+
+# epox:hasCpvCode
+#   label: has CPV code
+#   comment: Common Procurement Vocabulary code of the purpose. The code as IRI (http://data.europa.eu/cpv/cpv/{code}) is given by epo:hasMainClassification.
+# epox:isMainClassification
+#   label: is main classification
+#   comment: True for the main CPV code of the lot (BT-262), false for an additional CPV code (BT-263).
+# epo:hasMainClassification
+#   comment: Relation indicating the main Common Procurement Vocabulary code.

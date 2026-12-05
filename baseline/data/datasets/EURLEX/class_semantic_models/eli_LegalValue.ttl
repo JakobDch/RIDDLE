@@ -1,0 +1,8 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Legal value
+# comment: Formally defined as the set of skos:Concept in concept scheme eli:LegalValueTable
+# every eli:LegalValue is also a: skos:Concept
+eli:LegalValue a owl:Class .

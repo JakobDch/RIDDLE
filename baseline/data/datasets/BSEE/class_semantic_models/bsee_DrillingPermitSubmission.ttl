@@ -1,0 +1,140 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: electronic drilling permit submission
+# comment: One electronically filed application for a permit to drill a new well, sidetrack or bypass, or a revision of such an application, with the requested spud date and the rig to be used.
+bsee:DrillingPermitSubmission a owl:Class ;
+    bsee:apiWellNumber xsd:string ;
+    bsee:areaCode xsd:string ;
+    bsee:blockNumber xsd:string ;
+    bsee:driveDepth xsd:double ;
+    bsee:driveSize xsd:double ;
+    bsee:kickoffMeasuredDepth xsd:double ;
+    bsee:mineralCode xsd:string ;
+    bsee:operatorName xsd:string ;
+    bsee:permitType xsd:string ;
+    bsee:proposedKellyBushingElevation xsd:double ;
+    bsee:regionCode xsd:string ;
+    bsee:requestedSpudDate xsd:date ;
+    bsee:rigAnchorCode xsd:string ;
+    bsee:rigConstructionYear xsd:integer ;
+    bsee:rigFunctionCode xsd:string ;
+    bsee:rigIdNumber xsd:string ;
+    bsee:rigName xsd:string ;
+    bsee:rigRatedDrillingDepth xsd:double ;
+    bsee:rigRatedWaterDepth xsd:double ;
+    bsee:rigRefurbishedYear xsd:integer ;
+    bsee:rigShipyard xsd:string ;
+    bsee:rigType xsd:string ;
+    bsee:statusDate xsd:date ;
+    bsee:submissionDate xsd:date ;
+    bsee:subseaBlowoutPreventer xsd:boolean ;
+    bsee:surfaceAreaCode xsd:string ;
+    bsee:surfaceBlockNumber xsd:string ;
+    bsee:surfaceLatitude xsd:double ;
+    bsee:surfaceLongitude xsd:double ;
+    bsee:waterDepth xsd:double ;
+    bsee:wellNameSuffix xsd:string ;
+    bsee:wellTypeCode xsd:string ;
+    rdfs:label xsd:string ;
+    bsee:forBorehole npdv:Wellbore ;
+    bsee:onLease bsee:Lease ;
+    bsee:operatedBy npdv:Company ;
+    bsee:surfaceLease bsee:Lease .
+
+# bsee:apiWellNumber
+#   label: API well number
+#   comment: Hierarchically encoded.
+# bsee:areaCode
+#   label: OCS area code
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:driveDepth
+#   label: drive pipe depth (ft)
+# bsee:driveSize
+#   label: drive pipe size (in)
+# bsee:kickoffMeasuredDepth
+#   label: kickoff measured depth (ft)
+#   comment: Measured depth at which a sidetrack or bypass borehole leaves (or is planned to leave) the original borehole, in feet. Occurs on boreholes and drilling permit submissions.
+# bsee:mineralCode
+#   label: mineral code
+#   comment: Code of the mineral sought (H, M, S).
+# bsee:operatorName
+#   label: operator name
+#   comment: Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name.
+# bsee:permitType
+#   label: permit type
+#   comment: Kind of application as written in the source: New Well, Sidetrack, Bypass, or a revision of one of them.
+# bsee:proposedKellyBushingElevation
+#   label: proposed kelly bushing elevation (ft)
+# bsee:regionCode
+#   label: OCS region code
+# bsee:requestedSpudDate
+#   label: requested spud date
+#   comment: Date on which the operator plans to begin drilling.
+# bsee:rigAnchorCode
+#   label: rig anchor code
+#   comment: Code stating whether the rig is anchored (Y, N).
+# bsee:rigConstructionYear
+#   label: rig construction year
+# bsee:rigFunctionCode
+#   label: rig function code
+# bsee:rigIdNumber
+#   label: rig ID number
+# bsee:rigName
+#   label: rig name
+#   comment: Name of the drilling rig named in a drilling permit application.
+# bsee:rigRatedDrillingDepth
+#   label: rig rated drilling depth (ft)
+# bsee:rigRatedWaterDepth
+#   label: rig rated water depth (ft)
+# bsee:rigRefurbishedYear
+#   label: rig refurbishment year
+# bsee:rigShipyard
+#   label: rig shipyard
+# bsee:rigType
+#   label: rig type
+#   comment: Type of the drilling rig, e.g. DRILLSHIP, JACKUP, PLATFORM, SEMISUBMERSIBLE.
+# bsee:statusDate
+#   label: status date
+#   comment: Date of the current processing status of the application.
+# bsee:submissionDate
+#   label: submission date
+#   comment: Date on which the application was submitted.
+# bsee:subseaBlowoutPreventer
+#   label: subsea blowout preventer
+#   comment: Whether the well is to be drilled with a subsea blowout preventer.
+# bsee:surfaceAreaCode
+#   label: surface OCS area code
+#   comment: OCS area code of the surface location of a well.
+# bsee:surfaceBlockNumber
+#   label: surface OCS block number
+#   comment: OCS block number of the surface location of a well.
+# bsee:surfaceLatitude
+#   label: surface latitude
+#   comment: Latitude of the surface location of the well in decimal degrees. Occurs on boreholes and drilling permit records.
+# bsee:surfaceLongitude
+#   label: surface longitude
+#   comment: Longitude of the surface location of the well in decimal degrees. Occurs on boreholes and drilling permit records.
+# bsee:waterDepth
+#   label: water depth (ft)
+# bsee:wellNameSuffix
+#   label: well name suffix
+#   comment: Extension of the well name that counts the sidetracks (ST) and bypasses (BP) drilled from the original wellbore. Occurs on boreholes and drilling permit records.
+# bsee:wellTypeCode
+#   label: well type code
+#   comment: D=Development, E=Exploration, C, R, S, N, O.
+# bsee:forBorehole
+#   label: for borehole
+#   comment: Borehole (API well number) to which a completion, drilling permit or drilling permit submission refers.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.
+# bsee:operatedBy
+#   label: operated by
+# bsee:surfaceLease
+#   label: surface lease
+#   comment: Lease on which the surface location of a well lies. bsee:onLease on boreholes and well cost records refers to the lease of the bottom-hole location.

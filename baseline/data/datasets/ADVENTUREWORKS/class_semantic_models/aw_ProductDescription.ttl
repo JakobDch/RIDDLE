@@ -1,0 +1,20 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Product description
+aw:ProductDescription a owl:Class ;
+    aw:hasDescription xsd:string ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:describesProductModel aw:ProductModel ;
+    aw:hasCulture aw:Culture .
+
+# aw:hasDescription
+#   label: has description
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:describesProductModel
+#   label: describes product model
+# aw:hasCulture
+#   label: has culture
+#   comment: The language of a product description.

@@ -1,0 +1,123 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Document published by the Buyer about market opportunities and results.
+epo:Notice a owl:Class ;
+    ocdsx:hasAwardCriteria xsd:string ;
+    ocdsx:hasAwardPeriodStart xsd:dateTime ;
+    ocdsx:hasBudgetDescription xsd:string ;
+    ocdsx:hasDatePublished xsd:dateTime ;
+    ocdsx:hasEnquiries xsd:boolean ;
+    ocdsx:hasInitiationType xsd:string ;
+    ocdsx:hasNumberOfTenderers xsd:integer ;
+    ocdsx:hasOcid xsd:string ;
+    ocdsx:hasProcurementCategory xsd:string ;
+    ocdsx:hasProcurementMethod xsd:string ;
+    ocdsx:hasProcurementMethodDetails xsd:string ;
+    ocdsx:hasReleaseDate xsd:dateTime ;
+    ocdsx:hasReleaseId xsd:string ;
+    ocdsx:hasReleaseTag xsd:string ;
+    ocdsx:hasSubmissionMethod xsd:string ;
+    ocdsx:hasTenderId xsd:string ;
+    ocdsx:hasTenderPeriodEnd xsd:dateTime ;
+    ocdsx:hasTenderPeriodStart xsd:dateTime ;
+    ocdsx:hasTenderStatus xsd:string ;
+    ocdsx:hasTenderStatusDetails xsd:string ;
+    rdfs:label xsd:string ;
+    epo:announcesAwardDecision epo:AwardDecision ;
+    epo:announcesContract epo:Contract ;
+    epo:announcesLot epo:MaskableObject, epo:ProcurementElement ;
+    epo:hasEstimatedValue epo:MaskableObject ;
+    ocdsx:hasBid epo:MaskableObject ;
+    ocdsx:hasBudgetEntry rdfs:Resource ;
+    ocdsx:hasBudgetValue epo:MaskableObject ;
+    ocdsx:hasBuyer org:Organization ;
+    ocdsx:hasItem ocdsx:Item ;
+    ocdsx:hasProcuringEntity org:Organization .
+
+# ocdsx:hasAwardCriteria
+#   label: has award criteria
+# ocdsx:hasAwardPeriodStart
+#   label: has award period start
+#   comment: Start of the period in which the award decision is made (tender.awardPeriod.startDate).
+# ocdsx:hasBudgetDescription
+#   label: has budget description
+#   comment: Free-text description of the planning budget.
+# ocdsx:hasDatePublished
+#   label: has date published
+#   comment: Date the tender was first published (tender.datePublished).
+# ocdsx:hasEnquiries
+#   label: has enquiries
+#   comment: True if questions (enquiries) about the tender were received.
+# ocdsx:hasInitiationType
+#   label: has initiation type
+# ocdsx:hasNumberOfTenderers
+#   label: has number of tenderers
+#   comment: Number of parties that submitted a tender (tender.numberOfTenderers).
+# ocdsx:hasOcid
+#   label: has OCID
+#   comment: Open Contracting ID: globally unique and stable across the whole lifecycle of the contracting process.
+# ocdsx:hasProcurementCategory
+#   label: has procurement category
+#   comment: Main procurement category of the tender: goods | works | services.
+# ocdsx:hasProcurementMethod
+#   label: has procurement method
+#   comment: open | selective | limited | direct
+# ocdsx:hasProcurementMethodDetails
+#   label: has procurement method details
+#   comment: Procedure type under national law (tender.procurementMethodDetails), e.g. 'Licitación Pública Nacional', 'Contratación Directa'.
+# ocdsx:hasReleaseDate
+#   label: has release date
+# ocdsx:hasReleaseId
+#   label: has release id
+#   comment: Identifier of the published release (the version of the contracting process data).
+# ocdsx:hasReleaseTag
+#   label: has release tag
+#   comment: planning | tender | award | contract | implementation
+# ocdsx:hasSubmissionMethod
+#   label: has submission method
+#   comment: How tenders are submitted (tender.submissionMethod), e.g. electronicSubmission, written; several values are comma-separated.
+# ocdsx:hasTenderId
+#   label: has tender id
+#   comment: Identifier of the tender given by the publisher (tender.id).
+# ocdsx:hasTenderPeriodEnd
+#   label: has tender period end
+#   comment: Deadline for submitting tenders.
+# ocdsx:hasTenderPeriodStart
+#   label: has tender period start
+#   comment: Start of the period for submitting tenders.
+# ocdsx:hasTenderStatus
+#   label: has tender status
+#   comment: Status from the OCDS tender status code list: planning | planned | active | cancelled | unsuccessful | complete. Used for the tender of a contracting process and for single lots.
+# ocdsx:hasTenderStatusDetails
+#   label: has tender status details
+#   comment: Status in the publisher's own wording (statusDetails), e.g. 'Adjudicada', 'Cancelada'. Used for the tender and for lots.
+# epo:announcesAwardDecision
+#   comment: Relation indicating the formal communication of an Award Decision.
+# epo:announcesContract
+#   comment: Relation indicating the formal communication of a Contract.
+# epo:announcesLot
+#   comment: Relation indicating the formal communication of a Lot.
+# epo:hasEstimatedValue
+#   comment: A forecast of the value of the procurement before competition. Additional Information: Different cases of estimated values may refer to a lot, the global value of the procedure, or of a combinatorial value of a group of lots. The forecast is calculated by the buyer and covers all revenues whether coming from the buyer or third parties. See for example recital (19), Article 5 of Directive 2014/24/EU and other articles from the rest of Directives about procurement. In the case of framework agreements and dynamic purchasing systems this refers to the maximum estimated value.
+# ocdsx:hasBid
+#   label: has bid
+#   comment: A bid submitted in the contracting process.
+# ocdsx:hasBudgetEntry
+#   label: has budget entry
+#   comment: An entry of the process's contract list that carries only a budget code and budget allocation data, without award, value, status or date. Its label is the budget code.
+# ocdsx:hasBudgetValue
+#   label: has budget value
+#   comment: Budget allocated to the contracting process at planning stage (planning.budget.amount).
+# ocdsx:hasBuyer
+#   label: has buyer
+#   comment: The party whose budget pays for the contracting process (buyer).
+# ocdsx:hasItem
+#   label: has item
+# ocdsx:hasProcuringEntity
+#   label: has procuring entity
+#   comment: The party that manages the contracting process (tender.procuringEntity); may differ from the buyer.

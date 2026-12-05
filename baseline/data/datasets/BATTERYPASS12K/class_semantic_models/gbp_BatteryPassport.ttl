@@ -1,0 +1,136 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gbp: <https://www.globalbattery.org/ontology/battery-passport#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: battery passport
+# comment: A digital battery passport record: the data product issued for one battery or batch within a GBA MVP pilot. Carries the tracing period, the traceability, interoperability and verification indicators, the bill-of-materials shares, the assurance parties and the dataset's conformance label.
+gbp:BatteryPassport a owl:Class ;
+    gbp:batteryInformationDisclaimer xsd:string ;
+    gbp:billOfMaterialsDisclaimer xsd:string ;
+    gbp:conformantGroup xsd:string ;
+    gbp:datasetSplit xsd:string ;
+    gbp:disclaimer xsd:string ;
+    gbp:esgSummary xsd:string ;
+    gbp:hazardousComponentsTraceabilityPercent xsd:decimal ;
+    gbp:inconsistencyType xsd:string ;
+    gbp:interoperabilityLevel xsd:string ;
+    gbp:interoperabilityScore xsd:string ;
+    gbp:isConformant xsd:boolean ;
+    gbp:materialsTraceabilityPercent xsd:decimal ;
+    gbp:materialsTraceabilityRaw xsd:string ;
+    gbp:numChangedFields xsd:integer ;
+    gbp:numInconsistencies xsd:integer ;
+    gbp:rawMaterialsCount xsd:integer ;
+    gbp:rawMaterialsSharePercent xsd:decimal ;
+    gbp:recycledMaterialsSharePercent xsd:decimal ;
+    gbp:traceabilityLevel xsd:string ;
+    gbp:traceabilityScore xsd:string ;
+    gbp:tracingPeriodEnd xsd:date ;
+    gbp:tracingPeriodEndRaw xsd:string ;
+    gbp:tracingPeriodStart xsd:date ;
+    gbp:tracingPeriodStartRaw xsd:string ;
+    gbp:verificationLevel xsd:string ;
+    gbp:verificationScore xsd:string ;
+    rdfs:label xsd:string ;
+    gbp:dataCollectionAssuredBy foaf:Agent ;
+    gbp:dataVerificationAssuredBy foaf:Agent ;
+    gbp:describesBattery cx:Part ;
+    gbp:fromPilot gbp:Pilot ;
+    gbp:tracedMaterial gbp:TracedMaterial .
+
+# gbp:batteryInformationDisclaimer
+#   label: battery information disclaimer
+#   comment: A comment or disclaimer printed in the battery information section of the passport.
+# gbp:billOfMaterialsDisclaimer
+#   label: bill of materials disclaimer
+#   comment: A comment or disclaimer printed in the bill of materials section of the passport.
+# gbp:conformantGroup
+#   label: conformant group
+#   comment: Variation group of a conformant passport, e.g. 'change_2_fields' (how many fields differ from the pilot's base passport).
+# gbp:datasetSplit
+#   label: dataset split
+#   comment: 'training' or 'validation' split of the BatteryPass-12K release.
+# gbp:disclaimer
+#   label: comment or disclaimer
+#   comment: A comment or disclaimer printed with the passport. Multi-valued.
+# gbp:esgSummary
+#   label: ESG performance summary
+#   comment: The pilot's ESG performance summary table as plain text (number of companies and reports per supply-chain cluster, GHG figures, due-diligence issues).
+# gbp:hazardousComponentsTraceabilityPercent
+#   label: hazardous components traceability (%)
+#   comment: Share of hazardous components traced, in percent (only some pilots).
+# gbp:inconsistencyType
+#   label: inconsistency type
+#   comment: Type of an injected inconsistency: linked_values, unrealistic_data, invalid_codes, conflicting_dates, wrong_array_length or physical_vs_traced. Multi-valued.
+# gbp:interoperabilityLevel
+#   label: interoperability level
+#   comment: GBA interoperability indicator as a level.
+# gbp:interoperabilityScore
+#   label: interoperability score
+#   comment: GBA interoperability indicator as a fraction.
+# gbp:isConformant
+#   label: is conformant
+#   comment: Conformance label of the dataset: true if the passport is internally consistent and conforms to the EU battery regulation's information requirements as modelled by the dataset authors, false if inconsistencies were injected.
+# gbp:materialsTraceabilityPercent
+#   label: materials traceability in pilot (%)
+#   comment: Share of the battery mass that was traced in the pilot, in percent, where reported as a number.
+# gbp:materialsTraceabilityRaw
+#   label: materials traceability in pilot (raw)
+#   comment: The traceability share exactly as printed, including 'not applicable' and 'not disclosed'.
+# gbp:numChangedFields
+#   label: number of changed fields
+#   comment: Number of fields that differ from the pilot's base passport.
+# gbp:numInconsistencies
+#   label: number of inconsistencies
+#   comment: Number of inconsistencies injected into the passport (0 for conformant passports).
+# gbp:rawMaterialsCount
+#   label: raw materials count
+#   comment: Number of raw materials in the bill of materials.
+# gbp:rawMaterialsSharePercent
+#   label: raw materials share (%)
+#   comment: Share of the battery mass accounted for by the listed raw materials, in percent.
+# gbp:recycledMaterialsSharePercent
+#   label: recycled materials share (%)
+#   comment: Share of recycled material in percent, where reported.
+# gbp:traceabilityLevel
+#   label: traceability level
+#   comment: GBA traceability indicator as a level: 'basic', 'med' or 'high'.
+# gbp:traceabilityScore
+#   label: traceability score
+#   comment: GBA traceability indicator as a fraction, e.g. '2/3'.
+# gbp:tracingPeriodEnd
+#   label: tracing period end
+#   comment: End of the tracing period.
+# gbp:tracingPeriodEndRaw
+#   label: tracing period end (raw)
+#   comment: Tracing period end exactly as printed.
+# gbp:tracingPeriodStart
+#   label: tracing period start
+#   comment: Start of the period during which the material flow was traced.
+# gbp:tracingPeriodStartRaw
+#   label: tracing period start (raw)
+#   comment: Tracing period start exactly as printed, e.g. '07 Jan 2024'.
+# gbp:verificationLevel
+#   label: verification level
+#   comment: GBA verification indicator as a level.
+# gbp:verificationScore
+#   label: verification score
+#   comment: GBA verification indicator as a fraction.
+# gbp:dataCollectionAssuredBy
+#   label: data collection assured by
+#   comment: Organisation that assured the collection of the passport data.
+# gbp:dataVerificationAssuredBy
+#   label: data verification assured by
+#   comment: Organisation that assured the verification of the passport data (e.g. a certification body).
+# gbp:describesBattery
+#   label: describes battery
+#   comment: Links the passport to the battery or batch it is issued for.
+# gbp:fromPilot
+#   label: from pilot
+#   comment: The GBA pilot whose published passport this record derives from.
+# gbp:tracedMaterial
+#   label: traced material
+#   comment: A raw material traced for this passport.

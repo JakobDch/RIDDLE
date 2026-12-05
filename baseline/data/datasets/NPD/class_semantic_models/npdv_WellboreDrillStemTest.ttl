@@ -1,0 +1,23 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellboreDrillStemTest is also a: n11:Entity, snap:Continuant
+npdv:WellboreDrillStemTest a owl:Class ;
+    npdv:DSTBottomHolePressure xsd:decimal ;
+    npdv:DSTChokeSize xsd:decimal ;
+    npdv:DSTDepthFrom xsd:decimal ;
+    npdv:DSTDepthTo xsd:decimal ;
+    npdv:DSTFinalFlowPressure xsd:decimal ;
+    npdv:DSTFinalShutInPressure xsd:decimal ;
+    npdv:DSTGasDensity xsd:decimal ;
+    npdv:DSTGasOilRelation xsd:integer ;
+    npdv:DSTGasProducedRate xsd:integer ;
+    npdv:DSTOilDensity xsd:decimal ;
+    npdv:DSTOilProducedRate xsd:integer ;
+    npdv:DSTTestNo xsd:decimal ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:DSTForWellbore n11:Entity .

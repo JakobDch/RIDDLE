@@ -1,0 +1,17 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ptl: <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every ptl:ProductionLicence is also a: n11:Entity, npdv:Agent, snap:Continuant, snap:DependentContinuant
+ptl:ProductionLicence a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    ptl:dateAwarded xsd:date ;
+    ptl:dateLicenceValidFrom xsd:date ;
+    ptl:dateLicenceValidTo xsd:date ;
+    ptl:dateUpdated xsd:date ;
+    ptl:dateUpdatedMax xsd:date ;
+    ptl:name xsd:string ;
+    ptl:licenceOperatorCompany n11:Entity .

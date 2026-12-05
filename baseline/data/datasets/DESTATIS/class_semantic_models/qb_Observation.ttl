@@ -1,0 +1,62 @@
+@prefix dstat: <https://www-genesis.destatis.de/ontology/cube#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scovo: <http://purl.org/NET/scovo#> .
+@prefix sdmx: <http://purl.org/linked-data/sdmx#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
+@prefix sdmx-measure: <http://purl.org/linked-data/sdmx/2009/measure#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Observation
+# comment: A single observation in the cube, may have one or more associated measured values
+# every qb:Observation is also a: qb:Attachable, scovo:Item
+qb:Observation a owl:Class ;
+    dstat:obsMarker xsd:string ;
+    dstat:refYear xsd:integer ;
+    sdmx-dimension:timePeriod xsd:gYearMonth ;
+    sdmx-measure:obsValue xsd:decimal ;
+    dstat:energyCarrier skos:Concept ;
+    dstat:partnerCountry skos:Concept ;
+    qb:dataSet qb:Attachable ;
+    qb:measureType rdf:Property, skos:Concept ;
+    sdmx-attribute:unitMeasure skos:Concept ;
+    sdmx-dimension:freq sdmx:Concept, skos:Concept ;
+    sdmx-dimension:refArea rdfs:Resource .
+
+# dstat:obsMarker
+#   label: destatis observation marker
+#   comment: Reason why an observation carries no value, using the destatis markers: '.' = confidential (statistical secrecy, too few reporting units), '...' = figure not yet available, '-' = nothing occurred. An observation with a marker has no sdmx-measure:obsValue. The attribute is bound to the SDMX concept sdmx-concept:obsStatus via qb:concept rather than via rdfs:subPropertyOf sdmx-attribute:obsStatus.
+# dstat:refYear
+#   label: Reference year
+#   comment: Reporting year of an observation as a plain integer; sdmx-dimension:timePeriod gives the period as a year and month ('2024-05').
+# sdmx-dimension:timePeriod
+#   label: Time Period
+#   comment: The period of time or point in time to which the measured observation refers.
+# sdmx-measure:obsValue
+#   label: Observation
+#   comment: The value of a particular variable at a particular period.
+# dstat:energyCarrier
+#   label: Energy carrier
+#   comment: Energy carrier of an observation. destatis dimension ENRG07 of EVAS 43312.
+# dstat:partnerCountry
+#   label: Partner country of electricity trade
+#   comment: Partner country of a cross-border electricity flow, corresponding to destatis dimension LAEN01 of table 43312-0002.
+# qb:dataSet
+#   label: data set
+#   comment: indicates the data set of which this observation is a part
+# qb:measureType
+#   label: measure type
+#   comment: Generic measure dimension, the value of this dimension indicates which measure (from the set of measures in the DSD) is being given by the obsValue (or other primary measure)
+# sdmx-attribute:unitMeasure
+#   label: Unit of Measure
+#   comment: The unit in which the data values are measured.
+# sdmx-dimension:freq
+#   label: Frequency
+#   comment: The time interval at which observations occur over a given time period.
+# sdmx-dimension:refArea
+#   label: Reference Area
+#   comment: The country or geographic area to which the measured statistical phenomenon relates.

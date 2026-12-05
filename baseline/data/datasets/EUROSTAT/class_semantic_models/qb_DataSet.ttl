@@ -1,0 +1,13 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix scovo: <http://purl.org/NET/scovo#> .
+
+# label: Data set
+# comment: Represents a collection of observations, possibly organized into various slices, conforming to some common dimensional structure.
+# every qb:DataSet is also a: qb:Attachable, scovo:Dataset
+qb:DataSet a owl:Class ;
+    qb:structure qb:ComponentSet .
+
+# qb:structure
+#   label: structure
+#   comment: indicates the structure to which this data set conforms

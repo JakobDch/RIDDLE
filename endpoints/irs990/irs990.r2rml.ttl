@@ -1,0 +1,677 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix org:   <http://www.w3.org/ns/org#> .
+@prefix irs:   <https://www.irs.gov/charities-non-profits/ontology#> .
+@prefix fibo-fnd-acc-cur:  <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-acc-4217: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/ISO4217-CurrencyCodes/> .
+@prefix fibo-fnd-oac-own:  <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+
+# R2RML: IRS Form 990 e-File + EO Business Master File
+# Source : mapping/schema.sql
+#          eo_bmf 1,983,563 | irs990_index 728,719 | irs990_filing 728,719
+# Target : ontology/irs990.ttl + w3c-org.ttl + fibo-subset.ttl
+# Engine : Ontop 5.4.0 against PostgreSQL
+#
+# IRI strategy
+#   Organization   https://www.irs.gov/data/organization/{ein}
+#   Site           .../data/site/{ein}
+#   Filing         .../data/filing/{object_id}
+#   Catalog entry  .../data/catalog/{object_id}
+#   Financial item .../data/finitem/{object_id}/{pos}
+#   Position code  .../data/position/{pos}          <- SKOS
+#   NTEE group     .../data/ntee/{letter}           <- SKOS
+#   Subsection     .../data/subsection/{code}       <- SKOS
+#   Form type      .../data/returntype/{code}       <- SKOS
+#
+# No GLEIF bridge (documented negative edge)
+# Unlike uk_charity, this mapping deliberately creates no
+# gleif-L1:BusinessRegistryIdentifier instance: the GLEIF Registration
+# Authorities List v1.8.1 contains no code for the IRS/the EIN
+# (1,050+ registers checked; all 66 US entries are state registers or
+# sector regulators). The EIN is exposed as org:identifier - the hard join
+# of this dataset is 990 <-> BMF, not 990 <-> GLEIF.
+#
+# Personal data: officer/key employee compensation (Form990PartVIISectionAGrp)
+# is not loaded and consequently not mapped here.
+#
+# R2RML pitfalls (for the derivation see uk_charity)
+#   * rr:datatype everywhere; no rr:languageColumn; PG lowercase.
+#   * IRI templates only on TEXT columns of the views v_bmf / v_filing.
+#   * 14 amount columns via CROSS JOIN LATERAL, casts in the view,
+#     no CASE alias next to the LATERAL, NULL amounts filtered out.
+
+
+# 1. Organization  (EO BMF, 1,983,563)
+
+<#OrganizationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, ein, name, sort_name, ico, ruling, status,
+               deductibility, foundation, affiliation, classification,
+               organization, filing_req_cd, pf_filing_req_cd, ntee_cd,
+               activity, tax_period, asset_cd, income_cd, acct_pd
+        FROM v_bmf
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}" ;
+        rr:class irs:ExemptOrganization
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:ein ;
+        rr:objectMap [ rr:column "ein" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:organizationName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:sortName ;
+        rr:objectMap [ rr:column "sort_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:inCareOf ;
+        rr:objectMap [ rr:column "ico" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:rulingDate ;
+        rr:objectMap [ rr:column "ruling" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:exemptStatusCode ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:deductibilityCode ;
+        rr:objectMap [ rr:column "deductibility" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:foundationCode ;
+        rr:objectMap [ rr:column "foundation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:affiliationCode ;
+        rr:objectMap [ rr:column "affiliation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:classificationCode ;
+        rr:objectMap [ rr:column "classification" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:organizationCode ;
+        rr:objectMap [ rr:column "organization" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:filingRequirementCode ;
+        rr:objectMap [ rr:column "filing_req_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:nteeCode ;
+        rr:objectMap [ rr:column "ntee_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:pfFilingRequirementCode ;
+        rr:objectMap [ rr:column "pf_filing_req_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:activityCode ;
+        rr:objectMap [ rr:column "activity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:bmfTaxPeriod ;
+        rr:objectMap [ rr:column "tax_period" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:assetCode ;
+        rr:objectMap [ rr:column "asset_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:incomeCode ;
+        rr:objectMap [ rr:column "income_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:accountingPeriod ;
+        rr:objectMap [ rr:column "acct_pd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate org:hasRegisteredSite ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/site/{ein_txt}" ]
+    ] .
+
+<#OrganizationSiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, street, city, state, zip
+        FROM v_bmf
+        WHERE street IS NOT NULL OR city IS NOT NULL OR state IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/site/{ein_txt}" ;
+        rr:class org:Site
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:street ;
+        rr:objectMap [ rr:column "street" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:zip ;
+        rr:objectMap [ rr:column "zip" ; rr:datatype xsd:string ]
+    ] .
+
+# NTEE major group + subsection (SKOS assignment)
+<#OrganizationNteeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, ntee_letter
+        FROM v_bmf
+        WHERE ntee_letter <> '' AND ntee_letter BETWEEN 'A' AND 'Z'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:nteeCategory ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/ntee/{ntee_letter}" ]
+    ] .
+
+<#OrganizationSubsectionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT b.ein_txt, b.subsection
+        FROM v_bmf b
+        JOIN subsection_code s ON s.subsection = b.subsection
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:subsection ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/subsection/{subsection}" ]
+    ] .
+
+# The BMF's own total fields
+# Kept separate from the filing amounts because they reflect a different point in time.
+<#BmfAssetMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, asset_amt FROM v_bmf WHERE asset_amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/bmfasset/{ein_txt}" ;
+        rr:class fibo-fnd-oac-own:Asset
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "asset_amt" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:USD ]
+    ] .
+
+<#OrgBmfAssetLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt FROM v_bmf WHERE asset_amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:bmfAssetAmount ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/bmfasset/{ein_txt}" ]
+    ] .
+
+# Group exemption number; '0000' (not part of a group) is left out.
+<#OrganizationGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, group_code FROM v_bmf WHERE group_code <> '0000'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:groupExemptionNumber ;
+        rr:objectMap [ rr:column "group_code" ; rr:datatype xsd:string ]
+    ] .
+
+# BMF income amount
+<#BmfIncomeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, income_amt FROM v_bmf WHERE income_amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/bmfincome/{ein_txt}" ;
+        rr:class fibo-fnd-oac-own:Income
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "income_amt" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:USD ]
+    ] .
+
+<#OrgBmfIncomeLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt FROM v_bmf WHERE income_amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:bmfIncomeAmount ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/bmfincome/{ein_txt}" ]
+    ] .
+
+<#BmfRevenueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, revenue_amt FROM v_bmf WHERE revenue_amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/bmfrevenue/{ein_txt}" ;
+        rr:class fibo-fnd-oac-own:Income
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "revenue_amt" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:USD ]
+    ] .
+
+<#OrgBmfRevenueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt FROM v_bmf WHERE revenue_amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:bmfRevenueAmount ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/bmfrevenue/{ein_txt}" ]
+    ] .
+
+
+# 2. The filing  (728,719 from the twelve 2024 XML batches)
+
+<#FilingMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT object_id, ein_txt, return_type_cd, return_version, return_ts,
+               tax_period_begin_dt, tax_period_end_dt, business_name,
+               mission_desc, activity_or_mission_desc,
+               total_employee_cnt, total_volunteers_cnt,
+               address_line1, city_nm, state_abbreviation_cd, zip_cd,
+               organization_501c_type_txt
+        FROM v_filing
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/filing/{object_id}" ;
+        rr:class irs:Form990Filing
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:objectId ;
+        rr:objectMap [ rr:column "object_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:filedBy ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/organization/{ein_txt}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:returnVersion ;
+        rr:objectMap [ rr:column "return_version" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:returnType ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/returntype/{return_type_cd}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:returnTimestamp ;
+        rr:objectMap [ rr:column "return_ts" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:taxPeriodBegin ;
+        rr:objectMap [ rr:column "tax_period_begin_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:taxPeriodEnd ;
+        rr:objectMap [ rr:column "tax_period_end_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "business_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:missionDescription ;
+        rr:objectMap [ rr:column "mission_desc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:activityOrMissionDescription ;
+        rr:objectMap [ rr:column "activity_or_mission_desc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:filerAddressLine ;
+        rr:objectMap [ rr:column "address_line1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:filerCity ;
+        rr:objectMap [ rr:column "city_nm" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:filerState ;
+        rr:objectMap [ rr:column "state_abbreviation_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:filerZip ;
+        rr:objectMap [ rr:column "zip_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:organization501cType ;
+        rr:objectMap [ rr:column "organization_501c_type_txt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:employeeCount ;
+        rr:objectMap [ rr:column "total_employee_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:volunteerCount ;
+        rr:objectMap [ rr:column "total_volunteers_cnt" ; rr:datatype xsd:integer ]
+    ] .
+
+# Filing properties attached to the organization
+# Domicile, formation year, website and 501(c)(3) status are in the filing,
+# but describe the organization.
+<#FilingOrgFactsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ein_txt, legal_domicile_state_cd, formation_yr,
+               website_address_txt, is_501c3
+        FROM v_filing
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:legalDomicileState ;
+        rr:objectMap [ rr:column "legal_domicile_state_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:formationYear ;
+        rr:objectMap [ rr:column "formation_yr" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:website ;
+        rr:objectMap [ rr:column "website_address_txt" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:is501c3 ;
+        rr:objectMap [ rr:column "is_501c3" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#OrgHasFilingMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT object_id, ein_txt FROM v_filing
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/organization/{ein_txt}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:hasFiling ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/filing/{object_id}" ]
+    ] .
+
+
+# 3. Financial positions — unpivot of the 14 amount columns
+
+<#FinancialItemMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.object_id, v.pos, v.amt
+        FROM (SELECT object_id,
+                     cy_total_revenue_amt, cy_contributions_grants_amt,
+                     cy_program_service_revenue_amt, cy_investment_income_amt,
+                     cy_other_revenue_amt, gross_receipts_amt,
+                     cy_total_expenses_amt, cy_grants_and_similar_paid_amt,
+                     cy_salaries_comp_emp_bnft_paid_amt,
+                     total_assets_boy_amt, total_assets_eoy_amt,
+                     total_liabilities_boy_amt, total_liabilities_eoy_amt,
+                     net_assets_eoy_amt
+              FROM irs990_filing) f
+        CROSS JOIN LATERAL (VALUES
+            ('cy_total_revenue_amt',               f.cy_total_revenue_amt),
+            ('cy_contributions_grants_amt',        f.cy_contributions_grants_amt),
+            ('cy_program_service_revenue_amt',     f.cy_program_service_revenue_amt),
+            ('cy_investment_income_amt',           f.cy_investment_income_amt),
+            ('cy_other_revenue_amt',               f.cy_other_revenue_amt),
+            ('gross_receipts_amt',                 f.gross_receipts_amt),
+            ('cy_total_expenses_amt',              f.cy_total_expenses_amt),
+            ('cy_grants_and_similar_paid_amt',     f.cy_grants_and_similar_paid_amt),
+            ('cy_salaries_comp_emp_bnft_paid_amt', f.cy_salaries_comp_emp_bnft_paid_amt),
+            ('total_assets_boy_amt',               f.total_assets_boy_amt),
+            ('total_assets_eoy_amt',               f.total_assets_eoy_amt),
+            ('total_liabilities_boy_amt',          f.total_liabilities_boy_amt),
+            ('total_liabilities_eoy_amt',          f.total_liabilities_eoy_amt),
+            ('net_assets_eoy_amt',                 f.net_assets_eoy_amt)
+        ) AS v(pos, amt)
+        WHERE v.amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/finitem/{object_id}/{pos}" ;
+        rr:class irs:FinancialItem
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:USD ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:position ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/position/{pos}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:financialItemOf ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/filing/{object_id}" ]
+    ] .
+
+<#FilingHasItemMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.object_id, v.pos
+        FROM (SELECT object_id,
+                     cy_total_revenue_amt, cy_contributions_grants_amt,
+                     cy_program_service_revenue_amt, cy_investment_income_amt,
+                     cy_other_revenue_amt, gross_receipts_amt,
+                     cy_total_expenses_amt, cy_grants_and_similar_paid_amt,
+                     cy_salaries_comp_emp_bnft_paid_amt,
+                     total_assets_boy_amt, total_assets_eoy_amt,
+                     total_liabilities_boy_amt, total_liabilities_eoy_amt,
+                     net_assets_eoy_amt
+              FROM irs990_filing) f
+        CROSS JOIN LATERAL (VALUES
+            ('cy_total_revenue_amt',               f.cy_total_revenue_amt),
+            ('cy_contributions_grants_amt',        f.cy_contributions_grants_amt),
+            ('cy_program_service_revenue_amt',     f.cy_program_service_revenue_amt),
+            ('cy_investment_income_amt',           f.cy_investment_income_amt),
+            ('cy_other_revenue_amt',               f.cy_other_revenue_amt),
+            ('gross_receipts_amt',                 f.gross_receipts_amt),
+            ('cy_total_expenses_amt',              f.cy_total_expenses_amt),
+            ('cy_grants_and_similar_paid_amt',     f.cy_grants_and_similar_paid_amt),
+            ('cy_salaries_comp_emp_bnft_paid_amt', f.cy_salaries_comp_emp_bnft_paid_amt),
+            ('total_assets_boy_amt',               f.total_assets_boy_amt),
+            ('total_assets_eoy_amt',               f.total_assets_eoy_amt),
+            ('total_liabilities_boy_amt',          f.total_liabilities_boy_amt),
+            ('total_liabilities_eoy_amt',          f.total_liabilities_eoy_amt),
+            ('net_assets_eoy_amt',                 f.net_assets_eoy_amt)
+        ) AS v(pos, amt)
+        WHERE v.amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/filing/{object_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:hasFinancialItem ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/finitem/{object_id}/{pos}" ]
+    ] .
+
+
+# 4. The annual catalogue  (728,719 entries)
+
+<#CatalogEntryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT object_id, ein, taxpayer_name, tax_period, sub_date,
+               return_type, dln
+        FROM irs990_index
+        WHERE object_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/catalog/{object_id}" ;
+        rr:class irs:FilingCatalogEntry
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:catalogObjectId ;
+        rr:objectMap [ rr:column "object_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:taxpayerName ;
+        rr:objectMap [ rr:column "taxpayer_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "taxpayer_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:taxPeriod ;
+        rr:objectMap [ rr:column "tax_period" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:submissionDate ;
+        rr:objectMap [ rr:column "sub_date" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:catalogEntryFor ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/organization/{ein}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:catalogReturnType ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/returntype/{return_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:documentLocatorNumber ;
+        rr:objectMap [ rr:column "dln" ; rr:datatype xsd:string ]
+    ] .
+# Deliberately unmapped: irs990_index.return_id (IRS-internal), filing_type
+# (always EFILE), xml_batch_id (name of the IRS XML processing batch).
+# The object ID of a catalogue entry is irs:catalogObjectId: irs:objectId has
+# rdfs:domain irs:Form990Filing and would type every catalogue entry as a filing.
+
+# The bridge catalogue -> loaded XML
+# Only where the return is loaded. Entries without it are the anti-join
+# (empty for 2024, where all twelve XML batches are loaded).
+<#CatalogHasXmlMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT i.object_id
+        FROM irs990_index i
+        JOIN irs990_filing f ON f.object_id = i.object_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/catalog/{object_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:hasXmlFiling ;
+        rr:objectMap [ rr:template "https://www.irs.gov/data/filing/{object_id}" ]
+    ] .
+
+
+# 5. Code lists (SKOS)
+
+<#FinancialPositionMap>
+    rr:logicalTable [ rr:tableName "financial_position" ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/position/{pos}" ;
+        rr:class irs:FinancialPosition
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "pos" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "lbl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "lbl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate irs:positionGroup ;
+        rr:objectMap [ rr:column "grp" ; rr:datatype xsd:string ]
+    ] .
+
+<#NteeCategoryMap>
+    rr:logicalTable [ rr:tableName "ntee_code" ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/ntee/{ntee_letter}" ;
+        rr:class irs:NteeCategory
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "ntee_letter" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "ntee_label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "ntee_label" ; rr:datatype xsd:string ]
+    ] .
+
+<#SubsectionCodeMap>
+    rr:logicalTable [ rr:tableName "subsection_code" ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/subsection/{subsection}" ;
+        rr:class irs:SubsectionCode
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "subsection" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label" ; rr:datatype xsd:string ]
+    ] .
+
+<#ReturnTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT return_type_cd
+        FROM irs990_filing WHERE return_type_cd IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.irs.gov/data/returntype/{return_type_cd}" ;
+        rr:class irs:ReturnType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "return_type_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "return_type_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "return_type_cd" ; rr:datatype xsd:string ]
+    ] .

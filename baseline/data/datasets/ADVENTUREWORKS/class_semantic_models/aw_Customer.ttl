@@ -1,0 +1,23 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Customer
+# comment: A buying party in the AdventureWorks data, which may correspond to either a person or a store record.
+aw:Customer a owl:Class ;
+    aw:hasAccountNumber xsd:string ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasPerson aw:BusinessEntity ;
+    aw:hasStore aw:BusinessEntity ;
+    aw:hasTerritory aw:SalesTerritory .
+
+# aw:hasAccountNumber
+#   label: has account number
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasPerson
+#   label: has person
+# aw:hasStore
+#   label: has store
+# aw:hasTerritory
+#   label: has territory

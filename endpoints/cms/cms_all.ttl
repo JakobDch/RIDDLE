@@ -1,0 +1,1166 @@
+@prefix cms: <https://data.cms.gov/ontology/medicare#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cms: a owl:Ontology ;
+    dct:description """Vocabulary for the public provider data of the\r
+        Centers for Medicare & Medicaid Services: enrollments, ownership\r
+        structures, changes of ownership and aggregated inpatient\r
+        care indicators."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "CMS Medicare Provider Ontology"@en ;
+    rdfs:seeAlso syn: ;
+    owl:versionInfo "1.1 (2026-11-04)" .
+
+cms:addressLine1 a owl:DatatypeProperty ;
+    rdfs:label "address line 1"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ADDRESS LINE 1" .
+
+cms:addressLine2 a owl:DatatypeProperty ;
+    rdfs:label "address line 2"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ADDRESS LINE 2" .
+
+cms:asianPacificIslanderBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of Asian Pacific Islander beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Race_API_Cnt" .
+
+cms:associateId a owl:DatatypeProperty ;
+    rdfs:label "PECOS associate ID"@en ;
+    rdfs:comment "Identifier of the enrolled organisation in the Medicare enrollment system (PECOS); one organisation can hold several enrollments."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ASSOCIATE ID" .
+
+cms:associationDate a owl:DatatypeProperty ;
+    rdfs:label "association date"@en ;
+    rdfs:comment "Date from which the owner or managing person is associated with the enrollment."@en ;
+    rdfs:range xsd:date ;
+    skos:notation "ASSOCIATION DATE - OWNER" .
+
+cms:averageAge a owl:DatatypeProperty ;
+    rdfs:label "average beneficiary age"@en ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_Avg_Age" .
+
+cms:averageRiskScore a owl:DatatypeProperty ;
+    rdfs:label "average HCC risk score"@en ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_Avg_Risk_Scre" .
+
+cms:beneficiaries65To74 a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries aged 65 to 74"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Age_65_74_Cnt" .
+
+cms:beneficiaries75To84 a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries aged 75 to 84"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Age_75_84_Cnt" .
+
+cms:beneficiariesOver84 a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries over 84"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Age_GT_84_Cnt" .
+
+cms:beneficiariesUnder65 a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries under 65"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Age_LT_65_Cnt" .
+
+cms:blackBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of Black or African American beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Race_Black_Cnt" .
+
+cms:buyer a owl:ObjectProperty ;
+    rdfs:label "buyer"@en ;
+    rdfs:domain cms:ChangeOfOwnership .
+
+cms:buyerAssociateId a owl:DatatypeProperty ;
+    rdfs:label "buyer PECOS associate ID"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "ASSOCIATE ID - BUYER" .
+
+cms:buyerCcn a owl:DatatypeProperty ;
+    rdfs:label "buyer CCN"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "CCN - BUYER" .
+
+cms:buyerDoingBusinessAsName a owl:DatatypeProperty ;
+    rdfs:label "buyer doing-business-as name"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "DOING BUSINESS AS NAME - BUYER" .
+
+cms:buyerHasMultipleNpis a owl:DatatypeProperty ;
+    rdfs:label "buyer has multiple NPIs"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:boolean ;
+    skos:notation "MULTIPLE NPI FLAG - BUYER" .
+
+cms:buyerName a owl:DatatypeProperty ;
+    rdfs:label "buyer organisation name"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "ORGANIZATION NAME - BUYER" .
+
+cms:buyerNpi a owl:DatatypeProperty ;
+    rdfs:label "buyer NPI"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "NPI - BUYER" .
+
+cms:buyerOwnershipInterest a owl:ObjectProperty ;
+    rdfs:label "ownership interest in the buyer"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range cms:ChangeOfOwnershipPartyInterest .
+
+cms:buyerProviderType a owl:DatatypeProperty ;
+    rdfs:label "buyer provider type"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "PROVIDER TYPE TEXT - BUYER" .
+
+cms:buyerProviderTypeCode a owl:DatatypeProperty ;
+    rdfs:label "buyer provider type code"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "PROVIDER TYPE CODE - BUYER" .
+
+cms:buyerState a owl:DatatypeProperty ;
+    rdfs:label "buyer enrollment state"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "ENROLLMENT STATE - BUYER" .
+
+cms:ccn a owl:DatatypeProperty ;
+    rdfs:label "CMS certification number"@en ;
+    rdfs:comment "The CCN (CMS Certification Number), the key linking enrollment and care aggregate records."@en ;
+    rdfs:range xsd:string ;
+    skos:notation "CCN" .
+
+cms:city a owl:DatatypeProperty ;
+    rdfs:label "city"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "CITY" .
+
+cms:convertedToRuralEmergencyHospital a owl:DatatypeProperty ;
+    rdfs:label "converted to rural emergency hospital"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:boolean ;
+    skos:notation "REH CONVERSION FLAG" .
+
+cms:dataYear a owl:DatatypeProperty ;
+    rdfs:label "data year"@en ;
+    rdfs:comment "Calendar year of the inpatient stays that the summary aggregates."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer .
+
+cms:doingBusinessAsName a owl:DatatypeProperty ;
+    rdfs:label "doing-business-as name"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "DOING BUSINESS AS NAME" .
+
+cms:dualEligibleBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries eligible for Medicare and Medicaid"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Dual_Cnt" .
+
+cms:enrollmentId a owl:DatatypeProperty ;
+    rdfs:label "enrollment ID"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ENROLLMENT ID" .
+
+cms:enrollmentState a owl:DatatypeProperty ;
+    rdfs:label "enrollment state"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "ENROLLMENT STATE" .
+
+cms:femaleBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of female beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Feml_Cnt" .
+
+cms:firstName a owl:DatatypeProperty ;
+    rdfs:label "first name"@en ;
+    rdfs:domain cms:Owner ;
+    rdfs:range xsd:string ;
+    skos:notation "FIRST NAME - OWNER" .
+
+cms:formerCcn a owl:DatatypeProperty ;
+    rdfs:label "CCN before rural emergency hospital conversion"@en ;
+    rdfs:comment "CMS Certification Number of the critical access hospital or hospital before it converted to a rural emergency hospital."@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "CAH OR HOSPITAL CCN" .
+
+cms:hasMultipleNpis a owl:DatatypeProperty ;
+    rdfs:label "has multiple NPIs"@en ;
+    rdfs:comment "True if the enrollment is associated with more than one National Provider Identifier."@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:boolean ;
+    skos:notation "MULTIPLE NPI FLAG" .
+
+cms:hasOwnershipInterest a owl:ObjectProperty ;
+    rdfs:label "has ownership interest"@en ;
+    rdfs:range cms:OwnershipInterest .
+
+cms:heldBy a owl:ObjectProperty ;
+    rdfs:label "held by"@en ;
+    rdfs:range cms:Owner .
+
+cms:hispanicBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of Hispanic beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Race_Hspnc_Cnt" .
+
+cms:hospitalSubgroup a owl:DatatypeProperty ;
+    rdfs:label "hospital subgroup"@en ;
+    rdfs:comment "Hospital subgroup, resolved from the 13 Y/N columns via UNION; a hospital can carry several values."@en ;
+    rdfs:range xsd:string .
+
+cms:incorporationDate a owl:DatatypeProperty ;
+    rdfs:label "incorporation date"@en ;
+    rdfs:range xsd:date ;
+    skos:notation "INCORPORATION DATE" .
+
+cms:incorporationState a owl:DatatypeProperty ;
+    rdfs:label "incorporation state"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "INCORPORATION STATE" .
+
+cms:lastName a owl:DatatypeProperty ;
+    rdfs:label "last name"@en ;
+    rdfs:domain cms:Owner ;
+    rdfs:range xsd:string ;
+    skos:notation "LAST NAME - OWNER" .
+
+cms:locationOtherTypeText a owl:DatatypeProperty ;
+    rdfs:label "other practice location type"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "LOCATION OTHER TYPE TEXT" .
+
+cms:maleBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of male beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Male_Cnt" .
+
+cms:medicareOnlyBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries eligible for Medicare only"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Ndual_Cnt" .
+
+cms:medicarePayment a owl:DatatypeProperty ;
+    rdfs:label "Medicare payment amount"@en ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf cms:amount ;
+    skos:notation "Tot_Mdcr_Pymt_Amt" .
+
+cms:middleName a owl:DatatypeProperty ;
+    rdfs:label "middle name"@en ;
+    rdfs:domain cms:Owner ;
+    rdfs:range xsd:string ;
+    skos:notation "MIDDLE NAME - OWNER" .
+
+cms:nativeAmericanBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of American Indian or Alaska Native beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Race_NatInd_Cnt" .
+
+cms:npi a owl:DatatypeProperty ;
+    rdfs:label "national provider identifier"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "NPI" .
+
+cms:organizationOtherTypeText a owl:DatatypeProperty ;
+    rdfs:label "other organisation type"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "ORGANIZATION OTHER TYPE TEXT" .
+
+cms:organizationTypeStructure a owl:DatatypeProperty ;
+    rdfs:label "organization type structure"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ORGANIZATION TYPE STRUCTURE" .
+
+cms:otherRaceBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of beneficiaries of other or unknown race"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Race_Othr_Cnt" .
+
+cms:ownedByAnother a owl:DatatypeProperty ;
+    rdfs:label "owned by another organisation or individual"@en ;
+    rdfs:domain cms:OwnershipInterest ;
+    rdfs:range xsd:boolean ;
+    skos:notation "OWNED BY ANOTHER ORG OR IND - OWNER" .
+
+cms:ownerCategory a owl:DatatypeProperty ;
+    rdfs:label "owner category"@en ;
+    rdfs:comment """Category of the owner as flagged in the enrollment (CORPORATION, LLC,\r
+        HOLDING_COMPANY, INVESTMENT_FIRM, PRIVATE_EQUITY, REIT, ..., OTHER); an owner\r
+        can carry several categories."""@en ;
+    rdfs:range xsd:string .
+
+cms:ownerCategoryOtherText a owl:DatatypeProperty ;
+    rdfs:label "other owner category"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "OTHER TYPE TEXT - OWNER" .
+
+cms:ownerName a owl:DatatypeProperty ;
+    rdfs:label "owner name"@en ;
+    rdfs:range xsd:string .
+
+cms:ownerRole a owl:DatatypeProperty ;
+    rdfs:label "owner role"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ROLE TEXT - OWNER" .
+
+cms:ownerTitle a owl:DatatypeProperty ;
+    rdfs:label "owner title"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "TITLE - OWNER" .
+
+cms:ownerType a owl:DatatypeProperty ;
+    rdfs:label "owner type (I=individual, O=organization)"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "TYPE - OWNER" .
+
+cms:percentageOwnership a owl:DatatypeProperty ;
+    rdfs:label "percentage ownership"@en ;
+    rdfs:range xsd:double ;
+    skos:notation "PERCENTAGE OWNERSHIP" .
+
+cms:practiceLocationType a owl:DatatypeProperty ;
+    rdfs:label "practice location type"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "PRACTICE LOCATION TYPE" .
+
+cms:proprietaryNonprofit a owl:DatatypeProperty ;
+    rdfs:label "proprietary or non-profit code"@en ;
+    rdfs:comment "P = proprietary, N = non-profit, as recorded in the enrollment."@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "PROPRIETARY NONPROFIT" .
+
+cms:providerTypeCode a owl:DatatypeProperty ;
+    rdfs:label "provider type code"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "PROVIDER TYPE CODE" .
+
+cms:providerTypeText a owl:DatatypeProperty ;
+    rdfs:label "provider type"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "PROVIDER TYPE TEXT" .
+
+cms:rehConversionDate a owl:DatatypeProperty ;
+    rdfs:label "rural emergency hospital conversion date"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:date ;
+    skos:notation "REH CONVERSION DATE" .
+
+cms:roleCode a owl:DatatypeProperty ;
+    rdfs:label "owner role code"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ROLE CODE - OWNER" .
+
+cms:rucaCode a owl:DatatypeProperty ;
+    rdfs:label "rural-urban commuting area code"@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:string ;
+    skos:notation "Rndrng_Prvdr_RUCA" .
+
+cms:rucaDescription a owl:DatatypeProperty ;
+    rdfs:label "rural-urban commuting area"@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:string ;
+    skos:notation "Rndrng_Prvdr_RUCA_Desc" .
+
+cms:seller a owl:ObjectProperty ;
+    rdfs:label "seller"@en ;
+    rdfs:domain cms:ChangeOfOwnership .
+
+cms:sellerAssociateId a owl:DatatypeProperty ;
+    rdfs:label "seller PECOS associate ID"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "ASSOCIATE ID - SELLER" .
+
+cms:sellerCcn a owl:DatatypeProperty ;
+    rdfs:label "seller CCN"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "CCN - SELLER" .
+
+cms:sellerDoingBusinessAsName a owl:DatatypeProperty ;
+    rdfs:label "seller doing-business-as name"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "DOING BUSINESS AS NAME - SELLER" .
+
+cms:sellerHasMultipleNpis a owl:DatatypeProperty ;
+    rdfs:label "seller has multiple NPIs"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:boolean ;
+    skos:notation "MULTIPLE NPI FLAG - SELLER" .
+
+cms:sellerName a owl:DatatypeProperty ;
+    rdfs:label "seller organisation name"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "ORGANIZATION NAME - SELLER" .
+
+cms:sellerNpi a owl:DatatypeProperty ;
+    rdfs:label "seller NPI"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "NPI - SELLER" .
+
+cms:sellerOwnershipInterest a owl:ObjectProperty ;
+    rdfs:label "ownership interest in the seller"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range cms:ChangeOfOwnershipPartyInterest .
+
+cms:sellerProviderType a owl:DatatypeProperty ;
+    rdfs:label "seller provider type"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "PROVIDER TYPE TEXT - SELLER" .
+
+cms:sellerProviderTypeCode a owl:DatatypeProperty ;
+    rdfs:label "seller provider type code"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "PROVIDER TYPE CODE - SELLER" .
+
+cms:sellerState a owl:DatatypeProperty ;
+    rdfs:label "seller enrollment state"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "ENROLLMENT STATE - SELLER" .
+
+cms:shareWithAdhdOthcd a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with ADHD and other conduct disorders"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_ADHD_OthCD_V1_Pct" .
+
+cms:shareWithAfib a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with atrial fibrillation"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Afib_V2_Pct" .
+
+cms:shareWithAlcoholDrug a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with alcohol and drug use disorders"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Alcohol_Drug_V1_Pct" .
+
+cms:shareWithAlzNonalzdem a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with Alzheimer's disease and related dementia"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Alz_NonAlzdem_V2_Pct" .
+
+cms:shareWithAnxiety a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with anxiety disorders"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Anxiety_V1_Pct" .
+
+cms:shareWithArthritis a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with rheumatoid arthritis and osteoarthritis"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Arthritis_V2_Pct" .
+
+cms:shareWithAsthma a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with asthma"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Asthma_V2_Pct" .
+
+cms:shareWithBipolar a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with bipolar disorder"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Bipolar_V1_Pct" .
+
+cms:shareWithCancer6 a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with cancer (six types combined)"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Cancer6_V2_Pct" .
+
+cms:shareWithCkd a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with chronic kidney disease"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_CKD_V2_Pct" .
+
+cms:shareWithCopd a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with chronic obstructive pulmonary disease"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_COPD_V2_Pct" .
+
+cms:shareWithDepression a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with depression"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Depress_V1_Pct" .
+
+cms:shareWithDiabetes a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with diabetes"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Diabetes_V2_Pct" .
+
+cms:shareWithHfNonihd a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with heart failure and non-ischemic heart disease"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_HF_NonIHD_V2_Pct" .
+
+cms:shareWithHyperlipidemia a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with hyperlipidemia"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Hyperlipidemia_V2_Pct" .
+
+cms:shareWithHypertension a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with hypertension"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Hypertension_V2_Pct" .
+
+cms:shareWithIschemicheart a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with ischemic heart disease"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_IschemicHeart_V2_Pct" .
+
+cms:shareWithMood a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with major depressive and mood disorders"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Mood_V2_Pct" .
+
+cms:shareWithOsteoporosis a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with osteoporosis"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Osteoporosis_V2_Pct" .
+
+cms:shareWithParkinson a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with Parkinson's disease"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Parkinson_V2_Pct" .
+
+cms:shareWithPd a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with personality disorders"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_PD_V1_Pct" .
+
+cms:shareWithPtsd a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with post-traumatic stress disorder"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_PTSD_V1_Pct" .
+
+cms:shareWithSchizoOthpsy a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with schizophrenia and other psychotic disorders"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Schizo_OthPsy_V1_Pct" .
+
+cms:shareWithStrokeTia a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with stroke and transient ischemic attack"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_PH_Stroke_TIA_V2_Pct" .
+
+cms:shareWithTobacco a owl:DatatypeProperty ;
+    rdfs:label "share of beneficiaries with tobacco use"@en ;
+    rdfs:comment "Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:double ;
+    skos:notation "Bene_CC_BH_Tobacco_V1_Pct" .
+
+cms:state a owl:DatatypeProperty ;
+    rdfs:label "state"@en ;
+    rdfs:range xsd:string .
+
+cms:stateFips a owl:DatatypeProperty ;
+    rdfs:label "state FIPS code"@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:string ;
+    skos:notation "Rndrng_Prvdr_State_FIPS" .
+
+cms:subgroupOtherText a owl:DatatypeProperty ;
+    rdfs:label "other hospital subgroup"@en ;
+    rdfs:domain cms:Hospital ;
+    rdfs:range xsd:string ;
+    skos:notation "SUBGROUP - OTHER TEXT" .
+
+cms:submittedCoveredCharge a owl:DatatypeProperty ;
+    rdfs:label "total submitted covered charges"@en ;
+    rdfs:comment "Submitted covered charge, the billed list price, which is typically a multiple of the amount actually paid."@en ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf cms:amount ;
+    skos:notation "Tot_Submtd_Cvrd_Chrg" .
+
+cms:summaryFor a owl:ObjectProperty ;
+    rdfs:label "summary for hospital"@en ;
+    rdfs:comment "Links the summary to the provider via the CCN (CMS Certification Number)."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range cms:Hospital .
+
+cms:totalBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "total beneficiaries"@en ;
+    rdfs:range xsd:integer ;
+    skos:notation "Tot_Benes" .
+
+cms:totalCoveredDays a owl:DatatypeProperty ;
+    rdfs:label "total covered days"@en ;
+    rdfs:comment "Days of stay covered by Medicare."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Tot_Cvrd_Days" .
+
+cms:totalDays a owl:DatatypeProperty ;
+    rdfs:label "total days"@en ;
+    rdfs:range xsd:integer ;
+    skos:notation "Tot_Days" .
+
+cms:totalDischarges a owl:DatatypeProperty ;
+    rdfs:label "total discharges"@en ;
+    rdfs:range xsd:integer ;
+    skos:notation "Tot_Dschrgs" .
+
+cms:totalPayment a owl:DatatypeProperty ;
+    rdfs:label "total payment amount"@en ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf cms:amount ;
+    skos:notation "Tot_Pymt_Amt" .
+
+cms:transactionDate a owl:DatatypeProperty ;
+    rdfs:label "effective date of the change of ownership"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:date ;
+    skos:notation "EFFECTIVE DATE" .
+
+cms:transactionType a owl:DatatypeProperty ;
+    rdfs:label "transaction type"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "TRANSACTION TYPE" .
+
+cms:transactionTypeCode a owl:DatatypeProperty ;
+    rdfs:label "change of ownership type code"@en ;
+    rdfs:domain cms:ChangeOfOwnership ;
+    rdfs:range xsd:string ;
+    skos:notation "CHOW TYPE CODE" .
+
+cms:whiteBeneficiaries a owl:DatatypeProperty ;
+    rdfs:label "number of non-Hispanic white beneficiaries"@en ;
+    rdfs:comment "Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty."@en ;
+    rdfs:domain cms:InpatientProviderSummary ;
+    rdfs:range xsd:integer ;
+    skos:notation "Bene_Race_Wht_Cnt" .
+
+cms:zipCode a owl:DatatypeProperty ;
+    rdfs:label "ZIP code"@en ;
+    rdfs:range xsd:string ;
+    skos:notation "ZIP CODE" .
+
+syn:CarePlan a owl:Class ;
+    rdfs:label "Care plan"@en ;
+    rdfs:seeAlso fhir:CarePlan ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Condition a owl:Class ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "A diagnosis, coded in SNOMED CT."@en ;
+    rdfs:seeAlso fhir:Condition ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Immunization a owl:Class ;
+    rdfs:label "Immunization"@en ;
+    rdfs:comment "An administered vaccine, coded in CVX."@en ;
+    rdfs:seeAlso fhir:Immunization ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Procedure a owl:Class ;
+    rdfs:label "Procedure"@en ;
+    rdfs:comment "A performed procedure, coded in SNOMED CT, with a base cost."@en ;
+    rdfs:seeAlso fhir:Procedure ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Supply a owl:Class ;
+    rdfs:label "Supply"@en ;
+    rdfs:seeAlso fhir:SupplyDelivery ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:belongsToClaim a owl:ObjectProperty ;
+    rdfs:label "belongs to claim"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range syn:Claim .
+
+syn:hasAddress a owl:DatatypeProperty ;
+    rdfs:label "has address"@en ;
+    rdfs:range xsd:string .
+
+syn:hasAdjustments a owl:DatatypeProperty ;
+    rdfs:label "has adjustments"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasAmount a owl:DatatypeProperty ;
+    rdfs:label "has amount"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasBaseCost a owl:DatatypeProperty ;
+    rdfs:label "has base cost"@en ;
+    rdfs:range xsd:double .
+
+syn:hasBirthDate a owl:DatatypeProperty ;
+    rdfs:label "has birth date"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:date .
+
+syn:hasBodySite a owl:DatatypeProperty ;
+    rdfs:label "has body site"@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasCategory a owl:DatatypeProperty ;
+    rdfs:label "has category"@en ;
+    rdfs:range xsd:string .
+
+syn:hasCity a owl:DatatypeProperty ;
+    rdfs:label "has city"@en ;
+    rdfs:range xsd:string .
+
+syn:hasCode a owl:DatatypeProperty ;
+    rdfs:label "has code"@en ;
+    rdfs:comment """Terminology code as a literal. The issuing system is given
+by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT
+requires an affiliate licence, LOINC restricts redistribution."""@en ;
+    rdfs:range xsd:string .
+
+syn:hasCodeSystem a owl:DatatypeProperty ;
+    rdfs:label "has code system"@en ;
+    rdfs:comment "e.g. http://snomed.info/sct, http://loinc.org"@en ;
+    rdfs:range xsd:string .
+
+syn:hasCounty a owl:DatatypeProperty ;
+    rdfs:label "has county"@en ;
+    rdfs:range xsd:string .
+
+syn:hasDate a owl:DatatypeProperty ;
+    rdfs:label "has date"@en ;
+    rdfs:comment "xsd:dateTime or xsd:date, depending on source granularity."@en .
+
+syn:hasDeathDate a owl:DatatypeProperty ;
+    rdfs:label "has death date"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:date .
+
+syn:hasDescription a owl:DatatypeProperty ;
+    rdfs:label "has description"@en ;
+    rdfs:comment "Human-readable term for the code — the anchor for NL generation."@en ;
+    rdfs:range xsd:string .
+
+syn:hasDispenses a owl:DatatypeProperty ;
+    rdfs:label "has dispenses"@en ;
+    rdfs:domain syn:MedicationRequest ;
+    rdfs:range xsd:integer .
+
+syn:hasEncounter a owl:ObjectProperty ;
+    rdfs:label "has encounter"@en ;
+    rdfs:range syn:Encounter .
+
+syn:hasEncounterClass a owl:DatatypeProperty ;
+    rdfs:label "has encounter class"@en ;
+    rdfs:comment "ambulatory | emergency | inpatient | wellness | urgentcare"@en ;
+    rdfs:domain syn:Encounter ;
+    rdfs:range xsd:string .
+
+syn:hasEthnicity a owl:DatatypeProperty ;
+    rdfs:label "has ethnicity"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasFirstName a owl:DatatypeProperty ;
+    rdfs:label "has first name"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasGender a owl:DatatypeProperty ;
+    rdfs:label "has gender"@en ;
+    rdfs:range xsd:string .
+
+syn:hasHealthcareCoverage a owl:DatatypeProperty ;
+    rdfs:label "has healthcare coverage"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:double .
+
+syn:hasHealthcareExpenses a owl:DatatypeProperty ;
+    rdfs:label "has healthcare expenses"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:double .
+
+syn:hasIncome a owl:DatatypeProperty ;
+    rdfs:label "has income"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:double .
+
+syn:hasLastName a owl:DatatypeProperty ;
+    rdfs:label "has last name"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasLatitude a owl:DatatypeProperty ;
+    rdfs:label "has latitude"@en ;
+    rdfs:range xsd:double .
+
+syn:hasLongitude a owl:DatatypeProperty ;
+    rdfs:label "has longitude"@en ;
+    rdfs:range xsd:double .
+
+syn:hasMaritalStatus a owl:DatatypeProperty ;
+    rdfs:label "has marital status"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasMemberId a owl:DatatypeProperty ;
+    rdfs:label "has member id"@en ;
+    rdfs:domain syn:PayerTransition ;
+    rdfs:range xsd:string .
+
+syn:hasModality a owl:DatatypeProperty ;
+    rdfs:label "has modality"@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasName a owl:DatatypeProperty ;
+    rdfs:label "has name"@en ;
+    rdfs:range xsd:string .
+
+syn:hasOrganization a owl:ObjectProperty ;
+    rdfs:label "has organization"@en ;
+    rdfs:range syn:Organization .
+
+syn:hasOutstanding a owl:DatatypeProperty ;
+    rdfs:label "has outstanding amount"@en ;
+    rdfs:range xsd:double .
+
+syn:hasPatient a owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Links a record to the patient it concerns; used across many classes in the ontology."@en ;
+    rdfs:range syn:Patient .
+
+syn:hasPayer a owl:ObjectProperty ;
+    rdfs:label "has payer"@en ;
+    rdfs:range syn:Payer .
+
+syn:hasPayerCoverage a owl:DatatypeProperty ;
+    rdfs:label "has payer coverage"@en ;
+    rdfs:comment "Share of the cost borne by the payer — the rest is out of pocket."@en ;
+    rdfs:range xsd:double .
+
+syn:hasPayments a owl:DatatypeProperty ;
+    rdfs:label "has payments"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasPlaceOfService a owl:DatatypeProperty ;
+    rdfs:label "has place of service"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasPlanOwnership a owl:DatatypeProperty ;
+    rdfs:label "has plan ownership"@en ;
+    rdfs:domain syn:PayerTransition ;
+    rdfs:range xsd:string .
+
+syn:hasProcedureCode a owl:DatatypeProperty ;
+    rdfs:label "has procedure code"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasProvider a owl:ObjectProperty ;
+    rdfs:label "has provider"@en ;
+    rdfs:range syn:Provider .
+
+syn:hasQuantity a owl:DatatypeProperty ;
+    rdfs:label "has quantity"@en ;
+    rdfs:range xsd:double .
+
+syn:hasRace a owl:DatatypeProperty ;
+    rdfs:label "has race"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasReasonCode a owl:DatatypeProperty ;
+    rdfs:label "has reason code"@en ;
+    rdfs:range xsd:string .
+
+syn:hasReasonDescription a owl:DatatypeProperty ;
+    rdfs:label "has reason description"@en ;
+    rdfs:range xsd:string .
+
+syn:hasReferringProvider a owl:ObjectProperty ;
+    rdfs:label "has referring provider"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range syn:Provider .
+
+syn:hasRevenue a owl:DatatypeProperty ;
+    rdfs:label "has revenue"@en ;
+    rdfs:range xsd:double .
+
+syn:hasSeverity a owl:DatatypeProperty ;
+    rdfs:label "has severity"@en ;
+    rdfs:domain syn:AllergyIntolerance ;
+    rdfs:range xsd:string .
+
+syn:hasSpeciality a owl:DatatypeProperty ;
+    rdfs:label "has speciality"@en ;
+    rdfs:domain syn:Provider ;
+    rdfs:range xsd:string .
+
+syn:hasStart a owl:DatatypeProperty ;
+    rdfs:label "has start"@en ;
+    rdfs:comment "xsd:dateTime or xsd:date, depending on source granularity."@en .
+
+syn:hasState a owl:DatatypeProperty ;
+    rdfs:label "has state"@en ;
+    rdfs:range xsd:string .
+
+syn:hasStop a owl:DatatypeProperty ;
+    rdfs:label "has stop"@en ;
+    rdfs:comment "xsd:dateTime or xsd:date, depending on source granularity."@en .
+
+syn:hasSupervisingProvider a owl:ObjectProperty ;
+    rdfs:label "has supervising provider"@en ;
+    rdfs:range syn:Provider .
+
+syn:hasTotalClaimCost a owl:DatatypeProperty ;
+    rdfs:label "has total claim cost"@en ;
+    rdfs:domain syn:Encounter ;
+    rdfs:range xsd:double .
+
+syn:hasTotalCost a owl:DatatypeProperty ;
+    rdfs:label "has total cost"@en ;
+    rdfs:range xsd:double .
+
+syn:hasTransactionType a owl:DatatypeProperty ;
+    rdfs:label "has transaction type"@en ;
+    rdfs:comment "CHARGE | PAYMENT | ADJUSTMENT | TRANSFERIN | TRANSFEROUT"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasUdi a owl:DatatypeProperty ;
+    rdfs:label "has UDI"@en ;
+    rdfs:comment "Unique Device Identifier."@en ;
+    rdfs:domain syn:Device ;
+    rdfs:range xsd:string .
+
+syn:hasUnits a owl:DatatypeProperty ;
+    rdfs:label "has units"@en ;
+    rdfs:domain syn:Observation ;
+    rdfs:range xsd:string .
+
+syn:hasValue a owl:DatatypeProperty ;
+    rdfs:label "has value"@en ;
+    rdfs:comment "Kept as a string: observations mix numeric and textual results."@en ;
+    rdfs:domain syn:Observation ;
+    rdfs:range xsd:string .
+
+syn:hasZip a owl:DatatypeProperty ;
+    rdfs:label "has ZIP code"@en ;
+    rdfs:range xsd:string .
+
+syn: a owl:Ontology ;
+    rdfs:label "Synthea Healthcare Ontology"@en ;
+    rdfs:comment """Models synthetic patient records covering both clinical care
+and billing. Classes are aligned to FHIR resource types via rdfs:seeAlso;
+terminology codes (SNOMED CT, LOINC, RxNorm) are kept as coded literals with
+their system URI rather than imported, for licence reasons."""@en .
+
+syn:AllergyIntolerance a owl:Class ;
+    rdfs:label "Allergy or intolerance"@en ;
+    rdfs:seeAlso fhir:AllergyIntolerance ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Device a owl:Class ;
+    rdfs:label "Device"@en ;
+    rdfs:seeAlso fhir:Device ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:MedicationRequest a owl:Class ;
+    rdfs:label "Medication"@en ;
+    rdfs:comment "A prescribed medication, coded in RxNorm."@en ;
+    rdfs:seeAlso fhir:MedicationRequest ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Payer a owl:Class ;
+    rdfs:label "Payer"@en ;
+    rdfs:comment """An insurance company or payer. FHIR would model this as an
+Organization with a payer role; kept separate here because the data carries
+payer-specific aggregate figures (covered/uncovered encounters, revenue)."""@en ;
+    rdfs:seeAlso fhir:Organization .
+
+cms:ChangeOfOwnershipPartyInterest a owl:Class ;
+    rdfs:label "ownership interest in a party to a change of ownership"@en ;
+    rdfs:comment "The association of a person or organisation, in one role (cms:ownerRole), with the buyer or the seller enrollment of a change of ownership, as reported in the owner file that accompanies the change-of-ownership file. One record per enrollment, associate and role."@en .
+
+cms:OwnershipInterest a owl:Class ;
+    rdfs:label "ownership interest in a hospital"@en ;
+    rdfs:comment "The association of a person or organisation with a hospital enrollment in one role (cms:ownerRole): a direct or indirect ownership, mortgage, security or partnership interest, or a role as corporate officer, director or managing employee. One record per role; an associate holding several roles has several records. The percentage, where given, is the associate's ownership share."@en .
+
+syn:Claim a owl:Class ;
+    rdfs:label "Claim"@en ;
+    rdfs:comment """A billing claim with up to eight diagnoses, referring and
+supervising providers, and per-insurance status and outstanding amounts."""@en ;
+    rdfs:seeAlso fhir:Claim .
+
+syn:ImagingStudy a owl:Class ;
+    rdfs:label "Imaging study"@en ;
+    rdfs:comment "A radiology study with DICOM modality and body site codes."@en ;
+    rdfs:seeAlso fhir:ImagingStudy ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Observation a owl:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:comment "A measurement or finding, coded in LOINC, with value and unit."@en ;
+    rdfs:seeAlso fhir:Observation ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "A healthcare provider organisation (hospital, practice)."@en ;
+    rdfs:seeAlso fhir:Organization .
+
+syn:PayerTransition a owl:Class ;
+    rdfs:label "Payer transition"@en ;
+    rdfs:comment "A period during which a patient was covered by a given payer."@en ;
+    rdfs:seeAlso fhir:Coverage .
+
+cms:amount a owl:DatatypeProperty ;
+    rdfs:label "monetary amount"@en ;
+    rdfs:comment "Umbrella property — never populated directly."@en .
+
+syn:Encounter a owl:Class ;
+    rdfs:label "Encounter"@en ;
+    rdfs:comment """A contact between patient and provider. The hub of the model:
+conditions, procedures, medications and observations all reference an encounter."""@en ;
+    rdfs:seeAlso fhir:Encounter .
+
+cms:Owner a owl:Class ;
+    rdfs:label "owner"@en ;
+    rdfs:comment "An owner, either an organisation or a natural person. For individual owners the source publishes first and last names."@en .
+
+syn:Provider a owl:Class ;
+    rdfs:label "Provider"@en ;
+    rdfs:comment "An individual clinician working for an organisation."@en ;
+    rdfs:seeAlso fhir:Practitioner .
+
+syn:ClaimTransaction a owl:Class ;
+    rdfs:label "Claim transaction"@en ;
+    rdfs:comment """A single line of a claim: charge, payment, adjustment or
+transfer. This is the level at which money actually moves."""@en ;
+    rdfs:seeAlso fhir:ClaimResponse .
+
+syn:ClinicalEvent a owl:Class ;
+    rdfs:label "Clinical event"@en ;
+    rdfs:comment """Superclass of everything recorded during care. Carries the
+shared characteristics — patient, encounter, code, description, period — that
+all seven event types have in common."""@en .
+
+syn:Patient a owl:Class ;
+    rdfs:label "Patient"@en ;
+    rdfs:comment "A person receiving healthcare. Synthetic — no real individual."@en ;
+    rdfs:seeAlso fhir:Patient .
+
+cms:Hospital a owl:Class ;
+    rdfs:label "enrolled hospital"@en ;
+    rdfs:comment "A hospital enrolled with Medicare, aligned with syn:Organization as both denote a service provider organisation. In the source the hospital type is encoded as 13 separate Y/N columns (General, Acute Care, Psychiatric, Rehabilitation, ...), and a hospital can carry several of them at once."@en ;
+    rdfs:subClassOf syn:Organization .
+
+cms:ChangeOfOwnership a owl:Class ;
+    rdfs:label "change of ownership"@en ;
+    rdfs:comment "A change of ownership of a provider, with buyer and seller."@en .
+
+cms:InpatientProviderSummary a owl:Class ;
+    rdfs:label "inpatient provider annual summary"@en ;
+    rdfs:comment "Aggregate of inpatient care for one provider in one data year (cms:dataYear), distinct from an individual claim in that it sums all cases of a hospital. It carries three separate amount fields for the same episode of care: submittedCoveredCharge (the billed list price), totalPayment (the amount actually paid, including co-payments), and medicarePayment (the portion covered by Medicare); the three can differ by large factors."@en .
+

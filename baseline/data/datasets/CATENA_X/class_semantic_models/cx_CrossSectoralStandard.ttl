@@ -1,0 +1,11 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Cross sectoral standard
+# comment: Discloses the cross-sectoral standards applied for calculating or allocating GHG (Greenhouse Gas) emissions as specified by the WBCSD (World Business Council for Sustainable Development) Pathfinder initiative.
+cx:CrossSectoralStandard a owl:Class ;
+    cx:crossSectoralStandard xsd:string .
+
+# cx:crossSectoralStandard
+#   label: cross sectoral standard

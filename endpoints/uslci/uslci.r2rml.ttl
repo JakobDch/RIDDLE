@@ -1,0 +1,946 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix oriont:  <https://orienting.eu/oriont#> .
+@prefix ext:     <https://orienting.eu/oriont-ext#> .
+@prefix lciext:  <https://orienting.eu/oriont-lci-ext#> .
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+
+# R2RML: USLCI (Federal LCA Commons) -> ORIONT
+# Source : mapping/schema.sql (flattened from the openLCA JSON-LD export)
+# Target : ORIONT + oriont-ext (KG4S2026) + oriont-lci-ext (this dataset)
+# Engine : Ontop (PostgreSQL)
+#
+# Follows the modelling pattern of Baumanns/Deich/Meisen/Pomp, KG4S2026, with
+# two deliberate deviations documented in sources/uslci/MODELING.md:
+#
+#   (1) The FlowObject IRI is built from the FEDEFL UUID, not from the flow
+#       name. The paper's name-based string match hits only 7 of 133 flow
+#       objects, and on this data it would overcount: 775 USLCI flow names map
+#       to more than one UUID ("Nitrous oxide" exists in five compartments).
+#       The UUID join yields 2,021 verified matches against endpoints/traci.
+#   (2) An Exchange is a first-class object. The paper attaches the amount
+#       directly to the Flow, which works for a single process; in a database
+#       the same flow occurs in hundreds of processes with different amounts.
+#
+# IRI strategy
+#   Activity    https://www.lcacommons.gov/data/activity/{process_id}
+#   Exchange    .../data/exchange/{process_id}/{internal_id}
+#   Flow        .../data/flow/{flow_id}
+#   FlowObject  .../data/flowobject/{flow_id}      <- JOIN key to endpoints/traci
+#   Unit        .../data/unit/{unit_id}
+#   Location    .../data/location/{location_id}
+#   Agent       .../data/agent/{actor_id}
+#   Source      .../data/source/{source_id}
+#   Parameter   .../data/parameter/{process_id}/{name}
+#   Allocation  .../data/allocationfactor/{process_id}/{factor_no}
+#
+# Objects taken from the openLCA library on which the release depends
+# (U.S._electricity_baseline_v1.2026-06.0) use the same IRI patterns and carry
+# lciext:hasLibrary with the library id.
+
+
+# 1. Activity (process)
+
+<#ActivityMap>
+    rr:logicalTable [ rr:tableName "lci_process" ] ;
+
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/activity/{process_id}" ;
+        rr:class oriont:Activity
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ext:hasActivityName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasProcessType ;
+        rr:objectMap [ rr:column "process_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isInfrastructureProcess ;
+        rr:objectMap [ rr:column "is_infrastructure" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAllocationMethod ;
+        rr:objectMap [ rr:column "default_allocation_method" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasLocation ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/location/{location_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasValidFrom ;
+        rr:objectMap [ rr:column "valid_from" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasValidUntil ;
+        rr:objectMap [ rr:column "valid_until" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasCreationDate ;
+        rr:objectMap [ rr:column "creation_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLastChange ;
+        rr:objectMap [ rr:column "last_change" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasVersion ;
+        rr:objectMap [ rr:column "version" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasTechnologyDescription ;
+        rr:objectMap [ rr:column "technology_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasGeographyDescription ;
+        rr:objectMap [ rr:column "geography_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasTimeDescription ;
+        rr:objectMap [ rr:column "time_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasIntendedApplication ;
+        rr:objectMap [ rr:column "intended_application" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasInventoryMethodDescription ;
+        rr:objectMap [ rr:column "inventory_method_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasCompletenessDescription ;
+        rr:objectMap [ rr:column "completeness_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isCopyrightProtected ;
+        rr:objectMap [ rr:column "is_copyright_protected" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDataGenerator ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/agent/{data_generator_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDataDocumentor ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/agent/{data_documentor_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasPublication ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/source/{publication_id}" ]
+    ] .
+
+
+# 2. Exchange
+
+<#ExchangeMap>
+    rr:logicalTable [ rr:tableName "lci_exchange" ] ;
+
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/exchange/{process_id}/{internal_id}" ;
+        rr:class lciext:Exchange
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate lciext:exchangeOf ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/activity/{process_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:exchangedFlow ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flow/{flow_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAmount ;
+        rr:objectMap [ rr:column "amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAmountFormula ;
+        rr:objectMap [ rr:column "amount_formula" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isInput ;
+        rr:objectMap [ rr:column "is_input" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isQuantitativeReference ;
+        rr:objectMap [ rr:column "is_quantitative_reference" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isAvoidedProduct ;
+        rr:objectMap [ rr:column "is_avoided_product" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUnit ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/unit/{unit_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasMeasureUnit ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasFlowProperty ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowproperty/{flow_property_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDataQualityEntry ;
+        rr:objectMap [ rr:column "dq_entry" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyType ;
+        rr:objectMap [ rr:column "uncertainty_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyMean ;
+        rr:objectMap [ rr:column "uncertainty_mean" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintySd ;
+        rr:objectMap [ rr:column "uncertainty_sd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] .
+
+# Process chaining: the edge that turns unit processes into a product system
+<#DefaultProviderMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, internal_id, default_provider_id
+        FROM lci_exchange
+        WHERE default_provider_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/exchange/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDefaultProvider ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/activity/{default_provider_id}" ]
+    ] .
+
+# Shortcut activity -> activity, for recursive supply-chain queries
+<#SuppliedByMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT process_id, default_provider_id
+        FROM lci_exchange
+        WHERE default_provider_id IS NOT NULL AND is_input = TRUE
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/activity/{process_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:suppliedBy ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/activity/{default_provider_id}" ]
+    ] .
+
+
+# 3. ORIONT-compatible flow view
+# ORIONT models input/output as a property of the flow (isInputOf / isOutputOf),
+# and the KG4S2026 CQs rely on that. The exchange therefore also materialises an
+# ORIONT-style flow instance, so the paper's competency questions run unchanged.
+# The flow type is taken dynamically from the column — the central pattern of
+# the paper (rdf:type via rr:template). ext:hasMeasureValue is xsd:decimal, so
+# the amount is cast to numeric here (lciext:hasAmount keeps the double).
+
+<#FlowInstanceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.process_id, e.internal_id, CAST(e.amount AS NUMERIC) AS amount, e.unit_name,
+               f.flow_id, f.name AS flow_name, f.category AS flow_category,
+               CASE f.flow_type
+                    WHEN 'PRODUCT_FLOW'    THEN 'ProductFlow'
+                    WHEN 'WASTE_FLOW'      THEN 'WasteFlow'
+                    WHEN 'ELEMENTARY_FLOW' THEN 'ElementaryFlow'
+                    ELSE 'OtherFlow' END AS oriont_type
+        FROM lci_exchange e
+        JOIN lci_flow f ON f.flow_id = e.flow_id
+    """ ] ;
+
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate rdf:type ;
+        rr:objectMap [ rr:template "https://orienting.eu/oriont#{oriont_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasFlowName ;
+        rr:objectMap [ rr:column "flow_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasMeasureValue ;
+        rr:objectMap [ rr:column "amount" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasMeasureUnit ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasObjectType ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowobject/{flow_id}" ]
+    ] .
+
+# isInputOf / isOutputOf as separate maps (ORIONT models direction this way)
+<#FlowInputMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, internal_id FROM lci_exchange WHERE is_input = TRUE
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:isInputOf ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/activity/{process_id}" ]
+    ] .
+
+<#FlowOutputMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, internal_id FROM lci_exchange WHERE is_input = FALSE
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:isOutputOf ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/activity/{process_id}" ]
+    ] .
+
+# Elementary flows carry the environmental compartment (EFCategorisation),
+# technosphere flows a FlowClassification. ORIONT declares different domains for
+# the two, so they are mapped separately (unlike the paper, which sets both).
+<#ElementaryFlowCategorisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.process_id, e.internal_id, f.category AS flow_category
+        FROM lci_exchange e JOIN lci_flow f ON f.flow_id = e.flow_id
+        WHERE f.flow_type = 'ELEMENTARY_FLOW' AND f.category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasEFCategorisation ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/efcat/{flow_category}" ]
+    ] .
+
+<#TechnosphereFlowClassificationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.process_id, e.internal_id, f.category AS flow_category
+        FROM lci_exchange e JOIN lci_flow f ON f.flow_id = e.flow_id
+        WHERE f.flow_type <> 'ELEMENTARY_FLOW' AND f.category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowinstance/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasFlowClassification ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowclass/{flow_category}" ]
+    ] .
+
+<#EFCategorisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT category AS flow_category FROM lci_flow
+        WHERE flow_type = 'ELEMENTARY_FLOW' AND category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/efcat/{flow_category}" ;
+        rr:class oriont:EFCategorisation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ]
+    ] .
+
+<#FlowClassificationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT category AS flow_category FROM lci_flow
+        WHERE flow_type <> 'ELEMENTARY_FLOW' AND category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowclass/{flow_category}" ;
+        rr:class oriont:FlowClassification
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. Flow and FLOWOBJECT
+
+<#FlowMap>
+    rr:logicalTable [ rr:tableName "lci_flow" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flow/{flow_id}" ;
+        rr:class oriont:Flow
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasFlowName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasCasNumber ;
+        rr:objectMap [ rr:column "cas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasChemicalFormula ;
+        rr:objectMap [ rr:column "formula" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasSynonym ;
+        rr:objectMap [ rr:column "synonyms" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasObjectType ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowobject/{flow_id}" ]
+    ] .
+
+# FlowObject: the abstract substance. Its IRI is built from the FEDEFL UUID,
+# which is what makes the join to endpoints/traci work.
+<#FlowObjectMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT flow_id, name FROM lci_flow
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowobject/{flow_id}" ;
+        rr:class oriont:FlowObject
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasFlowObjectName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasFlowUuid ;
+        rr:objectMap [ rr:column "flow_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 5. Units, flow properties
+
+<#UnitMap>
+    rr:logicalTable [ rr:tableName "lci_unit" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/unit/{unit_id}" ;
+        rr:class lciext:Unit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUnitName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasConversionFactor ;
+        rr:objectMap [ rr:column "conversion_factor" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isReferenceUnit ;
+        rr:objectMap [ rr:column "is_reference_unit" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] .
+
+<#FlowPropertyMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowproperty/{flow_property_id}" ;
+        rr:class lciext:FlowProperty
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 6. Location, agent, source
+
+<#LocationMap>
+    rr:logicalTable [ rr:tableName "lci_location" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/location/{location_id}" ;
+        rr:class oriont:Location
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLocationName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLocationCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLatitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLongitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] .
+
+<#AgentMap>
+    rr:logicalTable [ rr:tableName "lci_actor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/agent/{actor_id}" ;
+        rr:class oriont:Agent
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAgentName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAgentCountry ;
+        rr:objectMap [ rr:column "country" ; rr:datatype xsd:string ]
+    ] .
+
+<#SourceMap>
+    rr:logicalTable [ rr:tableName "lci_source" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/source/{source_id}" ;
+        rr:class lciext:Source
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasTextReference ;
+        rr:objectMap [ rr:column "text_reference" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasSourceYear ;
+        rr:objectMap [ rr:column "year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasSourceUrl ;
+        rr:objectMap [ rr:column "url" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProcessSourceMap>
+    rr:logicalTable [ rr:tableName "lci_process_source" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/activity/{process_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasSource ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/source/{source_id}" ]
+    ] .
+
+
+# Every loaded column with a meaning
+# Not mapped: lci_exchange.flow_property_name (copy of the flow property name),
+# uncertainty_mean/uncertainty_sd stay mapped above but are empty (no exchange
+# has a normal distribution). lci_unit.description is mapped
+# (the units of the library unit groups carry descriptions).
+
+<#ActivityDocumentationMap>
+    rr:logicalTable [ rr:tableName "lci_process" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/activity/{process_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDataSelectionDescription ;
+        rr:objectMap [ rr:column "data_selection_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDataTreatmentDescription ;
+        rr:objectMap [ rr:column "data_treatment_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasSamplingDescription ;
+        rr:objectMap [ rr:column "sampling_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasRestrictionsDescription ;
+        rr:objectMap [ rr:column "restrictions_description" ; rr:datatype xsd:string ]
+    ] .
+
+<#ExchangeUncertaintyMap>
+    rr:logicalTable [ rr:tableName "lci_exchange" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/exchange/{process_id}/{internal_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyGeometricMean ;
+        rr:objectMap [ rr:column "uncertainty_geom_mean" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyGeometricSd ;
+        rr:objectMap [ rr:column "uncertainty_geom_sd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyMinimum ;
+        rr:objectMap [ rr:column "uncertainty_minimum" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyMode ;
+        rr:objectMap [ rr:column "uncertainty_mode" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUncertaintyMaximum ;
+        rr:objectMap [ rr:column "uncertainty_maximum" ; rr:datatype xsd:double ]
+    ] .
+
+<#FlowDetailMap>
+    rr:logicalTable [ rr:tableName "lci_flow" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flow/{flow_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isInfrastructureFlow ;
+        rr:objectMap [ rr:column "is_infrastructure" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasReferenceUnitName ;
+        rr:objectMap [ rr:column "ref_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasVersion ;
+        rr:objectMap [ rr:column "version" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLastChange ;
+        rr:objectMap [ rr:column "last_change" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#FlowPropertyFactorMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowpropertyfactor/{flow_id}/{flow_property_id}" ;
+        rr:class lciext:FlowPropertyFactor
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:forFlowProperty ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowproperty/{flow_property_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasConversionFactor ;
+        rr:objectMap [ rr:column "conversion_factor" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:isReferenceFlowProperty ;
+        rr:objectMap [ rr:column "is_ref_flow_property" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#FlowHasPropertyFactorMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flow/{flow_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasFlowPropertyFactor ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowpropertyfactor/{flow_id}/{flow_property_id}" ]
+    ] .
+
+<#FlowReferencePropertyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT flow_id, flow_property_id FROM lci_flow_property_factor WHERE is_ref_flow_property
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flow/{flow_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasReferenceFlowProperty ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowproperty/{flow_property_id}" ]
+    ] .
+
+# Unit groups are referenced by id; the export contains only one of them (currencies).
+<#FlowPropertyDetailMap>
+    rr:logicalTable [ rr:tableName "lci_flow_property" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowproperty/{flow_property_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasFlowPropertyType ;
+        rr:objectMap [ rr:column "flow_property_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasUnitGroup ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/unitgroup/{unit_group_id}" ]
+    ] .
+
+<#UnitGroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT unit_group_id, unit_group_name FROM lci_unit WHERE unit_group_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/unitgroup/{unit_group_id}" ;
+        rr:class lciext:UnitGroup
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "unit_group_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#UnitGroupMemberMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT unit_id, unit_group_id FROM lci_unit WHERE unit_group_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/unit/{unit_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:belongsToUnitGroup ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/unitgroup/{unit_group_id}" ]
+    ] .
+
+<#LocationDetailMap>
+    rr:logicalTable [ rr:tableName "lci_location" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/location/{location_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] .
+
+<#AgentDetailMap>
+    rr:logicalTable [ rr:tableName "lci_actor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/agent/{actor_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAgentCity ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAgentPostalCode ;
+        rr:objectMap [ rr:column "zip_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAgentAddress ;
+        rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasAgentWebsite ;
+        rr:objectMap [ rr:column "website" ; rr:datatype xsd:string ]
+    ] .
+
+<#SourceDetailMap>
+    rr:logicalTable [ rr:tableName "lci_source" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/source/{source_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Parameters, allocation factors,
+# library membership
+# Term IRIs for parameters and allocation factors are shared with
+# endpoints/agribalyse_lci (agrilci namespace, declared in oriont-lci-ext.ttl).
+
+<#ActivityParameterMap>
+    rr:logicalTable [ rr:tableName "lci_parameter" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/activity/{process_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasParameter ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/parameter/{process_id}/{name}" ]
+    ] .
+
+<#ParameterMap>
+    rr:logicalTable [ rr:tableName "lci_parameter" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/parameter/{process_id}/{name}" ;
+        rr:class agrilci:Parameter
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasParameterName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:isInputParameter ;
+        rr:objectMap [ rr:column "is_input_parameter" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasParameterValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasParameterFormula ;
+        rr:objectMap [ rr:column "formula" ; rr:datatype xsd:string ]
+    ] .
+
+<#ActivityAllocationFactorMap>
+    rr:logicalTable [ rr:tableName "lci_allocation_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/activity/{process_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasAllocationFactor ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/allocationfactor/{process_id}/{factor_no}" ]
+    ] .
+
+<#AllocationFactorMap>
+    rr:logicalTable [ rr:tableName "lci_allocation_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/allocationfactor/{process_id}/{factor_no}" ;
+        rr:class agrilci:AllocationFactor
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasAllocationType ;
+        rr:objectMap [ rr:column "allocation_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:hasAllocationFactorValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:allocatedProduct ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flow/{product_flow_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate agrilci:allocatedExchange ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/exchange/{process_id}/{exchange_internal_id}" ]
+    ] .
+
+# Library membership: one map per subject type
+<#ActivityLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, library FROM lci_process WHERE library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/activity/{process_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .
+
+<#FlowLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT flow_id, library FROM lci_flow WHERE library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/flow/{flow_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .
+
+<#LocationLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT location_id, library FROM lci_location WHERE library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/location/{location_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .
+
+<#AgentLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT actor_id, library FROM lci_actor WHERE library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/agent/{actor_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .
+
+<#SourceLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_id, library FROM lci_source WHERE library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/source/{source_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .
+
+<#FlowPropertyLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT flow_property_id, library FROM lci_flow_property WHERE library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/flowproperty/{flow_property_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .
+
+<#UnitGroupLibraryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT unit_group_id, library FROM lci_unit
+        WHERE unit_group_id IS NOT NULL AND library IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.lcacommons.gov/data/unitgroup/{unit_group_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciext:hasLibrary ;
+        rr:objectMap [ rr:column "library" ; rr:datatype xsd:string ]
+    ] .

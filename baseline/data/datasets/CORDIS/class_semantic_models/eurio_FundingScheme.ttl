@@ -1,0 +1,28 @@
+@prefix cext: <http://data.europa.eu/s66/ontology-ext#> .
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Funding Scheme
+# comment: Set of rules and conditions which forms the basis for public funding of European research. In CORDIS, they represent the different legal frameworks (e.g. FP6, FP7, H2020). They can also be used to represent the different calls inside each framework by using the recursive relation “partOfScheme”.
+eurio:FundingScheme a owl:Class ;
+    cext:uniqueProgrammePart xsd:boolean ;
+    eurio:code xsd:string ;
+    eurio:title rdf:langString ;
+    rdfs:label rdf:langString ;
+    eurio:hasGrant eurio:Grant .
+
+# cext:uniqueProgrammePart
+#   label: unique programme part
+#   comment: True if this legal-basis entry designates a unique part of the work programme (column uniqueProgrammePart of legalBasis.csv).
+# eurio:code
+#   label: code
+#   comment: A CORDA code.
+# eurio:title
+#   label: title
+#   comment: The entity’s (e.g. project, work package, etc.) official name or title.
+# eurio:hasGrant
+#   label: has grant
+#   comment: Relates a funding scheme with the grants that form part of it.

@@ -1,0 +1,56 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix om2: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+om2:Measure a owl:Class ;
+    ext:hasCFValue xsd:decimal ;
+    ext:hasFlowObjectName xsd:string ;
+    lciaext:hasCompartmentPath xsd:string ;
+    lciaext:hasFactorUnitLabel xsd:string ;
+    lciaext:hasFlowUuid xsd:string ;
+    rdfs:label xsd:string ;
+    lciaext:characterisesFlowIn oriont:ImpactCategory ;
+    lciaext:hasValidLocation oriont:Location ;
+    oriont:hasCFUnit oriont:CFUnit ;
+    oriont:hasEFCategorisation oriont:EFCategorisation ;
+    oriont:hasReferenceFlow om2:Measure, skos:ConceptScheme ;
+    oriont:quantifiesImpactIndicator oriont:ImpactCategoryIndicator .
+
+# ext:hasCFValue
+#   label: has CF value
+#   comment: Numeric value of the characterisation factor. Extension property.
+# ext:hasFlowObjectName
+#   label: has flow object name
+#   comment: Name of the flow object. Extension property.
+# lciaext:hasCompartmentPath
+#   label: has compartment path
+#   comment: Raw environmental compartment of the characterised flow, e.g. 'emission/air', 'resource/ground'. The EFCategorisation instance carries the same information as an object; this is the literal form.
+# lciaext:hasFactorUnitLabel
+#   label: has factor unit label
+#   comment: Unit of the characterised flow amount, e.g. 'kg'.
+# lciaext:hasFlowUuid
+#   label: has flow UUID
+#   comment: The Federal Elementary Flow List (FEDEFL) UUID of a flow.
+# lciaext:characterisesFlowIn
+#   label: characterises flow in
+#   comment: The impact category this factor belongs to. ORIONT routes this via quantifiesImpactIndicator -> ImpactCategoryIndicator -> assessesImpactCategory; both are asserted, this one is the shortcut.
+# lciaext:hasValidLocation
+#   label: has valid location
+#   comment: Region for which a regionalised factor is valid. Absent for global factors.
+# oriont:hasCFUnit
+#   label: has characterisation factor unit
+#   comment: Specifies the unit of a characterisation factor
+# oriont:hasEFCategorisation
+#   label: has elementary flow categorisation
+#   comment: Specifies the categorisation of an elementary flow
+# oriont:hasReferenceFlow
+#   label: has reference flow
+#   comment: Specifies the reference flow of a characterisation factor
+# oriont:quantifiesImpactIndicator
+#   label: quantifies impact category indicator
+#   comment: Specifies the impact category indicator which is quantified by a CF

@@ -1,0 +1,42 @@
+@prefix cext: <http://data.europa.eu/s66/ontology-ext#> .
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Role
+# comment: The function assumed by or ascribed to an entity (typically a person or organisation) in a particular project. It can be used to precise or represent additional information about a relationship or property such as participation or membership. In CORDIS, it represents the participation of a person or organisation in a research project.
+eurio:Role a owl:Class ;
+    cext:endOfParticipation xsd:boolean ;
+    cext:netEcContribution xsd:decimal ;
+    cext:participationTotalCost xsd:decimal ;
+    eurio:order xsd:nonNegativeInteger ;
+    eurio:roleLabel xsd:string ;
+    eurio:isBeneficiaryOf eurio:Grant ;
+    eurio:isInvolvedIn eurio:Project ;
+    eurio:isRecipientOf eurio:GrantPayment ;
+    eurio:isRoleOf eurio:Organisation, eurio:Person .
+
+# cext:endOfParticipation
+#   label: end of participation
+#   comment: True if the organisation's participation in this project ended before the project itself ended (column endOfParticipation).
+# cext:netEcContribution
+#   label: net EU contribution
+#   comment: Net EU contribution of the participation in EUR as published by CORDIS (column netEcContribution). It can differ from the EU contribution of the participation (eurio:GrantPayment), e.g. for linked third parties.
+# cext:participationTotalCost
+#   label: total cost of the participation
+#   comment: Total eligible cost of the participant in the project in EUR (column totalCost of organization.csv), as opposed to the total cost of the whole project (eurio:hasTotalCost).
+# eurio:roleLabel
+#   label: role label
+#   comment: Title for capturing the role of an organisation.
+# eurio:isBeneficiaryOf
+#   label: is beneficiary of
+#   comment: Relates the role to the grant(s) of which the role is a beneficiary.
+# eurio:isInvolvedIn
+#   label: is involved in
+#   comment: Relates the role to the Project in which it is involved.
+# eurio:isRecipientOf
+#   label: is recipient of
+#   comment: Relates the organisation or person role with the grant payment(s) which they have received. Inverse property of hasRecipient.
+# eurio:isRoleOf
+#   label: is role of
+#   comment: Relates the person/organisation role to the person/organisation which assumes the role.

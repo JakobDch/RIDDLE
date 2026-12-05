@@ -1,0 +1,38 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix offext: <https://world.openfoodfacts.org/oriont-off-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every voc:PackagingDetails is also a: gs1:PackagingDetails, voc2:PackagingDetails
+voc:PackagingDetails a owl:Class ;
+    offext:hasNumberOfUnits xsd:decimal ;
+    offext:hasPackagingShapeTag xsd:string ;
+    offext:hasQuantityPerUnitUnit xsd:string ;
+    offext:hasQuantityPerUnitValue xsd:decimal ;
+    offext:hasRecyclingTag xsd:string ;
+    offext:isFoodContact xsd:boolean ;
+    gs1:packagingMaterial voc:PackagingMaterialDetails .
+
+# offext:hasNumberOfUnits
+#   label: has number of units
+#   comment: How many identical components of this kind the packaging contains.
+# offext:hasPackagingShapeTag
+#   label: has packaging shape tag
+#   comment: Packaging shape as an OFF taxonomy tag (e.g. 'en:jar').
+# offext:hasQuantityPerUnitUnit
+#   label: has quantity per unit unit
+#   comment: Unit of offext:hasQuantityPerUnitValue (e.g. 'g', 'ml', 'cl').
+# offext:hasQuantityPerUnitValue
+#   label: has quantity per unit value
+#   comment: Quantity of product contained in one unit of this packaging component; the unit is given by offext:hasQuantityPerUnitUnit.
+# offext:hasRecyclingTag
+#   label: has recycling tag
+#   comment: Recycling instruction as an OFF taxonomy tag (e.g. 'en:recycle').
+# offext:isFoodContact
+#   label: is in contact with food
+#   comment: True when this packaging component is in direct contact with the food.
+# gs1:packagingMaterial
+#   label: Has Packaging Material Details
+#   comment: links to details about packaging material type, quantity and thickness

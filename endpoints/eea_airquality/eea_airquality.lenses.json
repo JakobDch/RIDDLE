@@ -1,0 +1,42 @@
+{
+  "relations": [
+    {
+      "name": [
+        "\"lenses\"",
+        "\"aq_observation_ts\""
+      ],
+      "baseRelation": [
+        "\"aq_observation_ts\""
+      ],
+      "type": "BasicLens",
+      "columns": {
+        "added": [],
+        "hidden": []
+      },
+      "uniqueConstraints": {
+        "added": [
+          {
+            "name": "uc_aq_observation_ts",
+            "determinants": [
+              "\"observation_id\""
+            ],
+            "isPrimaryKey": true
+          }
+        ]
+      },
+      "otherFunctionalDependencies": {
+        "added": []
+      },
+      "foreignKeys": {
+        "added": []
+      },
+      "nonNullConstraints": {
+        "added": [
+          "\"observation_id\"",
+          "\"start_ts\"",
+          "\"end_ts\""
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fts: <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+foaf:Agent a owl:Class ;
+    fts:beneficiaryGroupCode xsd:string ;
+    fts:vatNumber xsd:string ;
+    org:identifier xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    fts:beneficiaryType skos:Concept .
+
+# fts:beneficiaryGroupCode
+#   label: beneficiary group code
+# fts:vatNumber
+#   label: VAT number
+#   comment: VAT identification number of the beneficiary.
+# org:identifier
+#   label: identifier
+#   comment: Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.
+# fts:beneficiaryType
+#   label: beneficiary type

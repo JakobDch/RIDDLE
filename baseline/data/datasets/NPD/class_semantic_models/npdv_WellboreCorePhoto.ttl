@@ -1,0 +1,14 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellboreCorePhoto is also a: n11:Entity, snap:Continuant, snap:IndependentContinuant, snap:MaterialEntity, snap:Object
+npdv:WellboreCorePhoto a owl:Class ;
+    npdv:coreNo xsd:integer ;
+    npdv:corePhotoTitle xsd:string ;
+    npdv:dateUpdated xsd:date ;
+    npdv:corePhotoForWellbore n11:Entity ;
+    npdv:corePhotoURL rdfs:Resource .

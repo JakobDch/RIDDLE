@@ -1,0 +1,20 @@
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Item classification
+# comment: Assignment of an item to a code of a classification scheme (scheme, code, description).
+ocdsx:ItemClassification a owl:Class ;
+    ocdsx:hasCode xsd:string ;
+    ocdsx:hasCodeDescription xsd:string ;
+    ocdsx:hasSchemeCode xsd:string .
+
+# ocdsx:hasCode
+#   label: has code
+#   comment: Code within the classification scheme.
+# ocdsx:hasCodeDescription
+#   label: has code description
+#   comment: Label of the code in the classification scheme.
+# ocdsx:hasSchemeCode
+#   label: has scheme code
+#   comment: Name of the classification scheme, e.g. UNSPSC.

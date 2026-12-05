@@ -1,0 +1,15 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Manufacturing site
+# comment: A production or assembly site, identified by a BPNS.
+cx:ManufacturingSite a owl:Class ;
+    cx:siteFunction xsd:string ;
+    cx:siteId xsd:string .
+
+# cx:siteFunction
+#   label: site function
+# cx:siteId
+#   label: site ID
+#   comment: Business Partner Number of a site (BPNS).

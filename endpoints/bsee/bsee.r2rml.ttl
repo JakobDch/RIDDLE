@@ -1,0 +1,1876 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+
+# R2RML: BSEE US OCS  ->  bsee ontology
+# IRI strategy
+#   Borehole     .../data/borehole/{api_well_number}   <- meaningful key
+#   Lease        .../data/lease/{lease_number}
+#   Block        .../data/leaseblock/{lease}/{area}/{block}
+#   Ownership    .../data/ownership/{lease}/{company}/{seq}
+#   Company      .../data/company/{mms_company_num}    <- genuine key!
+#   Platform     .../data/platform/{complex}/{structure}
+#   Production   .../data/production/{seq}
+#   Decommiss.   .../data/decom/well/{api|no-api}/{kind}/{seq}
+#                .../data/decom/platform/{seq}
+#                .../data/decom/estimate/{lease}/{seq}
+#                .../data/decom/pipeline/{kind}/{segment}
+#                .../data/decom/total/{seq}
+#   Completion   .../data/completion/{seq}
+#   APD          .../data/apd/{seq}, .../data/apdsubmission/{sn_apd}
+#   INC          .../data/inc/{seq}
+#
+# Difference from nsta: here there is a genuine company key
+# (MMS_COMPANY_NUM). The borehole and platform tables, however, carry only the
+# plain-text operator name without FK — the join borehole/platform->company is
+# therefore name-based even within the source. This is how the source is
+# designed and it is not modelled away. Platform production and pipeline
+# segments do carry the company number and link to bsee:Company.
+#
+# Y/N flags of the source are mapped to xsd:boolean via CASE in rr:sqlQuery.
+# rr:datatype is set explicitly everywhere.
+
+
+# 1. Companies
+<#CompanyNameMap>
+    rr:logicalTable [ rr:tableName "bsee_company_name" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}/name/{seq}" ;
+        rr:class bsee:CompanyNameRecord
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:nameRecordOf ;
+        rr:objectMap [ rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:recordedName ;
+        rr:objectMap [ rr:column "bus_asc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:nameValidFrom ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:nameValidUntil ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:nameEndCode ;
+        rr:objectMap [ rr:column "termination_code" ; rr:datatype xsd:string ]
+    ] .
+
+<#CompanyMap>
+    rr:logicalTable [ rr:tableName "bsee_company" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}" ;
+        rr:class bsee:Company
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:mmsCompanyNumber ;
+        rr:objectMap [ rr:column "mms_company_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "bus_asc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:dunsNumber ;
+        rr:objectMap [ rr:column "duns_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:isActive ;
+        rr:objectMap [ rr:column "is_active" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:qualificationDate ;
+        rr:objectMap [ rr:column "mms_start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:qualificationEndDate ;
+        rr:objectMap [ rr:column "mms_term_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:terminationCode ;
+        rr:objectMap [ rr:column "termination_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:terminationEffectiveDate ;
+        rr:objectMap [ rr:column "term_actn_eff_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:terminationRemark ;
+        rr:objectMap [ rr:column "term_remark" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:streetAddress ;
+        rr:objectMap [ rr:column "line_1_address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:streetAddressLine2 ;
+        rr:objectMap [ rr:column "line_2_address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:city ;
+        rr:objectMap [ rr:column "city_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:stateCode ;
+        rr:objectMap [ rr:column "postal_st_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:postalCode ;
+        rr:objectMap [ rr:column "zip_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:country ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] .
+
+# One value per region column (G, P, Y, A), same codes as bsee:regionCode.
+# The four columns go through one predicateObjectMap over a UNION: with four
+# POMs of the same predicate, Ontop's COUNT returns the number of companies
+# (3,518) instead of the number of values (6,230).
+<#CompanyRegionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT mms_company_num, gom_region_code AS region_code FROM bsee_company
+            WHERE gom_region_code IS NOT NULL
+        UNION ALL
+        SELECT mms_company_num, pac_region_code FROM bsee_company
+            WHERE pac_region_code IS NOT NULL
+        UNION ALL
+        SELECT mms_company_num, alaska_rgn_code FROM bsee_company
+            WHERE alaska_rgn_code IS NOT NULL
+        UNION ALL
+        SELECT mms_company_num, atl_region_code FROM bsee_company
+            WHERE atl_region_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:qualifiedInRegion ;
+        rr:objectMap [ rr:column "region_code" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Boreholes
+# Area/block/lease of a borehole refer to the bottom-hole location; the surface
+# lease is bsee:surfaceLease.
+<#BoreholeMap>
+    rr:logicalTable [ rr:tableName "bsee_borehole" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/borehole/{api_well_number}" ;
+        rr:class bsee:Borehole
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:apiWellNumber ;
+        rr:objectMap [ rr:column "api_well_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "well_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:wellNameSuffix ;
+        rr:objectMap [ rr:column "well_name_suffix" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "company_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:wellTypeCode ;
+        rr:objectMap [ rr:column "well_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:boreholeStatus ;
+        rr:objectMap [ rr:column "borehole_stat_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:boreholeStatusDate ;
+        rr:objectMap [ rr:column "borehole_stat_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:spudDate ;
+        rr:objectMap [ rr:column "well_spud_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:totalDepthDate ;
+        rr:objectMap [ rr:column "total_depth_date" ; rr:datatype xsd:date ]
+    ] ;
+    # Only feet — unlike nsta, which carries ft and m
+    rr:predicateObjectMap [
+        rr:predicate bsee:totalMeasuredDepth ;
+        rr:objectMap [ rr:column "bh_total_md" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:trueVerticalDepth ;
+        rr:objectMap [ rr:column "well_bore_tvd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:subseaTrueVerticalDepth ;
+        rr:objectMap [ rr:column "well_td_ss" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:kellyBushingElevation ;
+        rr:objectMap [ rr:column "rkb_elevation" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:kickoffMeasuredDepth ;
+        rr:objectMap [ rr:column "well_bp_st_kickoff_md" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:waterDepth ;
+        rr:objectMap [ rr:column "water_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:casingCutCode ;
+        rr:objectMap [ rr:column "casing_cut_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:underwaterCompletionStubCode ;
+        rr:objectMap [ rr:column "undwtr_comp_stub" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:regionCode ;
+        rr:objectMap [ rr:column "region_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "botm_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "botm_block_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLatitude ;
+        rr:objectMap [ rr:column "surf_latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLongitude ;
+        rr:objectMap [ rr:column "surf_longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:bottomHoleLatitude ;
+        rr:objectMap [ rr:column "botm_latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:bottomHoleLongitude ;
+        rr:objectMap [ rr:column "botm_longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{surf_lease_number}"
+        ]
+    ] ;
+    # from the API list: bottom-hole field and surface area/block
+    rr:predicateObjectMap [
+        rr:predicate bsee:fieldNameCode ;
+        rr:objectMap [ rr:column "botm_fld_name_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceAreaCode ;
+        rr:objectMap [ rr:column "surf_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceBlockNumber ;
+        rr:objectMap [ rr:column "surf_block_number" ; rr:datatype xsd:string ]
+    ] .
+
+# Borehole -> lease (only where set)
+<#BoreholeLeaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT api_well_number, botm_lease_number FROM bsee_borehole
+        WHERE botm_lease_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/borehole/{api_well_number}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{botm_lease_number}"
+        ]
+    ] .
+
+
+# 3. Lease  (conceptually not the same as licence — see ontology)
+<#LeaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT lease_number FROM (
+            SELECT lease_number FROM bsee_lease_area_block
+            UNION SELECT lease_number FROM bsee_production
+            UNION SELECT lease_number FROM bsee_lease_owner
+        ) l WHERE lease_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/lease/{lease_number}" ;
+        rr:class bsee:Lease
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseNumber ;
+        rr:objectMap [ rr:column "lease_number" ; rr:datatype xsd:string ]
+    ] .
+
+<#LeaseBlockMap>
+    rr:logicalTable [ rr:tableName "bsee_lease_area_block" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/leaseblock/{lease_number}/{area_code}/{block_num}" ;
+        rr:class bsee:LeaseBlock
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "block_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseStatus ;
+        rr:objectMap [ rr:column "lease_status_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseEffectiveDate ;
+        rr:objectMap [ rr:column "lease_eff_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseExpirationDate ;
+        rr:objectMap [ rr:column "lease_expir_date" ; rr:datatype xsd:date ]
+    ] ;
+    # metres, unlike bsee:waterDepth (feet)
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockMaximumWaterDepth ;
+        rr:objectMap [ rr:column "blk_max_wtr_dpth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+# Ownership shares normalised (3rd variant of the same fact)
+<#LeaseOwnershipMap>
+    rr:logicalTable [ rr:tableName "bsee_lease_owner" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/ownership/{lease_number}/{mms_company_num}/{seq}" ;
+        rr:class bsee:LeaseOwnership
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:assignmentPercentage ;
+        rr:objectMap [ rr:column "assignment_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:ownershipHolder ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "bus_asc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:assignmentStatusCode ;
+        rr:objectMap [ rr:column "asgn_status_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:aliquotCode ;
+        rr:objectMap [ rr:column "owner_aliquot_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:approvalDate ;
+        rr:objectMap [ rr:column "assgn_aprv_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:effectiveDate ;
+        rr:objectMap [ rr:column "assgn_eff_date" ; rr:datatype xsd:date ]
+    ] .
+
+<#LeaseHasOwnershipMap>
+    rr:logicalTable [ rr:tableName "bsee_lease_owner" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:hasOwnership ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/ownership/{lease_number}/{mms_company_num}/{seq}"
+        ]
+    ] .
+
+<#AssignmentMap>
+    rr:logicalTable [ rr:tableName "bsee_assignment" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/assignment/{seq}" ;
+        rr:class bsee:Assignment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "assignment_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:assignmentType ;
+        rr:objectMap [ rr:column "assignment_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:assignor ;
+        rr:objectMap [ rr:column "assignor_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:assignee ;
+        rr:objectMap [ rr:column "assignee_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "area" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "block" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:receivedDate ;
+        rr:objectMap [ rr:column "date_received" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:returnedDate ;
+        rr:objectMap [ rr:column "date_returned" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:approvalDate ;
+        rr:objectMap [ rr:column "approved_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:returnRemark ;
+        rr:objectMap [ rr:column "returned_remark" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. Production — lease level (npd/nsta: field level!)
+# One record per lease and month. Oil and condensate in barrels, gas in Mcf,
+# split by source well type (gas-well gas vs. oil-well gas).
+<#ProductionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, lease_number, prod_year, prod_month, lease_oil_prod,
+               lease_gwg_prod, lease_condn_prod, lease_owg_prod, lease_wtr_prod,
+               CAST(lease_prod_comp AS INTEGER) AS producing_completions
+        FROM bsee_production
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/production/{seq}" ;
+        rr:class bsee:LeaseProductionRecord
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:productionYear ;
+        rr:objectMap [ rr:column "prod_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:productionMonth ;
+        rr:objectMap [ rr:column "prod_month" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseOilProduction ;
+        rr:objectMap [ rr:column "lease_oil_prod" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseCondensateProduction ;
+        rr:objectMap [ rr:column "lease_condn_prod" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseGasWellGasProduction ;
+        rr:objectMap [ rr:column "lease_gwg_prod" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseOilWellGasProduction ;
+        rr:objectMap [ rr:column "lease_owg_prod" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseWaterProduction ;
+        rr:objectMap [ rr:column "lease_wtr_prod" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:producingCompletions ;
+        rr:objectMap [ rr:column "producing_completions" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+# Production per platform: rates (per day), not volumes
+<#PlatformProductionMap>
+    rr:logicalTable [ rr:tableName "bsee_prod_by_platform" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/platformproduction/{seq}" ;
+        rr:class bsee:PlatformProductionRecord
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:productionDate ;
+        rr:objectMap [ rr:column "production_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:barrelsOilPerDay ;
+        rr:objectMap [ rr:column "bopd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:mcfGasPerDay ;
+        rr:objectMap [ rr:column "mcfpd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:barrelsOilEquivalentPerDay ;
+        rr:objectMap [ rr:column "boepd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:barrelsWaterPerDay ;
+        rr:objectMap [ rr:column "bwpd" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:producingWells ;
+        rr:objectMap [ rr:column "producing_wells" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "pf_operator" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "block_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:regionCode ;
+        rr:objectMap [ rr:column "region_code" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Links to platform and company only where the target exists in the platform
+# or company register (the ranges of atPlatform/operatedBy would otherwise type
+# unregistered numbers as bsee:Platform / bsee:Company).
+<#PlatformProductionPlatformMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT p.seq, p.complex_id_num, p.structure_number FROM bsee_prod_by_platform p
+        WHERE EXISTS (SELECT 1 FROM bsee_platform x
+                      WHERE x.complex_id_num = p.complex_id_num
+                        AND x.structure_number = p.structure_number)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/platformproduction/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:atPlatform ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/platform/{complex_id_num}/{structure_number}"
+        ]
+    ] .
+
+<#PlatformProductionOperatorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT p.seq, p.pf_operator_num FROM bsee_prod_by_platform p
+        WHERE EXISTS (SELECT 1 FROM bsee_company c
+                      WHERE c.mms_company_num = p.pf_operator_num)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/platformproduction/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatedBy ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/company/{pf_operator_num}"
+        ]
+    ] .
+
+
+# 5. Platforms
+<#PlatformMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT complex_id_num, structure_number, structure_name, struc_type_code,
+               area_code, block_number, field_name_code, bus_asc_name,
+               install_date, removal_date, ste_clrnce_date, district_code, water_depth,
+               latitude, longitude,
+               CASE maj_struc_flag   WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END AS major_structure,
+               CASE heliport_flag    WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END AS has_heliport,
+               CASE attended_8_hr_fl WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END AS attended_8h,
+               CASE manned_24_hr_fl  WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END AS manned_24h
+        FROM bsee_platform
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/platform/{complex_id_num}/{structure_number}" ;
+        rr:class bsee:Platform
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "structure_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:complexIdNumber ;
+        rr:objectMap [ rr:column "complex_id_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:structureNumber ;
+        rr:objectMap [ rr:column "structure_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:structureType ;
+        rr:objectMap [ rr:column "struc_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:installDate ;
+        rr:objectMap [ rr:column "install_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:removalDate ;
+        rr:objectMap [ rr:column "removal_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:siteClearanceDate ;
+        rr:objectMap [ rr:column "ste_clrnce_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:waterDepth ;
+        rr:objectMap [ rr:column "water_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "block_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:fieldNameCode ;
+        rr:objectMap [ rr:column "field_name_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:districtCode ;
+        rr:objectMap [ rr:column "district_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "bus_asc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:latitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:longitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:majorStructure ;
+        rr:objectMap [ rr:column "major_structure" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:hasHeliport ;
+        rr:objectMap [ rr:column "has_heliport" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:attendedEightHours ;
+        rr:objectMap [ rr:column "attended_8h" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:mannedTwentyFourHours ;
+        rr:objectMap [ rr:column "manned_24h" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#PlatformLeaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT complex_id_num, structure_number, lease_number FROM bsee_platform
+        WHERE lease_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/platform/{complex_id_num}/{structure_number}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+
+# 6. Decommissioning costs — percentiles instead of a single value
+# 14 proposed wells have no API number: their IRI carries "no-api" and they
+# have no bsee:decommissioningCostOf.
+# Each item carries P50/P70/P90 values and/or a deterministic value; the total
+# estimate of an item is the deterministic value plus the chosen percentile.
+# Wells: plugging and abandonment (bsee:decommissioningCostP50/P70/P90).
+# Platforms: removal (bsee:removalCost*) and site clearance
+# (bsee:siteClearanceCost*) — deliberately not the well percentile properties.
+<#WellDecomCostMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT COALESCE(api_well_number, 'no-api') AS iri_api, api_well_number,
+               kind, seq, well_name, botm_lease_num,
+               botm_area_code, botm_block_num, surf_lease_num, borehole_stat_cd,
+               well_inst_dcom_p50, well_inst_dcom_p70, well_inst_dcom_p90,
+               well_inst_dcom_indtr, effective_date,
+               CASE kind WHEN 'SPUD' THEN 'installed' WHEN 'PROP' THEN 'proposed' END
+                   AS estimate_basis
+        FROM bsee_decom_cost_well
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/well/{iri_api}/{kind}/{seq}" ;
+        rr:class bsee:WellDecommissioningCost
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostP50 ;
+        rr:objectMap [ rr:column "well_inst_dcom_p50" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostP70 ;
+        rr:objectMap [ rr:column "well_inst_dcom_p70" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostP90 ;
+        rr:objectMap [ rr:column "well_inst_dcom_p90" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostDeterministic ;
+        rr:objectMap [ rr:column "well_inst_dcom_indtr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:estimateBasis ;
+        rr:objectMap [ rr:column "estimate_basis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:effectiveDate ;
+        rr:objectMap [ rr:column "effective_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "well_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:boreholeStatus ;
+        rr:objectMap [ rr:column "borehole_stat_cd" ; rr:datatype xsd:string ]
+    ] ;
+    # area/block/lease of the bottom-hole location, as on bsee:Borehole
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "botm_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "botm_block_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{botm_lease_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{surf_lease_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostOf ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/borehole/{api_well_number}"
+        ]
+    ] .
+
+# A structure held under several authorizations (e.g. lease and right-of-use
+# and easement) has one record per authorization with identical values.
+# decommissioningCostOf is set for installed platforms only (all of them exist
+# in bsee_platform); proposed platforms are not yet in the platform register.
+<#PlatformDecomCostMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, auth_number, area_code, block_number, structure_name,
+               plt_removal_dcom_p50, plt_removal_dcom_p70, plt_removal_dcom_p90,
+               plt_removal_dcom_indtr,
+               plt_site_clrnc_dcom_p50, plt_site_clrnc_dcom_p70, plt_site_clrnc_dcom_p90,
+               plt_site_clrnc_dcom_indtr, effective_date,
+               CASE kind WHEN 'INST' THEN 'installed' WHEN 'PROP' THEN 'proposed' END
+                   AS estimate_basis,
+               CASE auth_type_code WHEN 'LSE' THEN 'lease'
+                                   WHEN 'RUE' THEN 'right-of-use and easement'
+                                   WHEN 'ROW' THEN 'right-of-way' END
+                   AS authorization_type,
+               CASE WHEN auth_type_code = 'LSE' THEN auth_number END AS lease_number,
+               CASE WHEN kind = 'INST' THEN complex_id_num END AS inst_complex_id_num,
+               structure_number
+        FROM bsee_decom_cost_platform
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/platform/{seq}" ;
+        rr:class bsee:PlatformDecommissioningCost
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:removalCostP50 ;
+        rr:objectMap [ rr:column "plt_removal_dcom_p50" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:removalCostP70 ;
+        rr:objectMap [ rr:column "plt_removal_dcom_p70" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:removalCostP90 ;
+        rr:objectMap [ rr:column "plt_removal_dcom_p90" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:removalCostDeterministic ;
+        rr:objectMap [ rr:column "plt_removal_dcom_indtr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:siteClearanceCostP50 ;
+        rr:objectMap [ rr:column "plt_site_clrnc_dcom_p50" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:siteClearanceCostP70 ;
+        rr:objectMap [ rr:column "plt_site_clrnc_dcom_p70" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:siteClearanceCostP90 ;
+        rr:objectMap [ rr:column "plt_site_clrnc_dcom_p90" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:siteClearanceCostDeterministic ;
+        rr:objectMap [ rr:column "plt_site_clrnc_dcom_indtr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:estimateBasis ;
+        rr:objectMap [ rr:column "estimate_basis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationType ;
+        rr:objectMap [ rr:column "authorization_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationNumber ;
+        rr:objectMap [ rr:column "auth_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostOf ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/platform/{inst_complex_id_num}/{structure_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "block_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:effectiveDate ;
+        rr:objectMap [ rr:column "effective_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "structure_name" ; rr:datatype xsd:string ]
+    ] .
+
+# One summary per authorization: lease, pipeline right-of-way (row) or
+# right-of-use and easement (RUE). The IRI keeps the lease number for leases.
+<#DecomEstimateMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, lease_status_cd, blk_max_wtr_dpth,
+               well_inst_dcom_count, well_prp_dcom_count,
+               ptfrm_inst_dcom_count, ptfrm_prp_dcom_count,
+               ptfrm_inst_site_clrnce_count, ptfrm_prp_site_clrnce_count,
+               ppl_inst_dcom_count, ppl_prp_dcom_count,
+               area_code, block_number, updated_date,
+               COALESCE(lease_number, row_number_, rue_number) AS auth_number,
+               CASE WHEN lease_number IS NOT NULL THEN 'lease'
+                    WHEN row_number_ IS NOT NULL THEN 'right-of-way'
+                    WHEN rue_number IS NOT NULL THEN 'right-of-use and easement' END
+                   AS authorization_type,
+               CASE pa_adjustment_fl WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END
+                   AS costs_adjusted
+        FROM bsee_decom_cost_estimate
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/estimate/{auth_number}/{seq}" ;
+        rr:class bsee:DecommissioningSummary
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationType ;
+        rr:objectMap [ rr:column "authorization_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationNumber ;
+        rr:objectMap [ rr:column "auth_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:leaseStatus ;
+        rr:objectMap [ rr:column "lease_status_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "block_number" ; rr:datatype xsd:string ]
+    ] ;
+    # metres, unlike bsee:waterDepth (feet)
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockMaximumWaterDepth ;
+        rr:objectMap [ rr:column "blk_max_wtr_dpth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:costsAdjusted ;
+        rr:objectMap [ rr:column "costs_adjusted" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:updatedDate ;
+        rr:objectMap [ rr:column "updated_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:installedWellCount ;
+        rr:objectMap [ rr:column "well_inst_dcom_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:proposedWellCount ;
+        rr:objectMap [ rr:column "well_prp_dcom_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:installedPlatformCount ;
+        rr:objectMap [ rr:column "ptfrm_inst_dcom_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:proposedPlatformCount ;
+        rr:objectMap [ rr:column "ptfrm_prp_dcom_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:installedSiteClearanceCount ;
+        rr:objectMap [ rr:column "ptfrm_inst_site_clrnce_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:proposedSiteClearanceCount ;
+        rr:objectMap [ rr:column "ptfrm_prp_site_clrnce_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:installedPipelineCount ;
+        rr:objectMap [ rr:column "ppl_inst_dcom_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:proposedPipelineCount ;
+        rr:objectMap [ rr:column "ppl_prp_dcom_count" ; rr:datatype xsd:integer ]
+    ] .
+
+<#DecomEstimateLeaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, lease_number FROM bsee_decom_cost_estimate
+        WHERE lease_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/estimate/{lease_number}/{seq}" ;
+        rr:class bsee:LeaseDecommissioningSummary
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+
+# 7. Pipeline segments
+# Readable status and product only for codes with a published meaning
+# (BOEM pipeline metadata); other codes (e.g. DECP, DECR) stay codes only.
+<#PipelineSegmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT segment_num, orig_id_name, dest_id_name, orig_ar_code, orig_blk_num,
+               orig_lse_num, dest_ar_code, dest_blk_num, dest_lse_num, approved_date,
+               status_code, ppl_size_code, row_number_, prod_code, facil_operator_name,
+               seg_length, max_wtr_dpth, maop_prss, row_status_code, authcode,
+               init_hs_dt, aban_aprov_dt, aban_date, out_of_service_date,
+               temp_cess_date, flush_and_fill_date,
+               CASE bidir_flag WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END AS bidirectional,
+               CASE status_code
+                    WHEN 'ACT' THEN 'active'
+                    WHEN 'ABN' THEN 'abandoned'
+                    WHEN 'A/C' THEN 'abandoned and combined'
+                    WHEN 'O/C' THEN 'out of service and combined'
+                    WHEN 'RELQ' THEN 'relinquished'
+                    WHEN 'REM' THEN 'removed'
+                    WHEN 'PROP' THEN 'proposed'
+                    WHEN 'R/C' THEN 'relinquished and combined'
+                    WHEN 'PREM' THEN 'proposed removal'
+                    WHEN 'PABN' THEN 'proposed abandonment'
+                    WHEN 'R/A' THEN 'relinquished and abandoned'
+                    WHEN 'COMB' THEN 'combined'
+                    WHEN 'R/R' THEN 'relinquished and removed'
+                    WHEN 'OUT' THEN 'out of service'
+                    WHEN 'CNCL' THEN 'cancelled'
+               END AS status_name,
+               CASE prod_code
+                    WHEN 'UMB' THEN 'umbilical line'
+                    WHEN 'G/CH' THEN 'gas and condensate with hydrogen sulfide'
+                    WHEN 'METH' THEN 'methanol or glycol'
+                    WHEN 'CSNG' THEN 'protective casing for another pipeline'
+                    WHEN 'NGER' THEN 'natural gas for enhanced recovery'
+                    WHEN 'TEST' THEN 'test'
+                    WHEN 'NGL' THEN 'natural gas liquids'
+                    WHEN 'FLG' THEN 'flare gas'
+                    WHEN 'SULF' THEN 'liquefied or slurried sulphur'
+                    WHEN 'UBEH' THEN 'electro-hydraulic umbilical'
+                    WHEN 'BLOH' THEN 'bulk oil with trace hydrogen sulfide'
+                    WHEN 'H2O' THEN 'water'
+                    WHEN 'GASH' THEN 'processed gas with trace hydrogen sulfide'
+                    WHEN 'COND' THEN 'condensate or distillate'
+                    WHEN 'INJ' THEN 'gas injection'
+                    WHEN 'CHEM' THEN 'corrosion inhibitor or other chemicals'
+                    WHEN 'SPRE' THEN 'spare'
+                    WHEN 'LGER' THEN 'liquid gas for enhanced recovery'
+                    WHEN 'CBLR' THEN 'renewable energy power cable'
+                    WHEN 'LIFT' THEN 'gas lift'
+                    WHEN 'CO2' THEN 'carbon dioxide'
+                    WHEN 'PWTR' THEN 'pressurized water'
+                    WHEN 'O/W' THEN 'oil and water'
+                    WHEN 'SERV' THEN 'service or utility line'
+                    WHEN 'SPLY' THEN 'supply gas'
+                    WHEN 'CBLP' THEN 'power cable'
+                    WHEN 'OIL' THEN 'oil'
+                    WHEN 'AIR' THEN 'pneumatic'
+                    WHEN 'OILH' THEN 'processed oil with trace hydrogen sulfide'
+                    WHEN 'BLKO' THEN 'bulk oil'
+                    WHEN 'BLKG' THEN 'bulk gas'
+                    WHEN 'CBLC' THEN 'communications cable'
+                    WHEN 'UMBE' THEN 'electrical umbilical'
+                    WHEN 'G/C' THEN 'gas and condensate'
+                    WHEN 'G/OH' THEN 'gas and oil with hydrogen sulfide'
+                    WHEN 'UMBH' THEN 'hydraulic umbilical'
+                    WHEN 'G/O' THEN 'gas and oil'
+                    WHEN 'UMBC' THEN 'chemical umbilical'
+                    WHEN 'GAS' THEN 'gas'
+                    WHEN 'TOW' THEN 'tow route'
+                    WHEN 'ACID' THEN 'acid'
+                    WHEN 'LPRO' THEN 'liquid propane'
+                    WHEN 'BLGH' THEN 'bulk gas with trace hydrogen sulfide'
+               END AS product_name
+        FROM bsee_pipeline_segment
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/pipeline/{segment_num}" ;
+        rr:class bsee:PipelineSegment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "orig_id_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate npdv:currentStatus ;
+        rr:objectMap [ rr:column "status_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:segmentNumber ;
+        rr:objectMap [ rr:column "segment_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:originFacilityName ;
+        rr:objectMap [ rr:column "orig_id_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:destinationFacilityName ;
+        rr:objectMap [ rr:column "dest_id_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:originAreaCode ;
+        rr:objectMap [ rr:column "orig_ar_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:originBlockNumber ;
+        rr:objectMap [ rr:column "orig_blk_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:destinationAreaCode ;
+        rr:objectMap [ rr:column "dest_ar_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:destinationBlockNumber ;
+        rr:objectMap [ rr:column "dest_blk_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:originLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{orig_lse_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:destinationLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{dest_lse_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:approvalDate ;
+        rr:objectMap [ rr:column "approved_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineSizeCode ;
+        rr:objectMap [ rr:column "ppl_size_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:productCode ;
+        rr:objectMap [ rr:column "prod_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rightOfWayNumber ;
+        rr:objectMap [ rr:column "row_number_" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "facil_operator_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineStatus ;
+        rr:objectMap [ rr:column "status_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:transportedProduct ;
+        rr:objectMap [ rr:column "product_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:segmentLength ;
+        rr:objectMap [ rr:column "seg_length" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineMaximumWaterDepth ;
+        rr:objectMap [ rr:column "max_wtr_dpth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:maximumAllowableOperatingPressure ;
+        rr:objectMap [ rr:column "maop_prss" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rightOfWayStatus ;
+        rr:objectMap [ rr:column "row_status_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:regulatoryAuthority ;
+        rr:objectMap [ rr:column "authcode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:bidirectional ;
+        rr:objectMap [ rr:column "bidirectional" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:initialHydrostaticTestDate ;
+        rr:objectMap [ rr:column "init_hs_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:abandonmentApprovalDate ;
+        rr:objectMap [ rr:column "aban_aprov_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:abandonmentDate ;
+        rr:objectMap [ rr:column "aban_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:outOfServiceDate ;
+        rr:objectMap [ rr:column "out_of_service_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:temporaryCessationDate ;
+        rr:objectMap [ rr:column "temp_cess_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:flushAndFillDate ;
+        rr:objectMap [ rr:column "flush_and_fill_date" ; rr:datatype xsd:date ]
+    ] .
+
+<#PipelineOperatorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT s.segment_num, s.facil_operator FROM bsee_pipeline_segment s
+        WHERE EXISTS (SELECT 1 FROM bsee_company c
+                      WHERE c.mms_company_num = s.facil_operator)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/pipeline/{segment_num}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatedBy ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/company/{facil_operator}"
+        ]
+    ] .
+
+
+# 8. Incidents — no counterpart in npd/nsta
+<#IncidentMap>
+    rr:logicalTable [ rr:tableName "bsee_incident" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/incident/{seq}" ;
+        rr:class bsee:Incident
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:accidentType ;
+        rr:objectMap [ rr:column "accident_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:dateOccurred ;
+        rr:objectMap [ rr:column "date_occurred" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:timeOccurred ;
+        rr:objectMap [ rr:column "military_time" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaBlock ;
+        rr:objectMap [ rr:column "area_block" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:investigationLevel ;
+        rr:objectMap [ rr:column "panel_district" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:investigationStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] .
+
+<#IncidentLeaseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, lease_number FROM bsee_incident WHERE lease_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/incident/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+
+# 9. Well completions
+<#CompletionMap>
+    rr:logicalTable [ rr:tableName "bsee_completion" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/completion/{seq}" ;
+        rr:class bsee:Completion
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:apiWellNumber ;
+        rr:objectMap [ rr:column "api_well_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:completionDate ;
+        rr:objectMap [ rr:column "completion_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:productionIntervalCode ;
+        rr:objectMap [ rr:column "prod_interval_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:completionStatus ;
+        rr:objectMap [ rr:column "comp_status_cd" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:squeezedDate ;
+        rr:objectMap [ rr:column "squeezed_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:unitCompletionCode ;
+        rr:objectMap [ rr:column "comp_unit_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:unitNumber ;
+        rr:objectMap [ rr:column "unit_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:regionCode ;
+        rr:objectMap [ rr:column "region_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+# Links to the borehole only where the API number is in the borehole register
+# (the range of forBorehole would otherwise type unregistered numbers).
+<#CompletionBoreholeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.seq, c.api_well_number FROM bsee_completion c
+        WHERE EXISTS (SELECT 1 FROM bsee_borehole b WHERE b.api_well_number = c.api_well_number)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/completion/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:forBorehole ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/borehole/{api_well_number}"
+        ]
+    ] .
+
+
+# 10. Applications for permit to drill
+# Area/block/lease refer to the bottom-hole location, as on bsee:Borehole.
+<#DrillingPermitMap>
+    rr:logicalTable [ rr:tableName "bsee_apd" ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/apd/{seq}" ;
+        rr:class bsee:DrillingPermit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:apiWellNumber ;
+        rr:objectMap [ rr:column "api_well_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "well_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:wellNameSuffix ;
+        rr:objectMap [ rr:column "well_name_sfix" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "bus_asc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:permitReceivedDate ;
+        rr:objectMap [ rr:column "apd_received_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:approvalDate ;
+        rr:objectMap [ rr:column "apd_aprv_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:districtCode ;
+        rr:objectMap [ rr:column "district_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "botm_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "botm_block_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{botm_lease_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceAreaCode ;
+        rr:objectMap [ rr:column "surf_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceBlockNumber ;
+        rr:objectMap [ rr:column "surf_block_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{surf_lease_num}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:waterDepth ;
+        rr:objectMap [ rr:column "water_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigName ;
+        rr:objectMap [ rr:column "rig_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigIdNumber ;
+        rr:objectMap [ rr:column "rig_id_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLatitude ;
+        rr:objectMap [ rr:column "surf_latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLongitude ;
+        rr:objectMap [ rr:column "surf_longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:regionCode ;
+        rr:objectMap [ rr:column "region_code" ; rr:datatype xsd:string ]
+    ] .
+
+<#DrillingPermitBoreholeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.seq, a.api_well_number FROM bsee_apd a
+        WHERE EXISTS (SELECT 1 FROM bsee_borehole b WHERE b.api_well_number = a.api_well_number)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/apd/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:forBorehole ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/borehole/{api_well_number}"
+        ]
+    ] .
+
+<#DrillingPermitOperatorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.seq, a.mms_company_num FROM bsee_apd a
+        WHERE EXISTS (SELECT 1 FROM bsee_company c WHERE c.mms_company_num = a.mms_company_num)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/apd/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatedBy ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}"
+        ]
+    ] .
+
+# Electronic submissions (originals and revisions). The well name suffix is
+# composed from the separate sidetrack and bypass numbers in the borehole format.
+<#DrillingPermitSubmissionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT sn_apd, api_well_number, bus_asc_name, kickoff_point_md, well_name,
+               'ST' || well_nm_st_sfix || 'BP' || well_nm_bp_sfix AS well_name_suffix,
+               water_depth, permit_type, prp_rkb_elev, mineral_code, req_spud_date,
+               CASE subsea_bop_flag WHEN 'Y' THEN TRUE WHEN 'N' THEN FALSE END AS subsea_bop,
+               well_type_code, drive_depth, drive_size, surf_area_code, surf_block_number,
+               surf_lease_number, surf_latitude, surf_longitude, botm_area_code,
+               botm_block_number, botm_lease_number, rig_anchor_flag, rig_name,
+               rig_type_code, rig_id_num, rig_func_code, construction_yr, shipyard_name,
+               refurbished_yr, rated_wtr_depth, rate_dril_depth, apd_sub_status_dt,
+               apd_status_dt, region_code
+        FROM bsee_apd_submission
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/apdsubmission/{sn_apd}" ;
+        rr:class bsee:DrillingPermitSubmission
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:apiWellNumber ;
+        rr:objectMap [ rr:column "api_well_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "well_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:wellNameSuffix ;
+        rr:objectMap [ rr:column "well_name_suffix" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "bus_asc_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:permitType ;
+        rr:objectMap [ rr:column "permit_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:submissionDate ;
+        rr:objectMap [ rr:column "apd_sub_status_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:statusDate ;
+        rr:objectMap [ rr:column "apd_status_dt" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:requestedSpudDate ;
+        rr:objectMap [ rr:column "req_spud_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:wellTypeCode ;
+        rr:objectMap [ rr:column "well_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:mineralCode ;
+        rr:objectMap [ rr:column "mineral_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:subseaBlowoutPreventer ;
+        rr:objectMap [ rr:column "subsea_bop" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:kickoffMeasuredDepth ;
+        rr:objectMap [ rr:column "kickoff_point_md" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:proposedKellyBushingElevation ;
+        rr:objectMap [ rr:column "prp_rkb_elev" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:driveDepth ;
+        rr:objectMap [ rr:column "drive_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:driveSize ;
+        rr:objectMap [ rr:column "drive_size" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:waterDepth ;
+        rr:objectMap [ rr:column "water_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:areaCode ;
+        rr:objectMap [ rr:column "botm_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:blockNumber ;
+        rr:objectMap [ rr:column "botm_block_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{botm_lease_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceAreaCode ;
+        rr:objectMap [ rr:column "surf_area_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceBlockNumber ;
+        rr:objectMap [ rr:column "surf_block_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{surf_lease_number}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLatitude ;
+        rr:objectMap [ rr:column "surf_latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:surfaceLongitude ;
+        rr:objectMap [ rr:column "surf_longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigName ;
+        rr:objectMap [ rr:column "rig_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigIdNumber ;
+        rr:objectMap [ rr:column "rig_id_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigType ;
+        rr:objectMap [ rr:column "rig_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigFunctionCode ;
+        rr:objectMap [ rr:column "rig_func_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigAnchorCode ;
+        rr:objectMap [ rr:column "rig_anchor_flag" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigConstructionYear ;
+        rr:objectMap [ rr:column "construction_yr" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigRefurbishedYear ;
+        rr:objectMap [ rr:column "refurbished_yr" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigShipyard ;
+        rr:objectMap [ rr:column "shipyard_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigRatedWaterDepth ;
+        rr:objectMap [ rr:column "rated_wtr_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:rigRatedDrillingDepth ;
+        rr:objectMap [ rr:column "rate_dril_depth" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:regionCode ;
+        rr:objectMap [ rr:column "region_code" ; rr:datatype xsd:string ]
+    ] .
+
+<#DrillingPermitSubmissionBoreholeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.sn_apd, a.api_well_number FROM bsee_apd_submission a
+        WHERE EXISTS (SELECT 1 FROM bsee_borehole b WHERE b.api_well_number = a.api_well_number)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/apdsubmission/{sn_apd}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:forBorehole ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/borehole/{api_well_number}"
+        ]
+    ] .
+
+<#DrillingPermitSubmissionOperatorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.sn_apd, a.mms_company_num FROM bsee_apd_submission a
+        WHERE EXISTS (SELECT 1 FROM bsee_company c WHERE c.mms_company_num = a.mms_company_num)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/apdsubmission/{sn_apd}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatedBy ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}"
+        ]
+    ] .
+
+
+# 11. Platform incidents of non-compliance and removal disposition
+# Enforcement codes: W = warning, C = component shut-in, S = facility shut-in.
+<#PlatformIncMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, inc_number, inc_enfrc_code, company_name, inc_issue_date, insp_date,
+               CASE inc_enfrc_code WHEN 'W' THEN 'warning'
+                                   WHEN 'C' THEN 'component shut-in'
+                                   WHEN 'S' THEN 'facility shut-in' END AS enforcement_action
+        FROM bsee_platform_inc
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/inc/{seq}" ;
+        rr:class bsee:IncidentOfNonCompliance
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:incCode ;
+        rr:objectMap [ rr:column "inc_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:enforcementCode ;
+        rr:objectMap [ rr:column "inc_enfrc_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:enforcementAction ;
+        rr:objectMap [ rr:column "enforcement_action" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:issueDate ;
+        rr:objectMap [ rr:column "inc_issue_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:inspectionDate ;
+        rr:objectMap [ rr:column "insp_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:operatorName ;
+        rr:objectMap [ rr:column "company_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#PlatformIncPlatformMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT i.seq, i.complex_id_num, i.structure_number FROM bsee_platform_inc i
+        WHERE EXISTS (SELECT 1 FROM bsee_platform x
+                      WHERE x.complex_id_num = i.complex_id_num
+                        AND x.structure_number = i.structure_number)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/inc/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:atPlatform ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/platform/{complex_id_num}/{structure_number}"
+        ]
+    ] .
+
+<#PlatformIncCompanyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT i.seq, i.mms_company_num FROM bsee_platform_inc i
+        WHERE EXISTS (SELECT 1 FROM bsee_company c WHERE c.mms_company_num = i.mms_company_num)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/inc/{seq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:issuedTo ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/company/{mms_company_num}"
+        ]
+    ] .
+
+# Only for structures in the platform register and with a disposition given.
+<#PlatformRemovalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT r.complex_id_num, r.structure_number, r.removal_disposition
+        FROM bsee_platform_removal r
+        WHERE r.removal_disposition IS NOT NULL
+          AND EXISTS (SELECT 1 FROM bsee_platform x
+                      WHERE x.complex_id_num = r.complex_id_num
+                        AND x.structure_number = r.structure_number)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/platform/{complex_id_num}/{structure_number}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:removalDisposition ;
+        rr:objectMap [ rr:column "removal_disposition" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 12. Pipeline decommissioning costs and cost totals
+<#PipelineDecomCostMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT kind, segment_num, auth_number,
+               segment_dcom_p50, segment_dcom_p70, segment_dcom_p90, segment_dcom_indtr,
+               effective_date,
+               CASE kind WHEN 'INST' THEN 'installed' WHEN 'PROP' THEN 'proposed' END
+                   AS estimate_basis,
+               CASE auth_type_code WHEN 'LSE' THEN 'lease'
+                                   WHEN 'RUE' THEN 'right-of-use and easement'
+                                   WHEN 'ROW' THEN 'right-of-way' END
+                   AS authorization_type,
+               CASE WHEN auth_type_code = 'LSE' THEN auth_number END AS lease_number
+        FROM bsee_decom_cost_pipeline
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/pipeline/{kind}/{segment_num}" ;
+        rr:class bsee:PipelineDecommissioningCost
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineDecommissioningCostP50 ;
+        rr:objectMap [ rr:column "segment_dcom_p50" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineDecommissioningCostP70 ;
+        rr:objectMap [ rr:column "segment_dcom_p70" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineDecommissioningCostP90 ;
+        rr:objectMap [ rr:column "segment_dcom_p90" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:pipelineDecommissioningCostDeterministic ;
+        rr:objectMap [ rr:column "segment_dcom_indtr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:estimateBasis ;
+        rr:objectMap [ rr:column "estimate_basis" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationType ;
+        rr:objectMap [ rr:column "authorization_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationNumber ;
+        rr:objectMap [ rr:column "auth_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:segmentNumber ;
+        rr:objectMap [ rr:column "segment_num" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:effectiveDate ;
+        rr:objectMap [ rr:column "effective_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .
+
+<#PipelineDecomCostSegmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT p.kind, p.segment_num FROM bsee_decom_cost_pipeline p
+        WHERE EXISTS (SELECT 1 FROM bsee_pipeline_segment s WHERE s.segment_num = p.segment_num)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/pipeline/{kind}/{segment_num}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:decommissioningCostOf ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/pipeline/{segment_num}"
+        ]
+    ] .
+
+<#DecomCostTotalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, auth_number, item_type, item_count, p50_cost, p70_cost, p90_cost, dtr_cost,
+               CASE auth_type_code WHEN 'LSE' THEN 'lease'
+                                   WHEN 'RUE' THEN 'right-of-use and easement'
+                                   WHEN 'ROW' THEN 'right-of-way' END
+                   AS authorization_type,
+               CASE WHEN auth_type_code = 'LSE' THEN auth_number END AS lease_number
+        FROM bsee_decom_cost_total
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.data.bsee.gov/data/decom/total/{seq}" ;
+        rr:class bsee:DecommissioningCostTotal
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:costItemType ;
+        rr:objectMap [ rr:column "item_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:itemCount ;
+        rr:objectMap [ rr:column "item_count" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:totalCostP50 ;
+        rr:objectMap [ rr:column "p50_cost" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:totalCostP70 ;
+        rr:objectMap [ rr:column "p70_cost" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:totalCostP90 ;
+        rr:objectMap [ rr:column "p90_cost" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:totalCostDeterministic ;
+        rr:objectMap [ rr:column "dtr_cost" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationType ;
+        rr:objectMap [ rr:column "authorization_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:authorizationNumber ;
+        rr:objectMap [ rr:column "auth_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate bsee:onLease ;
+        rr:objectMap [
+            rr:template "https://www.data.bsee.gov/data/lease/{lease_number}"
+        ]
+    ] .

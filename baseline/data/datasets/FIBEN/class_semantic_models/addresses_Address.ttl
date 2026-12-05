@@ -1,0 +1,16 @@
+@prefix addresses: <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: address
+addresses:Address a owl:Class ;
+    fiben:Postaladdress fiben:POSTALADDRESS ;
+    fiben:Virtualaddress addresses:VirtualAddress ;
+    fiben:isIndexto fiben:AUTONOMOUSAGENT .
+
+# fiben:Postaladdress
+#   label: Postaladdress
+# fiben:Virtualaddress
+#   label: Virtualaddress
+# fiben:isIndexto
+#   label: isIndexto

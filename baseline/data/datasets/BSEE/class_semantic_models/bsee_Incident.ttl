@@ -1,0 +1,33 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: incident investigation
+# comment: A safety incident.
+bsee:Incident a owl:Class ;
+    bsee:accidentType xsd:string ;
+    bsee:areaBlock xsd:string ;
+    bsee:dateOccurred xsd:date ;
+    bsee:investigationLevel xsd:string ;
+    bsee:investigationStatus xsd:string ;
+    bsee:timeOccurred xsd:string ;
+    bsee:onLease bsee:Lease .
+
+# bsee:accidentType
+#   label: accident type
+# bsee:areaBlock
+#   label: area and block
+#   comment: OCS area code and block number of the incident location, written as one text.
+# bsee:dateOccurred
+#   label: date occurred
+# bsee:investigationLevel
+#   label: investigation level
+#   comment: Whether the incident was investigated by a district office or by an investigation panel.
+# bsee:investigationStatus
+#   label: investigation status
+# bsee:timeOccurred
+#   label: time occurred
+#   comment: Time of day of the incident in 24-hour notation (H:MM).
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

@@ -1,0 +1,11 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-ra: <https://www.gleif.org/ontology/RegistrationAuthority/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: business registry
+# comment: a registry for registering and maintaining information about business entities
+# every gleif-ra:BusinessRegistry is also a: gleif-base:Registry
+gleif-ra:BusinessRegistry a owl:Class ;
+    rdfs:label xsd:string .

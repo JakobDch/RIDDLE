@@ -1,0 +1,17 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellboreCasingAndLeakoffTest is also a: n11:Entity, snap:Continuant
+npdv:WellboreCasingAndLeakoffTest a owl:Class ;
+    npdv:LOTMudDensity xsd:decimal ;
+    npdv:casingDepth xsd:decimal ;
+    npdv:casingDiameter xsd:string ;
+    npdv:casingType xsd:string ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:wellboreHoleDepth xsd:decimal ;
+    npdv:wellboreHoleDiameter xsd:string ;
+    npdv:LOTForWellbore n11:Entity .

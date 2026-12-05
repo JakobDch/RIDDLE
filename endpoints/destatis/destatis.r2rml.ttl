@@ -1,0 +1,431 @@
+@prefix rr:             <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:           <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix qb:             <http://purl.org/linked-data/cube#> .
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
+@prefix sdmx-measure:   <http://purl.org/linked-data/sdmx/2009/measure#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix dstat:          <https://www-genesis.destatis.de/ontology/cube#> .
+@prefix skos:           <http://www.w3.org/2004/02/skos/core#> .
+
+# R2RML: destatis GENESIS tables (EVAS 43312) -> W3C RDF Data Cube observations
+# IRI strategy (same vocabulary as sources/eurostat)
+#   Observation   https://www-genesis.destatis.de/data/{table}/{dims}/{period}
+#                 (all dimensions in the IRI -> the observation is uniquely
+#                  identified by its key, as qb requires)
+#   DataSet       dstat:ds_{table}               (constant, in the ontology)
+#   refArea       http://data.europa.eu/nuts/code/DE
+#                 ^^^ the federation anchor: exactly the NUTS IRI from
+#                     sources/eu_vocabularies that eurostat also uses.
+#                     The source only knows the value DG = Deutschland;
+#                     the mapping DG -> DE happens in SQL (CASE, see below).
+#   Code lists    https://www-genesis.destatis.de/vocab/{list}/{code}
+#                 (the generated skos:ConceptSchemes in ontology/)
+#
+# Pitfalls deliberately handled here
+# 1. rr:datatype is mandatory — otherwise UnknownDatatypeException.
+# 2. rr:template with only one placeholder ("{column}") produces a
+#    relative IRI that Ontop silently appends to http://example.com/base/,
+#    percent-encoding it — without any error message. Exactly this has already
+#    silently broken two datasets. Where a column already contains the
+#    finished IRI (here: nuts_iri, measure_iri, carrier_iri, ...),
+#    `rr:column` + `rr:termType rr:IRI` is therefore used, never a
+#    single-placeholder template.
+# 3. The measured value is xsd:decimal, never mixed with a marker. The
+#    markers are in a separate column (dstat:obsMarker, bound via qb:concept
+#    to sdmx-concept:obsStatus — why not via rdfs:subPropertyOf
+#    is explained in the ontology).
+# 4. Rows without a value ('.' confidential, '...' later, '-' nothing) are
+#    obs_value NULL in SQL. They are emitted as
+#    qb:Observation without sdmx-measure:obsValue but with dstat:obsMarker
+#    (a marker never occurs together with a value).
+# 5. sdmx-dimension:timePeriod is declared in the published SDMX-RDF file with
+#    `rdfs:range rdfs:Resource`; the merged ontology destatis_all.ttl omits
+#    this one axiom, because Ontop otherwise rejects the literal period. In addition, every
+#    observation carries dstat:refYear as xsd:integer so that
+#    years can be aggregated numerically.
+# 6. PG lowercase: all table/column names are lowercase.
+# 7. Do NOT use a CASE alias in the same SELECT as a CROSS JOIN LATERAL
+#    — the IRI columns built here are therefore created in an
+#    INNER subquery whose result the outer query merely
+#    passes through. (No LATERAL here, but the construction is the same and
+#    thus stays robust against later extensions.)
+# 8. qb:measureType is the measure dimension: its object is the measure
+#    concept (LST013/SPE001/...), the corresponding numeric value hangs on
+#    sdmx-measure:obsValue. This is what the qb specification prescribes.
+
+
+# 1. 43312-0001 — plants / net nominal capacity / electricity fed in
+#    per energy carrier. The macro counterpart of mastr.
+<#FeedInObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT
+                jahr, zeit, obs_value, obs_marker,
+                energietraeger_code,
+                'https://www-genesis.destatis.de/data/43312-0001/'
+                    || energietraeger_code || '/' || merkmal_code
+                    || '/' || zeit                          AS obs_iri,
+                'https://www-genesis.destatis.de/vocab/energy-carrier/'
+                    || energietraeger_code                  AS carrier_iri,
+                'https://www-genesis.destatis.de/vocab/measure/'
+                    || merkmal_code                         AS measure_iri,
+                'https://www-genesis.destatis.de/vocab/month/'
+                    || monat_code                           AS month_iri,
+                -- Unit: REUSE of the Eurostat UNIT concepts instead of an
+                -- own list (MW/MWH/NR exist there, cross-checked in
+                -- eurostat/ontology/codelist_unit.ttl) -> both cubes hang
+                -- on the SAME unit IRI and are directly comparable.
+                'https://ec.europa.eu/eurostat/vocab/unit/'
+                    || CASE einheit
+                           WHEN 'Anzahl' THEN 'NR'
+                           WHEN 'MWh'    THEN 'MWH'
+                           ELSE einheit
+                       END                                  AS unit_iri,
+                -- DG (destatis) -> DE (NUTS): the federation anchor.
+                CASE region_code WHEN 'DG'
+                     THEN 'http://data.europa.eu/nuts/code/DE' END AS nuts_iri
+            FROM tab_43312_0001
+            WHERE obs_value IS NOT NULL OR obs_marker IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [
+        rr:column "obs_iri" ; rr:termType rr:IRI ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object dstat:ds_43312_0001
+    ] ;
+    # freq: the survey is monthly -> SDMX COG concept 'M'
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:object <http://purl.org/linked-data/sdmx/2009/code#freq-M>
+    ] ;
+    # the federation anchor: NUTS IRI from eu_vocabularies
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:column "nuts_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dstat:energyCarrier ;
+        rr:objectMap [ rr:column "carrier_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "zeit" ; rr:datatype xsd:gYearMonth ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dstat:refYear ;
+        rr:objectMap [ rr:column "jahr" ; rr:datatype xsd:integer ]
+    ] ;
+    # the measure dimension
+    rr:predicateObjectMap [
+        rr:predicate qb:measureType ;
+        rr:objectMap [ rr:column "measure_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:column "unit_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#FeedInMarker>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT obs_marker,
+                'https://www-genesis.destatis.de/data/43312-0001/'
+                    || energietraeger_code || '/' || merkmal_code
+                    || '/' || zeit AS obs_iri
+            FROM tab_43312_0001
+            WHERE obs_marker IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [ rr:column "obs_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate dstat:obsMarker ;
+        rr:objectMap [ rr:column "obs_marker" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. 43312-0002 — imports/exports of electricity per partner country
+<#TradeObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT
+                jahr, zeit, obs_value, obs_marker,
+                'https://www-genesis.destatis.de/data/43312-0002/'
+                    || land_code || '/' || merkmal_code
+                    || '/' || zeit                          AS obs_iri,
+                'https://www-genesis.destatis.de/vocab/country/'
+                    || land_code                            AS country_iri,
+                'https://www-genesis.destatis.de/vocab/measure/'
+                    || merkmal_code                         AS measure_iri,
+                -- likewise a Eurostat UNIT concept (here always MWh -> MWH)
+                'https://ec.europa.eu/eurostat/vocab/unit/'
+                    || CASE einheit WHEN 'MWh' THEN 'MWH' ELSE einheit END
+                                                            AS unit_iri,
+                CASE region_code WHEN 'DG'
+                     THEN 'http://data.europa.eu/nuts/code/DE' END AS nuts_iri
+            FROM tab_43312_0002
+            WHERE obs_value IS NOT NULL OR obs_marker IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [
+        rr:column "obs_iri" ; rr:termType rr:IRI ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object dstat:ds_43312_0002
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:object <http://purl.org/linked-data/sdmx/2009/code#freq-M>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:column "nuts_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dstat:partnerCountry ;
+        rr:objectMap [ rr:column "country_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "zeit" ; rr:datatype xsd:gYearMonth ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dstat:refYear ;
+        rr:objectMap [ rr:column "jahr" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:measureType ;
+        rr:objectMap [ rr:column "measure_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:column "unit_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#TradeMarker>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT obs_marker,
+                'https://www-genesis.destatis.de/data/43312-0002/'
+                    || land_code || '/' || merkmal_code
+                    || '/' || zeit AS obs_iri
+            FROM tab_43312_0002
+            WHERE obs_marker IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [ rr:column "obs_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate dstat:obsMarker ;
+        rr:objectMap [ rr:column "obs_marker" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. The energy carrier code list — the federation anchor
+# Why the code list is mapped even though it exists as a SKOS ontology
+# ontology/codelist_energy_carrier.ttl contains the same concepts including
+# skos:prefLabel and skos:closeMatch, and this file is passed to Ontop as
+# ontology. Ontop 5.4.0, however, derives only the class membership
+# from it: `?c a skos:Concept` finds 1,034 concepts,
+# `?c skos:prefLabel ?l` and `?c skos:closeMatch ?t` find zero. SKOS
+# annotation and mapping properties lie outside OWL 2 QL and
+# are discarded by the reasoner — cross-measured on the existing eurostat
+# endpoint, same picture there.
+#
+# A federation anchor that cannot be queried is no anchor. The
+# code list is therefore additionally kept relationally (table
+# codelist_energietraeger, generated from the same source) and mapped here.
+# The TTL file remains the publishable SKOS artefact.
+<#EnergyCarrierConcept>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT code, label_de, label_en,
+                'https://www-genesis.destatis.de/vocab/energy-carrier/'
+                    || code AS concept_iri
+            FROM codelist_energietraeger
+        ) s
+    """ ] ;
+    rr:subjectMap [
+        rr:column "concept_iri" ; rr:termType rr:IRI ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:object <https://www-genesis.destatis.de/vocab/energy-carrier>
+    ] ;
+    # original German term — the language policy explicitly requires it
+    # (rr:language, not rr:languageColumn: that only exists in RML)
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_de" ; rr:language "de" ]
+    ] ;
+    # English label, so that the graph is bilingual
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] .
+
+# 3b. The measure code list
+# Same rationale as for the energy carriers (see section 3):
+# ontology/codelist_measure.ttl carries the skos:prefLabel, but Ontop 5.4.0
+# does not serve SKOS annotations from the ontology: `?m skos:prefLabel ?l`
+# on the measures would find nothing, while the energy carriers, kept
+# relationally, return 46 labels.
+#
+# Without labels, SPE001, LST013 and ANL014 would stand in the graph without
+# any meaning: a question about the amount of electricity fed in could only be
+# answered by someone who knows the codes. The code list is therefore
+# also kept relationally (table codelist_merkmal) and mapped here.
+<#MeasureConcept>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT code, label_de, label_en, unit,
+                'https://www-genesis.destatis.de/vocab/measure/'
+                    || code AS concept_iri
+            FROM codelist_merkmal
+        ) s
+    """ ] ;
+    rr:subjectMap [
+        rr:column "concept_iri" ; rr:termType rr:IRI ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:object <https://www-genesis.destatis.de/vocab/measure>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_de" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] .
+
+# Unit of the measure
+# Separate TriplesMap because ANL014 (number of plants) has no unit — better
+# no statement than a wrong one.
+<#MeasureUnit>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT unit,
+                'https://www-genesis.destatis.de/vocab/measure/'
+                    || code AS concept_iri
+            FROM codelist_merkmal WHERE unit IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate <http://purl.org/linked-data/sdmx/2009/attribute#unitMeasure> ;
+        rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ]
+    ] .
+
+# 3c. The partner country code list
+# Same rationale as for the energy carriers (see section 3):
+# ontology/codelist_country.ttl carries the skos:prefLabel, but Ontop 5.4.0
+# does not serve SKOS annotations from the ontology. The country IRIs used by
+# dstat:partnerCountry (.../vocab/country/ST148, ...) are therefore given
+# their labels and notation from the table codelist_country.
+#
+# One TriplesMap per language: each map states skos:prefLabel only once, so
+# untyped counts of skos:prefLabel stay equal to the number of rows.
+<#CountryConcept>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT code, label_de,
+                'https://www-genesis.destatis.de/vocab/country/'
+                    || code AS concept_iri
+            FROM codelist_country
+        ) s
+    """ ] ;
+    rr:subjectMap [
+        rr:column "concept_iri" ; rr:termType rr:IRI ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:object <https://www-genesis.destatis.de/vocab/country>
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_de" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] .
+
+<#CountryLabelEn>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT label_en,
+                'https://www-genesis.destatis.de/vocab/country/'
+                    || code AS concept_iri
+            FROM codelist_country
+        ) s
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] .
+
+# closeMatch to SIEC (eurostat)
+# Separate TriplesMap because the edge only exists for rows with siec_code
+# (WHERE ... IS NOT NULL) — better no statement than a wrong one.
+<#EnergyCarrierSiecMatch>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT
+                'https://www-genesis.destatis.de/vocab/energy-carrier/'
+                    || code AS concept_iri,
+                'https://ec.europa.eu/eurostat/vocab/siec/'
+                    || siec_code AS siec_iri
+            FROM codelist_energietraeger
+            WHERE siec_code IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:closeMatch ;
+        rr:objectMap [ rr:column "siec_iri" ; rr:termType rr:IRI ]
+    ] .
+
+# closeMatch to the mastr technology classes
+<#EnergyCarrierMastrMatch>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT * FROM (
+            SELECT
+                'https://www-genesis.destatis.de/vocab/energy-carrier/'
+                    || code AS concept_iri,
+                'https://marktstammdatenregister.de/ontology/'
+                    || mastr_class AS mastr_iri
+            FROM codelist_energietraeger
+            WHERE mastr_class IS NOT NULL
+        ) s
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:closeMatch ;
+        rr:objectMap [ rr:column "mastr_iri" ; rr:termType rr:IRI ]
+    ] .

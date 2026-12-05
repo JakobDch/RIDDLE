@@ -1,0 +1,19 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Transmission pass document
+cx:TransmissionPassDocument a owl:Class ;
+    cx:documentLink xsd:string ;
+    cx:documentTitle xsd:string ;
+    cx:documentType xsd:string .
+
+# cx:documentLink
+#   label: Document Link
+#   comment: A link referencing to the document.
+# cx:documentTitle
+#   label: Document Title
+#   comment: The header or title of the document
+# cx:documentType
+#   label: document type
+#   comment: Name of the SAMM document collection the entry belongs to (e.g. packagingInstructions, safetyMeasures).

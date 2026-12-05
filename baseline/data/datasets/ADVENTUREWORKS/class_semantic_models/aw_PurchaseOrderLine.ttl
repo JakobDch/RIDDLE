@@ -1,0 +1,40 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Purchase order line
+aw:PurchaseOrderLine a owl:Class ;
+    aw:hasDueDate xsd:dateTime ;
+    aw:hasLineTotal xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOrderQuantity xsd:integer ;
+    aw:hasReceivedQty xsd:decimal ;
+    aw:hasRejectedQty xsd:decimal ;
+    aw:hasStockedQty xsd:decimal ;
+    aw:hasUnitPrice xsd:decimal ;
+    aw:belongsToPurchaseOrder aw:PurchaseOrder ;
+    aw:hasProduct aw:Product .
+
+# aw:hasDueDate
+#   label: has due date
+# aw:hasLineTotal
+#   label: has line total
+#   comment: Per-line subtotal: unit price times (1 - unit price discount) times order quantity for sales order lines, unit price times order quantity for purchase order lines.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOrderQuantity
+#   label: has order quantity
+# aw:hasReceivedQty
+#   label: has received quantity
+# aw:hasRejectedQty
+#   label: has rejected quantity
+# aw:hasStockedQty
+#   label: has stocked quantity
+#   comment: Quantity accepted into inventory: order quantity minus scrapped quantity (work order), received minus rejected quantity (purchase order line).
+# aw:hasUnitPrice
+#   label: has unit price
+# aw:belongsToPurchaseOrder
+#   label: belongs to purchase order
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.

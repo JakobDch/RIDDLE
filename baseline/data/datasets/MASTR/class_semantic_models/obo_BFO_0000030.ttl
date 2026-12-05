@@ -1,0 +1,751 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: object
+# every obo:BFO_0000030 is also a: obo:BFO_0000001, obo:BFO_0000002, obo:BFO_0000004, obo:BFO_0000040
+obo:BFO_0000030 a owl:Class ;
+    mastr:hasAdditionalFuels xsd:string ;
+    mastr:hasAdditionalMainFuel xsd:string ;
+    mastr:hasAddressSupplement xsd:string ;
+    mastr:hasAreaOfUse xsd:string ;
+    mastr:hasAreaTypeIds xsd:string ;
+    mastr:hasAssignedActivePowerOfInverter xsd:decimal ;
+    mastr:hasAssignedBidVolume xsd:string ;
+    mastr:hasAuthority xsd:string ;
+    mastr:hasAwardNumber xsd:string ;
+    mastr:hasAwardNumberAlternative xsd:string ;
+    mastr:hasBalticSeaCluster xsd:string ;
+    mastr:hasBiogasCapacityIncrease xsd:boolean ;
+    mastr:hasBiogasCapacityIncreaseAmount xsd:decimal ;
+    mastr:hasBiogasClaimingOfFlexibilityPremium xsd:boolean ;
+    mastr:hasBiogasDateCapacityIncrease xsd:dateTime ;
+    mastr:hasBiogasDateOfClaimingFlexibilityPremium xsd:dateTime ;
+    mastr:hasBiogasGasProductionCapacity xsd:decimal ;
+    mastr:hasBiogasGasProductionCapacityNotAvailable xsd:boolean ;
+    mastr:hasBiomassType xsd:string ;
+    mastr:hasBiomethaneFirstUse xsd:string ;
+    mastr:hasBiomethaneFirstUseNotAvailable xsd:boolean ;
+    mastr:hasCadastralDistrict xsd:string ;
+    mastr:hasCadastralParcelNumbers xsd:string ;
+    mastr:hasChpMastrNumber xsd:string ;
+    mastr:hasChpMastrNumberChp xsd:string ;
+    mastr:hasChpMastrNumberExtended xsd:string ;
+    mastr:hasCitizenEnergyCompany xsd:boolean ;
+    mastr:hasCity xsd:string ;
+    mastr:hasClaimingOfPaymentUnderEeg xsd:string ;
+    mastr:hasCombinedOperationMastrNumbers xsd:string ;
+    mastr:hasCommissioningDate xsd:dateTime ;
+    mastr:hasCommissioningDateChp xsd:dateTime ;
+    mastr:hasConnectionToExtraHighOrHighVoltage xsd:boolean ;
+    mastr:hasConstructionStartDate xsd:dateTime ;
+    mastr:hasCountry xsd:string ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDataSource1 xsd:string ;
+    mastr:hasDataSource2 xsd:string ;
+    mastr:hasDataSource3 xsd:string ;
+    mastr:hasDate xsd:dateTime ;
+    mastr:hasDateDownload1 xsd:dateTime ;
+    mastr:hasDateDownload2 xsd:dateTime ;
+    mastr:hasDateDownload3 xsd:dateTime ;
+    mastr:hasDeadline xsd:dateTime ;
+    mastr:hasDeadlineNotAvailable xsd:boolean ;
+    mastr:hasDistanceToCoast xsd:decimal ;
+    mastr:hasDistrict xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasEegCommissioningDate xsd:dateTime ;
+    mastr:hasEegMastrNumber xsd:string ;
+    mastr:hasEegMastrNumbereeg xsd:string ;
+    mastr:hasEegMastrNumberextended xsd:string ;
+    mastr:hasEegPlantKey xsd:string ;
+    mastr:hasElectricChpCapacity xsd:decimal ;
+    mastr:hasEmergencyGenerator xsd:boolean ;
+    mastr:hasEnergyCarrier xsd:string ;
+    mastr:hasExclusiveUseInCombinedOperation xsd:boolean ;
+    mastr:hasExclusiveUseOfBiomass xsd:boolean ;
+    mastr:hasFederalState xsd:string ;
+    mastr:hasFeedInType xsd:string ;
+    mastr:hasFileReference xsd:string ;
+    mastr:hasFinalShutdownDate xsd:dateTime ;
+    mastr:hasGridOperatorReviewDate xsd:dateTime ;
+    mastr:hasGridOperatorReviewStatus xsd:string ;
+    mastr:hasGridReserveFromDate xsd:dateTime ;
+    mastr:hasGrossCapacity xsd:decimal ;
+    mastr:hasGrossCapacityExtended xsd:decimal ;
+    mastr:hasHouseNumber xsd:string ;
+    mastr:hasHouseNumberNotAvailable xsd:boolean ;
+    mastr:hasHouseNumberNotFound xsd:boolean ;
+    mastr:hasHubHeight xsd:decimal ;
+    mastr:hasHydroPowerPlantType xsd:string ;
+    mastr:hasIncreaseOfNetNominalCapacityCombinedOperation xsd:decimal ;
+    mastr:hasInflowType xsd:string ;
+    mastr:hasInstalledCapacity xsd:decimal ;
+    mastr:hasKind xsd:string ;
+    mastr:hasLastUpdateDate xsd:dateTime ;
+    mastr:hasLastUpdateDate1 xsd:dateTime ;
+    mastr:hasLastUpdateDateChp xsd:dateTime ;
+    mastr:hasLastUpdateDateEeg xsd:dateTime ;
+    mastr:hasLastUpdateDatePermit xsd:dateTime ;
+    mastr:hasLatitude xsd:decimal ;
+    mastr:hasLinkedUnit xsd:string ;
+    mastr:hasLinkedUnits xsd:string ;
+    mastr:hasLongitude xsd:decimal ;
+    mastr:hasMainFuel xsd:string ;
+    mastr:hasMainOrientation xsd:string ;
+    mastr:hasMainOrientationTiltAngle xsd:string ;
+    mastr:hasManufacturer xsd:string ;
+    mastr:hasMaximumRatedCapacity xsd:decimal ;
+    mastr:hasMunicipality xsd:string ;
+    mastr:hasMunicipalityKey xsd:string ;
+    mastr:hasNameOfElectricityGenerationUnit xsd:string ;
+    mastr:hasNetNominalCapacity xsd:decimal ;
+    mastr:hasNetNominalCapacityGermany xsd:decimal ;
+    mastr:hasNightMarking xsd:boolean ;
+    mastr:hasNorthSeaCluster xsd:string ;
+    mastr:hasNotPresentInMigratedUnits xsd:boolean ;
+    mastr:hasNotPresentInMigratedUnitsExtended xsd:boolean ;
+    mastr:hasNumberOfModules xsd:decimal ;
+    mastr:hasOccupiedArea xsd:decimal ;
+    mastr:hasOperationResumptionDate xsd:dateTime ;
+    mastr:hasOperationsManager xsd:string ;
+    mastr:hasOperatorChangeDate xsd:dateTime ;
+    mastr:hasOperatorChangeRegistrationDate xsd:dateTime ;
+    mastr:hasPartOfBorderPowerPlant xsd:boolean ;
+    mastr:hasPermitMastrNumberExtended xsd:string ;
+    mastr:hasPermitMastrNumberPermit xsd:string ;
+    mastr:hasPilotPlant xsd:boolean ;
+    mastr:hasPlannedCommissioningDate xsd:dateTime ;
+    mastr:hasPlantInCombinedOperation xsd:boolean ;
+    mastr:hasPlantOperationalStatus xsd:string ;
+    mastr:hasPlantRegisterIdentifier xsd:string ;
+    mastr:hasPlantRegisterIdentifierNotAvailable xsd:boolean ;
+    mastr:hasPostalCode xsd:string ;
+    mastr:hasPowerLimitation xsd:string ;
+    mastr:hasPowerPlantBlockName xsd:string ;
+    mastr:hasPowerPlantName xsd:string ;
+    mastr:hasPowerPlantNumber xsd:string ;
+    mastr:hasPowerPlantNumberNotAvailable xsd:boolean ;
+    mastr:hasPrototypePlant xsd:boolean ;
+    mastr:hasPvReportingPortalRegistrationNumber xsd:string ;
+    mastr:hasPvReportingPortalRegistrationNumberNotAvailable xsd:boolean ;
+    mastr:hasRatioOfReferenceYieldToYield10Years xsd:string ;
+    mastr:hasRatioOfReferenceYieldToYield10YearsNotAvailable xsd:boolean ;
+    mastr:hasRatioOfReferenceYieldToYield15Years xsd:string ;
+    mastr:hasRatioOfReferenceYieldToYield15YearsNotAvailable xsd:boolean ;
+    mastr:hasRatioOfReferenceYieldToYield5Years xsd:string ;
+    mastr:hasRatioOfReferenceYieldToYield5YearsNotAvailable xsd:boolean ;
+    mastr:hasRatioOfYieldEstimateToReferenceYield xsd:string ;
+    mastr:hasRatioOfYieldEstimateToReferenceYieldNotAvailable xsd:boolean ;
+    mastr:hasReductionOfElectricityGeneration xsd:boolean ;
+    mastr:hasRegistrationDate xsd:dateTime ;
+    mastr:hasRegistrationDate1 xsd:dateTime ;
+    mastr:hasRegistrationDate2 xsd:dateTime ;
+    mastr:hasRegistrationDate3 xsd:dateTime ;
+    mastr:hasRemoteControllabilityDv xsd:boolean ;
+    mastr:hasRemoteControllabilityNb xsd:boolean ;
+    mastr:hasRequirementsCurtailmentNoiseImmissionControlDaytime xsd:boolean ;
+    mastr:hasReserveTypeUnderEnWG xsd:string ;
+    mastr:hasRestrictionShutdownPowerLimitation xsd:boolean ;
+    mastr:hasRestrictionsShutdownAnimalProtection xsd:boolean ;
+    mastr:hasRestrictionsShutdownIceThrow xsd:boolean ;
+    mastr:hasRestrictionsShutdownNoiseProtectionNight xsd:boolean ;
+    mastr:hasRestrictionsShutdownOther xsd:boolean ;
+    mastr:hasRestrictionsShutdownShadowFlicker xsd:boolean ;
+    mastr:hasRotorBladeDeIcingSystem xsd:boolean ;
+    mastr:hasRotorDiameter xsd:decimal ;
+    mastr:hasSeaArea xsd:string ;
+    mastr:hasSecondaryOrientation xsd:string ;
+    mastr:hasSecondaryOrientationTiltAngle xsd:string ;
+    mastr:hasSecurityStandbyFromDate xsd:dateTime ;
+    mastr:hasSiteCategory xsd:string ;
+    mastr:hasSiteOfOperation xsd:string ;
+    mastr:hasStreet xsd:string ;
+    mastr:hasStreetNotFound xsd:boolean ;
+    mastr:hasTechnology xsd:string ;
+    mastr:hasTemporaryShutdownStartDate xsd:dateTime ;
+    mastr:hasTenantElectricityAssigned xsd:string ;
+    mastr:hasTenantElectricityFirstAssignmentAward xsd:string ;
+    mastr:hasTenantElectricityNotificationDate xsd:dateTime ;
+    mastr:hasTenderAward xsd:boolean ;
+    mastr:hasTenderAwardChp xsd:boolean ;
+    mastr:hasTypeDesignation xsd:string ;
+    mastr:hasUniformOrientationAndTiltAngle xsd:boolean ;
+    mastr:hasUnitMastrNumber xsd:string ;
+    mastr:hasUnitMastrNumberextended xsd:string ;
+    mastr:hasUnitOperationalStatus xsd:string ;
+    mastr:hasUnitOperationalStatusextended xsd:string ;
+    mastr:hasUnitSystemStatus xsd:string ;
+    mastr:hasUnitSystemStatus1 xsd:string ;
+    mastr:hasUnitType xsd:string ;
+    mastr:hasUpgradeIds xsd:string ;
+    mastr:hasUsefulThermalCapacity xsd:decimal ;
+    mastr:hasWaterDepth xsd:string ;
+    mastr:hasWaterRightExpiryDate xsd:dateTime ;
+    mastr:hasWaterRightExpiryDateNotAvailable xsd:boolean ;
+    mastr:hasWaterRightNumber xsd:string ;
+    mastr:hasWeic xsd:string ;
+    mastr:hasWeicDisplayName xsd:string ;
+    mastr:hasWeicNotAvailable xsd:boolean ;
+    mastr:hasWindFarmName xsd:string ;
+    rdfs:label xsd:string ;
+    mastr:hasLocation mastr:Location ;
+    mastr:hasPermit mastr:Permit ;
+    mastr:operatedBy mastr:DeletedMarketActor, mastr:MarketActor .
+
+# mastr:hasAdditionalFuels
+#   label: has additional fuels
+#   comment: Maps MaStR source column 'WeitereBrennstoffe'.
+# mastr:hasAdditionalMainFuel
+#   label: has additional main fuel
+#   comment: Maps MaStR source column 'WeitererHauptbrennstoff'.
+# mastr:hasAddressSupplement
+#   label: has address supplement
+#   comment: Maps MaStR source column 'Adresszusatz'.
+# mastr:hasAreaOfUse
+#   label: has area of use
+#   comment: Maps MaStR source column 'Nutzungsbereich'.
+# mastr:hasAreaTypeIds
+#   label: has area type IDS
+#   comment: Maps MaStR source column 'ArtDerFlaecheIds'.
+# mastr:hasAssignedActivePowerOfInverter
+#   label: has assigned active power of inverter
+#   comment: Maps MaStR source column 'ZugeordneteWirkleistungWechselrichter'.
+# mastr:hasAssignedBidVolume
+#   label: has assigned bid volume
+#   comment: Maps MaStR source column 'ZugeordneteGebotsmenge'.
+# mastr:hasAuthority
+#   label: has authority
+#   comment: Maps MaStR source column 'Behoerde'.
+# mastr:hasAwardNumber
+#   label: has award number
+#   comment: Maps MaStR source column 'Zuschlagsnummer'.
+# mastr:hasAwardNumberAlternative
+#   label: has award number (alternative spelling column)
+#   comment: Maps MaStR source column 'Zuschlagnummer'.
+# mastr:hasBalticSeaCluster
+#   label: has baltic sea cluster
+#   comment: Maps MaStR source column 'ClusterOstsee'.
+# mastr:hasBiogasCapacityIncrease
+#   label: has biogas capacity increase
+#   comment: Maps MaStR source column 'BiogasLeistungserhoehung'.
+# mastr:hasBiogasCapacityIncreaseAmount
+#   label: has biogas capacity increase amount
+#   comment: Maps MaStR source column 'BiogasUmfangLeistungserhoehung'.
+# mastr:hasBiogasClaimingOfFlexibilityPremium
+#   label: has biogas claiming of flexibility premium
+#   comment: Maps MaStR source column 'BiogasInanspruchnahmeFlexiPraemie'.
+# mastr:hasBiogasDateCapacityIncrease
+#   label: has biogas date capacity increase
+#   comment: Maps MaStR source column 'BiogasDatumLeistungserhoehung'.
+# mastr:hasBiogasDateOfClaimingFlexibilityPremium
+#   label: has biogas date of claiming flexibility premium
+#   comment: Maps MaStR source column 'BiogasDatumInanspruchnahmeFlexiPraemie'.
+# mastr:hasBiogasGasProductionCapacity
+#   label: has biogas gas production capacity
+#   comment: Maps MaStR source column 'BiogasGaserzeugungskapazitaet'.
+# mastr:hasBiogasGasProductionCapacityNotAvailable
+#   label: has biogas gas production capacity not available
+#   comment: Maps MaStR source column 'BiogasGaserzeugungskapazitaet_nv'.
+# mastr:hasBiomassType
+#   label: has biomass type
+#   comment: Maps MaStR source column 'Biomasseart'.
+# mastr:hasBiomethaneFirstUse
+#   label: has biomethane first use
+#   comment: Maps MaStR source column 'BiomethanErstmaligerEinsatz'.
+# mastr:hasBiomethaneFirstUseNotAvailable
+#   label: has biomethane first use not available
+#   comment: Maps MaStR source column 'BiomethanErstmaligerEinsatz_nv'.
+# mastr:hasCadastralDistrict
+#   label: has cadastral district
+#   comment: Maps MaStR source column 'Gemarkung'.
+# mastr:hasCadastralParcelNumbers
+#   label: has cadastral parcel numbers
+#   comment: Maps MaStR source column 'FlurFlurstuecknummern'.
+# mastr:hasChpMastrNumber
+#   label: has CHP MaStR number
+#   comment: Maps MaStR source column 'KwkMastrNummer'.
+# mastr:hasChpMastrNumberChp
+#   label: has CHP MaStR number (CHP)
+#   comment: Maps MaStR source column 'KwkMastrNummer_kwk'.
+# mastr:hasChpMastrNumberExtended
+#   label: has CHP MaStR number (extended)
+#   comment: Maps MaStR source column 'KwkMastrNummer_extended'.
+# mastr:hasCitizenEnergyCompany
+#   label: has citizen energy company
+#   comment: Maps MaStR source column 'Buergerenergie'.
+# mastr:hasCity
+#   label: has city
+#   comment: Maps MaStR source column 'Ort'.
+# mastr:hasClaimingOfPaymentUnderEeg
+#   label: has claiming of payment under EEG
+#   comment: Maps MaStR source column 'InanspruchnahmeZahlungNachEeg'.
+# mastr:hasCombinedOperationMastrNumbers
+#   label: has combined operation MaStR numbers
+#   comment: Maps MaStR source column 'MastrNummernKombibetrieb'.
+# mastr:hasCommissioningDate
+#   label: has commissioning date
+#   comment: Maps MaStR source column 'Inbetriebnahmedatum'.
+# mastr:hasCommissioningDateChp
+#   label: has commissioning date (CHP)
+#   comment: Maps MaStR source column 'Inbetriebnahmedatum_kwk'.
+# mastr:hasConnectionToExtraHighOrHighVoltage
+#   label: has connection to extra high or high voltage
+#   comment: Maps MaStR source column 'AnschlussAnHoechstOderHochSpannung'.
+# mastr:hasConstructionStartDate
+#   label: has construction start date
+#   comment: Maps MaStR source column 'DatumBaubeginn'.
+# mastr:hasCountry
+#   label: has country
+#   comment: Maps MaStR source column 'Land'.
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDataSource1
+#   label: has data source1
+#   comment: Maps MaStR source column 'DatenQuelle_1'.
+# mastr:hasDataSource2
+#   label: has data source2
+#   comment: Maps MaStR source column 'DatenQuelle_2'.
+# mastr:hasDataSource3
+#   label: has data source3
+#   comment: Maps MaStR source column 'DatenQuelle_3'.
+# mastr:hasDate
+#   label: has date
+#   comment: Maps MaStR source column 'Datum'.
+# mastr:hasDateDownload1
+#   label: has date download1
+#   comment: Maps MaStR source column 'DatumDownload_1'.
+# mastr:hasDateDownload2
+#   label: has date download2
+#   comment: Maps MaStR source column 'DatumDownload_2'.
+# mastr:hasDateDownload3
+#   label: has date download3
+#   comment: Maps MaStR source column 'DatumDownload_3'.
+# mastr:hasDeadline
+#   label: has deadline
+#   comment: Maps MaStR source column 'Frist'.
+# mastr:hasDeadlineNotAvailable
+#   label: has deadline not available
+#   comment: Maps MaStR source column 'Frist_nv'.
+# mastr:hasDistanceToCoast
+#   label: has distance to coast
+#   comment: Maps MaStR source column 'Kuestenentfernung'.
+# mastr:hasDistrict
+#   label: has district
+#   comment: Maps MaStR source column 'Landkreis'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasEegCommissioningDate
+#   label: has EEG commissioning date
+#   comment: Maps MaStR source column 'EegInbetriebnahmedatum'.
+# mastr:hasEegMastrNumber
+#   label: has EEG MaStR number
+#   comment: Maps MaStR source column 'EegMastrNummer'.
+# mastr:hasEegMastrNumbereeg
+#   label: has EEG MaStR numbereeg
+#   comment: Maps MaStR source column 'EegMastrNummer_eeg'.
+# mastr:hasEegMastrNumberextended
+#   label: has EEG MaStR numberextended
+#   comment: Maps MaStR source column 'EegMastrNummer_extended'.
+# mastr:hasEegPlantKey
+#   label: has EEG plant key
+#   comment: Maps MaStR source column 'AnlagenschluesselEeg'.
+# mastr:hasElectricChpCapacity
+#   label: has electric CHP capacity
+#   comment: Maps MaStR source column 'ElektrischeKwkLeistung'.
+# mastr:hasEmergencyGenerator
+#   label: has emergency generator
+#   comment: Maps MaStR source column 'Notstromaggregat'.
+# mastr:hasEnergyCarrier
+#   label: has energy carrier
+#   comment: Maps MaStR source column 'Energietraeger'.
+# mastr:hasExclusiveUseInCombinedOperation
+#   label: has exclusive use in combined operation
+#   comment: Maps MaStR source column 'AusschliesslicheVerwendungImKombibetrieb'.
+# mastr:hasExclusiveUseOfBiomass
+#   label: has exclusive use of biomass
+#   comment: Maps MaStR source column 'AusschliesslicheVerwendungBiomasse'.
+# mastr:hasFederalState
+#   label: has federal state
+#   comment: Maps MaStR source column 'Bundesland'.
+# mastr:hasFeedInType
+#   label: has feed in type
+#   comment: Maps MaStR source column 'Einspeisungsart'.
+# mastr:hasFileReference
+#   label: has file reference
+#   comment: Maps MaStR source column 'Aktenzeichen'.
+# mastr:hasFinalShutdownDate
+#   label: has final shutdown date
+#   comment: Maps MaStR source column 'DatumEndgueltigeStilllegung'.
+# mastr:hasGridOperatorReviewDate
+#   label: has grid operator review date
+#   comment: Maps MaStR source column 'NetzbetreiberpruefungDatum'.
+# mastr:hasGridOperatorReviewStatus
+#   label: has grid operator review status
+#   comment: Maps MaStR source column 'NetzbetreiberpruefungStatus'.
+# mastr:hasGridReserveFromDate
+#   label: has grid reserve from date
+#   comment: Maps MaStR source column 'NetzreserveAbDatum'.
+# mastr:hasGrossCapacity
+#   label: has gross capacity
+#   comment: Maps MaStR source column 'Bruttoleistung'.
+# mastr:hasGrossCapacityExtended
+#   label: has gross capacity extended
+#   comment: Maps MaStR source column 'Bruttoleistung_extended'.
+# mastr:hasHouseNumber
+#   label: has house number
+#   comment: Maps MaStR source column 'Hausnummer'.
+# mastr:hasHouseNumberNotAvailable
+#   label: has house number not available
+#   comment: Maps MaStR source column 'Hausnummer_nv'.
+# mastr:hasHouseNumberNotFound
+#   label: has house number not found
+#   comment: Maps MaStR source column 'HausnummerNichtGefunden'.
+# mastr:hasHubHeight
+#   label: has hub height
+#   comment: Maps MaStR source column 'Nabenhoehe'.
+# mastr:hasHydroPowerPlantType
+#   label: has hydro power plant type
+#   comment: Maps MaStR source column 'ArtDerWasserkraftanlage'.
+# mastr:hasIncreaseOfNetNominalCapacityCombinedOperation
+#   label: has increase of net nominal capacity combined operation
+#   comment: Maps MaStR source column 'SteigerungNettonennleistungKombibetrieb'.
+# mastr:hasInflowType
+#   label: has inflow type
+#   comment: Maps MaStR source column 'ArtDesZuflusses'.
+# mastr:hasInstalledCapacity
+#   label: has installed capacity
+#   comment: Maps MaStR source column 'InstallierteLeistung'.
+# mastr:hasKind
+#   label: has kind
+#   comment: Maps MaStR source column 'Art'.
+# mastr:hasLastUpdateDate
+#   label: has last update date
+#   comment: Maps MaStR source column 'DatumLetzeAktualisierung'.
+# mastr:hasLastUpdateDate1
+#   label: has last update date 1
+#   comment: Maps MaStR source column 'DatumLetzteAktualisierung_1'.
+# mastr:hasLastUpdateDateChp
+#   label: has last update date (CHP)
+#   comment: Maps MaStR source column 'DatumLetzteAktualisierung_kwk'.
+# mastr:hasLastUpdateDateEeg
+#   label: has last update date (EEG)
+#   comment: Maps MaStR source column 'DatumLetzteAktualisierung_eeg'.
+# mastr:hasLastUpdateDatePermit
+#   label: has last update date (permit)
+#   comment: Maps MaStR source column 'DatumLetzteAktualisierung_permit'.
+# mastr:hasLatitude
+#   label: has latitude
+#   comment: Maps MaStR source column 'Breitengrad'.
+# mastr:hasLinkedUnit
+#   label: has linked unit
+#   comment: Maps MaStR source column 'VerknuepfteEinheit'.
+# mastr:hasLinkedUnits
+#   label: has linked units
+#   comment: Maps MaStR source column 'VerknuepfteEinheiten'.
+# mastr:hasLongitude
+#   label: has longitude
+#   comment: Maps MaStR source column 'Laengengrad'.
+# mastr:hasMainFuel
+#   label: has main fuel
+#   comment: Maps MaStR source column 'Hauptbrennstoff'.
+# mastr:hasMainOrientation
+#   label: has main orientation
+#   comment: Maps MaStR source column 'Hauptausrichtung'.
+# mastr:hasMainOrientationTiltAngle
+#   label: has main orientation tilt angle
+#   comment: Maps MaStR source column 'HauptausrichtungNeigungswinkel'.
+# mastr:hasManufacturer
+#   label: has manufacturer
+#   comment: Maps MaStR source column 'Hersteller'.
+# mastr:hasMaximumRatedCapacity
+#   label: has maximum rated capacity
+#   comment: Maps MaStR source column 'Hoechstbemessungsleistung'.
+# mastr:hasMunicipality
+#   label: has municipality
+#   comment: Maps MaStR source column 'Gemeinde'.
+# mastr:hasMunicipalityKey
+#   label: has municipality key
+#   comment: Maps MaStR source column 'Gemeindeschluessel'.
+# mastr:hasNameOfElectricityGenerationUnit
+#   label: has name of electricity generation unit
+#   comment: Maps MaStR source column 'NameStromerzeugungseinheit'.
+# mastr:hasNetNominalCapacity
+#   label: has net nominal capacity
+#   comment: Maps MaStR source column 'Nettonennleistung'.
+# mastr:hasNetNominalCapacityGermany
+#   label: has net nominal capacity germany
+#   comment: Maps MaStR source column 'NettonennleistungDeutschland'.
+# mastr:hasNightMarking
+#   label: has night marking
+#   comment: Maps MaStR source column 'Nachtkennzeichen'.
+# mastr:hasNorthSeaCluster
+#   label: has north sea cluster
+#   comment: Maps MaStR source column 'ClusterNordsee'.
+# mastr:hasNotPresentInMigratedUnits
+#   label: has not present in migrated units
+#   comment: Maps MaStR source column 'NichtVorhandenInMigriertenEinheiten'.
+# mastr:hasNotPresentInMigratedUnitsExtended
+#   label: has not present in migrated units (extended)
+#   comment: Maps MaStR source column 'NichtVorhandenInMigriertenEinheiten_extended'.
+# mastr:hasNumberOfModules
+#   label: has number of modules
+#   comment: Maps MaStR source column 'AnzahlModule'.
+# mastr:hasOccupiedArea
+#   label: has occupied area
+#   comment: Maps MaStR source column 'InAnspruchGenommeneFlaeche'.
+# mastr:hasOperationResumptionDate
+#   label: has operation resumption date
+#   comment: Maps MaStR source column 'DatumWiederaufnahmeBetrieb'.
+# mastr:hasOperationsManager
+#   label: has operations manager
+#   comment: Maps MaStR source column 'Einsatzverantwortlicher'.
+# mastr:hasOperatorChangeDate
+#   label: has operator change date
+#   comment: Maps MaStR source column 'DatumDesBetreiberwechsels'.
+# mastr:hasOperatorChangeRegistrationDate
+#   label: has operator change registration date
+#   comment: Maps MaStR source column 'DatumRegistrierungDesBetreiberwechsels'.
+# mastr:hasPartOfBorderPowerPlant
+#   label: has part of border power plant
+#   comment: Maps MaStR source column 'BestandteilGrenzkraftwerk'.
+# mastr:hasPermitMastrNumberExtended
+#   label: has permit MaStR number extended
+#   comment: Maps MaStR source column 'GenMastrNummer_extended'.
+# mastr:hasPermitMastrNumberPermit
+#   label: has permit MaStR number permit
+#   comment: Maps MaStR source column 'GenMastrNummer_permit'.
+# mastr:hasPilotPlant
+#   label: has pilot plant
+#   comment: Maps MaStR source column 'PilotAnlage'.
+# mastr:hasPlannedCommissioningDate
+#   label: has planned commissioning date
+#   comment: Maps MaStR source column 'GeplantesInbetriebnahmedatum'.
+# mastr:hasPlantInCombinedOperation
+#   label: has plant in combined operation
+#   comment: Maps MaStR source column 'AnlageIstImKombibetrieb'.
+# mastr:hasPlantOperationalStatus
+#   label: has plant operational status
+#   comment: Maps MaStR source column 'AnlageBetriebsstatus'.
+# mastr:hasPlantRegisterIdentifier
+#   label: has plant register identifier
+#   comment: Maps MaStR source column 'AnlagenkennzifferAnlagenregister'.
+# mastr:hasPlantRegisterIdentifierNotAvailable
+#   label: has plant register identifier not available
+#   comment: Maps MaStR source column 'AnlagenkennzifferAnlagenregister_nv'.
+# mastr:hasPostalCode
+#   label: has postal code
+#   comment: Maps MaStR source column 'Postleitzahl'.
+# mastr:hasPowerLimitation
+#   label: has power limitation
+#   comment: Maps MaStR source column 'Leistungsbegrenzung'.
+# mastr:hasPowerPlantBlockName
+#   label: has power plant block name
+#   comment: Maps MaStR source column 'NameKraftwerksblock'.
+# mastr:hasPowerPlantName
+#   label: has power plant name
+#   comment: Maps MaStR source column 'NameKraftwerk'.
+# mastr:hasPowerPlantNumber
+#   label: has power plant number
+#   comment: Maps MaStR source column 'Kraftwerksnummer'.
+# mastr:hasPowerPlantNumberNotAvailable
+#   label: has power plant number not available
+#   comment: Maps MaStR source column 'Kraftwerksnummer_nv'.
+# mastr:hasPrototypePlant
+#   label: has prototype plant
+#   comment: Maps MaStR source column 'PrototypAnlage'.
+# mastr:hasPvReportingPortalRegistrationNumber
+#   label: has PV reporting portal registration number
+#   comment: Maps MaStR source column 'RegistrierungsnummerPvMeldeportal'.
+# mastr:hasPvReportingPortalRegistrationNumberNotAvailable
+#   label: has PV reporting portal registration number not available
+#   comment: Maps MaStR source column 'RegistrierungsnummerPvMeldeportal_nv'.
+# mastr:hasRatioOfReferenceYieldToYield10Years
+#   label: has ratio of reference yield to yield10 years
+#   comment: Maps MaStR source column 'VerhaeltnisReferenzertragErtrag10Jahre'.
+# mastr:hasRatioOfReferenceYieldToYield10YearsNotAvailable
+#   label: has ratio of reference yield to yield10 years not available
+#   comment: Maps MaStR source column 'VerhaeltnisReferenzertragErtrag10Jahre_nv'.
+# mastr:hasRatioOfReferenceYieldToYield15Years
+#   label: has ratio of reference yield to yield15 years
+#   comment: Maps MaStR source column 'VerhaeltnisReferenzertragErtrag15Jahre'.
+# mastr:hasRatioOfReferenceYieldToYield15YearsNotAvailable
+#   label: has ratio of reference yield to yield15 years not available
+#   comment: Maps MaStR source column 'VerhaeltnisReferenzertragErtrag15Jahre_nv'.
+# mastr:hasRatioOfReferenceYieldToYield5Years
+#   label: has ratio of reference yield to yield5 years
+#   comment: Maps MaStR source column 'VerhaeltnisReferenzertragErtrag5Jahre'.
+# mastr:hasRatioOfReferenceYieldToYield5YearsNotAvailable
+#   label: has ratio of reference yield to yield5 years not available
+#   comment: Maps MaStR source column 'VerhaeltnisReferenzertragErtrag5Jahre_nv'.
+# mastr:hasRatioOfYieldEstimateToReferenceYield
+#   label: has ratio of yield estimate to reference yield
+#   comment: Maps MaStR source column 'VerhaeltnisErtragsschaetzungReferenzertrag'.
+# mastr:hasRatioOfYieldEstimateToReferenceYieldNotAvailable
+#   label: has ratio of yield estimate to reference yield not available
+#   comment: Maps MaStR source column 'VerhaeltnisErtragsschaetzungReferenzertrag_nv'.
+# mastr:hasReductionOfElectricityGeneration
+#   label: has reduction of electricity generation
+#   comment: Maps MaStR source column 'MinderungStromerzeugung'.
+# mastr:hasRegistrationDate
+#   label: has registration date
+#   comment: Maps MaStR source column 'Registrierungsdatum'.
+# mastr:hasRegistrationDate1
+#   label: has registration date 1
+#   comment: Maps MaStR source column 'Registrierungsdatum_1'.
+# mastr:hasRegistrationDate2
+#   label: has registration date 2
+#   comment: Maps MaStR source column 'Registrierungsdatum_2'.
+# mastr:hasRegistrationDate3
+#   label: has registration date 3
+#   comment: Maps MaStR source column 'Registrierungsdatum_3'.
+# mastr:hasRemoteControllabilityDv
+#   label: has remote controllability DV
+#   comment: Maps MaStR source column 'FernsteuerbarkeitDv'.
+# mastr:hasRemoteControllabilityNb
+#   label: has remote controllability NB
+#   comment: Maps MaStR source column 'FernsteuerbarkeitNb'.
+# mastr:hasRequirementsCurtailmentNoiseImmissionControlDaytime
+#   label: has requirements curtailment noise immission control daytime
+#   comment: Maps MaStR source column 'AuflagenAbschaltungSchallimmissionsschutzTagsueber'.
+# mastr:hasReserveTypeUnderEnWG
+#   label: has reserve type under the EnWG
+#   comment: Maps MaStR source column 'ReserveartNachDemEnWG'.
+# mastr:hasRestrictionShutdownPowerLimitation
+#   label: has restriction shutdown power limitation
+#   comment: Maps MaStR source column 'AuflageAbschaltungLeistungsbegrenzung'.
+# mastr:hasRestrictionsShutdownAnimalProtection
+#   label: has restrictions shutdown animal protection
+#   comment: Maps MaStR source column 'AuflagenAbschaltungTierschutz'.
+# mastr:hasRestrictionsShutdownIceThrow
+#   label: has restrictions shutdown ice throw
+#   comment: Maps MaStR source column 'AuflagenAbschaltungEiswurf'.
+# mastr:hasRestrictionsShutdownNoiseProtectionNight
+#   label: has restrictions shutdown noise protection at night
+#   comment: Maps MaStR source column 'AuflagenAbschaltungSchallimmissionsschutzNachts'.
+# mastr:hasRestrictionsShutdownOther
+#   label: has restrictions shutdown other
+#   comment: Maps MaStR source column 'AuflagenAbschaltungSonstige'.
+# mastr:hasRestrictionsShutdownShadowFlicker
+#   label: has restrictions shutdown shadow flicker
+#   comment: Maps MaStR source column 'AuflagenAbschaltungSchattenwurf'.
+# mastr:hasRotorBladeDeIcingSystem
+#   label: has rotor blade de icing system
+#   comment: Maps MaStR source column 'Rotorblattenteisungssystem'.
+# mastr:hasRotorDiameter
+#   label: has rotor diameter
+#   comment: Maps MaStR source column 'Rotordurchmesser'.
+# mastr:hasSeaArea
+#   label: has sea area
+#   comment: Maps MaStR source column 'Seelage'.
+# mastr:hasSecondaryOrientation
+#   label: has secondary orientation
+#   comment: Maps MaStR source column 'Nebenausrichtung'.
+# mastr:hasSecondaryOrientationTiltAngle
+#   label: has secondary orientation tilt angle
+#   comment: Maps MaStR source column 'NebenausrichtungNeigungswinkel'.
+# mastr:hasSecurityStandbyFromDate
+#   label: has security standby from date
+#   comment: Maps MaStR source column 'SicherheitsbereitschaftAbDatum'.
+# mastr:hasSiteCategory
+#   label: has site category
+#   comment: Maps MaStR source column 'Lage'.
+# mastr:hasSiteOfOperation
+#   label: has site of operation
+#   comment: Maps MaStR source column 'Einsatzort'.
+# mastr:hasStreet
+#   label: has street
+#   comment: Maps MaStR source column 'Strasse'.
+# mastr:hasStreetNotFound
+#   label: has street not found
+#   comment: Maps MaStR source column 'StrasseNichtGefunden'.
+# mastr:hasTechnology
+#   label: has technology
+#   comment: Maps MaStR source column 'Technologie'.
+# mastr:hasTemporaryShutdownStartDate
+#   label: has temporary shutdown start date
+#   comment: Maps MaStR source column 'DatumBeginnVoruebergehendeStilllegung'.
+# mastr:hasTenantElectricityAssigned
+#   label: has tenant electricity assigned
+#   comment: Maps MaStR source column 'MieterstromZugeordnet'.
+# mastr:hasTenantElectricityFirstAssignmentAward
+#   label: has tenant electricity first assignment award
+#   comment: Maps MaStR source column 'MieterstromErsteZuordnungZuschlag'.
+# mastr:hasTenantElectricityNotificationDate
+#   label: has tenant electricity notification date
+#   comment: Maps MaStR source column 'MieterstromMeldedatum'.
+# mastr:hasTenderAward
+#   label: has tender award
+#   comment: Maps MaStR source column 'AusschreibungZuschlag'.
+# mastr:hasTenderAwardChp
+#   label: has tender award (CHP)
+#   comment: Maps MaStR source column 'AusschreibungZuschlag_kwk'.
+# mastr:hasTypeDesignation
+#   label: has type designation
+#   comment: Maps MaStR source column 'Typenbezeichnung'.
+# mastr:hasUniformOrientationAndTiltAngle
+#   label: has uniform orientation and tilt angle
+#   comment: Maps MaStR source column 'EinheitlicheAusrichtungUndNeigungswinkel'.
+# mastr:hasUnitMastrNumber
+#   label: has unit MaStR number
+#   comment: Maps MaStR source column 'EinheitMastrNummer'.
+# mastr:hasUnitMastrNumberextended
+#   label: has unit MaStR numberextended
+#   comment: Maps MaStR source column 'EinheitMastrNummer_extended'.
+# mastr:hasUnitOperationalStatus
+#   label: has unit operational status
+#   comment: Maps MaStR source column 'EinheitBetriebsstatus'.
+# mastr:hasUnitOperationalStatusextended
+#   label: has unit operational statusextended
+#   comment: Maps MaStR source column 'EinheitBetriebsstatus_extended'.
+# mastr:hasUnitSystemStatus
+#   label: has unit system status
+#   comment: Maps MaStR source column 'EinheitSystemstatus'.
+# mastr:hasUnitSystemStatus1
+#   label: has unit system status1
+#   comment: Maps MaStR source column 'EinheitSystemstatus_1'.
+# mastr:hasUnitType
+#   label: has unit type
+#   comment: Maps MaStR source column 'Einheittyp'.
+# mastr:hasUpgradeIds
+#   label: has upgrade IDS
+#   comment: Maps MaStR source column 'ErtuechtigungIds'.
+# mastr:hasUsefulThermalCapacity
+#   label: has useful thermal capacity
+#   comment: Maps MaStR source column 'ThermischeNutzleistung'.
+# mastr:hasWaterDepth
+#   label: has water depth
+#   comment: Maps MaStR source column 'Wassertiefe'.
+# mastr:hasWaterRightExpiryDate
+#   label: has water right expiry date
+#   comment: Maps MaStR source column 'WasserrechtAblaufdatum'.
+# mastr:hasWaterRightExpiryDateNotAvailable
+#   label: has water right expiry date not available
+#   comment: Maps MaStR source column 'WasserrechtAblaufdatum_nv'.
+# mastr:hasWaterRightNumber
+#   label: has water right number
+#   comment: Maps MaStR source column 'WasserrechtsNummer'.
+# mastr:hasWeic
+#   label: has WEIC
+#   comment: Maps MaStR source column 'Weic'.
+# mastr:hasWeicDisplayName
+#   label: has WEIC display name
+#   comment: Maps MaStR source column 'WeicDisplayName'.
+# mastr:hasWeicNotAvailable
+#   label: has WEIC not available
+#   comment: Maps MaStR source column 'Weic_nv'.
+# mastr:hasWindFarmName
+#   label: has wind farm name
+#   comment: Maps MaStR source column 'NameWindpark'.
+# mastr:hasLocation
+#   label: has location
+#   comment: Derived from MaStR source column 'LokationMastrNummer'.
+# mastr:hasPermit
+#   label: has permit
+#   comment: Derived from MaStR source column 'GenMastrNummer'.
+# mastr:operatedBy
+#   label: operated by
+#   comment: Derived from MaStR source column 'AnlagenbetreiberMastrNummer'.

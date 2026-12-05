@@ -1,0 +1,6 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Indicator name
+# comment: Description of the meaning of the impact indicator. (based on eILCD)
+oriont:IndicatorName a owl:Class .

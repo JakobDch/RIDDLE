@@ -1,0 +1,2188 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://catenax.example.org/ontology/batch/3.0.0#Batch> a owl:Class ;
+    rdfs:label "Batch"@en ;
+    rdfs:comment "A batch is a quantity of(semi-)finished products or(raw)material product that have been produced under the same circumstances(e.g. same production location), as specified groups or amounts, within a certain time frame. Every batch can differ in the number or amount of products. Different batches can have varied specifications, e.g., different colors. A batch is identified via a Batch ID."@en .
+
+<https://catenax.example.org/ontology/batch/3.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X Identifier"@en ;
+    rdfs:comment "The fully anonymous Catena-X ID of the batch, valid for the Catena-X dataspace."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/batch/3.0.0#country> a owl:DatatypeProperty ;
+    rdfs:label "Country code"@en ;
+    rdfs:comment "Country code where the part was manufactured"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/batch/3.0.0#date> a owl:DatatypeProperty ;
+    rdfs:label "Production Date"@en ;
+    rdfs:comment "Timestamp of the manufacturing date as the final step in production process(e.g. final quality check, ready-for-shipment event)"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/batch/3.0.0#key> a owl:DatatypeProperty ;
+    rdfs:label "Identifier Key"@en ;
+    rdfs:comment "The key of a local identifier."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/batch/3.0.0#localIdentifiers> a owl:ObjectProperty ;
+    rdfs:label "Local Identifiers"@en ;
+    rdfs:comment "A local identifier enables identification of a part in a specific dataspace, but is not unique in Catena-X dataspace. Multiple local identifiers may exist."@en ;
+    rdfs:range <https://catenax.example.org/ontology/batch/3.0.0#KeyValueList> .
+
+<https://catenax.example.org/ontology/batch/3.0.0#manufacturerPartId> a owl:DatatypeProperty ;
+    rdfs:label "Manufacturer Part ID"@en ;
+    rdfs:comment "Part ID as assigned by the manufacturer of the part. The Part ID identifies the part(as designed)in the manufacturer`s dataspace. The Part ID does not reference a specific instance of a part and thus should not be confused with the serial number or batch number."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/batch/3.0.0#manufacturingInformation> a owl:ObjectProperty ;
+    rdfs:label "Manufacturing Information"@en ;
+    rdfs:comment "Information from manufacturing process, such as manufacturing date and manufacturing country"@en ;
+    rdfs:range <https://catenax.example.org/ontology/batch/3.0.0#ManufacturingEntity> .
+
+<https://catenax.example.org/ontology/batch/3.0.0#nameAtManufacturer> a owl:DatatypeProperty ;
+    rdfs:label "Name at Manufacturer"@en ;
+    rdfs:comment "Name of the part as assigned by the manufacturer"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/batch/3.0.0#partTypeInformation> a owl:ObjectProperty ;
+    rdfs:label "Part Type Information"@en ;
+    rdfs:comment "The part type of which the batch has been instantiated of."@en ;
+    rdfs:range <https://catenax.example.org/ontology/batch/3.0.0#PartTypeInformationEntity> .
+
+<https://catenax.example.org/ontology/batch/3.0.0#value> a owl:DatatypeProperty ;
+    rdfs:label "Identifier Value"@en ;
+    rdfs:comment "The value of an identifier."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#JustInSequencePart> a owl:Class ;
+    rdfs:label "Just in Sequence Part"@en ;
+    rdfs:comment "A just-in-sequence part is an instantiation of a (design-)part, where the particular instantiation can be uniquely identified by means of a combination of several IDs related to a just-in-sequence process."@en .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X Identifier"@en ;
+    rdfs:comment "The fully anonymous Catena-X ID of the just-in-sequence part, valid for the Catena-X dataspace."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#country> a owl:DatatypeProperty ;
+    rdfs:label "Country code"@en ;
+    rdfs:comment "Country code where the part was manufactured"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#customerPartId> a owl:DatatypeProperty ;
+    rdfs:label "Customer Part ID"@en ;
+    rdfs:comment """Part ID as assigned by the customer of the part. The customer Part ID identifies the part (as designed)in the customer`s dataspace. The Part ID does not reference a specific instance of a part and thus should not be confused with the serial number or any other instance IDs. 
+If no specific part ID exists a part family ID may be substituted for it.
+"""@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#date> a owl:DatatypeProperty ;
+    rdfs:label "Production Date"@en ;
+    rdfs:comment "Timestamp of the manufacturing date as the final step in production process (e.g. final quality check, ready-for-shipment event)"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#key> a owl:DatatypeProperty ;
+    rdfs:label "Identifier Key"@en ;
+    rdfs:comment "The key of a local identifier. "@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#localIdentifiers> a owl:ObjectProperty ;
+    rdfs:label "Local Identifiers"@en ;
+    rdfs:comment "A local identifier enables identification of a part in a specific dataspace, but is not unique in Catena-X dataspace. Multiple local identifiers may exist."@en ;
+    rdfs:range <https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#KeyValueList> .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#manufacturerPartId> a owl:DatatypeProperty ;
+    rdfs:label "Manufacturer Part ID"@en ;
+    rdfs:comment """Part ID as assigned by the manufacturer of the part. The manufacturer Part ID identifies the part (as designed)in the manufacturer`s dataspace. The Part ID does not reference a specific instance of a part and thus should not be confused with the serial number or any other instance IDs. 
+If no specific part ID exists a part family ID may be substituted for it."""@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#manufacturingInformation> a owl:ObjectProperty ;
+    rdfs:label "Manufacturing Information"@en ;
+    rdfs:comment "Information from manufacturing process, such as manufacturing date and manufacturing country"@en ;
+    rdfs:range <https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#ManufacturingEntity> .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#nameAtCustomer> a owl:DatatypeProperty ;
+    rdfs:label "Name at Customer"@en ;
+    rdfs:comment "Name of the part as assigned by the customer"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#nameAtManufacturer> a owl:DatatypeProperty ;
+    rdfs:label "Name at Manufacturer"@en ;
+    rdfs:comment "Name of the part as assigned by the manufacturer"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#partTypeInformation> a owl:ObjectProperty ;
+    rdfs:label "Part Type Information"@en ;
+    rdfs:comment "The part type or part family from which the just-in-sequence part has been instantiated."@en ;
+    rdfs:range <https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#PartTypeInformationEntity> .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#value> a owl:DatatypeProperty ;
+    rdfs:label "Identifier Value"@en ;
+    rdfs:comment "The value of an identifier."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#PartAsSpecified> a owl:Class ;
+    rdfs:label "Part as Specified"@en ;
+    rdfs:comment "The aspect model PartAsSpecified belongs to the Part Catalogue. A PartAsSpecified represents a certain OEM catalog part on part number level. Providing a digital representation of the part as specified by the OEM. The link to the serialized part is done via the partId, this can only be done if the respective DT was provided by the supplier within the value chain."@en .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X ID"@en ;
+    rdfs:comment "The unique ID within Catena-X"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#itemCategory> a owl:DatatypeProperty ;
+    rdfs:label "Item Category"@en ;
+    rdfs:comment "The item category (component, product, software, assembly, tool, raw material) the part belongs to"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#key> a owl:DatatypeProperty ;
+    rdfs:label "Key"@en ;
+    rdfs:comment "Key within the classification"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#nameAtOwner> a owl:DatatypeProperty ;
+    rdfs:label "Name at Owner"@en ;
+    rdfs:comment "Name of the part as assigned by the part owner."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#ownerPartId> a owl:DatatypeProperty ;
+    rdfs:label "Owner PartId"@en ;
+    rdfs:comment "PartID as assigned by the part owner. The PartID identifies the part in the part owner's data space. The PartId does not reference a specific instance of a part and thus should not be confused with the serial number."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#partClassification> a owl:ObjectProperty ;
+    rdfs:label "Part Classification"@en ;
+    rdfs:comment "The classification of the part type."@en ;
+    rdfs:range <https://catenax.example.org/ontology/part_as_specified/3.0.0#PartClassificationEntity> .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#partDescription> a owl:DatatypeProperty ;
+    rdfs:label "Part Description"@en ;
+    rdfs:comment "Description of the part of interest"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#partTypeInformation> a owl:ObjectProperty ;
+    rdfs:label "Part Type Information"@en ;
+    rdfs:comment "Encapsulation for data related to the part type."@en ;
+    rdfs:range <https://catenax.example.org/ontology/part_as_specified/3.0.0#PartTypeInformationEntity> .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#partVersion> a owl:DatatypeProperty ;
+    rdfs:label "Part Version"@en ;
+    rdfs:comment "This is the version of the part. The engineering will at times supercede an older part version by a newer one, which might have different material aspects, physical dimensions etc., still maintaining compatibility."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#validFrom> a owl:DatatypeProperty ;
+    rdfs:label "Valid From"@en ;
+    rdfs:comment "Start date of the validity period."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#validTo> a owl:DatatypeProperty ;
+    rdfs:label "Valid To"@en ;
+    rdfs:comment "End date of the validity period."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#validityPeriod> a owl:ObjectProperty ;
+    rdfs:label "Validity Period"@en ;
+    rdfs:comment "Describes the validity period of a part, as some parts are just valid for a given period of time until newer versions of these parts are available"@en ;
+    rdfs:range <https://catenax.example.org/ontology/part_as_specified/3.0.0#ValidityPeriodEntity> .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#value> a owl:DatatypeProperty ;
+    rdfs:label "Value"@en ;
+    rdfs:comment "Value within the classification"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#SerialPart> a owl:Class ;
+    rdfs:label "Serial Part"@en ;
+    rdfs:comment "A serialized part is an instantiation of a (design-)part, where the particular instantiation can be uniquely identified by means of a serial number or a similar identifier (e.g. VAN)or a combination of multiple identifiers (e.g. combination of manufacturer, date and number)"@en .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X ID"@en ;
+    rdfs:comment "The fully anonymous Catena-X ID of the serialized part, valid for the Catena-X dataspace."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#country> a owl:DatatypeProperty ;
+    rdfs:label "Country code"@en ;
+    rdfs:comment "Country code where the part was manufactured"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#customerPartId> a owl:DatatypeProperty ;
+    rdfs:label "Customer Part ID"@en ;
+    rdfs:comment "Part ID as assigned by the manufacturer of the part. The Part ID identifies the part (as designed)in the customer`s dataspace. The Part ID does not reference a specific instance of a part and thus should not be confused with the serial number."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#date> a owl:DatatypeProperty ;
+    rdfs:label "Production Date"@en ;
+    rdfs:comment "Timestamp of the manufacturing date as the final step in production process (e.g. final quality check, ready-for-shipment event)"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#key> a owl:DatatypeProperty ;
+    rdfs:label "Identifier Key"@en ;
+    rdfs:comment "The key of a local identifier. "@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#localIdentifiers> a owl:ObjectProperty ;
+    rdfs:label "Local Identifiers"@en ;
+    rdfs:comment "A local identifier enables identification of a part in a specific dataspace, but is not unique in Catena-X dataspace. Multiple local identifiers may exist."@en ;
+    rdfs:range <https://catenax.example.org/ontology/serial_part/3.0.0#KeyValueList> .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#manufacturerPartId> a owl:DatatypeProperty ;
+    rdfs:label "Manufacturer Part ID"@en ;
+    rdfs:comment "Part ID as assigned by the manufacturer of the part. The Part ID identifies the part (as designed)in the manufacturer`s dataspace. The Part ID does not reference a specific instance of a part and thus should not be confused with the serial number."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#manufacturingInformation> a owl:ObjectProperty ;
+    rdfs:label "Manufacturing Information"@en ;
+    rdfs:comment "Information from manufacturing process, such as manufacturing date and manufacturing country"@en ;
+    rdfs:range <https://catenax.example.org/ontology/serial_part/3.0.0#ManufacturingEntity> .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#nameAtCustomer> a owl:DatatypeProperty ;
+    rdfs:label "Name at Customer"@en ;
+    rdfs:comment "Name of the part as assigned by the customer"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#nameAtManufacturer> a owl:DatatypeProperty ;
+    rdfs:label "Name at Manufacturer"@en ;
+    rdfs:comment "Name of the part as assigned by the manufacturer"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#partTypeInformation> a owl:ObjectProperty ;
+    rdfs:label "Part Type Information"@en ;
+    rdfs:comment "The part type from which the serialized part has been instantiated"@en ;
+    rdfs:range <https://catenax.example.org/ontology/serial_part/3.0.0#PartTypeInformationEntity> .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#value> a owl:DatatypeProperty ;
+    rdfs:label "Identifier Value"@en ;
+    rdfs:comment "The value of an identifier."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#BusinessPartnerNumber> a owl:Class ;
+    rdfs:label "Shared Aspect for any business partner number"@en ;
+    rdfs:comment "This is a shared aspect for BPN with a regex."@en .
+
+<https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#bpnaProperty> a owl:DatatypeProperty ;
+    rdfs:label "Business Partner Number Address Property"@en ;
+    rdfs:comment "Property based on a BPNA."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#bpnlProperty> a owl:DatatypeProperty ;
+    rdfs:label "Business Partner Number Legal Entity Property"@en ;
+    rdfs:comment "Property based on a BPNL."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#bpnsProperty> a owl:DatatypeProperty ;
+    rdfs:label "Business Partner Number Site Property"@en ;
+    rdfs:comment "Property based on a BPNS."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_classification/1.0.0#PartClassification> a owl:Class ;
+    rdfs:label "PartClassification"@en ;
+    rdfs:comment "This model is used as a shared aspect, that integrates classification properties into the models of the industry core. it should be reused once models handle part related data. Mainly, as it provides the possibility for data providers to chose which classification standards for components or parts to use and therefore enables the network to have a broader acceptance towards the various classification standards used in the industry. Moreover, multiple standards can be used for one part these range from E-Class, to ISO, IEC, or STEP."@en .
+
+<https://catenax.example.org/ontology/shared/part_classification/1.0.0#classificationDescription> a owl:DatatypeProperty ;
+    rdfs:label "Classification Description"@en ;
+    rdfs:comment "Optional property describing the classification standard."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_classification/1.0.0#classificationID> a owl:DatatypeProperty ;
+    rdfs:label "Classification ID"@en ;
+    rdfs:comment "The classification ID of the part type according to the corresponding standard definition mentioned in the key value pair."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_classification/1.0.0#classificationStandard> a owl:DatatypeProperty ;
+    rdfs:label "Classification Standard"@en ;
+    rdfs:comment "Identified classification standards that align to the Catena-X needs."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_classification/1.0.0#partClassification> a owl:ObjectProperty ;
+    rdfs:label "Part Classification"@en ;
+    rdfs:comment "Property describing the classification of a part."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/part_classification/1.0.0#ClassificationEntity> .
+
+<https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#PartSiteInformationAsBuilt> a owl:Class ;
+    rdfs:label "Part Site Information As Built"@en ;
+    rdfs:comment "The aspect provides site related information for a given item(i.e. a part type or part instance that is uniquely identifiable within Catena-X via its Catena-X ID). A site is a delimited geographical area where a legal entity does business. In this context all potentially related sites are listed including all sites where e.g. production of this part(type)."@en .
+
+<https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X Identifier"@en ;
+    rdfs:comment "The Catena-X ID of the given item(i.e. a part type or part instance), valid for the Catena-X dataspace."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#catenaXsiteId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X site identifier"@en ;
+    rdfs:comment "The identifier of the site according to Catena-X BPDM. The catenaXsiteId must be a valid Catena-X BPN. The BPN is a unique, unchangeable identifier for Business Partners / company locations from foundation to closure, regardless of the different business relationships / structures between or within the Business Partners or company locations."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#function> a owl:DatatypeProperty ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "The function of the site in relation to the part(i.e. the activity within the value chain of the part that is performed at the site)"@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#sites> a owl:ObjectProperty ;
+    rdfs:label "Sites"@en ;
+    rdfs:comment "A site is a delimited geographical area where a legal entity does business(geographical address with geo coordinates).A site always has a primary physical address. It is possible that further physical addresses are specified for the site. P.O. box details are only possible in addition to the physical address. A site has a 1:n relation to addresses, means at least 1 address is necessary and multiple addresses are possible."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#SitesEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#Quantity> a owl:Class ;
+    rdfs:label "Quantity with Unit of Measure"@en ;
+    rdfs:comment "The aspect may be reused whenever any kind of Quantity and / or unit of measure is used. One can use all defined units via the item unit or differentiate via mass, miscellaneous, countable, linear, area and volume units."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#areaProperty> a owl:ObjectProperty ;
+    rdfs:label "Area related property"@en ;
+    rdfs:comment "This property defines unit and value for area related properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#AreaEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#areaUnit> a owl:ObjectProperty ;
+    rdfs:label "Area Unit"@en ;
+    rdfs:comment "The unit of a area related attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#countProperty> a owl:ObjectProperty ;
+    rdfs:label "Countable property"@en ;
+    rdfs:comment "This property defines unit and value for countable properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#CountQuantityEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#countUnit> a owl:ObjectProperty ;
+    rdfs:label "Count Unit"@en ;
+    rdfs:comment "The unit of a countable attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#itemQuantityProperty> a owl:ObjectProperty ;
+    rdfs:label "Item Quantity property"@en ;
+    rdfs:comment "This property defines common units and the value for items. Items may be measured as mass, countable, miscellaneous, linear, area or volume."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#itemUnit> a owl:ObjectProperty ;
+    rdfs:label "Item Unit"@en ;
+    rdfs:comment "The unit of an item. Common units may be related to mass, count, linear, area, volume or misc."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#linearProperty> a owl:ObjectProperty ;
+    rdfs:label "Linear property"@en ;
+    rdfs:comment "This property defines unit and value for linear properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#LinearEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#linearUnit> a owl:ObjectProperty ;
+    rdfs:label "Linear Unit"@en ;
+    rdfs:comment "The unit of a linear attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#massProperty> a owl:ObjectProperty ;
+    rdfs:label "Mass related property"@en ;
+    rdfs:comment "This property defines unit and value for mass related properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#MassEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#massUnit> a owl:ObjectProperty ;
+    rdfs:label "Mass Unit"@en ;
+    rdfs:comment "The unit of a mass related attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#miscProperty> a owl:ObjectProperty ;
+    rdfs:label "Miscellaneous unit property"@en ;
+    rdfs:comment "This property defines unit and value for miscellaneous properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#MiscQuantityEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#miscUnit> a owl:ObjectProperty ;
+    rdfs:label "Misc Unit"@en ;
+    rdfs:comment "The unit of a miscellaneous attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue> a owl:DatatypeProperty ;
+    rdfs:label "Quantity Value"@en ;
+    rdfs:comment "The quantity value associated with the unit."@en ;
+    rdfs:range xsd:float .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#timeProperty> a owl:ObjectProperty ;
+    rdfs:label "Time related property"@en ;
+    rdfs:comment "This property defines unit and value for time related properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#TimeEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#timeUnit> a owl:ObjectProperty ;
+    rdfs:label "Time Unit"@en ;
+    rdfs:comment "The unit of a time attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#volumeProperty> a owl:ObjectProperty ;
+    rdfs:label "Volume related property"@en ;
+    rdfs:comment "This property defines unit and value for volume related properties."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#VolumeEntity> .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#volumeUnit> a owl:ObjectProperty ;
+    rdfs:label "Volume Unit"@en ;
+    rdfs:comment "The unit of a volume related attribute."@en ;
+    rdfs:range <https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie> .
+
+<https://catenax.example.org/ontology/shared/uuid/2.0.0#Uuid> a owl:Class ;
+    rdfs:label "Shared Aspect for UUIDs v4"@en ;
+    rdfs:comment "This is a shared aspect for UUIDs with a regex."@en .
+
+<https://catenax.example.org/ontology/shared/uuid/2.0.0#uuidV4Property> a owl:DatatypeProperty ;
+    rdfs:label "UUID v4 Property"@en ;
+    rdfs:comment "Property based on a UUID v4."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#SingleLevelBomAsBuilt> a owl:Class ;
+    rdfs:label "Single Level Bill of Material as Built"@en ;
+    rdfs:comment """The single-level bill of material represents one sub-level of an assembly and does not include any lower-level subassemblies. The as-built lifecycle references all child items as manufactured by the manufacturer referencing only child items in an as-built lifecycle themselves (e.g. serial parts or batches), unless parts can only be tracked by an part ID (on a type level).
+
+If it is unclear which item has been built-in into the parent item, all potential parts must be listed. This is the case when, e.g. the same item is supplied by two suppliers and the item is only tracked by a customer part ID during assembly, these items can not be differentiated from each other.
+"""@en .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#businessPartner> a owl:DatatypeProperty ;
+    rdfs:label "Business Partner"@en ;
+    rdfs:comment "The supplier of the given child item."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X ID"@en ;
+    rdfs:comment "The Catena-X ID of the given part (e.g. the component), valid for the Catena-X dataspace."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#childItems> a owl:ObjectProperty ;
+    rdfs:label "Child Items"@en ;
+    rdfs:comment "Set of child items, of which the given parent item was assembled by (one structural level down)."@en ;
+    rdfs:range <https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#ChildData> .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#createdOn> a owl:DatatypeProperty ;
+    rdfs:label "Created On"@en ;
+    rdfs:comment "Timestamp when the relation between the parent item and the child item was created, e.g. when the serialized child part was assembled into the given part."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#hasAlternatives> a owl:DatatypeProperty ;
+    rdfs:label "Has Alternatives"@en ;
+    rdfs:comment """Expresses whether the part is built-in or wether it is one of several options. If the value is false, it can be assumed this exact item is built-in. If the value is true, it is unknown wether this or an alternative item is built-in.
+This is the case when, e.g. the same item is supplied by two suppliers, the item is only tracked by a customer part ID during assembly. Thus, these items can not be differentiated from each other.
+
+"""@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#lastModifiedOn> a owl:DatatypeProperty ;
+    rdfs:label "Last Modification Date"@en ;
+    rdfs:comment "Timestamp when the assembly relationship between parent item and child item was last modified."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#quantity> a owl:ObjectProperty ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "Quantity of which the child item is assembled into the parent item. In general it is '1' for serialized parts."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity> .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#SingleLevelUsageAsBuilt> a owl:Class ;
+    rdfs:label "SingleLevelUsageAsBuilt"@en ;
+    rdfs:comment "The aspect provides the information in which parent part(s)/product(s)the given item is assembled in. Could be a 1:1 relationship in terms of an e.g. a brake component or 1:n for e.g. coatings. The parent item must refer to an object from as-built lifecycle phase, i.e. a batch or a serialized part."@en .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#businessPartner> a owl:DatatypeProperty ;
+    rdfs:label "Business Partner"@en ;
+    rdfs:comment "The supplier of the given child item."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#catenaXId> a owl:DatatypeProperty ;
+    rdfs:label "Catena-X Identifier"@en ;
+    rdfs:comment "The Catena-X ID of the given part (e.g. the component), valid for the Catena-X dataspace."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#createdOn> a owl:DatatypeProperty ;
+    rdfs:label "Created On"@en ;
+    rdfs:comment "Timestamp when the relation between the parent part and the child part was created, e.g. when the given child part was assembled into the parent part."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#customers> a owl:DatatypeProperty ;
+    rdfs:label "Customers"@en ;
+    rdfs:comment """A list of all customers of this item. If the parent items in which this item is assembled into are known, they should be listed as well.
+
+For serialized items the list should contain only one customer with one parent item.
+As different subsets of a batch might be sold to different customers this is a list."""@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#isOnlyPotentialParent> a owl:DatatypeProperty ;
+    rdfs:label "Is Only Potential Parent"@en ;
+    rdfs:comment """Expresses the certainty whether the part has been used as component or input material in the produced item. If the value is false, it can be assumed that the part has been used. If the value is true, there are alternatives for that part, and it is unknown if this part item or an alternative part item has been used.
+This is the case when, e.g. the same item is supplied by two suppliers, and the item is only tracked by a customer part ID during assembly. Thus, these items cannot be differentiated from each other.
+"""@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#lastModifiedOn> a owl:DatatypeProperty ;
+    rdfs:label "Last Modification Date"@en ;
+    rdfs:comment "Timestamp when the assembly or usage relationship between parent part and child part was last modified."@en ;
+    rdfs:range xsd:string .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#parentItems> a owl:ObjectProperty ;
+    rdfs:label "Parent Items"@en ;
+    rdfs:comment """Set of parent items, in which the given child object is assembled in (one structural level up).
+
+For serialized items the list should contain only one parent item.
+As different subsets of a batch might be used by a customer in different items this is a list."""@en ;
+    rdfs:range <https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#ParentData> .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#quantity> a owl:ObjectProperty ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "Quantity of which the child part is assembled into the parent part. In general it is '1' for serialized parts."@en ;
+    rdfs:range <https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity> .
+
+<https://catenax.example.org/ontology/batch/3.0.0#KeyValueList> a owl:Class ;
+    rdfs:label "Key Value List"@en ;
+    rdfs:comment "A list of key value pairs for local identifiers, which are composed of a key and a corresponding value."@en .
+
+<https://catenax.example.org/ontology/batch/3.0.0#ManufacturingEntity> a owl:Class ;
+    rdfs:label "Manufacturing Entity"@en ;
+    rdfs:comment "Encapsulates the manufacturing relevant attributes"@en .
+
+<https://catenax.example.org/ontology/batch/3.0.0#PartTypeInformationEntity> a owl:Class ;
+    rdfs:label "Part Type Information Entity"@en ;
+    rdfs:comment "Encapsulation for data related to the part type"@en .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#KeyValueList> a owl:Class ;
+    rdfs:label "Key Value List"@en ;
+    rdfs:comment "A list of key value pairs for local identifiers, which are composed of a key and a corresponding value."@en .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#ManufacturingEntity> a owl:Class ;
+    rdfs:label "Manufacturing Entity"@en ;
+    rdfs:comment "Encapsulates the manufacturing relevant attributes"@en .
+
+<https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#PartTypeInformationEntity> a owl:Class ;
+    rdfs:label "Part Type Information Entity"@en ;
+    rdfs:comment "Encapsulation for data related to the part type"@en .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#PartClassificationEntity> a owl:Class ;
+    rdfs:label "Part Classification Entity"@en ;
+    rdfs:comment "The entity encapsulating the properties of the part classification"@en .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#PartTypeInformationEntity> a owl:Class ;
+    rdfs:label "Part Type Information Entity"@en ;
+    rdfs:comment "Encapsulation for data related to the part type"@en .
+
+<https://catenax.example.org/ontology/part_as_specified/3.0.0#ValidityPeriodEntity> a owl:Class ;
+    rdfs:label "Validity Period Entity"@en ;
+    rdfs:comment "Encapsulation for data related to the validity period."@en .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#KeyValueList> a owl:Class ;
+    rdfs:label "Key Value List"@en ;
+    rdfs:comment "A list of key value pairs for local identifiers, which are composed of a key and a corresponding value."@en .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#ManufacturingEntity> a owl:Class ;
+    rdfs:label "Manufacturing Entity"@en ;
+    rdfs:comment "Encapsulates the manufacturing relevant attributes"@en .
+
+<https://catenax.example.org/ontology/serial_part/3.0.0#PartTypeInformationEntity> a owl:Class ;
+    rdfs:label "Part Type Information Entity"@en ;
+    rdfs:comment "Encapsulation for data related to the part type"@en .
+
+<https://catenax.example.org/ontology/shared/part_classification/1.0.0#ClassificationEntity> a owl:Class ;
+    rdfs:label "ClassificationEntity"@en ;
+    rdfs:comment "Encapsulates data related to the classification of the part."@en .
+
+<https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#SitesEntity> a owl:Class ;
+    rdfs:label "Site Entity"@en ;
+    rdfs:comment "Describes the ID and function of a site for the associated part in the AsBuilt context(e.g. SerialPart, Batch, jIS)."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#AreaEntity> a owl:Class ;
+    rdfs:label "Area Entity"@en ;
+    rdfs:comment "Entity for area measurements of an item with an unit and value."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#CountQuantityEntity> a owl:Class ;
+    rdfs:label "Count Quantity Entity"@en ;
+    rdfs:comment "Entity for countable measurements of an item with an unit and a value."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#LinearEntity> a owl:Class ;
+    rdfs:label "Linear Entity"@en ;
+    rdfs:comment "Entity for linear measurements of an item with an unit and value."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#MassEntity> a owl:Class ;
+    rdfs:label "Mass Entity"@en ;
+    rdfs:comment "Entity for mass measurements of an item with an unit and value."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#MiscQuantityEntity> a owl:Class ;
+    rdfs:label "Miscellaneous Quantity Entity"@en ;
+    rdfs:comment "Entity for miscellaneous measurements of an item with an unit and a value."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#TimeEntity> a owl:Class ;
+    rdfs:label "Time Entity"@en ;
+    rdfs:comment "Entity for time measurements of an item with an unit and a value."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#VolumeEntity> a owl:Class ;
+    rdfs:label "Volume Entity"@en ;
+    rdfs:comment "Entity for volume measurements of an item with an unit and value."@en .
+
+<https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#ChildData> a owl:Class ;
+    rdfs:label "Child Data"@en ;
+    rdfs:comment "Catena-X ID and meta data of the assembled child item."@en .
+
+<https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#ParentData> a owl:Class ;
+    rdfs:label "Parent Data"@en ;
+    rdfs:comment "Catena-X ID and meta data of the parent item."@en .
+
+<https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity> a owl:Class ;
+    rdfs:label "Item Quantity Entity"@en ;
+    rdfs:comment "Entity for common measurements of an item (mass, count, linear, area, volume, misc) with an unit and a value."@en .
+
+
+
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix cx:    <https://catenax.example.org/ontology/ext#> .
+@prefix sp:    <https://catenax.example.org/ontology/serial_part/3.0.0#> .
+@prefix bom:   <https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#> .
+
+# Catena-X Extension — what SAMM does not provide
+# The generated `catenax-owl.ttl` is produced mechanically from the SAMM models
+# (see sources/catena_x/mapping/samm_to_owl.py) and reflects exactly what is there: aspects
+# as classes, properties with a datatype or entity range.
+#
+# Three things are structurally missing there because SAMM does not know them:
+#
+#   1. The digital twin itself. SAMM describes aspects -- views on a
+#      thing --, not the thing. In the data, however, the `catenaXId` is exactly
+#      that: the identity to which all aspects are attached. Without a class for it,
+#      a part in the VKG would be just a set of unconnected aspect instances.
+#
+#   2. The participant. The BPNL occurs in the data only as a literal
+#      (`bpnl`, `businessPartner`). For a federated benchmark the
+#      participant must be an addressable resource -- otherwise
+#      "which parts come from supplier X" cannot be posed as a graph query.
+#
+#   3. The bill-of-materials edge as an object. SAMM models `childItems` as a
+#      collection of entities. The edge, however, carries its own attributes (quantity,
+#      unit, supplier, timestamps) and is therefore conceptually an object
+#      of its own, not a mere reference.
+#
+# This extension adds exactly that and links it to the generated
+# SAMM classes.
+
+<https://catenax.example.org/ontology/ext#>
+    a owl:Ontology ;
+    rdfs:label "Catena-X VKG Extension"@en ;
+    rdfs:comment """Adds the digital twin, the business partner and the
+reified bill-of-materials edge to the mechanically generated SAMM ontology.
+SAMM describes aspects (views on a thing), not the thing itself."""@en .
+
+# 1. The digital twin
+
+cx:DigitalTwin
+    a owl:Class ;
+    rdfs:label "Digital twin"@en ;
+    rdfs:comment """A uniquely identified item in the Catena-X data space,
+addressed by its catenaXId (a UUID URN). All aspects attach to it. A twin
+stands either for a part instance (serial part, batch, just-in-sequence part)
+or for a part type (part as planned)."""@en .
+
+cx:BusinessPartner
+    a owl:Class ;
+    rdfs:label "Business partner"@en ;
+    rdfs:comment """A participant of the data space, identified by its
+Business Partner Number Legal (BPNL)."""@en .
+
+cx:BomEdge
+    a owl:Class ;
+    rdfs:label "Bill of materials edge"@en ;
+    rdfs:comment """One line of a single-level bill of materials as built
+(SingleLevelBomAsBuilt): the parent twin contains the child twin, with
+quantity, unit, supplying business partner and timestamps. Published by the
+owner of the parent."""@en .
+
+cx:UsageEdge
+    a owl:Class ;
+    rdfs:label "Usage edge"@en ;
+    rdfs:comment """One entry of a single-level usage as built
+(SingleLevelUsageAsBuilt): the child twin is built into the parent twin.
+Published by the owner of the child; it is recorded independently of the bill
+of materials of the parent."""@en .
+
+# 2. Link twin <-> aspects
+# hasAspect without per-class rdfs:domain cases: the aspect classes come from the
+# generated file, and multiple rdfs:domain axioms are read as a conjunction.
+
+cx:hasAspect
+    a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ;
+    rdfs:label "has aspect"@en ;
+    rdfs:comment "Links a twin to one of its aspect payloads."@en .
+
+cx:describesTwin
+    a owl:ObjectProperty ; rdfs:range cx:DigitalTwin ;
+    rdfs:label "describes twin"@en ;
+    rdfs:comment """Inverse direction of the twin-description relation; declared without an rdfs:domain because it applies across several aspect classes."""@en .
+
+cx:ownedBy
+    a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:BusinessPartner ;
+    rdfs:label "owned by"@en ;
+    rdfs:comment "The participant that publishes this twin."@en .
+
+cx:suppliedBy
+    a owl:ObjectProperty ; rdfs:range cx:BusinessPartner ;
+    rdfs:label "supplied by"@en ;
+    rdfs:comment """The business partner named on a bill-of-materials or
+usage line as the one that supplies the child part."""@en .
+
+# 3. Bill of materials
+
+cx:hasBomEdge
+    a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:BomEdge ;
+    rdfs:label "has bill of materials edge"@en .
+
+cx:hasParent
+    a owl:ObjectProperty ; rdfs:range cx:DigitalTwin ;
+    rdfs:label "has parent"@en ;
+    rdfs:comment """Declared without an rdfs:domain because both BomEdge and UsageEdge use it."""@en .
+
+cx:hasChild
+    a owl:ObjectProperty ; rdfs:range cx:DigitalTwin ;
+    rdfs:label "has child"@en ;
+    rdfs:comment """Declared without an rdfs:domain because both BomEdge and UsageEdge use it."""@en .
+
+cx:hasUsageEdge
+    a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:UsageEdge ;
+    rdfs:label "has usage edge"@en .
+
+# 4. Datatype properties
+
+cx:catenaXId
+    a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Catena-X ID"@en ;
+    rdfs:comment "The UUID URN as a literal, for direct matching."@en .
+
+cx:bpnl
+    a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "BPNL"@en ;
+    rdfs:comment "Business Partner Number Legal."@en .
+
+cx:quantityValue a owl:DatatypeProperty ; rdfs:range xsd:double ; rdfs:label "quantity value"@en .
+cx:quantityUnit  a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "quantity unit"@en ;
+    rdfs:comment "unit:piece, unit:kilogram, … (SAMM unit namespace)."@en .
+cx:hasAlternatives a owl:DatatypeProperty ; rdfs:domain cx:BomEdge ; rdfs:range xsd:boolean ;
+    rdfs:label "has alternatives"@en .
+cx:isOnlyPotentialParent a owl:DatatypeProperty ; rdfs:domain cx:UsageEdge ; rdfs:range xsd:boolean ;
+    rdfs:label "is only potential parent"@en .
+cx:createdOn      a owl:DatatypeProperty ; rdfs:range xsd:dateTime ; rdfs:label "created on"@en .
+cx:lastModifiedOn a owl:DatatypeProperty ; rdfs:range xsd:dateTime ; rdfs:label "last modified on"@en .
+
+cx:twinCount  a owl:DatatypeProperty ; rdfs:domain cx:BusinessPartner ; rdfs:range xsd:integer ;
+    rdfs:label "twin count"@en ;
+    rdfs:comment "Number of digital twins owned by the participant in this data set."@en .
+cx:isSupplier a owl:DatatypeProperty ; rdfs:domain cx:BusinessPartner ; rdfs:range xsd:boolean ;
+    rdfs:label "is supplier"@en ;
+    rdfs:comment "True if the participant is named as supplying business partner on at least one line of a bill of materials as built, including lines between its own parts."@en .
+cx:isCustomer a owl:DatatypeProperty ; rdfs:domain cx:BusinessPartner ; rdfs:range xsd:boolean ;
+    rdfs:label "is customer"@en ;
+    rdfs:comment "True if the participant owns at least one twin that has a bill of materials as built."@en .
+
+# 5. Local identifiers and classification
+# SAMM models localIdentifiers as a key/value set. Mapped as a class of its own
+# because the values (manufacturerId, partInstanceId, van, batchId,
+# jisNumber) are conceptually different identifiers.
+
+cx:LocalIdentifier
+    a owl:Class ; rdfs:label "Local identifier"@en ;
+    rdfs:comment """An identifier valid within one participant's data space,
+not globally unique, given as a key/value pair (keys such as manufacturerId,
+partInstanceId, manufacturerPartId, van, batchId, jisNumber)."""@en .
+
+cx:hasLocalIdentifier a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ;
+    rdfs:range cx:LocalIdentifier ; rdfs:label "has local identifier"@en .
+cx:identifierKey   a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "identifier key"@en .
+cx:identifierValue a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "identifier value"@en .
+
+cx:ManufacturingSite
+    a owl:Class ; rdfs:label "Manufacturing site"@en ;
+    rdfs:comment "A production or assembly site, identified by a BPNS."@en .
+
+cx:hasManufacturingSite a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ;
+    rdfs:range cx:ManufacturingSite ; rdfs:label "has manufacturing site"@en .
+cx:siteId       a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "site ID"@en ;
+    rdfs:comment "Business Partner Number of a site (BPNS)."@en .
+cx:siteFunction a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "site function"@en .
+
+cx:PartClassification
+    a owl:Class ; rdfs:label "Part classification"@en ;
+    rdfs:comment "Classification of a part under an industry standard (IEC, GIN …)."@en .
+
+cx:hasPartClassification a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ;
+    rdfs:range cx:PartClassification ; rdfs:label "has part classification"@en .
+cx:classificationStandard a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "classification standard"@en .
+cx:classificationId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "classification ID"@en .
+cx:classificationDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "classification description"@en .
+
+# 6. Part kinds
+# The generated file already has sp:SerialPart etc. as classes. Here only the
+# assignment to the twin -- as subclasses, so that "all parts" remains queryable
+# regardless of the part kind.
+
+cx:Part a owl:Class ; rdfs:label "Part"@en ;
+    rdfs:comment "A digital twin that stands for a physical item: a serialised part or a batch."@en .
+
+cx:SerialPart a owl:Class ; rdfs:subClassOf cx:Part ; rdfs:label "Serial part"@en ;
+    rdfs:comment "Individually serialised item."@en .
+cx:Batch a owl:Class ; rdfs:subClassOf cx:Part ; rdfs:label "Batch"@en ;
+    rdfs:comment "A production batch, not individually serialised."@en .
+cx:JustInSequencePart a owl:Class ; rdfs:label "Just-in-sequence part"@en ;
+    rdfs:comment """The just-in-sequence record of a part (JustInSequencePart
+aspect): a part delivered in production sequence, with the manufacturer and
+customer data stated in that record. Linked from the twin by
+hasJustInSequencePart."""@en .
+cx:hasJustInSequencePart a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ;
+    rdfs:range cx:JustInSequencePart ; rdfs:label "has just-in-sequence part record"@en .
+cx:PartAsSpecified a owl:Class ; rdfs:label "Part as specified"@en ;
+    rdfs:comment """The owner's design view of a part: name and part ID at the
+owner, item category, part family and a validity period."""@en .
+cx:PartAsPlanned a owl:Class ; rdfs:label "Part as planned"@en ;
+    rdfs:comment """A part type (not a physical item) as planned by its
+manufacturer, with manufacturer part ID and name."""@en .
+
+cx:manufacturingDate    a owl:DatatypeProperty ; rdfs:range xsd:dateTime ; rdfs:label "manufacturing date"@en .
+cx:manufacturingCountry a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "manufacturing country"@en .
+cx:manufacturerPartId   a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "manufacturer part ID"@en .
+cx:customerPartId       a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "customer part ID"@en .
+cx:nameAtManufacturer   a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "name at manufacturer"@en .
+cx:nameAtCustomer       a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "name at customer"@en .
+cx:nameAtOwner          a owl:DatatypeProperty ; rdfs:domain cx:PartAsSpecified ; rdfs:range xsd:string ; rdfs:label "name at owner"@en .
+cx:ownerPartId          a owl:DatatypeProperty ; rdfs:domain cx:PartAsSpecified ; rdfs:range xsd:string ; rdfs:label "owner part ID"@en .
+cx:itemCategory         a owl:DatatypeProperty ; rdfs:domain cx:PartAsSpecified ; rdfs:range xsd:string ; rdfs:label "item category"@en .
+cx:partVersion          a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "part version"@en .
+cx:partDescription      a owl:DatatypeProperty ; rdfs:domain cx:PartAsSpecified ; rdfs:range xsd:string ; rdfs:label "part description"@en .
+cx:itemVersion          a owl:DatatypeProperty ; rdfs:domain cx:Part ; rdfs:range xsd:string ; rdfs:label "item version"@en .
+cx:partFamily           a owl:DatatypeProperty ; rdfs:domain cx:PartAsSpecified ; rdfs:range xsd:string ; rdfs:label "part family"@en ;
+    rdfs:comment "The part family the owner assigns to the part (owner-specific classification)."@en .
+cx:validFrom            a owl:DatatypeProperty ; rdfs:range xsd:dateTime ; rdfs:label "valid from"@en .
+cx:validTo              a owl:DatatypeProperty ; rdfs:range xsd:dateTime ; rdfs:label "valid to"@en .
+
+# >>> BEGIN GENERATED by sources/catena_x/mapping/build_aspects.py -- do not edit by hand
+# 7. Remaining SAMM aspects. Labels and definitions from the SAMM models
+#    (eclipse-tractusx/sldt-semantic-models, CC BY 4.0).
+
+cx:BatteryPass a owl:Class ;
+    rdfs:label "Battery Pass"@en ;
+    rdfs:comment """The battery pass describes information collected during the lifecycle of a battery"""@en .
+
+cx:BatteryComponentSupplier a owl:Class ;
+    rdfs:label "Battery component supplier"@en ;
+    rdfs:comment """Contact details of the suppliers of replacement parts / spare parts is describing a regulatory requirement. Available fields should be like: Name - Street - Number - ZIP Code - City - State - Country - Phone - Fax - Email - Website"""@en .
+
+cx:BatteryPassDocument a owl:Class ;
+    rdfs:label "Battery pass document"@en .
+
+cx:BatteryMaterial a owl:Class ;
+    rdfs:label "Battery material"@en .
+
+cx:BatteryProductDescription a owl:Class ;
+    rdfs:label "Battery Product Description"@en ;
+    rdfs:comment """Aspect to describe battery specific information such as the state of health and the capacity"""@en .
+
+cx:StateOfHealthRecord a owl:Class ;
+    rdfs:label "State of health record"@en ;
+    rdfs:comment """the current state of health of the battery. The state of health is defined as the ratio of the maximum battery charge to its rated capacity"""@en .
+
+cx:DigitalProductPassport a owl:Class ;
+    rdfs:label "Digital Product Passport"@en ;
+    rdfs:comment """The Digital Product Passport is a data record that summarizes the components, materials and chemical substances or information on repairability, spare parts or professional disposal for a product. The data comes from all phases of the product life cycle and can be used for various purposes in all these phases (design, production, use, disposal). Structuring environmental data in a standardized, comparable format enables all actors in the value and supply chain to work together towards a circular economy. This data model is based on the new proposed Ecodesign Regulation (ESPR-2022) and is continuously adapted to the basic conditions over time."""@en .
+
+cx:PassportLocalIdentifier a owl:Class ;
+    rdfs:label "Passport local identifier"@en .
+
+cx:AdditionalCode a owl:Class ;
+    rdfs:label "Additional code"@en ;
+    rdfs:comment """Codes for identification can be for example commodity codes. In Europe, two commonly used codes for goods classification are the Harmonized System (HS) code and the Combined Nomenclature (CN). Other codes can also be given."""@en .
+
+cx:MaintenanceRecord a owl:Class ;
+    rdfs:label "Maintenance record"@en ;
+    rdfs:comment """The maintenance history of the product with dates, titles and descriptions."""@en .
+
+cx:SparePart a owl:Class ;
+    rdfs:label "Spare part"@en ;
+    rdfs:comment """The list of spare parts available for the product from a supplier."""@en .
+
+cx:SubstanceOfConcern a owl:Class ;
+    rdfs:label "Substance of concern"@en ;
+    rdfs:comment """Details to the substance of concern."""@en .
+
+cx:AdditionalData a owl:Class ;
+    rdfs:label "Additional data"@en ;
+    rdfs:comment """Data in form of open fields which need to be transferred in addition."""@en .
+
+cx:AdditionalDataChild a owl:Class ;
+    rdfs:label "Additional data child"@en ;
+    rdfs:comment """Children of the hierarchy."""@en .
+
+cx:PassportMaterial a owl:Class ;
+    rdfs:label "Passport material"@en ;
+    rdfs:comment """Information on different materials in the product."""@en .
+
+cx:ProductOrSectorSpecificRule a owl:Class ;
+    rdfs:label "Product or sector specific rule"@en .
+
+cx:RuleName a owl:Class ;
+    rdfs:label "Rule name"@en .
+
+cx:PassportSourceDocument a owl:Class ;
+    rdfs:label "Passport source document"@en ;
+    rdfs:comment """Different sources in relation to the product."""@en .
+
+cx:MarketplaceOffer a owl:Class ;
+    rdfs:label "Marketplace Offer"@en ;
+    rdfs:comment """Description of all needed information to place a market place offer on the marketplace."""@en .
+
+cx:OfferAttachment a owl:Class ;
+    rdfs:label "Offer attachment"@en ;
+    rdfs:comment """Attachments related to the product."""@en .
+
+cx:TechnicalSpecification a owl:Class ;
+    rdfs:label "Technical specification"@en ;
+    rdfs:comment """Further technical specifications."""@en .
+
+cx:MaterialForRecycling a owl:Class ;
+    rdfs:label "Material For Recycling"@en ;
+    rdfs:comment """This model depicts a material as seen by the recycler at the end of the lifecycle of a product. If a material consists of only one single component the name and class for the aspect are not used"""@en .
+
+cx:RecyclingMaterialComponent a owl:Class ;
+    rdfs:label "Recycling material component"@en ;
+    rdfs:comment """Components the material consists of"""@en .
+
+cx:PhysicalDimension a owl:Class ;
+    rdfs:label "Physical Dimension"@en .
+
+cx:ReturnRequest a owl:Class ;
+    rdfs:label "Return Request"@en ;
+    rdfs:comment """Aspect to indicate if there is a return request for a product."""@en .
+
+cx:SecondaryMaterialContentVerifiable a owl:Class ;
+    rdfs:label "Secondary Material Content Verifiable"@en ;
+    rdfs:comment """This model refers to a built part containing one or more different materials. It references the actual share on primary and secondary materials and relevant details."""@en .
+
+cx:SecondaryMaterialContentEntry a owl:Class ;
+    rdfs:label "Secondary material content entry"@en .
+
+cx:MaterialCertificate a owl:Class ;
+    rdfs:label "Material certificate"@en .
+
+cx:SecondaryMaterialContentCalculated a owl:Class ;
+    rdfs:label "Secondary Material Content Calculated"@en ;
+    rdfs:comment """This model refers to a planned or designed part containing one or more different materials. It references the assumed/calculated share on primary and secondary materials and relevant details."""@en .
+
+cx:TractionBatteryCode a owl:Class ;
+    rdfs:label "Traction Battery Code"@en ;
+    rdfs:comment """The traction battery code is an identification code for any automotive traction battery, ultracapacitor and other reachargeble energy storage device. It allows to carry information as required by the National Standard of the People's Republic of China according to GB/T 34014-2017 published by the Standardization Administration of China (SAC)."""@en .
+
+cx:TractionBatterySubcomponent a owl:Class ;
+    rdfs:label "Traction battery subcomponent"@en ;
+    rdfs:comment """Subcomponents of the component, if applicable. The relationship between traction battery codes are as follows: If this traction battery code is given for a cell subcomponents are not required. If this traction battery code is given for a battery module a list of cells are required to be registered as subcomponents. If this traction battery code is given for a battery pack a list of modules are required to be registered as subcomponents (containing each a list of cell subcomponents respectively)."""@en .
+
+cx:TransmissionPass a owl:Class ;
+    rdfs:label "Transmission Pass"@en ;
+    rdfs:comment """The transmission passport corresponds to the digital product passport information required by the proposed Ecodesign Regulation (ESPR-2022) and describes the data that is collected and available during the lifespan of a transmission."""@en .
+
+cx:SparePartSupplier a owl:Class ;
+    rdfs:label "Spare part supplier"@en ;
+    rdfs:comment """Details of the spare parts and suppliers of replacement parts / spare parts."""@en .
+
+cx:CrossSectoralStandard a owl:Class ;
+    rdfs:label "Cross sectoral standard"@en ;
+    rdfs:comment """Discloses the cross-sectoral standards applied for calculating or allocating GHG (Greenhouse Gas) emissions as specified by the WBCSD (World Business Council for Sustainable Development) Pathfinder initiative."""@en .
+
+cx:RecyclateSubstance a owl:Class ;
+    rdfs:label "Recyclate substance"@en ;
+    rdfs:comment """Details for the other optional substances."""@en .
+
+cx:TransmissionPassDocument a owl:Class ;
+    rdfs:label "Transmission pass document"@en .
+
+cx:VehicleProductDescription a owl:Class ;
+    rdfs:label "Vehicle Product Description"@en ;
+    rdfs:comment """vehicle specific data"""@en .
+
+cx:EquipmentVariant a owl:Class ;
+    rdfs:label "Equipment variant"@en ;
+    rdfs:comment """equipment variants which are build into a specific vehicle"""@en .
+
+cx:MileageRecord a owl:Class ;
+    rdfs:label "Mileage record"@en ;
+    rdfs:comment """mileage of the vehicle"""@en .
+
+cx:PartSiteInformationAsPlanned a owl:Class ;
+    rdfs:label "Part Site Information As Planned"@en ;
+    rdfs:comment """The aspect provides site related information for a given as planned item (i.e. a part type or part instance that is uniquely identifiable within Catena-X via its Catena-X ID). A site is a delimited geographical area where a legal entity does business. In the \"as planned\" lifecycle context all potentially related sites are listed including all sites where e.g. production of this part (type) is planned."""@en .
+
+cx:PlannedSite a owl:Class ;
+    rdfs:label "Planned site"@en ;
+    rdfs:comment """A site is a delimited geographical area where a legal entity does business (geographical address with geo coordinates).A site always has a primary physical address. It is possible that further physical addresses are specified for the site. P.O. box details are only possible in addition to the physical address. A site has a 1:n relation to addresses, means at least 1 address is necessary and multiple addresses are possible."""@en .
+
+cx:BomAsSpecifiedEdge a owl:Class ;
+    rdfs:label "BoM as specified edge"@en ;
+    rdfs:comment """The child Items of the observed parent item"""@en .
+
+cx:BomAsPlannedEdge a owl:Class ;
+    rdfs:label "BoM as planned edge"@en ;
+    rdfs:comment """Set of child items in As-Planned lifecycle phase, of which the given parent object is assembled by (one structural level down)."""@en .
+
+cx:UsageAsPlannedEdge a owl:Class ;
+    rdfs:label "Usage as planned edge"@en ;
+    rdfs:comment """Set of parent parts, in which the given child object is assembled in (one structural level up)."""@en .
+
+cx:hasBatteryPass a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:BatteryPass ;
+    rdfs:label "has battery pass"@en .
+
+cx:hasComponentsSupplier a owl:ObjectProperty ; rdfs:range cx:BatteryComponentSupplier ;
+    rdfs:label "has components supplier"@en ;
+    rdfs:comment """Contact details of the suppliers of replacement parts / spare parts is describing a regulatory requirement. Available fields should be like: Name - Street - Number - ZIP Code - City - State - Country - Phone - Fax - Email - Website"""@en .
+
+cx:hasBatteryPassDocument a owl:ObjectProperty ; rdfs:range cx:BatteryPassDocument ;
+    rdfs:label "has battery pass document"@en .
+
+cx:hasMaterial a owl:ObjectProperty ; rdfs:range cx:BatteryMaterial ;
+    rdfs:label "has material"@en .
+
+cx:hasBatteryProductDescription a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:BatteryProductDescription ;
+    rdfs:label "has battery product description"@en .
+
+cx:hasCurrentStateOfHealth a owl:ObjectProperty ; rdfs:range cx:StateOfHealthRecord ;
+    rdfs:label "has current state of health"@en ;
+    rdfs:comment """the current state of health of the battery. The state of health is defined as the ratio of the maximum battery charge to its rated capacity"""@en .
+
+cx:hasDigitalProductPassport a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:DigitalProductPassport ;
+    rdfs:label "has digital product passport"@en .
+
+cx:hasPassportLocalIdentifier a owl:ObjectProperty ; rdfs:range cx:PassportLocalIdentifier ;
+    rdfs:label "has passport local identifier"@en .
+
+cx:hasAdditionalCode a owl:ObjectProperty ; rdfs:range cx:AdditionalCode ;
+    rdfs:label "has additional code"@en ;
+    rdfs:comment """Codes for identification can be for example commodity codes. In Europe, two commonly used codes for goods classification are the Harmonized System (HS) code and the Combined Nomenclature (CN). Other codes can also be given."""@en .
+
+cx:hasMaintenanceRecord a owl:ObjectProperty ; rdfs:range cx:MaintenanceRecord ;
+    rdfs:label "has maintenance record"@en ;
+    rdfs:comment """The maintenance history of the product with dates, titles and descriptions."""@en .
+
+cx:hasSparePart a owl:ObjectProperty ; rdfs:range cx:SparePart ;
+    rdfs:label "has spare part"@en ;
+    rdfs:comment """The list of spare parts available for the product from a supplier."""@en .
+
+cx:hasSubstanceOfConcern a owl:ObjectProperty ; rdfs:range cx:SubstanceOfConcern ;
+    rdfs:label "has substance of concern"@en ;
+    rdfs:comment """Details to the substance of concern."""@en .
+
+cx:hasAdditionalData a owl:ObjectProperty ; rdfs:range cx:AdditionalData ;
+    rdfs:label "has additional data"@en ;
+    rdfs:comment """Data in form of open fields which need to be transferred in addition."""@en .
+
+cx:hasAdditionalDataChild a owl:ObjectProperty ; rdfs:range cx:AdditionalDataChild ;
+    rdfs:label "has additional data child"@en ;
+    rdfs:comment """Children of the hierarchy."""@en .
+
+cx:hasPassportMaterial a owl:ObjectProperty ; rdfs:range cx:PassportMaterial ;
+    rdfs:label "has passport material"@en ;
+    rdfs:comment """Information on different materials in the product."""@en .
+
+cx:hasProductOrSectorSpecificRule a owl:ObjectProperty ; rdfs:range cx:ProductOrSectorSpecificRule ;
+    rdfs:label "has product or sector specific rule"@en .
+
+cx:hasRuleName a owl:ObjectProperty ; rdfs:range cx:RuleName ;
+    rdfs:label "has rule name"@en .
+
+cx:hasSourceDocument a owl:ObjectProperty ; rdfs:range cx:PassportSourceDocument ;
+    rdfs:label "has source document"@en ;
+    rdfs:comment """Different sources in relation to the product."""@en .
+
+cx:hasMarketplaceOffer a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:MarketplaceOffer ;
+    rdfs:label "has marketplace offer"@en .
+
+cx:hasAttachment a owl:ObjectProperty ; rdfs:range cx:OfferAttachment ;
+    rdfs:label "has attachment"@en ;
+    rdfs:comment """Attachments related to the product."""@en .
+
+cx:hasTechnicalSpecification a owl:ObjectProperty ; rdfs:range cx:TechnicalSpecification ;
+    rdfs:label "has technical specification"@en ;
+    rdfs:comment """Further technical specifications."""@en .
+
+cx:hasMaterialForRecycling a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:MaterialForRecycling ;
+    rdfs:label "has material for recycling"@en .
+
+cx:hasMaterialComponent a owl:ObjectProperty ; rdfs:range cx:RecyclingMaterialComponent ;
+    rdfs:label "has material component"@en ;
+    rdfs:comment """Components the material consists of"""@en .
+
+cx:hasPhysicalDimension a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:PhysicalDimension ;
+    rdfs:label "has physical dimension"@en .
+
+cx:hasReturnRequest a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:ReturnRequest ;
+    rdfs:label "has return request"@en .
+
+cx:hasSecondaryMaterialContentVerifiable a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:SecondaryMaterialContentVerifiable ;
+    rdfs:label "has secondary material content verifiable"@en .
+
+cx:hasSecondaryMaterialContent a owl:ObjectProperty ; rdfs:range cx:SecondaryMaterialContentEntry ;
+    rdfs:label "has secondary material content"@en .
+
+cx:hasCertificate a owl:ObjectProperty ; rdfs:range cx:MaterialCertificate ;
+    rdfs:label "has certificate"@en .
+
+cx:hasSecondaryMaterialContentCalculated a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:SecondaryMaterialContentCalculated ;
+    rdfs:label "has secondary material content calculated"@en .
+
+cx:hasTractionBatteryCode a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:TractionBatteryCode ;
+    rdfs:label "has traction battery code"@en .
+
+cx:hasSubcomponent a owl:ObjectProperty ; rdfs:range cx:TractionBatterySubcomponent ;
+    rdfs:label "has subcomponent"@en ;
+    rdfs:comment """Subcomponents of the component, if applicable. The relationship between traction battery codes are as follows: If this traction battery code is given for a cell subcomponents are not required. If this traction battery code is given for a battery module a list of cells are required to be registered as subcomponents. If this traction battery code is given for a battery pack a list of modules are required to be registered as subcomponents (containing each a list of cell subcomponents respectively)."""@en .
+
+cx:hasTransmissionPass a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:TransmissionPass ;
+    rdfs:label "has transmission pass"@en .
+
+cx:hasSparePartSupplier a owl:ObjectProperty ; rdfs:range cx:SparePartSupplier ;
+    rdfs:label "has spare part supplier"@en ;
+    rdfs:comment """Details of the spare parts and suppliers of replacement parts / spare parts."""@en .
+
+cx:hasCrossSectoralStandard a owl:ObjectProperty ; rdfs:range cx:CrossSectoralStandard ;
+    rdfs:label "has cross sectoral standard"@en ;
+    rdfs:comment """Discloses the cross-sectoral standards applied for calculating or allocating GHG (Greenhouse Gas) emissions as specified by the WBCSD (World Business Council for Sustainable Development) Pathfinder initiative."""@en .
+
+cx:hasOtherSubstance a owl:ObjectProperty ; rdfs:range cx:RecyclateSubstance ;
+    rdfs:label "has other substance"@en ;
+    rdfs:comment """Details for the other optional substances."""@en .
+
+cx:hasTransmissionPassDocument a owl:ObjectProperty ; rdfs:range cx:TransmissionPassDocument ;
+    rdfs:label "has transmission pass document"@en .
+
+cx:hasVehicleProductDescription a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:VehicleProductDescription ;
+    rdfs:label "has vehicle product description"@en .
+
+cx:hasEquipmentVariant a owl:ObjectProperty ; rdfs:range cx:EquipmentVariant ;
+    rdfs:label "has equipment variant"@en ;
+    rdfs:comment """equipment variants which are build into a specific vehicle"""@en .
+
+cx:hasMileageRecord a owl:ObjectProperty ; rdfs:range cx:MileageRecord ;
+    rdfs:label "has mileage record"@en ;
+    rdfs:comment """mileage of the vehicle"""@en .
+
+cx:hasPartSiteInformationAsPlanned a owl:ObjectProperty ; rdfs:domain cx:DigitalTwin ; rdfs:range cx:PartSiteInformationAsPlanned ;
+    rdfs:label "has part site information as planned"@en .
+
+cx:hasPlannedSite a owl:ObjectProperty ; rdfs:range cx:PlannedSite ;
+    rdfs:label "has planned site"@en ;
+    rdfs:comment """A site is a delimited geographical area where a legal entity does business (geographical address with geo coordinates).A site always has a primary physical address. It is possible that further physical addresses are specified for the site. P.O. box details are only possible in addition to the physical address. A site has a 1:n relation to addresses, means at least 1 address is necessary and multiple addresses are possible."""@en .
+
+cx:hasBomAsSpecifiedEdge a owl:ObjectProperty ; rdfs:range cx:BomAsSpecifiedEdge ;
+    rdfs:label "has bom as specified edge"@en ;
+    rdfs:comment """The child Items of the observed parent item"""@en .
+
+cx:hasBomAsPlannedEdge a owl:ObjectProperty ; rdfs:range cx:BomAsPlannedEdge ;
+    rdfs:label "has bom as planned edge"@en ;
+    rdfs:comment """Set of child items in As-Planned lifecycle phase, of which the given parent object is assembled by (one structural level down)."""@en .
+
+cx:hasUsageAsPlannedEdge a owl:ObjectProperty ; rdfs:range cx:UsageAsPlannedEdge ;
+    rdfs:label "has usage as planned edge"@en ;
+    rdfs:comment """Set of parent parts, in which the given child object is assembled in (one structural level up)."""@en .
+
+cx:ratedCapacity a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "rated capacity"@en ;
+    rdfs:comment """The total number of ampere-hours (Ah) that can be withdrawn from a fully charged battery under specific conditions is describing a regulatory requirement."""@en .
+
+cx:energyRoundtripEfficiencyChange a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "energy roundtrip efficiency change"@en ;
+    rdfs:comment """Round-trip efficiency is the percentage of electricity put into storage is describing a regulatory requirement."""@en .
+
+cx:maximumAllowedBatteryEnergy a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "maximum allowed battery energy"@en ;
+    rdfs:comment """Maximum allowed battery energy (Wh) of the battery is describing a regulatory requirement."""@en .
+
+cx:energyRoundtripEfficiency a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "energy roundtrip efficiency"@en ;
+    rdfs:comment """Round-trip efficiency is the percentage of electricity put into storage is describing a regulatory requirement."""@en .
+
+cx:ratioMaximumAllowedBatteryPowerAndMaximumAllowedBatteryEnergy a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "ratio maximum allowed battery power and maximum allowed battery energy"@en ;
+    rdfs:comment """Ratio between maximum allowed battery power (W) and battery energy (Wh) is describing a regulatory requirement."""@en .
+
+cx:nominalVoltage a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "nominal voltage"@en ;
+    rdfs:comment """Value of the nominal voltage the battery is rated for is describing a regulatory requirement."""@en .
+
+cx:maxVoltage a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "max voltage"@en ;
+    rdfs:comment """Value of the maximum voltage the battery is rated for is describing a regulatory requirement."""@en .
+
+cx:minVoltage a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "min voltage"@en ;
+    rdfs:comment """Value of the minimal voltage the battery is rated for is describing a regulatory requirement."""@en .
+
+cx:cellInternalResistance a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "cell internal resistance"@en ;
+    rdfs:comment """The resistance offered by the cell in the flow of the current"""@en .
+
+cx:packInternalResistance a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "pack internal resistance"@en ;
+    rdfs:comment """Total internal resistance in a battery pack is describing a regulatory requirement."""@en .
+
+cx:packInternalResistanceIncrease a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "pack internal resistanceIncrease"@en ;
+    rdfs:comment """Increase in internal resistance of a battery pack over a period of time is describing a regulatory requirement."""@en .
+
+cx:capacityThresholdExhaustion a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "capacity threshold exhaustion"@en ;
+    rdfs:comment """Capacity threshold for exhaustion as percentage value is describing a regulatory requirement."""@en .
+
+cx:originalPowerCapability a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "original power capability"@en ;
+    rdfs:comment """Performance ability of the high voltage battery i.e. the amount of energy that a battery is capable to provide over a given period of time is describing a regulatory requirement."""@en .
+
+cx:powerFade a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "maximum allowed battery power"@en ;
+    rdfs:comment """Maximum allowed battery power (W) of the battery is describing a business requirement."""@en .
+
+cx:originalPowerCapabilityLimits a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "original power capability limits"@en ;
+    rdfs:comment """Performance ability of the high voltage battery according to limits i.e. how much power it can provide within given limits is describing a regulatory requirement."""@en .
+
+cx:maximumAllowedBatteryPower a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "maximum allowed battery power"@en ;
+    rdfs:comment """Maximum allowed battery power (W) of the battery is describing a business requirement."""@en .
+
+cx:powerCapabilityAt20Charge a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "power capability at 20 charge"@en ;
+    rdfs:comment """Power (capability) at 20% state of charge. Description from the regulation is describing a regulatory requirement."""@en .
+
+cx:powerCapabilityAt80Charge a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "power capability at 80 charge"@en ;
+    rdfs:comment """Power (capability) at 80% state of charge. Description from the regulation is describing a regulatory requirement."""@en .
+
+cx:capacityFade a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "capacity fade"@en ;
+    rdfs:comment """The decrease over time and upon usage in the amount of charge that a battery can deliver at the rated voltage, with respect to the original rated capacity declared by the manufacturer is describing a regulatory requirement."""@en .
+
+cx:datePlacedOnMarket a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "date placed on market"@en ;
+    rdfs:comment """Date on which vehicle is produced i.e. when battery is put in the market or production date of the vehicle is describing a regulatory requirement."""@en .
+
+cx:diameter a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "diameter"@en ;
+    rdfs:comment """Diameter of the item."""@en .
+
+cx:length a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "length"@en ;
+    rdfs:comment """Length of the item is describing a business requirement."""@en .
+
+cx:width a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "width"@en ;
+    rdfs:comment """Width of the item is describing a business requirement."""@en .
+
+cx:weight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "weight"@en ;
+    rdfs:comment """Weight of the item is describing a regulatory requirement."""@en .
+
+cx:height a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "height"@en ;
+    rdfs:comment """Height of the item is describing a business requirement."""@en .
+
+cx:temperatureRangeIdleStateUpperLimit a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "temperature rangeIdle state upper limit"@en ;
+    rdfs:comment """The upper range of temperature the battery can withstand when not in use is describing a regulatory requirement."""@en .
+
+cx:temperatureRangeIdleStateLowerLimit a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "temperature range idle state lower limit"@en ;
+    rdfs:comment """The lower range of temperature the battery can withstand when not in use is describing a regulatory requirement."""@en .
+
+cx:cycleLifeTestCRate a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "cycle life test c-rate"@en ;
+    rdfs:comment """C-rate of Relevant Cycle-life Test is describing a regulatory requirement."""@en .
+
+cx:expectedLifetime a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "expected lifetime"@en ;
+    rdfs:comment """Expected battery lifetime expressed in cycles, and reference test used is describing a regulatory requirement."""@en .
+
+cx:cycleLifeTestDepthOfDischarge a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "cycle-life test depth of discharge"@en ;
+    rdfs:comment """Depth of discharge in the cycle-life test is describing a regulatory requirement."""@en .
+
+cx:manufacturerAddressCountryShortName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address country short name"@en .
+
+cx:manufacturerAddressPremiseTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address premise technical key"@en .
+
+cx:manufacturerAddressPremiseValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address premise value"@en .
+
+cx:manufacturerAddressPostalDeliveryPointTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address postal delivery point technical key"@en .
+
+cx:manufacturerAddressPostalDeliveryPointValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address postal delivery point value"@en .
+
+cx:manufacturerAddressLocalityTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address locality technical key"@en .
+
+cx:manufacturerAddressLocalityValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address locality value"@en .
+
+cx:manufacturerAddressPostCodeTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address post code technical key"@en .
+
+cx:manufacturerAddressPostCodeValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address post code value"@en .
+
+cx:manufacturerAddressThoroughfareNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address thoroughfare number"@en .
+
+cx:manufacturerAddressThoroughfareTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address thoroughfare technical key"@en .
+
+cx:manufacturerAddressThoroughfareValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer address thoroughfare value"@en .
+
+cx:contactWebsite a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "contact website"@en .
+
+cx:contactPhoneNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "contact phone number"@en .
+
+cx:contactFaxNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "contact fax number"@en .
+
+cx:contactEmail a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "contact email"@en .
+
+cx:manufacturerName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer name"@en .
+
+cx:warrantyPeriod a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "warranty period"@en ;
+    rdfs:comment """Commercial warranty period of the battery is describing a regulatory requirement."""@en .
+
+cx:criticalRawMaterials a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "critical raw materials"@en ;
+    rdfs:comment """List of critical raw materials (CRM) as specified by EU in a battery is describing a regulatory requirement."""@en .
+
+cx:manufacturingAddressCountryShortName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address country short name"@en .
+
+cx:manufacturingAddressPremiseTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address premise technical key"@en .
+
+cx:manufacturingAddressPremiseValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address premise value"@en .
+
+cx:manufacturingAddressPostalDeliveryPointTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address postal delivery point technical key"@en .
+
+cx:manufacturingAddressPostalDeliveryPointValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address postal delivery point value"@en .
+
+cx:manufacturingAddressLocalityTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address locality technical key"@en .
+
+cx:manufacturingAddressLocalityValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address locality value"@en .
+
+cx:manufacturingAddressPostCodeTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address post code technical key"@en .
+
+cx:manufacturingAddressPostCodeValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address post code value"@en .
+
+cx:manufacturingAddressThoroughfareNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address thoroughfare number"@en .
+
+cx:manufacturingAddressThoroughfareTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address thoroughfare technical key"@en .
+
+cx:manufacturingAddressThoroughfareValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturing address thoroughfare value"@en .
+
+cx:dateOfManufacturing a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "date of manufacturing"@en ;
+    rdfs:comment """Manufacturing date of the battery is describing a regulatory requirement."""@en .
+
+cx:batteryIDDMCCode a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "battery ID DMC code"@en ;
+    rdfs:comment """Digital Matrix Code (DMC) of the battery i.e. serial number allowing for unequivocal identification of a battery is describing a regulatory requirement."""@en .
+
+cx:batteryModel a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "battery model"@en ;
+    rdfs:comment """Battery type as described by the contents of the battery e.g. cell chemistry is describing a regulatory requirement."""@en .
+
+cx:batteryType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "battery type"@en ;
+    rdfs:comment """Battery type as described by the contents of the battery e.g. cell chemistry is describing a regulatory requirement."""@en .
+
+cx:stateOfCharge a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "state of charge"@en ;
+    rdfs:comment """The value of the state of charge of the battery at the end of life i.e. when entering recycling scheme is describing a business requirement."""@en .
+
+cx:stateOfHealth a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "state of health"@en ;
+    rdfs:comment """Evidence/Certificate of the health evaluation of a battery for its use following repurposing or remanufacturing operations is describing a business requirement."""@en .
+
+cx:statusBattery a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "status battery"@en ;
+    rdfs:comment """Status of the battery is describing a regulatory requirement. Value list provided by the regulators."""@en .
+
+cx:cO2FootprintTotal a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "CO2 footprint total"@en ;
+    rdfs:comment """The total carbon footprint of the battery, calculated as kg of carbon dioxide equivalent is describing a regulatory requirement."""@en .
+
+cx:componentsSupplierName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "components supplier name"@en ;
+    rdfs:comment """Name of the components supplier"""@en .
+
+cx:premiseTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "premise technical key"@en .
+
+cx:premiseValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "premise value"@en .
+
+cx:postalDeliveryPointTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "postal delivery point technical key"@en .
+
+cx:postalDeliveryPointValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "postal delivery point value"@en .
+
+cx:localityTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "locality technical key"@en .
+
+cx:localityValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "locality value"@en .
+
+cx:postCodeTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "post code technical key"@en .
+
+cx:postCodeValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "post code value"@en .
+
+cx:thoroughfareNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "thoroughfare number"@en .
+
+cx:thoroughfareTechnicalKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "thoroughfare technical key"@en .
+
+cx:thoroughfareValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "thoroughfare value"@en .
+
+cx:componentsPartNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "components part number"@en ;
+    rdfs:comment """The unique serial numbers of the different parts of a battery is describing a regulatory requirement."""@en .
+
+cx:documentType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "document type"@en ;
+    rdfs:comment """Name of the SAMM document collection the entry belongs to (e.g. packagingInstructions, safetyMeasures)."""@en .
+
+cx:fileLocation a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "file location"@en ;
+    rdfs:comment """Location of the file"""@en .
+
+cx:title a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "title"@en ;
+    rdfs:comment """Title of the attached file"""@en .
+
+cx:materialRole a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "material role"@en ;
+    rdfs:comment """Name of the SAMM material collection the entry belongs to (e.g. anodeActiveMaterials, compositionOfBattery)."""@en .
+
+cx:materialName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "material name"@en ;
+    rdfs:comment """Name of the material"""@en .
+
+cx:materialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "material weight"@en ;
+    rdfs:comment """Weight of the material (in gram)"""@en .
+
+cx:materialPercentageMassFraction a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "material percentage mass fraction"@en ;
+    rdfs:comment """Percentage mass fraction of a material."""@en .
+
+cx:minimalStateOfHealthValue a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "minimalStateOfHealthValue"@en ;
+    rdfs:comment """Value of the minimal state of health as percentage"""@en .
+
+cx:specificatorId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "specificator Id"@en ;
+    rdfs:comment """specificator of the minimal state of health defined by an identifier"""@en .
+
+cx:minimalStateOfHealthPhase a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "minimal State Of Health Phase"@en ;
+    rdfs:comment """minimal State Of Health Phase for the battery"""@en .
+
+cx:electrictiyCapacityMax a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "electric capacity max"@en ;
+    rdfs:comment """The maximal electric capacity"""@en .
+
+cx:electrictiyCapacityMin a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "electric capacity min"@en ;
+    rdfs:comment """The minimal electric capacity"""@en .
+
+cx:productType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "type"@en ;
+    rdfs:comment """type of the battery"""@en .
+
+cx:currentStateOfHealthTimestamp a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "current State of Health Timestamp"@en ;
+    rdfs:comment """timestamp of the input for the current state of health"""@en .
+
+cx:currentStateOfHealthPhase a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "currentStateOfHealthPhase"@en ;
+    rdfs:comment """current state of health phase of the battery as enumeration"""@en .
+
+cx:currentStateOfHealthValue a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "current State of Health Value"@en ;
+    rdfs:comment """current value as percentage of the state of health attribute"""@en .
+
+cx:typologyName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "typology name"@en .
+
+cx:typologyDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "typology description"@en .
+
+cx:typologyClassCode a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "typology class code"@en .
+
+cx:typologyClassDefinition a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "typology class definition"@en .
+
+cx:validityDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "Validity Date"@en ;
+    rdfs:comment """The timestamp for the product passport until when it is available."""@en .
+
+cx:economicOperatorId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "economic operator id"@en .
+
+cx:eori a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "EORI"@en ;
+    rdfs:comment """Any economic operator established in the customs territory of the Union needs, for customs purposes, an EORI number. EORI stands for economic operators registration and identification number."""@en .
+
+cx:issueDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "Issue Date"@en ;
+    rdfs:comment """The timestamp for the product passport since when it is available."""@en .
+
+cx:metadataVersion a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "metadata version"@en .
+
+cx:metadataStatus a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "metadata status"@en .
+
+cx:lifespanUnit a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "lifespan unit"@en .
+
+cx:lifespanValue a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "lifespan value"@en .
+
+cx:placedOnMarket a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "Placed on Market"@en ;
+    rdfs:comment """Date on when the product is put in the market."""@en .
+
+cx:warranty a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Warranty"@en ;
+    rdfs:comment """Commercial warranty period of the product (coupled to the Vehicle) in months. Durability and reliability of the product or its components as expressed through the product’s guaranteed lifetime, technical lifetime, mean time between failures, indication of real use information on the product, resistance to stresses or aging mechanisms."""@en .
+
+cx:gtin a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "GTIN"@en ;
+    rdfs:comment """GTIN stands for Global Trade Item Number. It is a unique and internationally recognized identifier used to identify products in the global marketplace. GTINs are typically encoded in barcodes and are used by retailers, manufacturers, and suppliers to track and manage their products throughout the supply chain. Valid inputs are all GTIN versions (GTIN-8, GTIN-12, GTIN-13, and GTIN-14)."""@en .
+
+cx:reusablePackaging a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "Reusable Packaging"@en ;
+    rdfs:comment """Definition of whether the product uses a reuse system. The values true or false are allowed."""@en .
+
+cx:crossSectoralStandard a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "cross sectoral standard"@en .
+
+cx:carbonContentTotal a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "carbon content total"@en .
+
+cx:sustainabilityState a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "sustainability state"@en .
+
+cx:importer a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Importer"@en ;
+    rdfs:comment """The importer of the product, if different from the owner of the passport."""@en .
+
+cx:facilityId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Facility Id"@en ;
+    rdfs:comment """The facility Identification, where the main manufacturing took place."""@en .
+
+cx:manufacturerId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Manufacturer Id"@en ;
+    rdfs:comment """The main manufacturer, if different from the passport owner."""@en .
+
+cx:additionalCodeName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "name"@en ;
+    rdfs:comment """The name of the product type."""@en .
+
+cx:additionalCodeValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Identifier Value"@en ;
+    rdfs:comment """The value of an identifier."""@en .
+
+cx:maintenanceDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "Production Date"@en ;
+    rdfs:comment """Timestamp of the manufacturing date as the final step in production process (e.g. final quality check, ready-for-shipment event)"""@en .
+
+cx:maintenanceActivity a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Activity"@en ;
+    rdfs:comment """The activities of putting the product into service in form of an enumeration with the values Inspection, Maintenance, Repair, Preventive Maintenance, Accident and Other."""@en .
+
+cx:maintenanceDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Description"@en ;
+    rdfs:comment """The description of the attribute context."""@en .
+
+cx:maintenanceTitle a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Title"@en ;
+    rdfs:comment """The title of the data object with a maximum of 100 characters."""@en .
+
+cx:sparePartId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Part Id"@en ;
+    rdfs:comment """The identification of spare parts available for the product."""@en .
+
+cx:sparePartName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "name"@en ;
+    rdfs:comment """The name of the product type."""@en .
+
+cx:producerId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Producer Id"@en ;
+    rdfs:comment """The identifier of the producer. In the CATENA-X network the BPN identification of the spare part producer is needed."""@en .
+
+cx:substanceUnit a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "substance unit"@en .
+
+cx:substanceName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "name"@en ;
+    rdfs:comment """The name of the product type."""@en .
+
+cx:substanceLocation a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Location"@en ;
+    rdfs:comment """The location of the substances of concern within the product."""@en .
+
+cx:substanceId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "substance id"@en .
+
+cx:concentration a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "concentration"@en .
+
+cx:additionalDataValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Data"@en ;
+    rdfs:comment """The content from the attribute which is a depended of the data type and typeUnit."""@en .
+
+cx:dataType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Data Type"@en ;
+    rdfs:comment """Data type that describe the content of the attributes children and data. In case \"object\" is selected in the enumeration, the children field will be used in the AdditionalDataEntity instead of the \"data\" property. If it is an other type, the content will be specified in \"data\" as a string."""@en .
+
+cx:recycled a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "Recycled"@en ;
+    rdfs:comment """A flag if the material is recovered recyclate content from the product."""@en .
+
+cx:renewable a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "Renewable"@en ;
+    rdfs:comment """Flag if the material is made of natural resources that can be replenished. Renewable resources are those that can be reproduced by physical, chemical, or mechanical processes. These are the kind of resources that can be regenerated throughout time. Forest wood, for example, can be grown through reforestation."""@en .
+
+cx:materialPercentage a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Percentage"@en ;
+    rdfs:comment """Percentage of the material."""@en .
+
+cx:criticalRawMaterial a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Critical"@en ;
+    rdfs:comment """The list of critical raw materials in the product (CRM) which is specified by EU."""@en .
+
+cx:extWBCSD_otherOperatorName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "ext wbcsd_other operator name"@en .
+
+cx:extWBCSD_operator a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "ext wbcsd_operator"@en .
+
+cx:ruleName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "rule name"@en .
+
+cx:sourceGroup a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "source group"@en ;
+    rdfs:comment """Whether the source document is listed as mandatory or optional."""@en .
+
+cx:sourceProperty a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "source property"@en ;
+    rdfs:comment """Name of the SAMM property under which the source document is listed."""@en .
+
+cx:sourceHeader a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Header"@en ;
+    rdfs:comment """The header as a short description of the document with a maximum of 100 characters."""@en .
+
+cx:sourceCategory a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Category"@en ;
+    rdfs:comment """The category in which the document can be sorted."""@en .
+
+cx:sourceType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Type"@en ;
+    rdfs:comment """The complex description of the type."""@en .
+
+cx:sourceContent a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Content"@en ;
+    rdfs:comment """The content of the document e.g a link."""@en .
+
+cx:sourceName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "name"@en ;
+    rdfs:comment """The name of the product type."""@en .
+
+cx:incoterms a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "incoterms"@en .
+
+cx:imageName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "image name"@en .
+
+cx:imageLocation a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "image location"@en .
+
+cx:quantity a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "quantity"@en .
+
+cx:mechanicalDamage a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "mechanical damage"@en ;
+    rdfs:comment """Information on mechanical damage to the part, e.g. two broken ribs or part deformation indicate mechanical damage."""@en .
+
+cx:unitOfMeasure a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "unit of measure"@en .
+
+cx:bundleOffer a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "Bundle Offer"@en ;
+    rdfs:comment """If this is a single product or a lot of products (group) not being necessarly of the same part number."""@en .
+
+cx:availabilityDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "availability date"@en ;
+    rdfs:comment """The availability date when the product is in stock."""@en .
+
+cx:corroded a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "corroded"@en ;
+    rdfs:comment """Information on whether the product has corrosion."""@en .
+
+cx:latitude a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "latitude"@en ;
+    rdfs:comment """The latitude of the 2D sphere coordinates."""@en .
+
+cx:longitude a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "longitude"@en ;
+    rdfs:comment """The longitude of the 2D sphere coordinates."""@en .
+
+cx:burned a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "burned"@en ;
+    rdfs:comment """Information on whether the product has been fired and suffered damage from heat."""@en .
+
+cx:condition a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "condition"@en .
+
+cx:discolored a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "discolored"@en ;
+    rdfs:comment """Information on whether the product has been discoloured."""@en .
+
+cx:priceCurrency a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "price currency"@en .
+
+cx:priceValue a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "price value"@en .
+
+cx:missingParts a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "missing parts"@en ;
+    rdfs:comment """Completeness of the product, e.g. missing parts are not acceptable."""@en .
+
+cx:dismantled a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "dismantled"@en ;
+    rdfs:comment """Information on whether the product has been dismantled."""@en .
+
+cx:manufacturerPartNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "manufacturer part number"@en ;
+    rdfs:comment """The unique identifier of the product from the manufacturer."""@en .
+
+cx:productLink a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "product link"@en ;
+    rdfs:comment """A link to either the product on the original marketplace/webshop or a link to the product specifications document."""@en .
+
+cx:oeNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "original equipment number"@en ;
+    rdfs:comment """The original equipment number."""@en .
+
+cx:originalManufacturer a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "original manufacturer"@en ;
+    rdfs:comment """The original manufacturer of a product."""@en .
+
+cx:brand a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "brand"@en ;
+    rdfs:comment """The brandname of the offered product."""@en .
+
+cx:productDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "product description"@en ;
+    rdfs:comment """The description of the product on the marketplace."""@en .
+
+cx:sku a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "sku"@en .
+
+cx:mileage a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "mileage"@en ;
+    rdfs:comment """The mileage the item was ins use."""@en .
+
+cx:attachmentName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "name"@en ;
+    rdfs:comment """Name or title of the object."""@en .
+
+cx:attachmentLocation a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "location"@en ;
+    rdfs:comment """Location of the object."""@en .
+
+cx:technicalValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "technical value"@en ;
+    rdfs:comment """The value of the key value pair."""@en .
+
+cx:technicalSpecificationKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "key"@en ;
+    rdfs:comment """The key of the key value pair"""@en .
+
+cx:subCategory a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "sub category"@en .
+
+cx:mainCategory a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "main category"@en .
+
+cx:materialClass a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "material class"@en .
+
+cx:recycledContent a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "recycled content"@en ;
+    rdfs:comment """Indicates if the material was is recycled. Percentage of how much of the material was recycled. This can be an aggregation regarding the materials below."""@en .
+
+cx:aggregateState a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "aggregate state"@en .
+
+cx:materialAbbreviation a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "material abbreviation"@en .
+
+cx:componentWeight a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "weight"@en ;
+    rdfs:comment """Weight of the item is describing a regulatory requirement."""@en .
+
+cx:productConditions a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "product conditions"@en ;
+    rdfs:comment """textual description of the product conditions"""@en .
+
+cx:desiredPriceCost a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "desired price cost"@en .
+
+cx:desiredPriceCurrency a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "desired price currency"@en .
+
+cx:returnConditions a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "return conditions"@en ;
+    rdfs:comment """Describes WHY a vehicle, assembly or part needs to be returned to the requestor and under which conditions."""@en .
+
+cx:requestDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "request date"@en ;
+    rdfs:comment """Describes date when the return request was placed in GMT timezone."""@en .
+
+cx:needsReturn a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "needs return"@en ;
+    rdfs:comment """Describes the fact whether a vehicle, assembly or part needs to be returned to requestor."""@en .
+
+cx:latestReturnDate a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "latest return date"@en ;
+    rdfs:comment """Describes until when the return request is valid in GMT timezone."""@en .
+
+cx:orderNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "order number"@en .
+
+cx:primaryBioBasedPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "primary bio based percentage of material weight"@en .
+
+cx:bioBasedClass a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "bio based class"@en .
+
+cx:secondaryBioBasedIsMassBalanced a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "secondary bio based is mass balanced"@en .
+
+cx:secondaryBioBasedPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "secondary bio based percentage of material weight"@en .
+
+cx:additionalInformation a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Additional Information"@en ;
+    rdfs:comment """Open field for additional information such as a link."""@en .
+
+cx:unitOfMeasureKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "unit of measure key"@en .
+
+cx:grossMaterialInputMass a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "gross material input mass"@en .
+
+cx:materialNetMass a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "material net mass"@en .
+
+cx:referencedStandard a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "referenced standard"@en .
+
+cx:referencedStandardID a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "referenced standard id"@en .
+
+cx:materialNameStandardizedValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "material name standardized value"@en .
+
+cx:primaryInorganicPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "primary inorganic percentage of material weight"@en .
+
+cx:isPreviousIndustryAutomotive a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "is previous industry automotive"@en .
+
+cx:postConsumerChemicalRecyclingIsMassBalanced a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "post consumer chemical recycling is mass balanced"@en .
+
+cx:postConsumerChemicalRecyclingPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "post consumer chemical recycling percentage of material weight"@en .
+
+cx:postConsumerMechanicalRecyclingIsMassBalanced a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "post consumer mechanical recycling is mass balanced"@en .
+
+cx:postConsumerMechanicalRecyclingPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "post consumer mechanical recycling percentage of material weight"@en .
+
+cx:postConsumerAutomotiveChemicalRecyclingIsMassBalanced a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "post consumer automotive chemical recycling is mass balanced"@en .
+
+cx:postConsumerAutomotiveChemicalRecyclingPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "post consumer automotive chemical recycling percentage of material weight"@en .
+
+cx:postConsumerAutomotiveMechanicalRecyclingIsMassBalanced a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "post consumer automotive mechanical recycling is mass balanced"@en .
+
+cx:postConsumerAutomotiveMechanicalRecyclingPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "post consumer automotive mechanical recycling percentage of material weight"@en .
+
+cx:preConsumerMechanicalRecyclingIsMassBalanced a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:label "pre consumer mechanical recycling is mass balanced"@en .
+
+cx:preConsumerMechanicalRecyclingPercentageOfMaterialWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "pre consumer mechanical recycling percentage of material weight"@en .
+
+cx:certificateName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "certificate name"@en .
+
+cx:certificateLink a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "certificate link"@en .
+
+cx:tractionBatteryCode a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Traction Battery Code"@en ;
+    rdfs:comment """Traction Battery Code identifying a single traction battery component like a pack, module or cell."""@en .
+
+cx:driveType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Drive Type"@en ;
+    rdfs:comment """The type of transmission drive (combustion engine, hybrid drive or purely electric drive)."""@en .
+
+cx:oilType a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Oil Type"@en ;
+    rdfs:comment """The suitable type of the oil for the transmission."""@en .
+
+cx:spreading a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Spreading"@en ;
+    rdfs:comment """The transmission spreading coefficient. The ratio between the smallest (shortest gear) and the largest (longest gear) ratio."""@en .
+
+cx:torque a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Torque Performance"@en ;
+    rdfs:comment """The maximum input torque in newton meters (the operating characteristics of the transmission)."""@en .
+
+cx:power a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Power"@en ;
+    rdfs:comment """The maximum power in kilowatt (the operating characteristics of the transmission)."""@en .
+
+cx:standardGearRatioGear a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "standard gear ratio gear"@en .
+
+cx:ratio a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Ratio"@en ;
+    rdfs:comment """The ratio in the respective gear (ratio between transmission input speed and transmission output speed)."""@en .
+
+cx:oilCapacity a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Oil Capacity"@en ;
+    rdfs:comment """The recomended oil volume in the transmission."""@en .
+
+cx:speedResistanceSpeed a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "speed resistance speed"@en .
+
+cx:speedResistanceGear a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "speed resistance gear"@en .
+
+cx:dataMatrixCode a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Data Matrix Code"@en ;
+    rdfs:comment """Data Matrix Code (DMC) link to the public of the transmission as specified in section 31 / page 26."""@en .
+
+cx:productStatusValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Product Status Value"@en ;
+    rdfs:comment """Status of the transmission as first life or second life."""@en .
+
+cx:remanufacturingDate a owl:DatatypeProperty ; rdfs:range xsd:dateTime ;
+    rdfs:label "Remanufacturing Date"@en ;
+    rdfs:comment """Date of the (re-)manufacturing"""@en .
+
+cx:expectedLifespan a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Expected Lifespan"@en ;
+    rdfs:comment """Expected transmission lifespan."""@en .
+
+cx:co2FootprintTotal a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "CO2 Footprint Total"@en ;
+    rdfs:comment """The total carbon footprint of the transmission, calculated as kg of carbon dioxide equivalent."""@en .
+
+cx:nickel a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Nickel"@en ;
+    rdfs:comment """Percentage of the recyclate content of nickel."""@en .
+
+cx:lithium a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Lithium"@en ;
+    rdfs:comment """Percentage of the recyclate content of lithium."""@en .
+
+cx:cobalt a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Cobalt"@en ;
+    rdfs:comment """Percentage of the recyclate content of cobalt."""@en .
+
+cx:torqueConverter a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Torque Converter"@en ;
+    rdfs:comment """A list of the used transmission damper technology (depending on the transmission type). For example NW 200 TTD and NW 200 ZDW"""@en .
+
+cx:electricPerformance a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Electric Performance"@en ;
+    rdfs:comment """The electric machine performance (the operating characteristics of the electric motor). Values are the kilowatt, volt and newtonmetre. An example could be 22 kW; 49 V and 150 Nm."""@en .
+
+cx:supplierId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Supplier ID"@en ;
+    rdfs:comment """BPNL of the supplier."""@en .
+
+cx:supplierContactWebsite a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "supplier contact website"@en .
+
+cx:supplierContactPhoneNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "supplier contact phone number"@en .
+
+cx:supplierContactFaxNumber a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "supplier contact fax number"@en .
+
+cx:supplierContactEmail a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "supplier contact email"@en .
+
+cx:serviceHistory a owl:DatatypeProperty ; rdfs:range xsd:dateTime ;
+    rdfs:label "Service History"@en ;
+    rdfs:comment """The dates of putting the transmission into service (service history)."""@en .
+
+cx:otherOperatorName a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "other operator name"@en .
+
+cx:operator a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "operator"@en .
+
+cx:substanceOfConcern a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Substances of Concern"@en ;
+    rdfs:comment """List of substances of concern. The name of the substances of concern present in the product. For example Lead; Cadmium; Dibortrioxide."""@en .
+
+cx:substancePercentage a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Substance Percentage"@en ;
+    rdfs:comment """Substance percentage of the recycled content."""@en .
+
+cx:documentLink a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Document Link"@en ;
+    rdfs:comment """A link referencing to the document."""@en .
+
+cx:documentTitle a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Document Title"@en ;
+    rdfs:comment """The header or title of the document"""@en .
+
+cx:bodyVariant a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "body variant"@en ;
+    rdfs:comment """vehicle variant - Body shapes: Sedan, station wagon, hatchback, coupe, convertible, SUV, pickup, Doka (double cab), etc. Also special models that may differ from the basic shapes (e.g. BMW M-series, Audi S-series, Long version, right-hand drive, special vehicles (armor). etc. )."""@en .
+
+cx:engineSize a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "engine size"@en .
+
+cx:enginePower a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "engine power"@en .
+
+cx:emptyWeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "empty weight"@en ;
+    rdfs:comment """The empty weight of the vehicle in kg as specified. For motor vehicles of class M1 registered up to December 31, 1996: Empty weight according to vehicle registration certificate or registration certificate Part I minus weight of tank contents at 90 percent filling. For motor vehicles of category M1 registered on or after January 1, 1997: Empty weight according to vehicle registration certificate or registration certificate Part I minus weight of tank contents at 90 percent filling and minus weight of driver (75 kg). For motor vehicles of class N1: empty weight according to the vehicle registration document or registration certificate Part I minus the weight of the tank contents with a 90 percent filling and minus the weight of the driver (75 kg)."""@en .
+
+cx:fuel a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "fuel"@en ;
+    rdfs:comment """the fuel type of the vehicle"""@en .
+
+cx:vehicleModel a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "vehicle model"@en ;
+    rdfs:comment """base model / basic vehicle type"""@en .
+
+cx:productionDateGMT a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "production Date GMT"@en ;
+    rdfs:comment """the production data in GMT time zone"""@en .
+
+cx:anonymisedIdentifier a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "anonymisedIdentifier"@en ;
+    rdfs:comment """anonymised IdentifierVehicle. Can be an anonymised number converted from a VIN"""@en .
+
+cx:equipmentCode a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "code"@en ;
+    rdfs:comment """The equipment variants code"""@en .
+
+cx:equipmentDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "description"@en ;
+    rdfs:comment """The equipment variants description"""@en .
+
+cx:equipmentGroup a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "group"@en ;
+    rdfs:comment """The equipment variants group"""@en .
+
+cx:mileagePhase a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "mileage phase"@en ;
+    rdfs:comment """Lifecycle phase in which the mileage was measured."""@en .
+
+cx:mileageTimestamp a owl:DatatypeProperty ; rdfs:range xsd:date ;
+    rdfs:label "mileage timestamp"@en ;
+    rdfs:comment """timestamp when the mileage was measured"""@en .
+
+cx:mileageDistance a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "mileage distance"@en ;
+    rdfs:comment """distance the vehicle has travelled"""@en .
+
+cx:functionValidUntil a owl:DatatypeProperty ; rdfs:range xsd:dateTime ;
+    rdfs:label "functionValidUntil"@en ;
+    rdfs:comment """Timestamp, until when the site has the specified function for the given part"""@en .
+
+cx:functionValidFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime ;
+    rdfs:label "Function valid from"@en ;
+    rdfs:comment """Timestamp, from when the site has the specified function for the given part"""@en .
+
+cx:catenaXSiteId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "catena xsite id"@en ;
+    rdfs:comment """Site BPNS given under the key catenaXSiteId, a spelling variant of catenaXsiteId."""@en .
+
+cx:childItemCategory a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Child Item Category"@en ;
+    rdfs:comment """The BomAsSpecified defines the view of the OEM or producer of the whole product, e.g. the OEM of a vehicle. It is free of any supplier-related information and specifies the promised and guaranteed content of the whole product to the end customer. This \"top-down\" view is in contrast to the \"bottom-up\" view of the SingleLevelBoMAsPlanned, though several sub-aspects are shared. The BomAsSpecified is merely one aspect, which is attached to the twin of the whole product and itself does neither introduce further twins nor reference them. Instead it merely comprises all functional information required by dismantlers, workshops or requestors for used parts to search for and to make a match on the market place."""@en .
+
+cx:quantityNumber a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "Quantity Number"@en ;
+    rdfs:comment """The number of objects related to the measurement unit."""@en .
+
+cx:measurementUnit a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Measurement Unit"@en ;
+    rdfs:comment """Unit of measurement for the quantity of serialized objects."""@en .
+
+cx:ownerItemId a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Owner Item ID"@en ;
+    rdfs:comment """This is the key field of the component which usually keeps the part numbers used in after-sales, e.g. when repairing broken parts and searching for a replacement. This ownerPartId itself isn't usually bound to one part version, with the assumption that all part versions with the same ownerPartId are mutually interchangeable."""@en .
+
+cx:childItemVersion a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Item Version"@en ;
+    rdfs:comment """Version of the child item as specified (SAMM itemVersion of the child item)."""@en .
+
+cx:itemDescription a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Item Description"@en ;
+    rdfs:comment """The description of the item in the primary language of the production facility of the product owner."""@en .
+
+cx:itemPositioning a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Item Positioning"@en ;
+    rdfs:comment """Some parts are intended to be used on either the left or right side, e.g. mirrors, hence this entity describes on which side a part is to be used"""@en .
+
+cx:itemClassificationKey a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "item classification key"@en ;
+    rdfs:comment """Key of the item classification, of the form <BPNL>:PartFamily."""@en .
+
+cx:itemClassificationValue a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "item classification value"@en ;
+    rdfs:comment """Value of the item classification (the part family)."""@en .
+
+cx:customer a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:label "Customers"@en ;
+    rdfs:comment """A list of all customers of this item. If the parent items in which this item is assembled into are known, they should be listed as well. For serialized items the list should contain only one customer with one parent item. As different subsets of a batch might be sold to different customers this is a list."""@en .
+# <<< END GENERATED by sources/catena_x/mapping/build_aspects.py

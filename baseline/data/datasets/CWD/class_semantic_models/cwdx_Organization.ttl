@@ -1,0 +1,14 @@
+@prefix cwdx: <https://cwd.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Organization
+# comment: An organisation recorded in the insurer's data.
+cwdx:Organization a owl:Class ;
+    cwdx:alternateName xsd:string ;
+    cwdx:organizationName xsd:string .
+
+# cwdx:alternateName
+#   label: alternate name
+# cwdx:organizationName
+#   label: organization name

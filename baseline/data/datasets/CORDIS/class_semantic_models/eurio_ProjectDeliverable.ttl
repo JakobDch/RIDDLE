@@ -1,0 +1,26 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Project Deliverable
+# comment: A document referring to the results obtained during the development of a project.
+# every eurio:ProjectDeliverable is also a: eurio:Result
+eurio:ProjectDeliverable a owl:Class ;
+    eurio:rcn xsd:nonNegativeInteger ;
+    eurio:url xsd:anyURI ;
+    eurio:hasResultType skos:Concept ;
+    eurio:isResultOf eurio:Project .
+
+# eurio:rcn
+#   label: rcn
+#   comment: Internal CORDIS identifier used for the identification of the domain entities (e.g., projects, project results, organisations, funding schemes, etc.). Stands for Resource Control Number.
+# eurio:url
+#   label: URL
+#   comment: A URL that links internet resources related to a CORDIS entity.
+# eurio:hasResultType
+#   label: has result type
+#   comment: A list of terms specifying the types of results that can have a project.
+# eurio:isResultOf
+#   label: is result of
+#   comment: Relates the results with the Project(s) involved.

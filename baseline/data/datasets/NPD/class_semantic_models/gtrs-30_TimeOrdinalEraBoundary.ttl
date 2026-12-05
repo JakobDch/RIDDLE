@@ -1,0 +1,4 @@
+@prefix gtrs-30: <http://resource.geosciml.org/ontology/timescale/gtrs-30#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+gtrs-30:TimeOrdinalEraBoundary a owl:Class .

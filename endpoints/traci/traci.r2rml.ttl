@@ -1,0 +1,351 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix oriont:  <https://orienting.eu/oriont#> .
+@prefix ext:     <https://orienting.eu/oriont-ext#> .
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+
+# R2RML: TRACI 2.2 (US EPA) -> ORIONT
+# Source : mapping/schema.sql
+# Target : ORIONT + oriont-ext (KG4S2026) + oriont-lcia-ext (this dataset)
+# Engine : Ontop (PostgreSQL)
+#
+# Cross-source join — the point of this dataset
+# The FlowObject IRI is built from the FEDEFL UUID, using exactly the same
+# template as endpoints/uslci/uslci.r2rml.ttl:
+#     https://www.lcacommons.gov/data/flowobject/{flow_id}
+# A federated query can therefore multiply an inventory amount by the matching
+# characterisation factor without any bridge table. 2,021 UUIDs are shared
+# (1,337 repository flows + 684 flows of the eLCI library loaded into uslci).
+#
+# This follows the KG4S2026 CQ3 pattern (SUM(?flowValue * ?cfValue)), but with
+# the UUID join instead of the paper's name-based string match.
+#
+# IRI strategy
+#   Method            https://www.epa.gov/traci/data/method/{method_id}
+#   ImpactCategory    .../data/impactcategory/{category_id}
+#   Indicator         .../data/indicator/{category_id}
+#   CF                .../data/cf/{factor_id}
+#   FlowObject        https://www.lcacommons.gov/data/flowobject/{flow_id}  <- shared
+#   EFCategorisation  https://www.lcacommons.gov/data/efcat/{flow_category} <- shared
+
+
+# 1. Method
+
+<#MethodMap>
+    rr:logicalTable [ rr:tableName "lcia_method" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/method/{method_id}" ;
+        rr:class oriont:Method
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasMethodVersion ;
+        rr:objectMap [ rr:column "version" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasMethodDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Impact category and indicator
+# ORIONT separates the category (what is assessed) from the indicator (how it is
+# quantified). TRACI conflates them in one object, so both are materialised from
+# the same row and linked via assessesImpactCategory.
+
+<#ImpactCategoryMap>
+    rr:logicalTable [ rr:tableName "lcia_category" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/impactcategory/{category_id}" ;
+        rr:class oriont:ImpactCategory
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasReferenceUnitLabel ;
+        rr:objectMap [ rr:column "ref_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasDirection ;
+        rr:objectMap [ rr:column "direction" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasCategoryDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasImpactCategoryName ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/categoryname/{name}" ]
+    ] .
+
+<#ImpactCategoryNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT name FROM lcia_category WHERE name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/categoryname/{name}" ;
+        rr:class oriont:ImpactCategoryName
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] .
+
+<#IndicatorMap>
+    rr:logicalTable [ rr:tableName "lcia_category" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/indicator/{category_id}" ;
+        rr:class oriont:ImpactCategoryIndicator
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:assessesImpactCategory ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/impactcategory/{category_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasIndicatorUnit ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/indicatorunit/{ref_unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] .
+
+<#IndicatorUnitMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT ref_unit FROM lcia_category WHERE ref_unit IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/indicatorunit/{ref_unit}" ;
+        rr:class oriont:IndicatorUnit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "ref_unit" ; rr:datatype xsd:string ]
+    ] .
+
+<#MethodCategoryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT method_id, category_id FROM lcia_category WHERE method_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/method/{method_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:definesImpactCategory ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/impactcategory/{category_id}" ]
+    ] .
+
+
+# 3. Characterisation factors
+
+<#CFMap>
+    rr:logicalTable [ rr:tableName "lcia_factor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/cf/{factor_id}" ;
+        rr:class oriont:CF
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCFValue ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    # The reference flow: shared IRI with endpoints/uslci -> this is the join
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasReferenceFlow ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/flowobject/{flow_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:quantifiesImpactIndicator ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/indicator/{category_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:characterisesFlowIn ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/impactcategory/{category_id}" ]
+    ] ;
+    # Environmental compartment, also as a shared EFCategorisation IRI
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasEFCategorisation ;
+        rr:objectMap [ rr:template "https://www.lcacommons.gov/data/efcat/{flow_category}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasCompartmentPath ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasFactorUnitLabel ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate oriont:hasCFUnit ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/cfunit/{unit_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "CF {flow_name}" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ]
+    ] .
+
+<#CFRegionalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT factor_id, location_id FROM lcia_factor WHERE location_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.epa.gov/traci/data/cf/{factor_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasValidLocation ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/location/{location_id}" ]
+    ] .
+
+<#CFUnitMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT unit_id, unit_name FROM lcia_factor WHERE unit_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/cfunit/{unit_id}" ;
+        rr:class oriont:CFUnit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCFUnitLabel ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. FLOWOBJECT and EFCATEGORISATION (shared namespace with endpoints/uslci)
+# These deliberately reuse the lcacommons.gov namespace. In a federated setup
+# both datasets contribute to the same FlowObject instances — that is the join.
+
+<#FlowObjectMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT flow_id, flow_name FROM lcia_factor
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/flowobject/{flow_id}" ;
+        rr:class oriont:FlowObject
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasFlowObjectName ;
+        rr:objectMap [ rr:column "flow_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasFlowUuid ;
+        rr:objectMap [ rr:column "flow_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "flow_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#EFCategorisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT flow_category FROM lcia_factor WHERE flow_category IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.lcacommons.gov/data/efcat/{flow_category}" ;
+        rr:class oriont:EFCategorisation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ext:hasCategoryPath ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "flow_category" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 5. Location
+
+<#LocationMap>
+    rr:logicalTable [ rr:tableName "lcia_location" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/location/{location_id}" ;
+        rr:class oriont:Location
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 6. Further source columns
+# Not mapped: lcia_category.category (always the method name 'TRACI 2.2'),
+# lcia_factor.flow_property_id/_name (always 'Mass'; the unit is mapped),
+# lcia_source.text_reference/url (empty), lcia_location.description (empty).
+
+<#MethodDetailMap>
+    rr:logicalTable [ rr:tableName "lcia_method" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/method/{method_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasLastChange ;
+        rr:objectMap [ rr:column "last_change" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasSource ;
+        rr:objectMap [ rr:template "https://www.epa.gov/traci/data/source/{source_id}" ]
+    ] .
+
+<#ImpactCategoryDetailMap>
+    rr:logicalTable [ rr:tableName "lcia_category" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/impactcategory/{category_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasCategoryVersion ;
+        rr:objectMap [ rr:column "version" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasLastChange ;
+        rr:objectMap [ rr:column "last_change" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#LocationDetailMap>
+    rr:logicalTable [ rr:tableName "lcia_location" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/location/{location_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasLocationCode ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasLocationCategory ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasLatitude ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasLongitude ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] .
+
+<#SourceMap>
+    rr:logicalTable [ rr:tableName "lcia_source" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/traci/data/source/{source_id}" ;
+        rr:class lciaext:Source
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasSourceCitation ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate lciaext:hasSourceYear ;
+        rr:objectMap [ rr:column "year" ; rr:datatype xsd:integer ]
+    ] .

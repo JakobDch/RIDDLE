@@ -1,0 +1,26 @@
+@prefix classificationschemes: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/> .
+@prefix corporatebodies: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/CorporateBodies/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix locations: <https://www.omg.org/spec/Commons/Locations/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix relations: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: corporation
+corporatebodies:Corporation a owl:Class ;
+    fiben:hasTickersymbol xsd:string ;
+    rdfs:label xsd:string ;
+    relations:hasLegalName xsd:string ;
+    fiben:isClassifiedby classificationschemes:IndustrySectorClassifier ;
+    fiben:isDomiciledin locations:Country .
+
+# fiben:hasTickersymbol
+#   label: hasTickersymbol
+#   comment: Maps FIBEN column 'HASTICKERSYMBOL'.
+# relations:hasLegalName
+#   label: has legal name
+# fiben:isClassifiedby
+#   label: isClassifiedby
+# fiben:isDomiciledin
+#   label: isDomiciledin

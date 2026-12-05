@@ -1,0 +1,65 @@
+@prefix estat: <https://ec.europa.eu/eurostat/ontology/cube#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix scovo: <http://purl.org/NET/scovo#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
+@prefix sdmx-measure: <http://purl.org/linked-data/sdmx/2009/measure#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Observation
+# comment: A single observation in the cube, may have one or more associated measured values
+# every qb:Observation is also a: qb:Attachable, scovo:Item
+qb:Observation a owl:Class ;
+    estat:obsFlag xsd:string ;
+    sdmx-dimension:timePeriod xsd:gYear, xsd:gYearMonth ;
+    sdmx-measure:obsValue xsd:decimal ;
+    estat:operator skos:Concept ;
+    estat:plantTec skos:Concept ;
+    estat:siec skos:Concept ;
+    qb:dataSet qb:Attachable ;
+    sdmx-attribute:unitMeasure skos:Concept ;
+    sdmx-dimension:age skos:Concept ;
+    sdmx-dimension:freq sdmx-code:Freq, skos:Concept ;
+    sdmx-dimension:refArea rdfs:Resource ;
+    sdmx-dimension:sex sdmx-code:Sex, skos:Concept .
+
+# estat:obsFlag
+#   label: Eurostat observation flag
+#   comment: Eurostat data quality flag of a single observation, following the Eurostat OBS_FLAG code list; combined flags keep the concatenated notation (e.g. 'bep' = break + estimated + provisional) and are carried as a plain xsd:string literal. Bound to the SDMX concept sdmx-concept:obsStatus via qb:concept.
+# sdmx-dimension:timePeriod
+#   label: Time Period
+#   comment: The period of time or point in time to which the measured observation refers.
+# sdmx-measure:obsValue
+#   label: Observation
+#   comment: The value of a particular variable at a particular period.
+# estat:operator
+#   label: Operator type
+#   comment: Type of operator: TOTAL, main activity producer (PRR_MAIN) or autoproducer (PRR_AUTO). Eurostat dimension `operator`.
+# estat:plantTec
+#   label: Plant technology
+#   comment: Technical capacity concept of an electricity plant (e.g. CAP_NET_ELC = net electrical capacity). Eurostat dimension `plant_tec`.
+# estat:siec
+#   label: Standard international energy product classification
+#   comment: Energy carrier / product of an observation. Eurostat dimension `siec`. No SDMX-RDF counterpart exists.
+# qb:dataSet
+#   label: data set
+#   comment: indicates the data set of which this observation is a part
+# sdmx-attribute:unitMeasure
+#   label: Unit of Measure
+#   comment: The unit in which the data values are measured.
+# sdmx-dimension:age
+#   label: Age
+#   comment: The length of time that a person has lived or a thing has existed.
+# sdmx-dimension:freq
+#   label: Frequency
+#   comment: The time interval at which observations occur over a given time period.
+# sdmx-dimension:refArea
+#   label: Reference Area
+#   comment: The country or geographic area to which the measured statistical phenomenon relates.
+# sdmx-dimension:sex
+#   label: Sex
+#   comment: The state of being male or female.

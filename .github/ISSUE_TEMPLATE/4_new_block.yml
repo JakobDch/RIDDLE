@@ -1,0 +1,32 @@
+name: New block
+description: Propose a new block with its questions, readings and queries.
+title: "[block] "
+labels: ["new block"]
+body:
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions
+      description: The cells of the block (AA, AR, RA, RR, or the cells that apply), see `blocks/BLOCKS_SPEC.md`.
+    validations:
+      required: true
+  - type: textarea
+    id: readings
+    attributes:
+      label: Aspects and readings
+      description: For each aspect, its phrase, its readings and which reading is intended.
+    validations:
+      required: true
+  - type: textarea
+    id: queries
+    attributes:
+      label: Queries and results
+      description: One SPARQL query per reading, the endpoint it runs on, and its result.
+    validations:
+      required: true
+  - type: textarea
+    id: block_yaml
+    attributes:
+      label: Block in the format of blocks.yaml
+      description: Optional.
+      render: yaml

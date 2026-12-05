@@ -1,0 +1,632 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix obsx:  <https://benchmark.example.org/ontology/observation-ext#> .
+@prefix aq:    <https://www.eea.europa.eu/ontology/airquality#> .
+
+# R2RML: EEA Air Quality (E1a verified), extract DE 2022-2023
+# IRI strategy
+#   Station        .../data/station/{airqualitystation}
+#   Sampling Point .../data/samplingpoint/{samplingpoint}
+#   Process        .../data/process/{process_id}          (surrogate)
+#   Air at site    .../data/air/{airqualitystation}
+#   Observation    .../data/observation/{observation_id}  (surrogate)
+#   Time interval  .../data/observation/{observation_id}/time
+#   Instants       .../data/observation/{observation_id}/{start,end}
+#
+# WHERE *no* own IRIs are minted — the core of this mapping:
+#      Pollutant     -> dd.eionet.europa.eu/vocabulary/aq/pollutant/{pollutant}
+#      Validity      -> dd.eionet.../aq/observationvalidity/{validity}
+#      Verification  -> dd.eionet.../aq/observationverification/{verification}
+#      Equipment     -> the column already contains the full Eionet URI
+#      Timezone      -> likewise (concepts typed + labelled in section 6)
+#      Aggregation   -> dd.eionet.../aq/aggregationprocess/P1D (day only)
+#      Country       -> publications.europa.eu/resource/authority/country/DEU
+#      Unit          -> qudt.org/vocab/unit/MicroGM-PER-M3
+#
+# Equipment and TIMEZONE: the source delivers the finished URI as the column
+#    value. Hence rr:column + rr:termType rr:IRI — no rr:template. A
+#    template would embed the URI a second time.
+#
+# sosa:resultTime is the only SOSA property with a hard
+#    rdfs:range xsd:dateTime (checked in sosa.ttl, line 413). There
+#    rr:datatype must be xsd:dateTime, otherwise MappingOntologyMismatch.
+#
+# Observation Start/End come from the view aq_observation_ts (schema.sql,
+#    section 7) through the lens "lenses"."aq_observation_ts"
+#    (eea_airquality.lenses.json, declares observation_id unique). The view
+#    attaches the UTC+01 offset (TIMESTAMPTZ); the endpoint JVM runs in
+#    GMT+01:00, so the literals read "2022-01-01T00:00:00+01:00". Filters
+#    on them reach the expression indexes on aq_observation.
+#    resulttime and the process begin/end dates stay plain TIMESTAMP and
+#    are emitted without an offset.
+#
+# CASE expressions sit in an INNER subquery, never in the same SELECT
+#    as a join (otherwise Ontop loses the aliases). Affects the
+#    unit resolution in <#ObsUnitMap>.
+#
+# rr:datatype is explicit everywhere. No rr:languageColumn (that is RML).
+# All column names lowercase (PostgreSQL folds unquoted names to lowercase).
+
+
+# 1. Station — sosa:Platform
+<#StationMap>
+    rr:logicalTable [ rr:tableName "aq_station" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/station/{airqualitystation}" ;
+        rr:class aq:AirQualityStation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "airqualitystation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:eoiCode ;
+        rr:objectMap [ rr:column "airqualitystationeoicode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:nationalCode ;
+        rr:objectMap [ rr:column "airqualitystationnatcode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:countryCode ;
+        rr:objectMap [ rr:column "countrycode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:namespace ;
+        rr:objectMap [ rr:column "namespace" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:network ;
+        rr:objectMap [ rr:column "airqualitynetwork" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:projection ;
+        rr:objectMap [ rr:column "projection" ; rr:datatype xsd:string ]
+    ] ;
+    # Geo: WGS84 directly, because Projection is EPSG:4979 throughout
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:altitude ;
+        rr:objectMap [ rr:column "altitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:stationType ;
+        rr:objectMap [ rr:column "airqualitystationtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:stationArea ;
+        rr:objectMap [ rr:column "airqualitystationarea" ; rr:datatype xsd:string ]
+    ] ;
+    # Timezone: column is the Eionet URI
+    rr:predicateObjectMap [
+        rr:predicate aq:timezone ;
+        rr:objectMap [ rr:column "timezone" ; rr:termType rr:IRI ]
+    ] .
+
+# Country: the same IRIs as eu_vocabularies/ted/ocds/eea_industrial
+# deliberately a separate TriplesMap, not part of <#StationMap>: the
+#    ISO-2 -> ISO-3 mapping needs a CASE, and per the header rule a CASE must
+#    not stand in the same SELECT as the rest of the station columns
+#    (otherwise Ontop loses the aliases). The CASE therefore sits in an
+#    INNER subquery whose result the outer SELECT merely passes through.
+<#StationCountryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT airqualitystation, iso3 FROM (
+            SELECT airqualitystation,
+                   CASE countrycode
+                       WHEN 'DE' THEN 'DEU'
+                       WHEN 'AT' THEN 'AUT'
+                       WHEN 'FR' THEN 'FRA'
+                       WHEN 'NL' THEN 'NLD'
+                       WHEN 'BE' THEN 'BEL'
+                       WHEN 'PL' THEN 'POL'
+                       WHEN 'CZ' THEN 'CZE'
+                       WHEN 'DK' THEN 'DNK'
+                       WHEN 'LU' THEN 'LUX'
+                       WHEN 'CH' THEN 'CHE'
+                   END AS iso3
+            FROM aq_station
+        ) t WHERE iso3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/station/{airqualitystation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:inCountry ;
+        rr:objectMap [
+            rr:template "http://publications.europa.eu/resource/authority/country/{iso3}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# The air at the site — sosa:FeatureOfInterest, one instance per station.
+<#AmbientAirMap>
+    rr:logicalTable [ rr:tableName "aq_station" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/air/{airqualitystation}" ;
+        rr:class aq:AmbientAir
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "airqualitystation" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Sampling point — obsx:SamplingPoint (subClassOf sosa:Sensor)
+<#SamplingPointMap>
+    rr:logicalTable [ rr:tableName "aq_samplingpoint" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/samplingpoint/{samplingpoint}" ;
+        rr:class obsx:SamplingPoint
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "samplingpoint" ; rr:datatype xsd:string ]
+    ] ;
+    # Sensor -> Platform
+    rr:predicateObjectMap [
+        rr:predicate sosa:isHostedBy ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/station/{airqualitystation}"
+        ]
+    ] ;
+    # What the sampling point can measure: Eionet pollutant IRI
+    rr:predicateObjectMap [
+        rr:predicate sosa:observes ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/aq/pollutant/{pollutant_code}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:measurementType ;
+        rr:objectMap [ rr:column "measurementtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:equivalenceDemonstrated ;
+        rr:objectMap [ rr:column "equivalencedemonstrated" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:inletHeight ;
+        rr:objectMap [ rr:column "inletheight" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:buildingDistance ;
+        rr:objectMap [ rr:column "buildingdistance" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:kerbDistance ;
+        rr:objectMap [ rr:column "kerbdistance" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:sampleCode ;
+        rr:objectMap [ rr:column "sample" ; rr:datatype xsd:string ]
+    ] .
+# The sampling-point attributes above are those of its most recent process
+#    (latest ObservationDateBegin). For 96 DE sampling points they differ
+#    between processes; each process carries its own values (section 3).
+
+# Inverse direction sosa:hosts — explicit, so that both directions are queryable
+# (sosa.ttl does declare owl:inverseOf, but Ontop 5.4 under OWL2QL does not
+# use it to answer queries in both directions).
+<#StationHostsMap>
+    rr:logicalTable [ rr:tableName "aq_samplingpoint" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/station/{airqualitystation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hosts ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/samplingpoint/{samplingpoint}"
+        ]
+    ] .
+
+
+# 3. Sampling process — sosa:Procedure + OWL-Time validity interval
+<#SamplingProcessMap>
+    rr:logicalTable [ rr:tableName "aq_samplingprocess" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}" ;
+        rr:class aq:SamplingProcess
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "samplingproces" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:appliesToSamplingPoint ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/samplingpoint/{samplingpoint}"
+        ]
+    ] ;
+    # Column is the Eionet URI -> rr:column + termType IRI, no template
+    rr:predicateObjectMap [
+        rr:predicate aq:measurementEquipment ;
+        rr:objectMap [ rr:column "measurementequipment" ; rr:termType rr:IRI ]
+    ] ;
+    # process-level attributes (source columns of the process row)
+    rr:predicateObjectMap [
+        rr:predicate aq:sampleCode ;
+        rr:objectMap [ rr:column "sample" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:measurementType ;
+        rr:objectMap [ rr:column "measurementtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:equivalenceDemonstrated ;
+        rr:objectMap [ rr:column "equivalencedemonstrated" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:inletHeight ;
+        rr:objectMap [ rr:column "inletheight" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:buildingDistance ;
+        rr:objectMap [ rr:column "buildingdistance" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:kerbDistance ;
+        rr:objectMap [ rr:column "kerbdistance" ; rr:datatype xsd:double ]
+    ] .
+
+# The validity interval of the process.
+# Only processes with a begin date get a period. 48 processes
+#    have neither begin nor end date; an empty period without time:hasEnd
+#    would read as "still running". Their aq:operatingPeriod link is omitted
+#    as well (<#ProcessOperatingPeriodMap>), so no link points to an
+#    undescribed interval. No process has an end date without a begin date.
+<#ProcessOperatingPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id
+        FROM aq_samplingprocess WHERE observationdatebegin IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate aq:operatingPeriod ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/period"
+        ]
+    ] .
+
+<#ProcessPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id
+        FROM aq_samplingprocess WHERE observationdatebegin IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/period" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/begin"
+        ]
+    ] .
+
+<#ProcessBeginMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, observationdatebegin
+        FROM aq_samplingprocess WHERE observationdatebegin IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/begin" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDateTime ;
+        rr:objectMap [ rr:column "observationdatebegin" ; rr:datatype xsd:dateTime ]
+    ] .
+
+# An open end (process still running) is expressed by the absence of
+#    time:hasEnd — hence the WHERE clause, no sentinel.
+<#ProcessEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, observationdateend
+        FROM aq_samplingprocess WHERE observationdateend IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/period"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/end"
+        ]
+    ] .
+
+<#ProcessEndInstantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT process_id, observationdateend
+        FROM aq_samplingprocess WHERE observationdateend IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/process/{process_id}/end" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDateTime ;
+        rr:objectMap [ rr:column "observationdateend" ; rr:datatype xsd:dateTime ]
+    ] .
+
+
+# 4. Observation — the core, 18.5 million instances
+<#ObservationMap>
+    rr:logicalTable [ rr:tableName "aq_observation" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}" ;
+        rr:class sosa:Observation
+    ] ;
+    # Who measured
+    rr:predicateObjectMap [
+        rr:predicate sosa:madeBySensor ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/samplingpoint/{samplingpoint}"
+        ]
+    ] ;
+    # What was measured: the Eionet concept itself, no own IRI
+    rr:predicateObjectMap [
+        rr:predicate sosa:observedProperty ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/aq/pollutant/{pollutant}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    # The measured value
+    # sosa:hasSimpleResult has no rdfs:range (checked in sosa.ttl) —
+    # a literal is allowed. NULL values (measurement outage) produce no triple.
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasSimpleResult ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:decimal ]
+    ] ;
+    # Time
+    # resultTime: hard range xsd:dateTime in sosa.ttl -> exactly this type.
+    rr:predicateObjectMap [
+        rr:predicate sosa:resultTime ;
+        rr:objectMap [ rr:column "resulttime" ; rr:datatype xsd:dateTime ]
+    ] ;
+    # phenomenonTime is an ObjectProperty -> points to the interval.
+    rr:predicateObjectMap [
+        rr:predicate sosa:phenomenonTime ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}/time"
+        ]
+    ] ;
+    # Quality flags as Eionet IRIs
+    rr:predicateObjectMap [
+        rr:predicate obsx:validity ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/aq/observationvalidity/{validity}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate obsx:verification ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/aq/observationverification/{verification}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    # Aggregation level: raw code (the IRI follows in <#ObsAggMap>)
+    rr:predicateObjectMap [
+        rr:predicate obsx:aggregationTypeCode ;
+        rr:objectMap [ rr:column "aggtype" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate obsx:dataCapture ;
+        rr:objectMap [ rr:column "datacapture" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate obsx:unitOfMeasureCode ;
+        rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ]
+    ] .
+
+# Feature of interest: the air at the station of the sampling point
+# Needs the join Observation -> SamplingPoint -> Station. Plain join,
+#    no CASE in the same SELECT (see header).
+<#ObsFeatureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT o.observation_id, s.airqualitystation
+        FROM aq_observation o
+        JOIN aq_samplingpoint s ON s.samplingpoint = o.samplingpoint
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasFeatureOfInterest ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/air/{airqualitystation}"
+        ]
+    ] .
+
+# Unit as QUDT IRI
+# CASE in INNER subquery, result in the outer SELECT (header rule).
+#    Evidence for the mapping: qudt:ucumCode "ug.m-3" == source string
+#    (checked against the QUDT primary text).
+<#ObsUnitMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT observation_id, qudt_unit FROM (
+            SELECT observation_id,
+                   CASE unit
+                       WHEN 'ug.m-3' THEN 'MicroGM-PER-M3'
+                       WHEN 'mg.m-3' THEN 'MilliGM-PER-M3'
+                       WHEN 'ng.m-3' THEN 'NanoGM-PER-M3'
+                   END AS qudt_unit
+            FROM aq_observation
+        ) t WHERE qudt_unit IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:hasUnit ;
+        rr:objectMap [
+            rr:template "http://qudt.org/vocab/unit/{qudt_unit}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Aggregation level as Eionet IRI
+# Only 'day' has a real counterpart in the aggregationprocess vocabulary
+#    (P1D). 'hour' and 'var' do not — no IRI is invented for them; the
+#    raw code is on every observation anyway (obsx:aggregationTypeCode).
+<#ObsAggMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT observation_id, agg_concept FROM (
+            SELECT observation_id,
+                   CASE aggtype WHEN 'day' THEN 'P1D' END AS agg_concept
+            FROM aq_observation
+        ) t WHERE agg_concept IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate obsx:aggregationType ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/aq/aggregationprocess/{agg_concept}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 5. Time interval of the observation — OWL-Time instead of own properties
+# A measured value applies to an hour, not to a point in time. That is
+# exactly what time:Interval is for.
+<#ObsIntervalMap>
+    rr:logicalTable [ rr:tableName "aq_observation" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}/time" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}/start"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}/end"
+        ]
+    ] .
+
+<#ObsStartInstantMap>
+    rr:logicalTable [ rr:tableName "\"lenses\".\"aq_observation_ts\"" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}/start" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDateTime ;
+        rr:objectMap [ rr:column "start_ts" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#ObsEndInstantMap>
+    rr:logicalTable [ rr:tableName "\"lenses\".\"aq_observation_ts\"" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/airquality/observation/{observation_id}/end" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDateTime ;
+        rr:objectMap [ rr:column "end_ts" ; rr:datatype xsd:dateTime ]
+    ] .
+
+
+# 6. Code list labels — so that the Eionet IRIs are resolvable in the endpoint
+# These mappings mint no new IRIs: they attach labels to the
+#    canonical dd.eionet IRIs. This makes "what is pollutant/8 called?"
+#    answerable without network access — and check 5 of the verification testable.
+#    The concepts are typed as skos:Concept, not as a class of their own.
+<#PollutantVocabMap>
+    rr:logicalTable [ rr:tableName "aq_pollutant_vocab" ] ;
+    rr:subjectMap [
+        rr:template "http://dd.eionet.europa.eu/vocabulary/aq/pollutant/{pollutant_code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "preflabel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+<#ValidityVocabMap>
+    rr:logicalTable [ rr:tableName "aq_validity_vocab" ] ;
+    rr:subjectMap [
+        rr:template "http://dd.eionet.europa.eu/vocabulary/aq/observationvalidity/{validity_code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "preflabel" ; rr:datatype xsd:string ]
+    ] .
+
+<#VerificationVocabMap>
+    rr:logicalTable [ rr:tableName "aq_verification_vocab" ] ;
+    rr:subjectMap [
+        rr:template "http://dd.eionet.europa.eu/vocabulary/aq/observationverification/{verification_code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "preflabel" ; rr:datatype xsd:string ]
+    ] .
+
+# Timezone code list. The subject comes from the full
+#    URI column, not from a template: "+" in "UTC+01" is not IRI-safe and a
+#    template would percent-encode it (UTC%2B01), so the concept would no
+#    longer match the station's aq:timezone object (also taken from a URI column).
+<#TimezoneVocabMap>
+    rr:logicalTable [ rr:tableName "aq_timezone_vocab" ] ;
+    rr:subjectMap [
+        rr:column "uri" ;
+        rr:termType rr:IRI ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "preflabel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+# Aggregation process code list. Same template as the
+# object of obsx:aggregationType in <#ObsAggMap>; all codes are IRI-safe.
+<#AggregationProcessVocabMap>
+    rr:logicalTable [ rr:tableName "aq_aggregationprocess_vocab" ] ;
+    rr:subjectMap [
+        rr:template "http://dd.eionet.europa.eu/vocabulary/aq/aggregationprocess/{aggregation_code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "preflabel" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .

@@ -1,0 +1,22 @@
+@prefix aqs: <https://www.epa.gov/aqs/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Procedure
+# comment: A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results.
+sosa:Procedure a owl:Class ;
+    aqs:methodCode xsd:string ;
+    aqs:methodName xsd:string ;
+    aqs:methodType xsd:string ;
+    rdfs:label xsd:string .
+
+# aqs:methodCode
+#   label: method code
+#   comment: The method used FOR THIS ROW — may differ from the monitor's aqs:lastMethodCode when the method changed during the year.
+# aqs:methodName
+#   label: method name
+# aqs:methodType
+#   label: method type
+#   comment: FRM (Federal Reference Method) | FEM (Federal Equivalent Method) | Non-FRM.

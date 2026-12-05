@@ -1,0 +1,19 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Measure property
+# comment: The class of components which represent the measured value of the phenomenon being observed
+# every qb:MeasureProperty is also a: qb:ComponentProperty, rdf:Property
+qb:MeasureProperty a owl:Class ;
+    sdmx-attribute:unitMeasure xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString ;
+    skos:inScheme skos:ConceptScheme .
+
+# sdmx-attribute:unitMeasure
+#   label: Unit of Measure
+#   comment: The unit in which the data values are measured.

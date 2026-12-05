@@ -1,0 +1,85 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix om2: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+om2:Measure a owl:Class ;
+    ext:hasCategoryPath xsd:string ;
+    ext:hasFlowName xsd:string ;
+    ext:hasMeasureUnit xsd:string ;
+    ext:hasMeasureValue xsd:decimal ;
+    lciext:hasCasNumber xsd:string ;
+    lciext:hasChemicalFormula xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasLastChange xsd:dateTime ;
+    lciext:hasLibrary xsd:string ;
+    lciext:hasReferenceUnitName xsd:string ;
+    lciext:hasSynonym xsd:string ;
+    lciext:hasVersion xsd:string ;
+    lciext:isInfrastructureFlow xsd:boolean ;
+    rdfs:label xsd:string ;
+    lciext:hasFlowPropertyFactor lciext:FlowPropertyFactor ;
+    lciext:hasReferenceFlowProperty lciext:FlowProperty ;
+    oriont:hasEFCategorisation oriont:EFCategorisation ;
+    oriont:hasFlowClassification oriont:FlowClassification ;
+    oriont:hasObjectType skos:ConceptScheme ;
+    oriont:isInputOf skos:ConceptScheme ;
+    oriont:isOutputOf skos:ConceptScheme .
+
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# ext:hasFlowName
+#   label: has flow name
+#   comment: Name or label of the flow (material, energy, emission). Extension property.
+# ext:hasMeasureUnit
+#   label: has measure unit
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# ext:hasMeasureValue
+#   label: has measure value
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# lciext:hasCasNumber
+#   label: has CAS number
+#   comment: Chemical Abstracts Service registry number of the substance of the flow.
+# lciext:hasChemicalFormula
+#   label: has chemical formula
+# lciext:hasDescription
+#   label: has description
+# lciext:hasLastChange
+#   label: has last change
+# lciext:hasLibrary
+#   label: has library
+#   comment: Identifier of the openLCA library that contains the dataset.
+# lciext:hasReferenceUnitName
+#   label: has reference unit name
+#   comment: Name of the reference unit in which amounts of the flow are given, e.g. kg or MJ.
+# lciext:hasSynonym
+#   label: has synonym
+# lciext:hasVersion
+#   label: has version
+# lciext:isInfrastructureFlow
+#   label: is infrastructure flow
+#   comment: True when the flow is a capital good (infrastructure) rather than a consumable.
+# lciext:hasFlowPropertyFactor
+#   label: has flow property factor
+# lciext:hasReferenceFlowProperty
+#   label: has reference flow property
+# oriont:hasEFCategorisation
+#   label: has elementary flow categorisation
+#   comment: Specifies the categorisation of an elementary flow
+# oriont:hasFlowClassification
+#   label: has flow classification
+#   comment: Specifies the classification of a product, waste, or other flow
+# oriont:hasObjectType
+#   label: has object type
+#   comment: Specifies the Flow Object consumed or produced
+# oriont:isInputOf
+#   label: is input of
+#   comment: Specifies the Activity that a Flow is an input to
+# oriont:isOutputOf
+#   label: is output of
+#   comment: Specifies the Activity that a Flow is an output of

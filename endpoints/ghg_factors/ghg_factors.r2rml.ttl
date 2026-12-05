@@ -1,0 +1,307 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ecfo:  <https://w3id.org/ecfo#> .
+@prefix ecfox: <https://w3id.org/ecfo-ext#> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+
+# R2RML: GHG emission factors (DEFRA + EPA) -> ECFO
+# Source : mapping/schema.sql
+# Target : ECFO (https://w3id.org/ecfo, CC BY 4.0) + ecfo-ext (this dataset)
+# Engine : Ontop (PostgreSQL)
+#
+# Role in the benchmark — the schema-heterogeneous case
+# Two registries with the same semantics and no identifier join:
+#   DEFRA: a four-level category hierarchy, machine-readable flat file
+#   EPA:   several logical tables stacked in one sheet, block layout
+# Both are mapped onto the same ECFO vocabulary, so a query can compare them —
+# but only via semantic alignment on fuel names and units, never via keys.
+#
+# IRI strategy
+#   Factor    https://w3id.org/ecfo/data/factor/{factor_id}
+#   Registry  .../data/registry/{registry_code}
+#   Source    .../data/source/{level_3}      <- what is consumed (fuel, material)
+#   Target    .../data/compound/{target_gas} <- CO2e, CH4, N2O
+#   Unit      .../data/unit/{...}
+#   Scope     ECFO's own individuals ecfo:Scope1/2/3 for "Scope 1/2/3";
+#             .../data/scope/{scope} for "Outside of Scopes" (ECFO has none)
+
+
+# 1. Registry
+
+<#RegistryMap>
+    rr:logicalTable [ rr:tableName "ghg_registry" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/registry/{registry_code}" ;
+        rr:class ecfox:Registry
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasRegistryName ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasPublisherName ;
+        rr:objectMap [ rr:column "publisher" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasReportingYear ;
+        rr:objectMap [ rr:column "year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasLicence ;
+        rr:objectMap [ rr:column "licence" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasSourceUrl ;
+        rr:objectMap [ rr:column "source_url" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Emission conversion factors
+
+# EPA Table 6 "Grid Gross Loss (%)" rows are not emission factors: they are left
+# out here (no class, no rdf:value) and mapped only by <#GridGrossLossMap>.
+<#FactorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT factor_id, registry_code, source_ref, scope, level_1, level_2, level_3,
+               level_4, column_text, activity_unit, ghg_unit, target_gas, value
+        FROM ghg_factor
+        WHERE level_4 IS NULL OR level_4 <> 'Grid Gross Loss (%)'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/factor/{factor_id}" ;
+        rr:class ecfo:EmissionConversionFactor
+    ] ;
+
+    # The numeric value (ECFO uses rdf:value)
+    rr:predicateObjectMap [
+        rr:predicate rdf:value ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:publishedIn ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/registry/{registry_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasSourceReference ;
+        rr:objectMap [ rr:column "source_ref" ; rr:datatype xsd:string ]
+    ] ;
+
+    # Category hierarchy
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasCategoryLevel1 ;
+        rr:objectMap [ rr:column "level_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasCategoryLevel2 ;
+        rr:objectMap [ rr:column "level_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasCategoryLevel3 ;
+        rr:objectMap [ rr:column "level_3" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasCategoryLevel4 ;
+        rr:objectMap [ rr:column "level_4" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasColumnText ;
+        rr:objectMap [ rr:column "column_text" ; rr:datatype xsd:string ]
+    ] ;
+
+    # ECFO core relations (ecfo:hasScope: see the scope maps below)
+    rr:predicateObjectMap [
+        rr:predicate ecfo:hasSourceUnit ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/unit/{activity_unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfo:hasTargetUnit ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/unit/{ghg_unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfo:hasEmissionTarget ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/compound/{target_gas}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "{level_3} ({ghg_unit})" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ]
+    ] .
+
+# The emission source (what is consumed) is the level_3 label — it carries the
+# fuel or material. Modelled as its own resource so that "same fuel, two
+# registries" becomes a join on a shared IRI where the names happen to agree.
+<#EmissionSourceLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT factor_id, level_3 FROM ghg_factor
+        WHERE level_3 IS NOT NULL AND (level_4 IS NULL OR level_4 <> 'Grid Gross Loss (%)')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/ecfo/data/factor/{factor_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfo:hasEmissionSource ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/source/{level_3}" ]
+    ] .
+
+<#EmissionSourceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT level_3 FROM ghg_factor WHERE level_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/source/{level_3}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "level_3" ; rr:datatype xsd:string ]
+    ] .
+
+<#CompoundMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT target_gas FROM ghg_factor WHERE target_gas IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/compound/{target_gas}" ;
+        rr:class ecfo:ChemicalCompound
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "target_gas" ; rr:datatype xsd:string ]
+    ] .
+
+# Scopes. "Scope 1", "Scope 2" and "Scope 3" are ECFO's own individuals
+# ecfo:Scope1/2/3 (IRIs reused, the ontology is not changed); "Outside of Scopes"
+# has no ECFO counterpart and keeps an IRI of its own. ecfo:Scope therefore has
+# 4 instances. EPA rows carry no scope.
+<#ScopeLinkEcfoMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT factor_id, substr(scope, 7, 1) AS scope_no FROM ghg_factor
+        WHERE scope IN ('Scope 1', 'Scope 2', 'Scope 3')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/ecfo/data/factor/{factor_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfo:hasScope ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo#Scope{scope_no}" ]
+    ] .
+
+<#ScopeLinkOtherMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT factor_id, scope FROM ghg_factor
+        WHERE scope IS NOT NULL AND scope NOT IN ('Scope 1', 'Scope 2', 'Scope 3')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/ecfo/data/factor/{factor_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfo:hasScope ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/scope/{scope}" ]
+    ] .
+
+<#ScopeEcfoMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT substr(scope, 7, 1) AS scope_no, scope FROM ghg_factor
+        WHERE scope IN ('Scope 1', 'Scope 2', 'Scope 3')
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo#Scope{scope_no}" ;
+        rr:class ecfo:Scope
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "scope" ; rr:datatype xsd:string ]
+    ] .
+
+<#ScopeOtherMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT scope FROM ghg_factor
+        WHERE scope IS NOT NULL AND scope NOT IN ('Scope 1', 'Scope 2', 'Scope 3')
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/scope/{scope}" ;
+        rr:class ecfo:Scope
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "scope" ; rr:datatype xsd:string ]
+    ] .
+
+# EPA Table 6, column "Grid Gross Loss (%)": one value per eGRID subregion.
+# It is not an emission factor, so it is put on the subregion resource
+# .../data/source/{level_3} (the same resource the subregion's Table 6 factors
+# point to with ecfo:hasEmissionSource) under a property of its own, and on no
+# factor resource. The 27 rows get no class, no rdf:value and no category
+# levels (those properties have the domain ecfo:EmissionConversionFactor).
+# The source prints fractions under the "(%)" heading (0.042 = 4.2 %).
+<#GridGrossLossMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT level_3, value FROM ghg_factor
+        WHERE registry_code = 'EPA' AND level_4 = 'Grid Gross Loss (%)'
+          AND value IS NOT NULL AND level_3 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://w3id.org/ecfo/data/source/{level_3}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasGridGrossLossFraction ;
+        rr:objectMap [ rr:column "value" ; rr:datatype xsd:double ]
+    ] .
+
+<#ActivityUnitMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT activity_unit FROM ghg_factor WHERE activity_unit IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/unit/{activity_unit}" ;
+        rr:class qudt:Unit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:abbreviation ;
+        rr:objectMap [ rr:column "activity_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "activity_unit" ; rr:datatype xsd:string ]
+    ] .
+
+<#GhgUnitMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT ghg_unit FROM ghg_factor WHERE ghg_unit IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/unit/{ghg_unit}" ;
+        rr:class qudt:Unit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:abbreviation ;
+        rr:objectMap [ rr:column "ghg_unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "ghg_unit" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Global warming potentials
+
+<#GwpMap>
+    rr:logicalTable [ rr:tableName "ghg_gwp" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/ecfo/data/gwp/{registry_code}/{gas}" ;
+        rr:class ecfox:GlobalWarmingPotential
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasGas ;
+        rr:objectMap [ rr:column "gas" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:hasGwpValue ;
+        rr:objectMap [ rr:column "gwp_100yr" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ecfox:gwpPublishedIn ;
+        rr:objectMap [ rr:template "https://w3id.org/ecfo/data/registry/{registry_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "GWP100 {gas}" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ]
+    ] .

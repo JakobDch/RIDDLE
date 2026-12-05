@@ -1,0 +1,22 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:ProductionLicenceArea is also a: geo:Geometry, geo:SpatialObject, n11:Entity, npdv:Area, snap:Continuant
+npdv:ProductionLicenceArea a owl:Class ;
+    npdv:ZValueFrom xsd:integer ;
+    npdv:ZValueTo xsd:integer ;
+    npdv:dateLicenceAreaValidFrom xsd:date ;
+    npdv:dateLicenceAreaValidTo xsd:date ;
+    npdv:isActive xsd:string ;
+    npdv:isStratigraphical xsd:string ;
+    npdv:factPageURL rdfs:Resource ;
+    npdv:isGeometryOfFeature n11:Entity ;
+    npdv:lastOperatorCompany n11:Entity .
+
+# npdv:isGeometryOfFeature
+#   comment: Note: There is no geos:hasFeature. This property is created for reasons of convenience.

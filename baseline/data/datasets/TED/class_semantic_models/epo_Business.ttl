@@ -1,0 +1,58 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: A private law company registered in a national registry.
+# every epo:Business is also a: org:Organization
+epo:Business a owl:Class ;
+    epox:hasCityName xsd:string ;
+    epox:hasCompanySizeCode xsd:string ;
+    epox:hasCountryCodeIso3 xsd:string ;
+    epox:hasNationalRegisterNumber xsd:string ;
+    epox:hasNoticeLocalId xsd:string ;
+    epox:hasNutsCode xsd:string ;
+    epox:hasPostalCode xsd:string ;
+    epox:hasRegisterScheme xsd:string ;
+    epox:hasStreetName xsd:string ;
+    rdfs:label xsd:string ;
+    epo:hasCountryCode rdfs:Resource ;
+    epo:hasNutsCode rdfs:Resource ;
+    epox:appearsInNotice epo:Notice .
+
+# epox:hasCityName
+#   label: has city name
+#   comment: Town of the organisation's postal address.
+# epox:hasCompanySizeCode
+#   label: has company size code
+#   comment: Size of the economic operator as stated in the notice (BT-165): micro | small | medium | large | sme.
+# epox:hasCountryCodeIso3
+#   label: has country code (ISO 3166-1 alpha-3)
+#   comment: Three-letter ISO 3166-1 country code as printed in the notice (POL, FRA, HRV).
+# epox:hasNationalRegisterNumber
+#   label: has national register number
+#   comment: Company registration number as issued by a national business register, taken from cbc:CompanyID. Some notices put a VAT number in the same field.
+# epox:hasNoticeLocalId
+#   label: has notice-local id
+#   comment: Identifier valid only within one notice (ORG-0001, LOT-0001, TEN-0001, RES-0001, CON-0001). The same identifier in another notice denotes a different resource.
+# epox:hasNutsCode
+#   label: has NUTS code
+#   comment: NUTS region code: of the address for an organisation, of the place of performance for a lot. The region as IRI (http://data.europa.eu/nuts/code/{code}) is given by epo:hasNutsCode.
+# epox:hasPostalCode
+#   label: has postal code
+#   comment: Post code of the organisation's postal address.
+# epox:hasRegisterScheme
+#   label: has register scheme
+#   comment: Scheme code of the register that issued the national register number (attribute schemeName of cbc:CompanyID).
+# epox:hasStreetName
+#   label: has street name
+#   comment: Street (with house number) of the organisation's postal address.
+# epo:hasCountryCode
+#   comment: Relation indicating the Country code.
+# epo:hasNutsCode
+#   comment: Relation indicating the Nomenclature of Territorial Units for Statistics code.
+# epox:appearsInNotice
+#   label: appears in notice
+#   comment: The notice in which this organisation, lot, tender, lot result or contract occurs.

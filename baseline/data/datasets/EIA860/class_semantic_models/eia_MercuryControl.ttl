@@ -1,0 +1,15 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: mercury control
+# comment: A mercury control of a plant, identified per plant by its control ID.
+eia:MercuryControl a owl:Class ;
+    eia:controlId xsd:string ;
+    eia:atPlant eia:Plant .
+
+# eia:controlId
+#   label: control ID
+#   comment: Identifier of a particulate matter, sulfur dioxide, nitrogen oxide or mercury control within its plant.
+# eia:atPlant
+#   label: at plant

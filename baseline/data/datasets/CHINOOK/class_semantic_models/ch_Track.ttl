@@ -1,0 +1,33 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Track
+# comment: A sellable recording with duration, size and unit price.
+ch:Track a owl:Class ;
+    ch:hasBytes xsd:integer ;
+    ch:hasComposer xsd:string ;
+    ch:hasMilliseconds xsd:integer ;
+    ch:hasName xsd:string ;
+    ch:hasUnitPrice xsd:decimal ;
+    ch:hasAlbum ch:Album ;
+    ch:hasGenre ch:Genre ;
+    ch:hasMediaType ch:MediaType .
+
+# ch:hasBytes
+#   label: has size in bytes
+# ch:hasComposer
+#   label: has composer
+#   comment: Free text, often NULL -- 977 of 3,503 tracks have no composer.
+# ch:hasMilliseconds
+#   label: has duration in milliseconds
+# ch:hasName
+#   label: has name
+# ch:hasUnitPrice
+#   label: has unit price
+# ch:hasAlbum
+#   label: has album
+# ch:hasGenre
+#   label: has genre
+# ch:hasMediaType
+#   label: has media type

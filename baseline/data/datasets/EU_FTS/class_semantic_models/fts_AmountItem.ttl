@@ -1,0 +1,22 @@
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fts: <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: amount item
+# comment: One reported monetary amount of a beneficiary share, qualified by the kind of amount (contracted, estimated, consumed, ...).
+# every fts:AmountItem is also a: fibo-fnd-acc-cur:MonetaryAmount
+fts:AmountItem a owl:Class ;
+    fibo-fnd-acc-cur:hasAmount xsd:decimal ;
+    fibo-fnd-acc-cur:hasCurrency fibo-fnd-acc-cur:CurrencyIdentifier ;
+    fts:amountKind skos:Concept .
+
+# fibo-fnd-acc-cur:hasAmount
+#   label: has amount
+#   comment: total number or quantity
+# fibo-fnd-acc-cur:hasCurrency
+#   label: has currency
+#   comment: specifies the medium of exchange value in which something, such as a monetary amount is denominated
+# fts:amountKind
+#   label: amount kind

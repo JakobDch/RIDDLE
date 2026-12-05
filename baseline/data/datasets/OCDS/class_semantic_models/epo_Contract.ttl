@@ -1,0 +1,40 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: A voluntary, deliberate, and legally binding agreement between two or more competent parties.
+epo:Contract a owl:Class ;
+    epo:hasContractConclusionDate xsd:dateTime ;
+    ocdsx:hasContractPeriodEnd xsd:dateTime ;
+    ocdsx:hasContractPeriodStart xsd:dateTime ;
+    ocdsx:hasContractStatus xsd:string ;
+    ocdsx:hasContractStatusDetails xsd:string ;
+    rdfs:label xsd:string ;
+    epo:hasContractValue epo:MaskableObject ;
+    ocdsx:hasTransaction ocdsx:Transaction ;
+    ocdsx:implementsAward epo:AwardDecision .
+
+# epo:hasContractConclusionDate
+#   comment: The date the contract was signed by the last signatory party. <u>Additional Information:</u> In exceptional cases contracts may be concluded without signature and therefore another date may be used. The date of contract conclusion is always later than the end of any standstill period. This concept is not to be confused with the date of completion/end of the contract. (epo:Contract)
+# ocdsx:hasContractPeriodEnd
+#   label: has contract period end
+#   comment: End of the contract period.
+# ocdsx:hasContractPeriodStart
+#   label: has contract period start
+#   comment: Start of the contract period.
+# ocdsx:hasContractStatus
+#   label: has contract status
+#   comment: Status from the OCDS contract status code list: pending | active | cancelled | terminated.
+# ocdsx:hasContractStatusDetails
+#   label: has contract status details
+#   comment: Contract status in the publisher's own wording.
+# epo:hasContractValue
+#   comment: Relation indicating the Monetary value of the Contract.
+# ocdsx:hasTransaction
+#   label: has transaction
+#   comment: A payment made under the contract.
+# ocdsx:implementsAward
+#   label: implements award
+#   comment: The award the contract is based on (awardID).

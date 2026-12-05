@@ -1,0 +1,16 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Offer attachment
+# comment: Attachments related to the product.
+cx:OfferAttachment a owl:Class ;
+    cx:attachmentLocation xsd:string ;
+    cx:attachmentName xsd:string .
+
+# cx:attachmentLocation
+#   label: location
+#   comment: Location of the object.
+# cx:attachmentName
+#   label: name
+#   comment: Name or title of the object.

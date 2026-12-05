@@ -1,0 +1,93 @@
+container	port	aliases	endpoint_dir	mapping	ontology	properties	lenses	java_args
+cx_oem-ontop	18110	cx-oem-ontop	endpoints/cx_oem	catena_x.r2rml.ttl	catena_x_all.ttl	endpoints/cx_oem/catena_x.properties		-Xmx2g
+cx_tier1-ontop	18111	cx-tier1-ontop	endpoints/cx_tier1	catena_x.r2rml.ttl	catena_x_all.ttl	endpoints/cx_tier1/catena_x.properties		-Xmx2g
+cx_tier2-ontop	18112	cx-tier2-ontop	endpoints/cx_tier2	catena_x.r2rml.ttl	catena_x_all.ttl	endpoints/cx_tier2/catena_x.properties		-Xmx2g
+cx_material-ontop	18113	cx-material-ontop	endpoints/cx_material	catena_x.r2rml.ttl	catena_x_all.ttl	endpoints/cx_material/catena_x.properties		-Xmx2g
+catena_x-ontop	18114	catena-x-ontop	endpoints/catena_x	catena_x.r2rml.ttl	catena_x_all.ttl	endpoints/catena_x/catena_x.properties		-Xmx2g
+batterypass12k-ontop	18115		endpoints/batterypass12k	batterypass12k.r2rml.ttl	batterypass12k_all.ttl	endpoints/batterypass12k/batterypass12k.properties		-Xmx2g
+gtfs_hsl-ontop	18124	gtfs-hsl-ontop	endpoints/gtfs_hsl	gtfs_hsl.r2rml.ttl	gtfs_hsl_all.ttl	endpoints/gtfs_hsl/gtfs_hsl.properties		-Xmx4g
+gtfs_entur-ontop	18125	gtfs-entur-ontop	endpoints/gtfs_entur	gtfs_entur.r2rml.ttl	gtfs_entur_all.ttl	endpoints/gtfs_entur/gtfs_entur.properties		-Xmx4g
+ocds-ontop	18126		endpoints/ocds	ocds.r2rml.ttl	ocds_all.ttl	endpoints/ocds/ocds.properties		-Xmx4g
+ted-ontop	18127		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	endpoints/ted/ted.properties		-Xmx2g
+eia860-ontop	18128		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	endpoints/eia860/eia860.properties		-Xmx2g
+cms-ontop	18129		endpoints/cms	cms.r2rml.ttl	cms_all.ttl	endpoints/cms/cms.properties		-Xmx2g
+off-ontop	18130		endpoints/openfoodfacts	off.r2rml.ttl	off_all.ttl	endpoints/openfoodfacts/off.properties		-Xmx4g
+eurlex-ontop	18131		endpoints/eurlex	eurlex.r2rml.ttl	eurlex_all.ttl	endpoints/eurlex/eurlex.properties		-Xmx2g
+eea_industrial-ontop	18132	eea-industrial-ontop	endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	endpoints/eea_industrial/eea_industrial.properties		-Xmx4g
+epa_tri-ontop	18133	epa-tri-ontop	endpoints/epa_tri	epa_tri.r2rml.ttl	epa_tri.ttl	endpoints/epa_tri/epa_tri.properties		-Xmx4g
+eurostat-ontop	18134		endpoints/eurostat	eurostat.r2rml.ttl	eurostat_all.ttl	endpoints/eurostat/eurostat.properties		-Xmx2g
+eia_stats-ontop	18135	eia-stats-ontop	endpoints/eia_stats	eia_stats.r2rml.ttl	eia_stats_all.ttl	endpoints/eia_stats/eia_stats.properties		-Xmx2g
+eea_airquality-ontop	18136	eea-airquality-ontop	endpoints/eea_airquality	eea_airquality.r2rml.ttl	eea_airquality_merged.ttl	endpoints/eea_airquality/eea_airquality.properties	eea_airquality.lenses.json	-Xmx4g -Duser.timezone=GMT+01:00
+epa_aqs-ontop	18137	epa-aqs-ontop	endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	endpoints/epa_aqs/epa_aqs.properties		-Xmx4g
+dwd-ontop	18138		endpoints/dwd	dwd.r2rml.ttl	dwd_all.ttl	endpoints/dwd/dwd.properties		-Xmx4g
+ais_gom-ontop	18139	ais-gom-ontop	endpoints/ais_gom	ais_gom.r2rml.ttl	ais_gom_all.ttl	endpoints/ais_gom/ais_gom.properties		-Xmx4g
+cordis-ontop	18140		endpoints/cordis	cordis.r2rml.ttl	cordis_all.ttl	endpoints/cordis/cordis.properties		-Xmx4g
+dvf-ontop	18141		endpoints/dvf	dvf.r2rml.ttl	dvf_all.ttl	endpoints/dvf/dvf.properties		-Xmx4g
+uk_price_paid-ontop	18142	uk-price-paid-ontop	endpoints/uk_price_paid	uk_price_paid.r2rml.ttl	ukpp_all.ttl	endpoints/uk_price_paid/uk_price_paid.properties		-Xmx4g
+uk_charity-ontop	18143	uk-charity-ontop	endpoints/uk_charity	uk_charity.r2rml.ttl	uk_charity_all.ttl	endpoints/uk_charity/uk_charity.properties		-Xmx4g
+eu_fts-ontop	18144	eu-fts-ontop	endpoints/eu_fts	eu_fts.r2rml.ttl	eu_fts_all.ttl	endpoints/eu_fts/eu_fts.properties		-Xmx4g
+irs990-ontop	18145		endpoints/irs990	irs990.r2rml.ttl	irs990_all.ttl	endpoints/irs990/irs990.properties		-Xmx4g
+destatis-ontop	18146		endpoints/destatis	destatis.r2rml.ttl	destatis_all.ttl	endpoints/destatis/destatis.properties		-Xmx2g
+uspto-ontop	18147		endpoints/uspto	uspto.r2rml.ttl	uspto_all.ttl	endpoints/uspto/uspto.properties		-Xmx4g
+npd-ontop	18150		endpoints/npd	npd.r2rml.ttl	npd.owl	endpoints/npd/npd.properties		-Xmx2g
+gtfs-ontop	18151		endpoints/gtfs	gtfs.r2rml.ttl	gtfs.ttl	endpoints/gtfs/gtfs.properties		-Xmx2g
+cwd-ontop	18152		endpoints/cwd	cwd.r2rml.ttl	insurance.ttl	endpoints/cwd/cwd.properties		-Xmx2g
+cwe_secutable-ontop	18153	cwe-secutable-ontop	endpoints/cwe_secutable	cwe_secutable.r2rml.ttl	cwe_secutable.ttl	endpoints/cwe_secutable/cwe_secutable.properties		-Xmx2g
+gleif_l1-ontop	18160	gleif-l1-ontop	endpoints/gleif_l1	gleif_l1.r2rml.ttl	gleif_l1_all.ttl	endpoints/gleif_l1/gleif_l1.properties		-Xmx4g
+gleif_l2-ontop	18161	gleif-l2-ontop	endpoints/gleif_l2	gleif_l2.r2rml.ttl	gleif_l2_all.ttl	endpoints/gleif_l2/gleif_l2.properties		-Xmx4g
+nsta-ontop	18162		endpoints/nsta	nsta.r2rml.ttl	nsta_all.ttl	endpoints/nsta/nsta.properties		-Xmx2g
+bsee-ontop	18163		endpoints/bsee	bsee.r2rml.ttl	bsee_all.ttl	endpoints/bsee/bsee.properties		-Xmx2g
+mastr-ontop	18164		endpoints/mastr	mastr.r2rml.ttl	mastr_all.ttl	endpoints/mastr/mastr.properties		-Xmx4g
+fiben-ontop	18165		endpoints/fiben	fiben.r2rml.ttl	fiben_all.ttl	endpoints/fiben/fiben.properties		-Xmx4g
+synthea-ontop	18166		endpoints/synthea	synthea.r2rml.ttl	synthea_all.ttl	endpoints/synthea/synthea.properties		-Xmx4g
+adventureworks-ontop	18167		endpoints/adventureworks	adventureworks.r2rml.ttl	adventureworks_all.ttl	endpoints/adventureworks/adventureworks.properties		-Xmx2g
+chinook-ontop	18168		endpoints/chinook	chinook.r2rml.ttl	chinook_all.ttl	endpoints/chinook/chinook.properties		-Xmx2g
+uslci-ontop	18169		endpoints/uslci	uslci.r2rml.ttl	uslci_all.ttl	endpoints/uslci/uslci.properties		-Xmx2g
+traci-ontop	18170		endpoints/traci	traci.r2rml.ttl	traci_all.ttl	endpoints/traci/traci.properties		-Xmx2g
+agribalyse-ontop	18171		endpoints/agribalyse	agribalyse.r2rml.ttl	agribalyse_all.ttl	endpoints/agribalyse/agribalyse.properties		-Xmx2g
+ghg_factors-ontop	18172	ghg-factors-ontop	endpoints/ghg_factors	ghg_factors.r2rml.ttl	ghg_factors_all.ttl	endpoints/ghg_factors/ghg_factors.properties		-Xmx2g
+agribalyse-lci-ontop	18173		endpoints/agribalyse_lci	agribalyse_lci.r2rml.ttl	agribalyse_lci_all.ttl	endpoints/agribalyse_lci/agribalyse_lci.properties		-Xmx2g
+p-eea-industrial-gb	19001		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__gb.properties		-Xmx1g
+p-eea-industrial-de	19002		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__de.properties		-Xmx1g
+p-eea-industrial-fr	19003		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__fr.properties		-Xmx1g
+p-eea-industrial-it	19004		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__it.properties		-Xmx1g
+p-eea-industrial-es	19005		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__es.properties		-Xmx1g
+p-eea-industrial-nl	19006		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__nl.properties		-Xmx1g
+p-eea-industrial-pl	19007		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__pl.properties		-Xmx1g
+p-eea-industrial-cz	19008		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__cz.properties		-Xmx1g
+p-eea-industrial-dk	19009		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__dk.properties		-Xmx1g
+p-eea-industrial-be	19010		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__be.properties		-Xmx1g
+p-epa-aqs-oh	19011		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__oh.properties		-Xmx1g
+p-epa-aqs-ca	19012		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__ca.properties		-Xmx1g
+p-epa-aqs-fl	19013		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__fl.properties		-Xmx1g
+p-epa-aqs-pa	19014		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__pa.properties		-Xmx1g
+p-epa-aqs-tx	19015		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__tx.properties		-Xmx1g
+p-epa-aqs-ia	19016		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__ia.properties		-Xmx1g
+p-epa-aqs-wi	19017		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__wi.properties		-Xmx1g
+p-epa-aqs-ny	19018		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__ny.properties		-Xmx1g
+p-epa-aqs-tn	19019		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__tn.properties		-Xmx1g
+p-epa-aqs-mt	19020		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__mt.properties		-Xmx1g
+p-eia860-sce	19021		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__sce.properties		-Xmx1g
+p-eia860-ipg	19022		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__ipg.properties		-Xmx1g
+p-eia860-tva	19023		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__tva.properties		-Xmx1g
+p-eia860-fpl	19024		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__fpl.properties		-Xmx1g
+p-eia860-wmr	19025		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__wmr.properties		-Xmx1g
+p-eia860-aes	19026		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__aes.properties		-Xmx1g
+p-eia860-pdg	19027		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__pdg.properties		-Xmx1g
+p-eia860-wmt	19028		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__wmt.properties		-Xmx1g
+p-eia860-ccr	19029		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__ccr.properties		-Xmx1g
+p-eia860-mn8	19030		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__mn8.properties		-Xmx1g
+p-ted-pol	19031		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__pol.properties		-Xmx1g
+p-ted-fra	19032		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__fra.properties		-Xmx1g
+p-ted-hrv	19033		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__hrv.properties		-Xmx1g
+p-ted-rou	19034		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__rou.properties		-Xmx1g
+p-ted-ita	19035		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__ita.properties		-Xmx1g
+p-ted-ltu	19036		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__ltu.properties		-Xmx1g
+p-ted-esp	19037		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__esp.properties		-Xmx1g
+p-ted-prt	19038		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__prt.properties		-Xmx1g
+p-ted-fin	19039		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__fin.properties		-Xmx1g
+p-ted-deu	19040		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__deu.properties		-Xmx1g
+p-eea-industrial-other	19051		endpoints/eea_industrial	eea_industrial.r2rml.ttl	eea_industrial.ttl	partitions/generated/eea_industrial__other.properties		-Xmx3g
+p-epa-aqs-other	19052		endpoints/epa_aqs	epa_aqs.r2rml.ttl	epa_aqs_merged.ttl	partitions/generated/epa_aqs__other.properties		-Xmx3g
+p-eia860-other	19053		endpoints/eia860	eia860.r2rml.ttl	eia860_all.ttl	partitions/generated/eia860__other.properties		-Xmx3g
+p-ted-other	19054		endpoints/ted	ted.r2rml.ttl	ted_all.ttl	partitions/generated/ted__other.properties		-Xmx3g

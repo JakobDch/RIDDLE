@@ -1,0 +1,23 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: allergy reaction
+# comment: A reaction recorded for an allergy or intolerance, with its severity.
+syn:AllergyReaction a owl:Class ;
+    syn:hasCode xsd:string ;
+    syn:hasCodeSystem xsd:string ;
+    syn:hasDescription xsd:string ;
+    syn:hasReactionSeverity xsd:string .
+
+# syn:hasCode
+#   label: has code
+#   comment: Terminology code as a literal. The issuing system is given by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT requires an affiliate licence, LOINC restricts redistribution.
+# syn:hasCodeSystem
+#   label: has code system
+#   comment: e.g. http://snomed.info/sct, http://loinc.org
+# syn:hasDescription
+#   label: has description
+#   comment: Human-readable term for the code.
+# syn:hasReactionSeverity
+#   label: has reaction severity

@@ -1,0 +1,8 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Consumer Lifestage Code
+# every gs1:ConsumerLifestageCode is also a: gs1:TypeCode, voc2:ConsumerLifestageCode, voc2:TypeCode, voc:ConsumerLifestageCode, voc:TypeCode
+gs1:ConsumerLifestageCode a owl:Class .

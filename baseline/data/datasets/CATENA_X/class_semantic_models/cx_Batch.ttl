@@ -1,0 +1,70 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Batch
+# comment: A production batch, not individually serialised.
+# every cx:Batch is also a: cx:Part
+cx:Batch a owl:Class ;
+    cx:bpnl xsd:string ;
+    cx:catenaXId xsd:string ;
+    cx:customer xsd:string ;
+    cx:itemCategory xsd:string ;
+    cx:itemVersion xsd:string ;
+    cx:manufacturerPartId xsd:string ;
+    cx:manufacturingCountry xsd:string ;
+    cx:manufacturingDate xsd:dateTime ;
+    cx:nameAtManufacturer xsd:string ;
+    cx:partVersion xsd:string ;
+    cx:validFrom xsd:dateTime ;
+    cx:validTo xsd:dateTime ;
+    cx:hasLocalIdentifier cx:LocalIdentifier ;
+    cx:hasManufacturingSite cx:ManufacturingSite ;
+    cx:hasMaterialForRecycling cx:MaterialForRecycling ;
+    cx:hasPartClassification cx:PartClassification ;
+    cx:hasSecondaryMaterialContentVerifiable cx:SecondaryMaterialContentVerifiable ;
+    cx:hasUsageEdge cx:UsageEdge ;
+    cx:ownedBy cx:BusinessPartner .
+
+# cx:bpnl
+#   label: BPNL
+#   comment: Business Partner Number Legal.
+# cx:catenaXId
+#   label: Catena-X ID
+#   comment: The UUID URN as a literal, for direct matching.
+# cx:customer
+#   label: Customers
+#   comment: A list of all customers of this item. If the parent items in which this item is assembled into are known, they should be listed as well. For serialized items the list should contain only one customer with one parent item. As different subsets of a batch might be sold to different customers this is a list.
+# cx:itemCategory
+#   label: item category
+# cx:itemVersion
+#   label: item version
+# cx:manufacturerPartId
+#   label: manufacturer part ID
+# cx:manufacturingCountry
+#   label: manufacturing country
+# cx:manufacturingDate
+#   label: manufacturing date
+# cx:nameAtManufacturer
+#   label: name at manufacturer
+# cx:partVersion
+#   label: part version
+# cx:validFrom
+#   label: valid from
+# cx:validTo
+#   label: valid to
+# cx:hasLocalIdentifier
+#   label: has local identifier
+# cx:hasManufacturingSite
+#   label: has manufacturing site
+# cx:hasMaterialForRecycling
+#   label: has material for recycling
+# cx:hasPartClassification
+#   label: has part classification
+# cx:hasSecondaryMaterialContentVerifiable
+#   label: has secondary material content verifiable
+# cx:hasUsageEdge
+#   label: has usage edge
+# cx:ownedBy
+#   label: owned by
+#   comment: The participant that publishes this twin.

@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Sensor Alert Type
+# comment: A code list for reasons for generating a sensor alert, including an alarm condition or an error condition
+# every gs1:SensorAlertType is also a: gs1:TypeCode, voc2:SensorAlertType, voc2:TypeCode, voc:SensorAlertType, voc:TypeCode
+gs1:SensorAlertType a owl:Class .

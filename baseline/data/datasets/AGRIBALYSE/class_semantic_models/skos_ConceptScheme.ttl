@@ -1,0 +1,81 @@
+@prefix agriext: <https://orienting.eu/oriont-agri-ext#> .
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:ConceptScheme a owl:Class ;
+    agriext:hasAgbCode xsd:string ;
+    agriext:hasCiqualCode xsd:string ;
+    agriext:hasDataQualityRating xsd:double ;
+    agriext:hasDeliveryMode xsd:string ;
+    agriext:hasDqrGeographicalRepresentativeness xsd:double ;
+    agriext:hasDqrPrecision xsd:double ;
+    agriext:hasDqrTechnologicalRepresentativeness xsd:double ;
+    agriext:hasDqrTimeRepresentativeness xsd:double ;
+    agriext:hasFoodGroup xsd:string ;
+    agriext:hasFoodSubGroup xsd:string ;
+    agriext:hasLciName xsd:string ;
+    agriext:hasPackagingApproach xsd:string ;
+    agriext:hasPreparationMode xsd:string ;
+    agriext:hasSeasonCode xsd:string ;
+    agriext:isAirFreighted xsd:boolean ;
+    ext:hasActivityName xsd:string ;
+    rdfs:label rdf:langString ;
+    agriext:hasIngredient agriext:Ingredient ;
+    oriont:hasLCIAResult oriont:LCIAResult ;
+    oriont:hasLCStage oriont:LCStage .
+
+# agriext:hasAgbCode
+#   label: has AGB code
+#   comment: Agribalyse product identifier.
+# agriext:hasCiqualCode
+#   label: has CIQUAL code
+#   comment: Identifier of the food in the French national food composition table CIQUAL (ANSES).
+# agriext:hasDataQualityRating
+#   label: has data quality rating
+#   comment: Agribalyse DQR on a 1-5 scale (1 = very good). Comparable in intent to the pedigree entries in oriont-lci-ext:hasDataQualityEntry, but a single aggregated figure rather than a five-part matrix.
+# agriext:hasDeliveryMode
+#   label: has delivery mode
+# agriext:hasDqrGeographicalRepresentativeness
+#   label: has DQR geographical representativeness
+#   comment: Geographical representativeness criterion (GR) of the Agribalyse data quality rating, 1 = very good to 5 = very poor.
+# agriext:hasDqrPrecision
+#   label: has DQR precision
+#   comment: Precision criterion (P) of the Agribalyse data quality rating, 1 = very good to 5 = very poor.
+# agriext:hasDqrTechnologicalRepresentativeness
+#   label: has DQR technological representativeness
+#   comment: Technological representativeness criterion (TeR) of the Agribalyse data quality rating, 1 = very good to 5 = very poor.
+# agriext:hasDqrTimeRepresentativeness
+#   label: has DQR time representativeness
+#   comment: Time representativeness criterion (TiR) of the Agribalyse data quality rating, 1 = very good to 5 = very poor.
+# agriext:hasFoodGroup
+#   label: has food group
+# agriext:hasFoodSubGroup
+#   label: has food sub-group
+# agriext:hasLciName
+#   label: has LCI name
+#   comment: Name of the underlying life cycle inventory process, given in English in the Agribalyse source.
+# agriext:hasPackagingApproach
+#   label: has packaging approach
+# agriext:hasPreparationMode
+#   label: has preparation mode
+# agriext:hasSeasonCode
+#   label: has season code
+# agriext:isAirFreighted
+#   label: is air freighted
+#   comment: True when the product is assumed to be transported by air (source 'code avion' 1).
+# ext:hasActivityName
+#   label: has activity name
+#   comment: Name or label of the activity or process. Extension property.
+# agriext:hasIngredient
+#   label: has ingredient
+# oriont:hasLCIAResult
+#   label: has life cycle impact assessment result
+#   comment: Specifies the life cycle impact assessment results of an activity
+# oriont:hasLCStage
+#   label: has life cycle stage
+#   comment: Specifies the life cycle stage to which an activity belongs

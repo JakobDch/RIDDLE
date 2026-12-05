@@ -1,0 +1,208 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: annual return part B
+# comment: The detailed financial part of the annual return, mandatory for charities with gross income above GBP 500,000. Follows the Statement of Financial Activities (SoFA) structure of the Charities SORP (FRS 102).
+# every ccew:AnnualReturnPartB is also a: ccew:AnnualReturn
+ccew:AnnualReturnPartB a owl:Class ;
+    ccew:charityOnlyAccounts xsd:boolean ;
+    ccew:consolidatedAccounts xsd:boolean ;
+    ccew:countEmployees xsd:integer ;
+    ccew:countGovernmentContracts xsd:integer ;
+    ccew:countGovernmentGrants xsd:integer ;
+    ccew:countVolunteers xsd:integer ;
+    ccew:cycleReference xsd:string ;
+    ccew:dueDate xsd:date ;
+    ccew:employeesSalary100001To110000 xsd:integer ;
+    ccew:employeesSalary110001To120000 xsd:integer ;
+    ccew:employeesSalary120001To130000 xsd:integer ;
+    ccew:employeesSalary130001To140000 xsd:integer ;
+    ccew:employeesSalary140001To150000 xsd:integer ;
+    ccew:employeesSalary150001To200000 xsd:integer ;
+    ccew:employeesSalary200001To250000 xsd:integer ;
+    ccew:employeesSalary250001To300000 xsd:integer ;
+    ccew:employeesSalary300001To350000 xsd:integer ;
+    ccew:employeesSalary350001To400000 xsd:integer ;
+    ccew:employeesSalary400001To450000 xsd:integer ;
+    ccew:employeesSalary450001To500000 xsd:integer ;
+    ccew:employeesSalary60001To70000 xsd:integer ;
+    ccew:employeesSalary70001To80000 xsd:integer ;
+    ccew:employeesSalary80001To90000 xsd:integer ;
+    ccew:employeesSalary90001To100000 xsd:integer ;
+    ccew:employeesSalaryOver500000 xsd:integer ;
+    ccew:finPeriodEndDate xsd:date ;
+    ccew:finPeriodOrderNumber xsd:integer ;
+    ccew:finPeriodStartDate xsd:date ;
+    ccew:grantMakingIsMainActivity xsd:boolean ;
+    ccew:hasCommercialParticipatorAgreement xsd:boolean ;
+    ccew:hasEmployeesPaidOver60000 xsd:boolean ;
+    ccew:hasProfessionalFundraiserAgreement xsd:boolean ;
+    ccew:hasTradingSubsidiary xsd:boolean ;
+    ccew:incomeFromGovernmentContracts xsd:decimal ;
+    ccew:incomeFromGovernmentGrants xsd:decimal ;
+    ccew:isLatestSubmitted xsd:boolean ;
+    ccew:raisesFundsFromPublic xsd:boolean ;
+    ccew:receivedDate xsd:date ;
+    ccew:receivesGovernmentContracts xsd:boolean ;
+    ccew:receivesGovernmentGrants xsd:boolean ;
+    ccew:totalGrossExpenditure xsd:decimal ;
+    ccew:totalGrossIncome xsd:decimal ;
+    ccew:trusteeIsDirectorOfSubsidiary xsd:boolean ;
+    ccew:trusteePaidForActingAsTrustee xsd:boolean ;
+    ccew:trusteePaidForServices xsd:boolean ;
+    ccew:trusteeReceivesAnyBenefit xsd:boolean ;
+    ccew:trusteeReceivesOtherBenefit xsd:boolean ;
+    ccew:trusteeResignedForEmployment xsd:boolean ;
+    ccew:worksWithCommercialParticipator xsd:boolean ;
+    ccew:worksWithProfessionalFundraiser xsd:boolean ;
+    ccew:filedBy foaf:Agent ;
+    ccew:hasFinancialItem fibo-fnd-acc-cur:MonetaryAmount .
+
+# ccew:charityOnlyAccounts
+#   label: charity only accounts
+# ccew:consolidatedAccounts
+#   label: consolidated accounts
+# ccew:countEmployees
+#   label: number of employees
+# ccew:countGovernmentContracts
+#   label: number of government contracts
+#   comment: Number of contracts with central or local government in the financial period.
+# ccew:countGovernmentGrants
+#   label: number of government grants
+#   comment: Number of grants from central or local government in the financial period.
+# ccew:countVolunteers
+#   label: number of volunteers
+#   comment: Number of volunteers in the financial period.
+# ccew:cycleReference
+#   label: annual return cycle reference
+# ccew:dueDate
+#   label: due date
+# ccew:employeesSalary100001To110000
+#   label: employees with salary GBP 100,001-110,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 100,001-110,000 in the financial period.
+# ccew:employeesSalary110001To120000
+#   label: employees with salary GBP 110,001-120,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 110,001-120,000 in the financial period.
+# ccew:employeesSalary120001To130000
+#   label: employees with salary GBP 120,001-130,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 120,001-130,000 in the financial period.
+# ccew:employeesSalary130001To140000
+#   label: employees with salary GBP 130,001-140,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 130,001-140,000 in the financial period.
+# ccew:employeesSalary140001To150000
+#   label: employees with salary GBP 140,001-150,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 140,001-150,000 in the financial period.
+# ccew:employeesSalary150001To200000
+#   label: employees with salary GBP 150,001-200,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 150,001-200,000 in the financial period.
+# ccew:employeesSalary200001To250000
+#   label: employees with salary GBP 200,001-250,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 200,001-250,000 in the financial period.
+# ccew:employeesSalary250001To300000
+#   label: employees with salary GBP 250,001-300,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 250,001-300,000 in the financial period.
+# ccew:employeesSalary300001To350000
+#   label: employees with salary GBP 300,001-350,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 300,001-350,000 in the financial period.
+# ccew:employeesSalary350001To400000
+#   label: employees with salary GBP 350,001-400,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 350,001-400,000 in the financial period.
+# ccew:employeesSalary400001To450000
+#   label: employees with salary GBP 400,001-450,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 400,001-450,000 in the financial period.
+# ccew:employeesSalary450001To500000
+#   label: employees with salary GBP 450,001-500,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 450,001-500,000 in the financial period.
+# ccew:employeesSalary60001To70000
+#   label: employees with salary GBP 60,001-70,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 60,001-70,000 in the financial period.
+# ccew:employeesSalary70001To80000
+#   label: employees with salary GBP 70,001-80,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 70,001-80,000 in the financial period.
+# ccew:employeesSalary80001To90000
+#   label: employees with salary GBP 80,001-90,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 80,001-90,000 in the financial period.
+# ccew:employeesSalary90001To100000
+#   label: employees with salary GBP 90,001-100,000
+#   comment: Number of employees whose total employee benefits were in the band GBP 90,001-100,000 in the financial period.
+# ccew:employeesSalaryOver500000
+#   label: employees with salary GBP over 500,000
+#   comment: Number of employees whose total employee benefits were in the band GBP over 500,000 in the financial period.
+# ccew:finPeriodEndDate
+#   label: financial period end date
+# ccew:finPeriodOrderNumber
+#   label: financial period order number
+#   comment: Distinguishes several financial periods reported within one annual return cycle (60 charities in the extract).
+# ccew:finPeriodStartDate
+#   label: financial period start date
+# ccew:grantMakingIsMainActivity
+#   label: grant making is the main activity
+#   comment: Whether making grants is the main way the charity carries out its purposes.
+# ccew:hasCommercialParticipatorAgreement
+#   label: has an agreement with the commercial participator
+#   comment: Whether the charity had a written agreement with its commercial participator.
+# ccew:hasEmployeesPaidOver60000
+#   label: has employees paid over GBP 60,000
+#   comment: Whether any employee received total employee benefits above GBP 60,000 in the financial period.
+# ccew:hasProfessionalFundraiserAgreement
+#   label: has an agreement with the professional fundraiser
+#   comment: Whether the charity had a written agreement with its professional fundraiser.
+# ccew:hasTradingSubsidiary
+#   label: has a trading subsidiary
+#   comment: Whether the charity has a trading subsidiary.
+# ccew:incomeFromGovernmentContracts
+#   label: income from government contracts
+#   comment: Income from contracts with central or local government in the financial period, in GBP.
+# ccew:incomeFromGovernmentGrants
+#   label: income from government grants
+#   comment: Income from grants of central or local government in the financial period, in GBP.
+# ccew:isLatestSubmitted
+#   label: is latest submitted financial period
+# ccew:raisesFundsFromPublic
+#   label: raises funds from the public
+#   comment: Whether the charity raised funds from the public in the financial period.
+# ccew:receivedDate
+#   label: received date
+# ccew:receivesGovernmentContracts
+#   label: receives income from government contracts
+#   comment: Whether the charity received income from contracts with central or local government in the financial period.
+# ccew:receivesGovernmentGrants
+#   label: receives government grants
+#   comment: Whether the charity received grants from central or local government in the financial period.
+# ccew:totalGrossExpenditure
+#   label: total gross expenditure
+#   comment: Total gross expenditure of the financial period as reported in Part A of the annual return, in GBP.
+# ccew:totalGrossIncome
+#   label: total gross income
+#   comment: Total gross income of the financial period as reported in Part A of the annual return, in GBP.
+# ccew:trusteeIsDirectorOfSubsidiary
+#   label: trustee is a director of the subsidiary
+#   comment: Whether a trustee is also a director of the trading subsidiary.
+# ccew:trusteePaidForActingAsTrustee
+#   label: trustee paid for acting as trustee
+#   comment: Whether any trustee was paid for acting as a trustee.
+# ccew:trusteePaidForServices
+#   label: trustee paid for services
+#   comment: Whether any trustee was paid for providing services to the charity.
+# ccew:trusteeReceivesAnyBenefit
+#   label: trustee receives a benefit
+#   comment: Whether any trustee received remuneration or another benefit from the charity in the financial period.
+# ccew:trusteeReceivesOtherBenefit
+#   label: trustee receives another benefit
+#   comment: Whether any trustee received another benefit from the charity.
+# ccew:trusteeResignedForEmployment
+#   label: trustee resigned to take up employment
+#   comment: Whether a trustee resigned and took up employment with the charity in the financial period.
+# ccew:worksWithCommercialParticipator
+#   label: works with a commercial participator
+#   comment: Whether the charity worked with a commercial participator in the financial period.
+# ccew:worksWithProfessionalFundraiser
+#   label: works with a professional fundraiser
+#   comment: Whether the charity worked with a professional fundraiser in the financial period.
+# ccew:filedBy
+#   label: filed by
+# ccew:hasFinancialItem
+#   label: has financial item

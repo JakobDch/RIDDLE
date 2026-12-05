@@ -1,0 +1,18 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+# label: Feature Of Interest
+# comment: The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling.
+sosa:FeatureOfInterest a owl:Class ;
+    rdfs:label rdf:langString ;
+    sosa:isFeatureOfInterestOf sosa:Observation, sosa:Platform ;
+    sosa:isHostedBy sosa:Platform .
+
+# sosa:isFeatureOfInterestOf
+#   label: is feature of interest of
+#   comment: A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it.
+# sosa:isHostedBy
+#   label: is hosted by
+#   comment: Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by.

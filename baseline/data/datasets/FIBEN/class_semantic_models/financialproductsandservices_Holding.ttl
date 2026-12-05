@@ -1,0 +1,22 @@
+@prefix designators: <https://www.omg.org/spec/Commons/Designators/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix financialproductsandservices: <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix securitieslistings: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+financialproductsandservices:Holding a owl:Class ;
+    designators:hasDescription xsd:string ;
+    fiben:hasCount xsd:double ;
+    fiben:Refersto securitieslistings:ListedSecurity ;
+    fiben:isHeldby fiben:FINANCIALSERVICEACCOUNT .
+
+# designators:hasDescription
+#   label: has description
+# fiben:hasCount
+#   label: hasCount
+#   comment: Maps FIBEN column 'HASCOUNT'.
+# fiben:Refersto
+#   label: Refersto
+# fiben:isHeldby
+#   label: isHeldby

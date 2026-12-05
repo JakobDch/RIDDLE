@@ -1,0 +1,1405 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix eea:  <https://www.eea.europa.eu/ontology/industrial#> .
+
+# R2RML: EEA Industrial Reporting (E-PRTR + IED/LCP) v16.0
+# IRI strategy
+#   Site          .../data/site/{site_inspire_id}
+#   Facility      .../data/facility/{facility_inspire_id}
+#   Installation  .../data/installation/{installation_inspire_id}
+#   LCP / WI part .../data/installationpart/{...}
+#   Observations  .../data/release/{release_id}   (surrogate key)
+#
+# Some of the INSPIRE IDs are themselves URLs
+#    ("https://registry.gdi-de.org/id/de.nw...."). They are nevertheless used
+#    as a template variable — Ontop percent-encodes them correctly, so that
+#    a valid, albeit long, IRI results. The alternative (the
+#    source URL directly as subject IRI) would be wrong: it identifies the
+#    register object of the member-state authority, not our observation.
+#
+# Surrogate keys are unavoidable: no natural key is
+#    unique (F5_2: 1,316 duplicates, F6_1: 163, F4_2: 279 — confidential
+#    rows and multiple IED chapters per installation).
+#
+# Code list reuse (the key point of this mapping)
+# Pollutants, media, waste treatment, fuels and IED activities
+# are object IRIs into the Eionet SKOS vocabularies, not strings:
+#   eea:pollutant      -> dd.eionet.../EPRTRPollutantCodeValue/{pollutant_code}
+#   eea:medium         -> dd.eionet.../MediumCodeValue/{target_release}
+#   eea:wasteTreatment -> dd.eionet.../WasteTreatmentValue/{waste_treatment_code}
+#   eea:fuel           -> dd.eionet.../FuelInputValue/{feature_type}
+#   eea:iedActivity    -> dd.eionet.../ied/annex1/{normalised code}
+# Countries -> publications.europa.eu/resource/authority/country/{ISO3}
+# (the same IRIs as `eu_vocabularies`, `ted`, `ocds`).
+#
+# rr:datatype is explicit everywhere. No rr:languageColumn
+# (that is RML, not R2RML). Unpivot via CROSS JOIN LATERAL (VALUES...).
+# Quantities as xsd:decimal.
+
+
+# 1. Site — top INSPIRE level
+<#SiteMap>
+    rr:logicalTable [ rr:tableName "eea_site" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/site/{site_inspire_id}" ;
+        rr:class eea:ProductionSite
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inspireId ;
+        rr:objectMap [ rr:column "site_inspire_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_of_feature" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryCode ;
+        rr:objectMap [ rr:column "country_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "pointgeometrylat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "pointgeometrylon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:thematicId ;
+        rr:objectMap [ rr:column "productionsite_thematicid" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:thematicIdScheme ;
+        rr:objectMap [ rr:column "productionsite_thematicidscheme" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Facility — the E-PRTR reporting unit
+<#FacilityMap>
+    rr:logicalTable [ rr:tableName "eea_facility" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}" ;
+        rr:class eea:ProductionFacility
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inspireId ;
+        rr:objectMap [ rr:column "facility_inspire_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_of_feature" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:facilityType ;
+        rr:objectMap [ rr:column "facility_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:parentCompanyName ;
+        rr:objectMap [ rr:column "parent_company_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:postalCode ;
+        rr:objectMap [ rr:column "postal_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:streetName ;
+        rr:objectMap [ rr:column "street_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryCode ;
+        rr:objectMap [ rr:column "country_code" ; rr:datatype xsd:string ]
+    ] ;
+    # NUTS exists only here — the published CSVs do not carry it.
+    rr:predicateObjectMap [
+        rr:predicate eea:nutsCode ;
+        rr:objectMap [ rr:column "nuts_region_source_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:nutsName ;
+        rr:objectMap [ rr:column "nuts_region_source_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:riverBasinDistrictCode ;
+        rr:objectMap [ rr:column "rbd_source_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:eprtrActivityCode ;
+        rr:objectMap [ rr:column "main_activity_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:dateOfStartOfOperation ;
+        rr:objectMap [ rr:column "date_of_start_of_operation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "pointgeometrylat" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "pointgeometrylon" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:thematicId ;
+        rr:objectMap [ rr:column "productionfacility_thematicid" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:thematicIdScheme ;
+        rr:objectMap [ rr:column "productionfacility_thematicidscheme" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:parentCompanyURL ;
+        rr:objectMap [ rr:column "parent_company_url" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:buildingNumber ;
+        rr:objectMap [ rr:column "building_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:eprtrActivityName ;
+        rr:objectMap [ rr:column "main_activity_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:riverBasinDistrictName ;
+        rr:objectMap [ rr:column "rbd_source_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:parentCompanyConfidentialityReason ;
+        rr:objectMap [ rr:column "parentcompany_confidentialityreasoncode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:facilityNameConfidentialityReason ;
+        rr:objectMap [ rr:column "facilityname_confidentialityreasoncode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:addressConfidentialityReason ;
+        rr:objectMap [ rr:column "addressdetails_confidentialityreasoncode" ; rr:datatype xsd:string ]
+    ] .
+
+# Facility -> Site
+<#FacilitySiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT facility_inspire_id, parent_site_inspire_id
+        FROM eea_facility WHERE parent_site_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:withinSite ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/site/{parent_site_inspire_id}"
+        ]
+    ] .
+
+# Facility -> Country-SKOS-IRI
+# the same IRIs as eu_vocabularies/ted/ocds. The source carries ISO-2, the
+# Authority Table ISO-3 — the conversion happens here via CASE, so that no
+# second country vocabulary arises.
+<#FacilityCountryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.facility_inspire_id, m.iso3
+        FROM eea_facility f
+        JOIN (VALUES
+          ('AT','AUT'),('BE','BEL'),('BG','BGR'),('CH','CHE'),('CY','CYP'),
+          ('CZ','CZE'),('DE','DEU'),('DK','DNK'),('EE','EST'),('EL','GRC'),
+          ('ES','ESP'),('FI','FIN'),('FR','FRA'),('GB','GBR'),('GR','GRC'),
+          ('HR','HRV'),('HU','HUN'),('IE','IRL'),('IS','ISL'),('IT','ITA'),
+          ('LI','LIE'),('LT','LTU'),('LU','LUX'),('LV','LVA'),('MT','MLT'),
+          ('NL','NLD'),('NO','NOR'),('PL','POL'),('PT','PRT'),('RO','ROU'),
+          ('RS','SRB'),('SE','SWE'),('SI','SVN'),('SK','SVK'),('UK','GBR'),
+          ('XK','XKX')
+        ) AS m(iso2, iso3) ON m.iso2 = f.country_code
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inCountry ;
+        rr:objectMap [
+            rr:template "http://publications.europa.eu/resource/authority/country/{iso3}"
+        ]
+    ] .
+
+# NACE economic activity
+<#FacilityNaceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT facility_inspire_id, nace_main_economic_activity_code,
+               nace_main_economic_activity_name
+        FROM eea_facility_function
+        WHERE nace_main_economic_activity_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:naceCode ;
+        rr:objectMap [ rr:column "nace_main_economic_activity_code" ;
+                       rr:datatype xsd:string ]
+    ] ;
+    # skos:notation in addition — so the code can also be found via the
+    # standard SKOS property (language policy of the benchmark).
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "nace_main_economic_activity_code" ;
+                       rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:naceName ;
+        rr:objectMap [ rr:column "nace_main_economic_activity_name" ;
+                       rr:datatype xsd:string ]
+    ] .
+
+
+# Facility details per reporting year (Access 2a)
+# Status, employees and operating hours change from year to year, so they hang
+# on a per-year resource (like eea:PermitDetail), not on the facility itself.
+# Only rows whose facility is in eea_facility.
+<#FacilityDetailMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT d.facility_detail_id, d.reporting_year, d.status, d.remarks,
+               d.number_of_operating_hours, d.number_of_employees,
+               d.stack_height_class, d.representative_stack_height_m,
+               d.confidentiality_reason_code
+        FROM eea_facility_detail d
+        WHERE d.facility_inspire_id IN (SELECT facility_inspire_id FROM eea_facility)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/facilitydetail/{facility_detail_id}" ;
+        rr:class eea:FacilityDetail
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:facilityStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:remarks ;
+        rr:objectMap [ rr:column "remarks" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:numberOfOperatingHours ;
+        rr:objectMap [ rr:column "number_of_operating_hours" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:numberOfEmployees ;
+        rr:objectMap [ rr:column "number_of_employees" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:stackHeightClass ;
+        rr:objectMap [ rr:column "stack_height_class" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:representativeStackHeightM ;
+        rr:objectMap [ rr:column "representative_stack_height_m" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:confidentialityReason ;
+        rr:objectMap [ rr:column "confidentiality_reason_code" ; rr:datatype xsd:string ]
+    ] .
+
+<#FacilityDetailLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT d.facility_detail_id, d.facility_inspire_id
+        FROM eea_facility_detail d
+        WHERE d.facility_inspire_id IN (SELECT facility_inspire_id FROM eea_facility)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:hasFacilityDetail ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/facilitydetail/{facility_detail_id}"
+        ]
+    ] .
+
+
+# 3. Releases — air, water (CSV extracts) and land (Access 2f) in one table
+<#PollutantReleaseMap>
+    rr:logicalTable [ rr:tableName "eea_pollutant_release" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/release/{release_id}" ;
+        rr:class eea:PollutantRelease
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:quantityKg ;
+        rr:objectMap [ rr:column "releases" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:sectorCode ;
+        rr:objectMap [ rr:column "eprtr_sector_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:sectorName ;
+        rr:objectMap [ rr:column "eprtr_sector_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:eprtrActivityCode ;
+        rr:objectMap [ rr:column "eprtr_annexi_main_activity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:confidentialityReason ;
+        rr:objectMap [ rr:column "confidentiality_reason" ; rr:datatype xsd:string ]
+    ] ;
+    # Method by which the quantity was determined (Access 2f)
+    rr:predicateObjectMap [
+        rr:predicate eea:methodCode ;
+        rr:objectMap [ rr:column "method_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:methodName ;
+        rr:objectMap [ rr:column "method_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:methodDetails ;
+        rr:objectMap [ rr:column "method_further_details" ; rr:datatype xsd:string ]
+    ] .
+
+<#ReleaseFacilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT release_id, facility_inspire_id FROM eea_pollutant_release
+        WHERE facility_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/release/{release_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atFacility ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+        ]
+    ] .
+
+# The key point: pollutant as EIONET IRI, not as a string
+<#ReleasePollutantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT release_id, pollutant_code FROM eea_pollutant_release
+        WHERE pollutant_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/release/{release_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:pollutant ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{pollutant_code}"
+        ]
+    ] .
+
+# Medium as EIONET IRI
+<#ReleaseMediumMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT release_id, target_release FROM eea_pollutant_release
+        WHERE target_release IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/release/{release_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:medium ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/MediumCodeValue/{target_release}"
+        ]
+    ] .
+
+
+# Method classification (Access 2f1)
+# Several classifications per release (e.g. CEN-ISO and per), each with its own
+# free-text details -> one resource per classification row. Only rows whose
+# release is in eea_pollutant_release (joined via the Access key).
+<#ReleaseMethodClassificationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT m.method_classification_id, m.method_classification_code,
+               m.method_classification_name, m.further_details
+        FROM eea_release_method_classification m
+        WHERE m.pollutant_release_id IN (
+            SELECT pollutant_release_id FROM eea_pollutant_release
+            WHERE pollutant_release_id IS NOT NULL)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/releasemethod/{method_classification_id}" ;
+        rr:class eea:MethodClassification
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:methodClassificationCode ;
+        rr:objectMap [ rr:column "method_classification_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:methodClassificationName ;
+        rr:objectMap [ rr:column "method_classification_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:methodClassificationDetails ;
+        rr:objectMap [ rr:column "further_details" ; rr:datatype xsd:string ]
+    ] .
+
+<#ReleaseMethodClassificationLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT r.release_id, m.method_classification_id
+        FROM eea_pollutant_release r
+        JOIN eea_release_method_classification m
+          ON m.pollutant_release_id = r.pollutant_release_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/release/{release_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:hasMethodClassification ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/releasemethod/{method_classification_id}"
+        ]
+    ] .
+
+
+# 4. Pollutant transfer (waste water) — same substances, different legal consequence
+<#PollutantTransferMap>
+    rr:logicalTable [ rr:tableName "eea_pollutant_transfer" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/transfer/{transfer_id}" ;
+        rr:class eea:PollutantTransfer
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:quantityKg ;
+        rr:objectMap [ rr:column "transfers" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:sectorName ;
+        rr:objectMap [ rr:column "eprtr_sector_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:sectorCode ;
+        rr:objectMap [ rr:column "eprtr_sector_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:eprtrActivityCode ;
+        rr:objectMap [ rr:column "eprtr_annexi_main_activity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:confidentialityReason ;
+        rr:objectMap [ rr:column "confidentiality_reason" ; rr:datatype xsd:string ]
+    ] .
+
+<#TransferFacilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT transfer_id, facility_inspire_id FROM eea_pollutant_transfer
+        WHERE facility_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/transfer/{transfer_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atFacility ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+        ]
+    ] .
+
+<#TransferPollutantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT transfer_id, pollutant_code FROM eea_pollutant_transfer
+        WHERE pollutant_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/transfer/{transfer_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:pollutant ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{pollutant_code}"
+        ]
+    ] .
+
+
+# 5. Waste transfer — the third kind of quantity, in tonnes
+<#WasteTransferMap>
+    rr:logicalTable [ rr:tableName "eea_waste_transfer" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/wastetransfer/{waste_transfer_id}" ;
+        rr:class eea:WasteTransfer
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    # Tonnes, not kg — separate property, so that a naive SUM over
+    #    eea:quantity does not add kg and tonnes.
+    rr:predicateObjectMap [
+        rr:predicate eea:quantityTonnes ;
+        rr:objectMap [ rr:column "waste_transfers" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:wasteClassification ;
+        rr:objectMap [ rr:column "waste_classification" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:sectorName ;
+        rr:objectMap [ rr:column "eprtr_sector_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:sectorCode ;
+        rr:objectMap [ rr:column "eprtr_sector_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:eprtrActivityCode ;
+        rr:objectMap [ rr:column "eprtr_annexi_main_activity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:confidentialityReason ;
+        rr:objectMap [ rr:column "confidentiality_reason" ; rr:datatype xsd:string ]
+    ] .
+
+<#WasteTransferFacilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT waste_transfer_id, facility_inspire_id FROM eea_waste_transfer
+        WHERE facility_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/wastetransfer/{waste_transfer_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atFacility ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/facility/{facility_inspire_id}"
+        ]
+    ] .
+
+<#WasteTreatmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT waste_transfer_id, waste_treatment_code FROM eea_waste_transfer
+        WHERE waste_treatment_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/wastetransfer/{waste_transfer_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:wasteTreatment ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/WasteTreatmentValue/{waste_treatment_code}"
+        ]
+    ] .
+
+
+# 6. IED installation — the compliance level
+# One row per installation and reporting year. The installation itself is
+# the same entity across the years, but its permit situation is not —
+# hence installation (year-independent) and PermitDetail (per year)
+# are separated.
+<#InstallationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT ON (installation_inspire_id)
+               installation_inspire_id, installation_name, city_of_facility,
+               longitude, latitude, installation_status,
+               ied_annexi_main_activity, ied_main_activity_name,
+               eprtr_annexi_main_activity, date_of_start_of_operation,
+               parent_facility_inspire_id
+        FROM eea_installation
+        WHERE installation_inspire_id IS NOT NULL
+        ORDER BY installation_inspire_id, reporting_year DESC
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}" ;
+        rr:class eea:ProductionInstallation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inspireId ;
+        rr:objectMap [ rr:column "installation_inspire_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "installation_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:installationStatus ;
+        rr:objectMap [ rr:column "installation_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:iedActivityCode ;
+        rr:objectMap [ rr:column "ied_annexi_main_activity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:eprtrActivityCode ;
+        rr:objectMap [ rr:column "eprtr_annexi_main_activity" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:city ;
+        rr:objectMap [ rr:column "city_of_facility" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:dateOfStartOfOperation ;
+        rr:objectMap [ rr:column "date_of_start_of_operation" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:iedActivityName ;
+        rr:objectMap [ rr:column "ied_main_activity_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#InstallationFacilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT installation_inspire_id, parent_facility_inspire_id
+        FROM eea_installation
+        WHERE installation_inspire_id IS NOT NULL
+          AND parent_facility_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atFacility ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/facility/{parent_facility_inspire_id}"
+        ]
+    ] .
+
+# IED activity as EIONET IRI
+# The CSVs print "4.1(b)", the vocabulary uses the identifier "4_1".
+#    The normalisation (dot -> underscore, sub-item in parentheses dropped)
+#    happens in SQL, so that the RDF contains a resolvable Eionet IRI.
+<#InstallationActivityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT installation_inspire_id,
+               replace(split_part(ied_annexi_main_activity, '(', 1), '.', '_')
+                 AS ied_concept
+        FROM eea_installation
+        WHERE installation_inspire_id IS NOT NULL
+          AND ied_annexi_main_activity IS NOT NULL
+          AND ied_annexi_main_activity <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:iedActivity ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/ied/annex1/{ied_concept}"
+        ]
+    ] .
+
+# eSPIRS and EU ETS identifiers (Access 3f1/3f2)
+# Reported per installation and year; mapped as the distinct identifiers of the
+# installation. Only installations present in eea_installation.
+<#InstallationETSMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT e.installation_inspire_id, e.ets_identifier
+        FROM eea_ets_identifier e
+        WHERE e.ets_identifier IS NOT NULL
+          AND e.installation_inspire_id IN (SELECT installation_inspire_id FROM eea_installation)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:etsIdentifier ;
+        rr:objectMap [ rr:column "ets_identifier" ; rr:datatype xsd:string ]
+    ] .
+
+<#InstallationESPIRSMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT e.installation_inspire_id, e.espirs_identifier
+        FROM eea_espirs_identifier e
+        WHERE e.espirs_identifier IS NOT NULL
+          AND e.installation_inspire_id IN (SELECT installation_inspire_id FROM eea_installation)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:espirsIdentifier ;
+        rr:objectMap [ rr:column "espirs_identifier" ; rr:datatype xsd:string ]
+    ] .
+
+# Permit situation per year
+<#PermitDetailMap>
+    rr:logicalTable [ rr:tableName "eea_installation" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/permit/{installation_row_id}" ;
+        rr:class eea:PermitDetail
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:permitGranted ;
+        rr:objectMap [ rr:column "permit_granted" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:permitReconsidered ;
+        rr:objectMap [ rr:column "permit_reconsidered" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:permitUpdated ;
+        rr:objectMap [ rr:column "permit_updated" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:permitURL ;
+        rr:objectMap [ rr:column "permit_url" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:baselineReportIndicator ;
+        rr:objectMap [ rr:column "baseline_report_indicator" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:relevantChapter ;
+        rr:objectMap [ rr:column "relevant_chapter" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:publicEmissionMonitoring ;
+        rr:objectMap [ rr:column "public_emission_monitoring" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:publicEmissionMonitoringURL ;
+        rr:objectMap [ rr:column "public_emission_monitoring_url" ; rr:datatype xsd:string ]
+    ] .
+
+<#InstallationPermitLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, installation_inspire_id
+        FROM eea_installation WHERE installation_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:hasPermitDetail ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/permit/{installation_row_id}"
+        ]
+    ] .
+
+# Inspections: only rows that actually carry a number
+<#InspectionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, reporting_year, site_visit_number,
+               site_visit_url
+        FROM eea_installation WHERE site_visit_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/inspection/{installation_row_id}" ;
+        rr:class eea:Inspection
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:siteVisitNumber ;
+        rr:objectMap [ rr:column "site_visit_number" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:siteVisitURL ;
+        rr:objectMap [ rr:column "site_visit_url" ; rr:datatype xsd:string ]
+    ] .
+
+<#InstallationInspectionLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, installation_inspire_id
+        FROM eea_installation
+        WHERE site_visit_number IS NOT NULL
+          AND installation_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:hasInspection ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/inspection/{installation_row_id}"
+        ]
+    ] .
+
+# BAT conclusions
+<#BATConclusionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, bat_conclusion, bat_ael,
+               bat_ael_stricter_condition
+        FROM eea_installation
+        WHERE bat_conclusion IS NOT NULL AND bat_conclusion <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/bat/{installation_row_id}" ;
+        rr:class eea:BATConclusion
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:batConclusionCode ;
+        rr:objectMap [ rr:column "bat_conclusion" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:batAEL ;
+        rr:objectMap [ rr:column "bat_ael" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:batAELStricterCondition ;
+        rr:objectMap [ rr:column "bat_ael_stricter_condition" ; rr:datatype xsd:string ]
+    ] .
+
+<#InstallationBATLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, installation_inspire_id
+        FROM eea_installation
+        WHERE bat_conclusion IS NOT NULL AND bat_conclusion <> ''
+          AND installation_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:hasBATConclusion ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/bat/{installation_row_id}"
+        ]
+    ] .
+
+# Competent authority
+<#CompetentAuthorityMap>
+    rr:logicalTable [ rr:tableName "eea_competent_authority_inspection" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/authority/{competent_authority_inspections_id}" ;
+        rr:class eea:CompetentAuthority
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:organisationName ;
+        rr:objectMap [ rr:column "organisation_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:streetName ;
+        rr:objectMap [ rr:column "street_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:buildingNumber ;
+        rr:objectMap [ rr:column "building_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:authorityPostalCode ;
+        rr:objectMap [ rr:column "postal_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:telephoneNumber ;
+        rr:objectMap [ rr:column "telephone_no" ; rr:datatype xsd:string ]
+    ] .
+
+# Only installations present in eea_installation (F6_1): the source is not
+# referentially closed, and an IRI minted from this table alone would be typed
+# eea:ProductionInstallation through rdfs:domain of eea:inspectedBy.
+<#InstallationAuthorityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT competent_authority_inspections_id, installation_inspire_id
+        FROM eea_competent_authority_inspection
+        WHERE installation_inspire_id IN (SELECT installation_inspire_id FROM eea_installation)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installation/{installation_inspire_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inspectedBy ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/authority/{competent_authority_inspections_id}"
+        ]
+    ] .
+
+
+# 7. LCP — the EAV table resolved into three classes
+# CROSS JOIN LATERAL (VALUES...) instead of UNION (Ontop optimises the
+#    LATERAL unpivot better than a UNION with N scans of the 401k table).
+#    Here the unit drives the semantics:
+#      TJ     -> EnergyInput (featureType is the fuel)
+#      tonnes -> EmissionToAir (featureType is the pollutant)
+#      MW/h   -> PlantCharacteristic
+
+<#LargeCombustionPlantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT ON (lcp_inspire_id)
+               lcp_inspire_id, installation_part_name, city_of_facility,
+               longitude, latitude, country_name
+        FROM eea_lcp_feature WHERE lcp_inspire_id IS NOT NULL
+        ORDER BY lcp_inspire_id, reporting_year DESC
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/installationpart/{lcp_inspire_id}" ;
+        rr:class eea:LargeCombustionPlant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inspireId ;
+        rr:objectMap [ rr:column "lcp_inspire_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "installation_part_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:city ;
+        rr:objectMap [ rr:column "city_of_facility" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] .
+
+# Energy input (TJ)
+<#EnergyInputMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.lcp_feature_id, f.reporting_year, f.feature_value,
+               f.feature_type, f.lcp_inspire_id
+        FROM eea_lcp_feature f
+        CROSS JOIN LATERAL (VALUES ('TJ')) AS u(unit_filter)
+        WHERE f.unit = u.unit_filter
+          AND f.feature_value IS NOT NULL
+          AND f.feature_type <> 'CONFIDENTIAL'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/energyinput/{lcp_feature_id}" ;
+        rr:class eea:EnergyInput
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:energyInputTJ ;
+        rr:objectMap [ rr:column "feature_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:featureType ;
+        rr:objectMap [ rr:column "feature_type" ; rr:datatype xsd:string ]
+    ] ;
+    # Fuel as EIONET IRI
+    rr:predicateObjectMap [
+        rr:predicate eea:fuel ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/FuelInputValue/{feature_type}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atInstallationPart ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/installationpart/{lcp_inspire_id}"
+        ]
+    ] .
+
+# Emissions of the LCP (tonnes)
+<#LCPEmissionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.lcp_feature_id, f.reporting_year, f.feature_value,
+               f.feature_type, f.lcp_inspire_id
+        FROM eea_lcp_feature f
+        CROSS JOIN LATERAL (VALUES ('tonnes')) AS u(unit_filter)
+        WHERE f.unit = u.unit_filter
+          AND f.feature_value IS NOT NULL
+          AND f.feature_type <> 'CONFIDENTIAL'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/lcpemission/{lcp_feature_id}" ;
+        rr:class eea:EmissionToAir
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:emissionTonnes ;
+        rr:objectMap [ rr:column "feature_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:featureType ;
+        rr:objectMap [ rr:column "feature_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atInstallationPart ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/installationpart/{lcp_inspire_id}"
+        ]
+    ] .
+
+# Plant characteristics: MW and operating hours
+# Both are listed under the same featureType 'LCPCharacteristics' and are
+# distinguished only by the unit — hence two separate properties.
+#
+# Ontop pitfall: two unaliased `CASE WHEN` in the same SELECT make
+#    the Ontop 5.4 SQL parser crash with
+#    "IllegalArgumentException: Multiple entries with same key: when=when"
+#    — it derives the column name from the first token, and
+#    both are then called "when". The `AS` alias does not help. Solution: put the
+#    CASE expressions into an INNER query whose columns are merely
+#    referenced outside.
+<#PlantCharacteristicMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.lcp_feature_id, c.reporting_year, c.unit, c.lcp_inspire_id,
+               c.capacity_mw, c.hours
+        FROM (
+          SELECT f.lcp_feature_id, f.reporting_year, f.unit, f.lcp_inspire_id,
+                 CASE WHEN f.unit = 'MW' THEN f.feature_value END AS capacity_mw,
+                 CASE WHEN f.unit = 'hours' THEN f.feature_value END AS hours
+          FROM eea_lcp_feature f
+          CROSS JOIN LATERAL (VALUES ('MW'), ('hours')) AS u(unit_filter)
+          WHERE f.unit = u.unit_filter
+            AND f.feature_value IS NOT NULL
+            AND f.feature_type = 'LCPCharacteristics'
+        ) c
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/plantcharacteristic/{lcp_feature_id}" ;
+        rr:class eea:PlantCharacteristic
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:installedCapacityMW ;
+        rr:objectMap [ rr:column "capacity_mw" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:operatingHours ;
+        rr:objectMap [ rr:column "hours" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:unitOfMeasure ;
+        rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atInstallationPart ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/installationpart/{lcp_inspire_id}"
+        ]
+    ] .
+
+
+# 8. Waste incineration plants — the second type of InstallationPart
+<#WasteIncinerationPartMap>
+    rr:logicalTable [ rr:tableName "eea_waste_incineration_part" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/wipart/{wi_part_id}" ;
+        rr:class eea:WasteIncinerationPlant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:inspireId ;
+        rr:objectMap [ rr:column "installation_part_inspire_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "installation_part_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:totalNominalCapacityAnyWaste ;
+        rr:objectMap [ rr:column "total_nominal_capacity_any_waste" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:permittedCapacityHazardous ;
+        rr:objectMap [ rr:column "permitted_capacity_hazardous" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:permittedCapacityNonHazardous ;
+        rr:objectMap [ rr:column "permitted_capacity_non_hazardous" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:city ;
+        rr:objectMap [ rr:column "city_of_facility" ; rr:datatype xsd:string ]
+    ] .
+
+<#WasteIncinerationFacilityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT wi_part_id, parent_facility_inspire_id
+        FROM eea_waste_incineration_part
+        WHERE parent_facility_inspire_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/wipart/{wi_part_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:atFacility ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/facility/{parent_facility_inspire_id}"
+        ]
+    ] .
+
+# Only parent installations present in eea_installation (see InstallationAuthorityMap).
+<#WasteIncinerationInstallationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT wi_part_id, parent_installation_inspire_id
+        FROM eea_waste_incineration_part
+        WHERE parent_installation_inspire_id IN (SELECT installation_inspire_id FROM eea_installation)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/wipart/{wi_part_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:withinInstallation ;
+        rr:objectMap [
+            rr:template "https://www.eea.europa.eu/data/installation/{parent_installation_inspire_id}"
+        ]
+    ] .
+
+
+# 9. National aggregates
+<#NationalReleaseMap>
+    rr:logicalTable [ rr:tableName "eea_national_release" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationalrelease/{national_release_id}" ;
+        rr:class eea:NationalRelease
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:quantityKg ;
+        rr:objectMap [ rr:column "releases" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#NationalReleasePollutantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT national_release_id, pollutant_code, target_release
+        FROM eea_national_release WHERE pollutant_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationalrelease/{national_release_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:pollutant ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{pollutant_code}"
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:medium ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/MediumCodeValue/{target_release}"
+        ]
+    ] .
+
+
+# National totals of transfers, waste transfers and LCPs
+# Same pattern as eea:NationalRelease: one resource per row of the published
+# national file, with the quantity property of the facility-level class.
+<#NationalTransferMap>
+    rr:logicalTable [ rr:tableName "eea_national_transfer" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationaltransfer/{national_transfer_id}" ;
+        rr:class eea:NationalTransfer
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:quantityKg ;
+        rr:objectMap [ rr:column "transfers" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#NationalTransferPollutantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT national_transfer_id, pollutant_code
+        FROM eea_national_transfer WHERE pollutant_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationaltransfer/{national_transfer_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:pollutant ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{pollutant_code}"
+        ]
+    ] .
+
+<#NationalWasteTransferMap>
+    rr:logicalTable [ rr:tableName "eea_national_waste_transfer" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationalwastetransfer/{national_waste_transfer_id}" ;
+        rr:class eea:NationalWasteTransfer
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:quantityTonnes ;
+        rr:objectMap [ rr:column "waste_transfers" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:wasteClassification ;
+        rr:objectMap [ rr:column "waste_classification" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#NationalWasteTreatmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT national_waste_transfer_id, waste_treatment_code
+        FROM eea_national_waste_transfer WHERE waste_treatment_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationalwastetransfer/{national_waste_transfer_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:wasteTreatment ;
+        rr:objectMap [
+            rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/WasteTreatmentValue/{waste_treatment_code}"
+        ]
+    ] .
+
+# F5_1 is an EAV file like F5_2: featureType (fuel, pollutant or
+# "Installed capacity") and unit (TJ, tonnes, MW) give the meaning of the value.
+<#NationalLCPMap>
+    rr:logicalTable [ rr:tableName "eea_national_lcp" ] ;
+    rr:subjectMap [
+        rr:template "https://www.eea.europa.eu/data/nationallcp/{national_lcp_id}" ;
+        rr:class eea:NationalLCPTotal
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:reportingYear ;
+        rr:objectMap [ rr:column "reporting_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:featureType ;
+        rr:objectMap [ rr:column "feature_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:unitOfMeasure ;
+        rr:objectMap [ rr:column "unit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:featureValue ;
+        rr:objectMap [ rr:column "feature_value" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:countryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 10. CAS bridge — directly on the EIONET concept
+# The subject is the EIONET IRI itself, not a node of our own. As a result
+#    the same concept that the releases reference also carries the
+#    CAS number — the join to `uslci.lci_flow.cas` is thus one triple away.
+<#PollutantCASMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT eprtr_pollutant_code, annex2_no, pollutant_name_annex2,
+               cas_number
+        FROM eea_pollutant_cas WHERE cas_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{eprtr_pollutant_code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:casNumber ;
+        rr:objectMap [ rr:column "cas_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:annexIINumber ;
+        rr:objectMap [ rr:column "annex2_no" ; rr:datatype xsd:integer ]
+    ] .
+
+# All 91 Annex II pollutants get a number and official name —
+# including the 33 substance groups without CAS.
+<#PollutantAnnexIIMap>
+    rr:logicalTable [ rr:tableName "eea_pollutant_cas" ] ;
+    rr:subjectMap [
+        rr:template "http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{eprtr_pollutant_code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "eprtr_pollutant_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "pollutant_name_annex2" ; rr:datatype xsd:string ]
+    ] .
+
+
+# Permit dates
+# The source writes 1900-01-01 (also 1900-01-02, 1000-01-01) where no date
+# was reported; such rows produce no triple. Text columns, cast to date in an inner subquery.
+<#PermitGrantingDateMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, d FROM (
+            SELECT installation_row_id, CAST(date_of_granting AS DATE) AS d
+            FROM eea_installation
+            WHERE date_of_granting IS NOT NULL AND date_of_granting NOT IN ('1000-01-01', '1900-01-01', '1900-01-02')
+        ) t
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eea.europa.eu/data/permit/{installation_row_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:dateOfGranting ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#PermitLastUpdateDateMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT installation_row_id, d FROM (
+            SELECT installation_row_id, CAST(date_of_last_update AS DATE) AS d
+            FROM eea_installation
+            WHERE date_of_last_update IS NOT NULL AND date_of_last_update NOT IN ('1000-01-01', '1900-01-01', '1900-01-02')
+        ) t
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.eea.europa.eu/data/permit/{installation_row_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate eea:dateOfLastUpdate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .

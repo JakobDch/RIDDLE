@@ -1,0 +1,21 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: area of operation
+# comment: A geographic area a charity declares it operates in: a country, an English region or a local authority.
+# every ccew:AreaOfOperation is also a: skos:Concept
+ccew:AreaOfOperation a owl:Class ;
+    ccew:areaType xsd:string ;
+    ccew:isWelshArea xsd:boolean ;
+    rdfs:label xsd:string ;
+    skos:prefLabel xsd:string ;
+    skos:broader rdfs:Resource .
+
+# ccew:areaType
+#   label: area type
+#   comment: 'Country', 'Region' or 'Local Authority'.
+# ccew:isWelshArea
+#   label: is Welsh area

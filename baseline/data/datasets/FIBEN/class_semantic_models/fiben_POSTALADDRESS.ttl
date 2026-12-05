@@ -1,0 +1,29 @@
+@prefix addresses: <https://spec.edmcouncil.org/fibo/ontology/FND/Places/Addresses/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix locations: <https://www.omg.org/spec/Commons/Locations/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: POSTALADDRESS
+fiben:POSTALADDRESS a owl:Class ;
+    addresses:hasAddressLine1 xsd:string ;
+    addresses:hasAddressLine2 xsd:string ;
+    addresses:hasPostalCode xsd:string ;
+    fiben:hasCity xsd:string ;
+    fiben:hasState xsd:string ;
+    fiben:hasCountry locations:Country .
+
+# addresses:hasAddressLine1
+#   label: has address line 1
+# addresses:hasAddressLine2
+#   label: has address line 2
+# addresses:hasPostalCode
+#   label: has postal code
+# fiben:hasCity
+#   label: hasCity
+#   comment: Maps FIBEN column 'HASCITY'.
+# fiben:hasState
+#   label: hasState
+#   comment: Maps FIBEN column 'HASSTATE'.
+# fiben:hasCountry
+#   label: hasCountry

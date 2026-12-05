@@ -1,0 +1,22 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Company is also a: n11:Entity, npdv:Agent, snap:Continuant, snap:DependentContinuant
+npdv:Company a owl:Class ;
+    npdext:organisationNumberBrReg xsd:string ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:isCurrentLicenceLicensee xsd:string ;
+    npdv:isCurrentLicenceOperator xsd:string ;
+    npdv:isFormerLicenceLicensee xsd:string ;
+    npdv:isFormerLicenceOperator xsd:string ;
+    npdv:name xsd:string ;
+    npdv:shortName xsd:string .
+
+# npdext:organisationNumberBrReg
+#   label: organisation number (Brønnøysund)
+#   comment: Organisation number of the company in the Brønnøysund Register Centre, the Norwegian business register (column: cmpOrgNumberBrReg).

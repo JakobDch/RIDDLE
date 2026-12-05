@@ -1,0 +1,18 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix offext: <https://world.openfoodfacts.org/oriont-off-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every voc:AllergenDetails is also a: gs1:AllergenDetails, voc2:AllergenDetails
+voc:AllergenDetails a owl:Class ;
+    offext:hasAllergenTag xsd:string ;
+    offext:isTraceAllergen xsd:boolean .
+
+# offext:hasAllergenTag
+#   label: has allergen tag
+#   comment: Allergen as an OFF taxonomy tag (e.g. 'en:milk'). Not a gs1:AllergenTypeCode.
+# offext:isTraceAllergen
+#   label: is trace allergen
+#   comment: TRUE for 'may contain traces of', FALSE for a declared ingredient allergen. The two are legally different statements.

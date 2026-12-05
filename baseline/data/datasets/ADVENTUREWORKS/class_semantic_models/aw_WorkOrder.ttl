@@ -1,0 +1,39 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Work order
+# comment: A manufacturing order for a quantity of a product, with scrapped quantity and reason. Compare IOF ProductionPlanning `ProductionOrder` (MIT) — not imported, because it requires BFO.
+aw:WorkOrder a owl:Class ;
+    aw:hasDueDate xsd:dateTime ;
+    aw:hasEndDate xsd:dateTime ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOrderQty xsd:integer ;
+    aw:hasScrappedQty xsd:integer ;
+    aw:hasStartDate xsd:dateTime ;
+    aw:hasStockedQty xsd:decimal ;
+    aw:hasProduct aw:Product ;
+    aw:hasScrapReason aw:ScrapReason .
+
+# aw:hasDueDate
+#   label: has due date
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOrderQty
+#   label: has order quantity
+# aw:hasScrappedQty
+#   label: has scrapped quantity
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasStockedQty
+#   label: has stocked quantity
+#   comment: Quantity accepted into inventory: order quantity minus scrapped quantity (work order), received minus rejected quantity (purchase order line).
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.
+# aw:hasScrapReason
+#   label: has scrap reason

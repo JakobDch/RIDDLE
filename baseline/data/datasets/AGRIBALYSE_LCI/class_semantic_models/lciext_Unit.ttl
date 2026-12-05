@@ -1,0 +1,31 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Unit
+# comment: A unit of measurement (kg, MJ, m3, ...).
+lciext:Unit a owl:Class ;
+    agrilci:hasUnitSynonym xsd:string ;
+    lciext:hasConversionFactor xsd:double ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasUnitName xsd:string ;
+    lciext:isReferenceUnit xsd:boolean ;
+    rdfs:label xsd:string ;
+    lciext:belongsToUnitGroup lciext:UnitGroup .
+
+# agrilci:hasUnitSynonym
+#   label: has unit synonym
+#   comment: Alternative names of the unit, separated by semicolons.
+# lciext:hasConversionFactor
+#   label: has conversion factor
+#   comment: Factor relative to the reference unit of the unit group.
+# lciext:hasDescription
+#   label: has description
+# lciext:hasUnitName
+#   label: has unit name
+# lciext:isReferenceUnit
+#   label: is reference unit
+# lciext:belongsToUnitGroup
+#   label: belongs to unit group

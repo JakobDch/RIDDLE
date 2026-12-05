@@ -1,0 +1,25 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Product or sector specific rule
+cx:ProductOrSectorSpecificRule a owl:Class ;
+    cx:extWBCSD_operator xsd:string ;
+    cx:extWBCSD_otherOperatorName xsd:string ;
+    cx:operator xsd:string ;
+    cx:otherOperatorName xsd:string ;
+    cx:ruleName xsd:string ;
+    cx:hasRuleName cx:RuleName .
+
+# cx:extWBCSD_operator
+#   label: ext wbcsd_operator
+# cx:extWBCSD_otherOperatorName
+#   label: ext wbcsd_other operator name
+# cx:operator
+#   label: operator
+# cx:otherOperatorName
+#   label: other operator name
+# cx:ruleName
+#   label: rule name
+# cx:hasRuleName
+#   label: has rule name

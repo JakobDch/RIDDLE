@@ -1,0 +1,4 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix temporal: <http://def.seegrid.csiro.au/isotc211/iso19108/2006/temporal#> .
+
+temporal:Coordinate a owl:Class .

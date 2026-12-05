@@ -1,0 +1,41 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Site
+# comment: An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physical location. However, we don't exclude the possibility of non-physical sites such as a virtual office with an associated post box and phone reception service. Extensions may provide subclasses to denote particular types of site.
+org:Site a owl:Class ;
+    ccew:addressLine1 xsd:string ;
+    ccew:addressLine2 xsd:string ;
+    ccew:addressLine3 xsd:string ;
+    ccew:addressLine4 xsd:string ;
+    ccew:addressLine5 xsd:string ;
+    ccew:contactEmail xsd:string ;
+    ccew:contactPhone xsd:string ;
+    ccew:contactPostcode xsd:string ;
+    ccew:contactWeb xsd:string ;
+    org:siteOf foaf:Agent .
+
+# ccew:addressLine1
+#   label: address line 1
+# ccew:addressLine2
+#   label: address line 2
+# ccew:addressLine3
+#   label: address line 3
+# ccew:addressLine4
+#   label: address line 4
+# ccew:addressLine5
+#   label: address line 5
+# ccew:contactEmail
+#   label: contact email
+# ccew:contactPhone
+#   label: contact phone
+# ccew:contactPostcode
+#   label: contact postcode
+# ccew:contactWeb
+#   label: contact web address
+# org:siteOf
+#   label: site Of
+#   comment: Indicates an Organization which has some presence at the given site. This is the inverse of `org:hasSite`.

@@ -1,0 +1,32 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix span: <http://www.ifomis.org/bfo/1.1/span#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:ProductionLicenceWorkObligation is also a: n11:Entity, span:Occurrent
+npdv:ProductionLicenceWorkObligation a owl:Class ;
+    npdext:taskStatusNorwegian xsd:string ;
+    npdext:taskTypeNorwegian xsd:string ;
+    npdext:taskWellboreName xsd:string ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateTaskExpiry xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:name xsd:string ;
+    npdv:status xsd:string ;
+    npdv:taskID xsd:integer ;
+    npdv:taskType xsd:string ;
+    npdv:dependsOnTask n11:Entity ;
+    npdv:taskForCompany n11:Entity ;
+    npdv:taskForLicence n11:Entity .
+
+# npdext:taskStatusNorwegian
+#   label: task status (Norwegian)
+#   comment: Status of the work obligation task in Norwegian, e.g. Godkjent, Under arbeid (column: prlTaskStatusNo). The English designation is npdv:status.
+# npdext:taskTypeNorwegian
+#   label: task type (Norwegian)
+#   comment: Type of the work obligation task in Norwegian, e.g. Boring, Seismisk innsamling (column: prlTaskTypeNo). The English designation is npdv:taskType.
+# npdext:taskWellboreName
+#   label: task wellbore name
+#   comment: Name of the wellbore recorded for the work obligation task (column: wlbName).

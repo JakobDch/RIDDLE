@@ -1,0 +1,17 @@
+@prefix dwd: <https://opendata.dwd.de/ontology/cdc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: quality level
+# comment: The quality-control procedure applied to a data report, per DWD code list QN. QN describes the checking procedure rather than a value flag; data up to 1980 can at best reach QN=5, later data QN=10.
+# every dwd:QualityLevel is also a: skos:Concept
+dwd:QualityLevel a owl:Class ;
+    dwd:qualityLevelCode xsd:integer ;
+    rdfs:label rdf:langString ;
+    skos:notation xsd:string .
+
+# dwd:qualityLevelCode
+#   label: quality level code

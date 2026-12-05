@@ -1,0 +1,7 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Continuous Pickup
+# comment: A type of pickup where a rider can board the transit vehicle anywhere along the vehicle’s travel path.
+# every gtfs:ContinuousPickup is also a: gtfs:PickupType
+gtfs:ContinuousPickup a owl:Class .

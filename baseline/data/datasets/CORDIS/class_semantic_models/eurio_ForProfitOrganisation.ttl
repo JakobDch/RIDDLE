@@ -1,0 +1,52 @@
+@prefix cext: <http://data.europa.eu/s66/ontology-ext#> .
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: For Profit Organisation
+# comment: A for profit entity
+# every eurio:ForProfitOrganisation is also a: eurio:Organisation
+eurio:ForProfitOrganisation a owl:Class ;
+    cext:activityType xsd:string ;
+    cext:pic xsd:string ;
+    eurio:additionalName xsd:string ;
+    eurio:identifier xsd:string ;
+    eurio:legalName xsd:string ;
+    eurio:rcn xsd:nonNegativeInteger ;
+    eurio:url xsd:anyURI ;
+    eurio:vatNumber xsd:string ;
+    rdfs:label xsd:string ;
+    eurio:hasRole eurio:Role ;
+    eurio:hasSite eurio:Site .
+
+# cext:activityType
+#   label: activity type
+#   comment: The CORDA activity-type code of the organisation: HES (higher or secondary education), REC (research organisation), PRC (private for profit), PUB (public body), OTH (other). Kept as the literal source code in addition to the EURIO subclass typing, because OTH has no EURIO subclass and because the code is what CORDIS users query by.
+# cext:pic
+#   label: PIC
+#   comment: Participant Identification Code: the 9-digit identifier under which a legal entity is registered once with the European Commission and then reused in every proposal and grant (column organisationID of the CORDIS bulk). Declared as a subproperty of eurio:identifier so that the generic identifier view stays complete, while the PIC remains queryable on its own.
+# eurio:additionalName
+#   label: additional name
+#   comment: An additional name for a Person, can be used for a middle name.
+# eurio:identifier
+#   label: identifier
+#   comment: The internal CORDA identifier.
+# eurio:legalName
+#   label: legal name
+#   comment: The official name of the organization, e.g. the registered company name.
+# eurio:rcn
+#   label: rcn
+#   comment: Internal CORDIS identifier used for the identification of the domain entities (e.g., projects, project results, organisations, funding schemes, etc.). Stands for Resource Control Number.
+# eurio:url
+#   label: URL
+#   comment: A URL that links internet resources related to a CORDIS entity.
+# eurio:vatNumber
+#   label: VAT number
+#   comment: The unique number that identifies a taxable organisation or non-taxable legal entity that is registered for VAT.
+# eurio:hasRole
+#   label: has role
+#   comment: Relates the person/organisation to the roles that the person/organisation takes.
+# eurio:hasSite
+#   label: has site
+#   comment: relates an organisation to its physical site

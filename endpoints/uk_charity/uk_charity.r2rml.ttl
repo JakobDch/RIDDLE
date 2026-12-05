@@ -1,0 +1,1445 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix org:   <http://www.w3.org/ns/org#> .
+@prefix ccew:  <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix gleif-L1:   <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix fibo-fnd-acc-cur:  <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-acc-4217: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/ISO4217-CurrencyCodes/> .
+@prefix fibo-fnd-oac-own:  <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+
+# R2RML: UK Charity Commission (England and Wales)
+# Source : mapping/schema.sql (5 core tables, extract of 2026-08-07) and
+#          mapping/schema_supplementary.sql (7 further tables, extract of
+#          2026-11-04, mapped only for the state of 2026-08-07), Full Register
+#          Download; the trustee table is not loaded
+# Target : ontology/uk-charity.ttl + w3c-org.ttl + fibo-subset.ttl
+#          + gleif-bridge.ttl (RA000589/RA000585 anchors)
+# Engine : Ontop 5.4.0 against PostgreSQL
+#
+# IRI strategy
+#   Charity        https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}
+#   Site           .../data/site/{regno}-{linkno}
+#   Register anchor .../data/registryid/ccew/{regno}         <- GLEIF bridge RA000589
+#                  .../data/registryid/ch/{companyno}        <- GLEIF bridge RA000585
+#   Annual Return  .../data/annualreturn/{regno}/{cycle}/{order}   (with Part B)
+#                  .../data/annualreturn/{regno}/{cycle}/{start}   (Part A only)
+#                  .../data/arsummary/{regno}/{cycle}/{start}      (History)
+#   Financial item .../data/finitem/{regno}/{cycle}/{order}/{pos}
+#   Position code  .../data/position/{pos}                   <- SKOS
+#   Classification .../data/classification/{type}/{code}     <- SKOS
+#   Area           .../data/area/{type}/{slug}               <- SKOS
+#   Register event .../data/event/{regno}-{linkno}/{order}
+#   Regulator      .../data/regulator/{slug}
+#   Policy         .../data/policy/{slug}                    <- SKOS
+#   Report         .../data/report/{regno}-{linkno}/{type}/{date}
+#
+# R2RML pitfalls that are deliberately handled here
+#   * rr:datatype is set everywhere (otherwise UnknownDatatypeException).
+#   * No rr:languageColumn (that is RML, not R2RML).
+#   * All column names in lower case (PostgreSQL folds to lowercase).
+#   * The 37 amount columns are unpivoted via CROSS JOIN LATERAL (VALUES ...)
+#     - not via UNION (Ontop fails on wide UNION unpivots).
+#   * CASE aliases are never in the same SELECT as a CROSS JOIN LATERAL;
+#     where both are needed, the CASE sits in an inner derived table.
+#   * NULL amounts are filtered out in the WHERE - an unreported
+#     position must not produce a triple.
+
+
+# 1. Charity  (master table, 397,826 rows)
+# linked_charity_number = 0 -> main charity, > 0 -> linked sub-charity.
+# The type is therefore assigned via two separate TriplesMaps instead of via a
+# CASE alias (pitfall: CASE + LATERAL in the same SELECT).
+
+<#CharityMainMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               registered_charity_number, linked_charity_number,
+               organisation_number, charity_name, charity_type,
+               charity_registration_status, charity_reporting_status,
+               date_of_registration, date_of_removal, charity_activities,
+               charity_company_registration_number, charity_insolvent,
+               charity_in_administration, charity_previously_excepted,
+               charity_is_cio, cio_is_dissolved, charity_gift_aid,
+               charity_has_land, charity_is_cdf_or_cif, date_of_extract
+        FROM charity WHERE linked_charity_number = 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}" ;
+        rr:class ccew:Charity
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:registeredCharityNumber ;
+        rr:objectMap [ rr:column "registered_charity_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:linkedCharityNumber ;
+        rr:objectMap [ rr:column "linked_charity_number" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:organisationNumber ;
+        rr:objectMap [ rr:column "organisation_number" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "charity_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:charityType ;
+        rr:objectMap [ rr:column "charity_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:registrationStatus ;
+        rr:objectMap [ rr:column "charity_registration_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:reportingStatus ;
+        rr:objectMap [ rr:column "charity_reporting_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:dateOfRegistration ;
+        rr:objectMap [ rr:column "date_of_registration" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:dateOfRemoval ;
+        rr:objectMap [ rr:column "date_of_removal" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:activities ;
+        rr:objectMap [ rr:column "charity_activities" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:companyRegistrationNumber ;
+        rr:objectMap [ rr:column "charity_company_registration_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isInsolvent ;
+        rr:objectMap [ rr:column "charity_insolvent" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isInAdministration ;
+        rr:objectMap [ rr:column "charity_in_administration" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isPreviouslyExcepted ;
+        rr:objectMap [ rr:column "charity_previously_excepted" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isCIO ;
+        rr:objectMap [ rr:column "charity_is_cio" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:cioIsDissolved ;
+        rr:objectMap [ rr:column "cio_is_dissolved" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:claimsGiftAid ;
+        rr:objectMap [ rr:column "charity_gift_aid" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:holdsLand ;
+        rr:objectMap [ rr:column "charity_has_land" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isCDForCIF ;
+        rr:objectMap [ rr:column "charity_is_cdf_or_cif" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:modified ;
+        rr:objectMap [ rr:column "date_of_extract" ; rr:datatype xsd:date ]
+    ] .
+
+# Site as org:Site (reused, not newly invented). Emitted only where
+# <#CharitySiteMap> creates the site (same WHERE: postcode or first address
+# line present), so every linked site carries data.
+<#CharityRegisteredSiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno
+        FROM charity
+        WHERE charity_contact_postcode IS NOT NULL
+           OR charity_contact_address1  IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate org:hasRegisteredSite ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/site/{regno}-{linkno}" ]
+    ] .
+
+# Linked sub-charities (linked_charity_number > 0)
+<#CharityLinkedMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               registered_charity_number, linked_charity_number,
+               charity_name, charity_registration_status
+        FROM charity WHERE linked_charity_number > 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}" ;
+        rr:class ccew:LinkedCharity
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:registeredCharityNumber ;
+        rr:objectMap [ rr:column "registered_charity_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:linkedCharityNumber ;
+        rr:objectMap [ rr:column "linked_charity_number" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "charity_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:registrationStatus ;
+        rr:objectMap [ rr:column "charity_registration_status" ; rr:datatype xsd:string ]
+    ] ;
+    # The sub-charity belongs organisationally to the main charity.
+    rr:predicateObjectMap [
+        rr:predicate org:subOrganizationOf ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-0" ]
+    ] .
+
+# Contact site
+<#CharitySiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               charity_contact_address1, charity_contact_address2,
+               charity_contact_address3, charity_contact_address4,
+               charity_contact_address5, charity_contact_postcode,
+               charity_contact_phone, charity_contact_email, charity_contact_web
+        FROM charity
+        WHERE charity_contact_postcode IS NOT NULL
+           OR charity_contact_address1  IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/site/{regno}-{linkno}" ;
+        rr:class org:Site
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:contactPostcode ;
+        rr:objectMap [ rr:column "charity_contact_postcode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:contactPhone ;
+        rr:objectMap [ rr:column "charity_contact_phone" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:contactEmail ;
+        rr:objectMap [ rr:column "charity_contact_email" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:contactWeb ;
+        rr:objectMap [ rr:column "charity_contact_web" ; rr:datatype xsd:string ]
+    ] ;
+    # Note (pitfall "check ranges of external vocabularies"): org:siteAddress is
+    # an object property in the W3C org ontology (target: a vCard/address),
+    # not a datatype property. Filling it with a string here makes Ontop
+    # fail with MappingOntologyMismatchException.
+    # The address lines therefore go to dedicated datatype properties; the site
+    # remains org:Site.
+    rr:predicateObjectMap [
+        rr:predicate ccew:addressLine1 ;
+        rr:objectMap [ rr:column "charity_contact_address1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:addressLine2 ;
+        rr:objectMap [ rr:column "charity_contact_address2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:addressLine3 ;
+        rr:objectMap [ rr:column "charity_contact_address3" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:addressLine4 ;
+        rr:objectMap [ rr:column "charity_contact_address4" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:addressLine5 ;
+        rr:objectMap [ rr:column "charity_contact_address5" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. GLEIF bridge  — the core of this dataset family
+# The charity number is materialised as a separate BusinessRegistryIdentifier
+# instance, exactly as gleif_l1 does in <#RegistryIdentifierMap>.
+# This makes the federated join a pure graph join via hasEntityID +
+# isRegisteredIn, without literal tinkering:
+#
+#   SELECT ?charity ?lei WHERE {
+#     ?charity ccew:gleifRegistryId ?rid .
+#     ?rid gleif-L1:hasEntityID ?n ; gleif-base:isRegisteredIn <.../ra/RA000589> .
+#     Service <gleif_l1> {
+#       ?lei gleif-L1:hasRegistrationIdentifier ?g .
+#       ?g gleif-L1:hasEntityID ?n ; gleif-base:isRegisteredIn <.../ra/RA000589> .
+#     } }
+#
+# Measured against the GLEIF Golden Copy of 2026-08-07 (3,397,167 LEIs):
+#   RA000589: 10,981 LEIs -> 10,804 match a main charity (98.4 %)
+#   RA000585: 111,060 LEIs -> 1,296 match a charity company number
+
+<#CharityRegistryIdMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               registered_charity_number
+        FROM charity
+        WHERE linked_charity_number = 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/registryid/ccew/{regno}" ;
+        rr:class gleif-L1:BusinessRegistryIdentifier
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L1:hasEntityID ;
+        rr:objectMap [ rr:column "registered_charity_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:isRegisteredIn ;
+        rr:objectMap [ rr:constant <https://www.gleif.org/data/ra/RA000589> ]
+    ] .
+
+<#CharityToRegistryIdMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               registered_charity_number
+        FROM charity
+        WHERE linked_charity_number = 0
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:gleifRegistryId ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/registryid/ccew/{regno}" ]
+    ] .
+
+# Secondary anchor: Companies House (RA000585)
+<#CompanyRegistryIdMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT charity_company_registration_number AS companyno
+        FROM charity
+        WHERE charity_company_registration_number IS NOT NULL
+          AND charity_company_registration_number <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/registryid/ch/{companyno}" ;
+        rr:class gleif-L1:BusinessRegistryIdentifier
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L1:hasEntityID ;
+        rr:objectMap [ rr:column "companyno" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:isRegisteredIn ;
+        rr:objectMap [ rr:constant <https://www.gleif.org/data/ra/RA000585> ]
+    ] .
+
+<#CharityToCompanyRegistryIdMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               charity_company_registration_number AS companyno
+        FROM charity
+        WHERE charity_company_registration_number IS NOT NULL
+          AND charity_company_registration_number <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:gleifRegistryId ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/registryid/ch/{companyno}" ]
+    ] .
+
+
+# 3. Totals reported directly in the master table
+# latest_income / latest_expenditure are materialised as separate MonetaryAmount
+# instances (amount + currency), not as a bare number on the charity node.
+# All amounts in the register are GBP (the Charity Commission reports in pounds).
+
+<#LatestIncomeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, latest_income
+        FROM charity
+        WHERE latest_income IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/latestincome/{regno}-{linkno}" ;
+        rr:class fibo-fnd-oac-own:Income
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "latest_income" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:GBP ]
+    ] .
+
+<#CharityLatestIncomeLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno
+        FROM charity
+        WHERE latest_income IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:latestIncome ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/latestincome/{regno}-{linkno}" ]
+    ] .
+
+# Period of the latest income/expenditure and CIO dissolution notice, for main
+# and linked charities
+<#CharityLatestPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, latest_acc_fin_period_start_date,
+               latest_acc_fin_period_end_date
+        FROM charity
+        WHERE latest_acc_fin_period_start_date IS NOT NULL
+           OR latest_acc_fin_period_end_date IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:latestFinPeriodStartDate ;
+        rr:objectMap [ rr:column "latest_acc_fin_period_start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:latestFinPeriodEndDate ;
+        rr:objectMap [ rr:column "latest_acc_fin_period_end_date" ; rr:datatype xsd:date ]
+    ] .
+
+<#CharityCioDissolutionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, date_cio_dissolution_notice
+        FROM charity WHERE date_cio_dissolution_notice IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:cioDissolutionNoticeDate ;
+        rr:objectMap [ rr:column "date_cio_dissolution_notice" ; rr:datatype xsd:date ]
+    ] .
+
+<#LatestExpenditureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, latest_expenditure
+        FROM charity
+        WHERE latest_expenditure IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/latestexpenditure/{regno}-{linkno}" ;
+        rr:class fibo-fnd-acc-cur:MonetaryAmount
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "latest_expenditure" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:GBP ]
+    ] .
+
+<#CharityLatestExpenditureLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno
+        FROM charity
+        WHERE latest_expenditure IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:latestExpenditure ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/latestexpenditure/{regno}-{linkno}" ]
+    ] .
+
+
+# 4. Annual return part B  (79,208 filings)
+# The key is (regno, cycle, order) - see schema.sql: 60 charities report
+# two financial periods in one cycle.
+#
+# Part A of the annual return is mapped onto the same return
+# resources. The data shared by Part A and Part B (charity, cycle, period,
+# due/received date) come from one map over the derived table annual_return
+# (Part B values where Part B exists, otherwise Part A), so no predicate on
+# this subject template is mapped twice. For Part B returns the key ar_key is
+# the Part B order number;
+# returns with Part A only use the ISO period start date as ar_key
+# (schema_supplementary.sql).
+
+<#AnnualReturnMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, ar_key, ar_cycle_reference,
+               fin_period_start_date, fin_period_end_date,
+               ar_due_date, ar_received_date
+        FROM annual_return
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/annualreturn/{regno}/{cyc}/{ar_key}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:filedBy ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-0" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:cycleReference ;
+        rr:objectMap [ rr:column "ar_cycle_reference" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:finPeriodStartDate ;
+        rr:objectMap [ rr:column "fin_period_start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:finPeriodEndDate ;
+        rr:objectMap [ rr:column "fin_period_end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:dueDate ;
+        rr:objectMap [ rr:column "ar_due_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:receivedDate ;
+        rr:objectMap [ rr:column "ar_received_date" ; rr:datatype xsd:date ]
+    ] .
+
+<#AnnualReturnPartBMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, ord,
+               fin_period_order_number,
+               count_employees, consolidated_accounts,
+               charity_only_accounts, latest_fin_period_submitted_ind
+        FROM charity_annual_return_partb
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/annualreturn/{regno}/{cyc}/{ord}" ;
+        rr:class ccew:AnnualReturnPartB
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:finPeriodOrderNumber ;
+        rr:objectMap [ rr:column "fin_period_order_number" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:countEmployees ;
+        rr:objectMap [ rr:column "count_employees" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:consolidatedAccounts ;
+        rr:objectMap [ rr:column "consolidated_accounts" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:charityOnlyAccounts ;
+        rr:objectMap [ rr:column "charity_only_accounts" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isLatestSubmitted ;
+        rr:objectMap [ rr:column "latest_fin_period_submitted_ind" ; rr:datatype xsd:boolean ]
+    ] .
+
+# The charity points back to its filings
+<#CharityHasAnnualReturnMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, ar_key
+        FROM annual_return
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-0"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasAnnualReturn ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/annualreturn/{regno}/{cyc}/{ar_key}" ]
+    ] .
+
+# 4b. The 37 SoFA positions — unpivot via CROSS JOIN LATERAL (VALUES ...)
+# This is the domain core of the dataset: instead of 37 flat columns,
+# each reported position yields one FinancialItem with amount + currency +
+# SKOS position code. This makes "How large were the grants of X?"
+# answerable without knowing 37 properties.
+#
+# Important: v.amt IS NOT NULL - an unreported position produces no
+# triple (otherwise aggregates would be wrong).
+# No CASE alias in this SELECT (pitfall CASE + LATERAL).
+
+<#FinancialItemMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT b.regno, b.cyc, b.ord,
+               v.pos                       AS pos,
+               v.amt                       AS amt
+        FROM (SELECT regno, cyc, ord,
+                     income_donations_and_legacies, income_other_trading_activities,
+                     income_charitable_activities, income_investments, income_other,
+                     income_total_income_and_endowments, income_legacies, income_endowments,
+                     expenditure_raising_funds, expenditure_charitable_expenditure,
+                     expenditure_other, expenditure_total, expenditure_investment_management,
+                     expenditure_grants_institution, expenditure_governance,
+                     expenditure_support_costs, expenditure_depreciation,
+                     gain_loss_investment, gain_loss_pension_fund,
+                     gain_loss_revaluation_fixed_investment, gain_loss_other,
+                     reserves, assets_total_fixed, assets_own_use,
+                     assets_long_term_investment, defined_benefit_pension_scheme,
+                     assets_other_assets, assets_total_liabilities,
+                     assets_current_investment, assets_total_assets_and_liabilities,
+                     creditors_one_year_total_current, creditors_falling_due_after_one_year,
+                     assets_cash, funds_endowment, funds_unrestricted,
+                     funds_restricted, funds_total
+              FROM charity_annual_return_partb) b
+        CROSS JOIN LATERAL (VALUES
+            ('income_donations_and_legacies',          b.income_donations_and_legacies),
+            ('income_other_trading_activities',        b.income_other_trading_activities),
+            ('income_charitable_activities',           b.income_charitable_activities),
+            ('income_investments',                     b.income_investments),
+            ('income_other',                           b.income_other),
+            ('income_total_income_and_endowments',     b.income_total_income_and_endowments),
+            ('income_legacies',                        b.income_legacies),
+            ('income_endowments',                      b.income_endowments),
+            ('expenditure_raising_funds',              b.expenditure_raising_funds),
+            ('expenditure_charitable_expenditure',     b.expenditure_charitable_expenditure),
+            ('expenditure_other',                      b.expenditure_other),
+            ('expenditure_total',                      b.expenditure_total),
+            ('expenditure_investment_management',      b.expenditure_investment_management),
+            ('expenditure_grants_institution',         b.expenditure_grants_institution),
+            ('expenditure_governance',                 b.expenditure_governance),
+            ('expenditure_support_costs',              b.expenditure_support_costs),
+            ('expenditure_depreciation',               b.expenditure_depreciation),
+            ('gain_loss_investment',                   b.gain_loss_investment),
+            ('gain_loss_pension_fund',                 b.gain_loss_pension_fund),
+            ('gain_loss_revaluation_fixed_investment', b.gain_loss_revaluation_fixed_investment),
+            ('gain_loss_other',                        b.gain_loss_other),
+            ('reserves',                               b.reserves),
+            ('assets_total_fixed',                     b.assets_total_fixed),
+            ('assets_own_use',                         b.assets_own_use),
+            ('assets_long_term_investment',            b.assets_long_term_investment),
+            ('defined_benefit_pension_scheme',         b.defined_benefit_pension_scheme),
+            ('assets_other_assets',                    b.assets_other_assets),
+            ('assets_total_liabilities',               b.assets_total_liabilities),
+            ('assets_current_investment',              b.assets_current_investment),
+            ('assets_total_assets_and_liabilities',    b.assets_total_assets_and_liabilities),
+            ('creditors_one_year_total_current',       b.creditors_one_year_total_current),
+            ('creditors_falling_due_after_one_year',   b.creditors_falling_due_after_one_year),
+            ('assets_cash',                            b.assets_cash),
+            ('funds_endowment',                        b.funds_endowment),
+            ('funds_unrestricted',                     b.funds_unrestricted),
+            ('funds_restricted',                       b.funds_restricted),
+            ('funds_total',                            b.funds_total)
+        ) AS v(pos, amt)
+        WHERE v.amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/finitem/{regno}/{cyc}/{ord}/{pos}" ;
+        rr:class ccew:FinancialItem
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:GBP ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:position ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/position/{pos}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:financialItemOf ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/annualreturn/{regno}/{cyc}/{ord}" ]
+    ] .
+
+# Reverse direction filing -> position
+<#AnnualReturnHasItemMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT b.regno, b.cyc, b.ord,
+               v.pos                       AS pos
+        FROM (SELECT regno, cyc, ord,
+                     income_donations_and_legacies, income_other_trading_activities,
+                     income_charitable_activities, income_investments, income_other,
+                     income_total_income_and_endowments, income_legacies, income_endowments,
+                     expenditure_raising_funds, expenditure_charitable_expenditure,
+                     expenditure_other, expenditure_total, expenditure_investment_management,
+                     expenditure_grants_institution, expenditure_governance,
+                     expenditure_support_costs, expenditure_depreciation,
+                     gain_loss_investment, gain_loss_pension_fund,
+                     gain_loss_revaluation_fixed_investment, gain_loss_other,
+                     reserves, assets_total_fixed, assets_own_use,
+                     assets_long_term_investment, defined_benefit_pension_scheme,
+                     assets_other_assets, assets_total_liabilities,
+                     assets_current_investment, assets_total_assets_and_liabilities,
+                     creditors_one_year_total_current, creditors_falling_due_after_one_year,
+                     assets_cash, funds_endowment, funds_unrestricted,
+                     funds_restricted, funds_total
+              FROM charity_annual_return_partb) b
+        CROSS JOIN LATERAL (VALUES
+            ('income_donations_and_legacies',          b.income_donations_and_legacies),
+            ('income_other_trading_activities',        b.income_other_trading_activities),
+            ('income_charitable_activities',           b.income_charitable_activities),
+            ('income_investments',                     b.income_investments),
+            ('income_other',                           b.income_other),
+            ('income_total_income_and_endowments',     b.income_total_income_and_endowments),
+            ('income_legacies',                        b.income_legacies),
+            ('income_endowments',                      b.income_endowments),
+            ('expenditure_raising_funds',              b.expenditure_raising_funds),
+            ('expenditure_charitable_expenditure',     b.expenditure_charitable_expenditure),
+            ('expenditure_other',                      b.expenditure_other),
+            ('expenditure_total',                      b.expenditure_total),
+            ('expenditure_investment_management',      b.expenditure_investment_management),
+            ('expenditure_grants_institution',         b.expenditure_grants_institution),
+            ('expenditure_governance',                 b.expenditure_governance),
+            ('expenditure_support_costs',              b.expenditure_support_costs),
+            ('expenditure_depreciation',               b.expenditure_depreciation),
+            ('gain_loss_investment',                   b.gain_loss_investment),
+            ('gain_loss_pension_fund',                 b.gain_loss_pension_fund),
+            ('gain_loss_revaluation_fixed_investment', b.gain_loss_revaluation_fixed_investment),
+            ('gain_loss_other',                        b.gain_loss_other),
+            ('reserves',                               b.reserves),
+            ('assets_total_fixed',                     b.assets_total_fixed),
+            ('assets_own_use',                         b.assets_own_use),
+            ('assets_long_term_investment',            b.assets_long_term_investment),
+            ('defined_benefit_pension_scheme',         b.defined_benefit_pension_scheme),
+            ('assets_other_assets',                    b.assets_other_assets),
+            ('assets_total_liabilities',               b.assets_total_liabilities),
+            ('assets_current_investment',              b.assets_current_investment),
+            ('assets_total_assets_and_liabilities',    b.assets_total_assets_and_liabilities),
+            ('creditors_one_year_total_current',       b.creditors_one_year_total_current),
+            ('creditors_falling_due_after_one_year',   b.creditors_falling_due_after_one_year),
+            ('assets_cash',                            b.assets_cash),
+            ('funds_endowment',                        b.funds_endowment),
+            ('funds_unrestricted',                     b.funds_unrestricted),
+            ('funds_restricted',                       b.funds_restricted),
+            ('funds_total',                            b.funds_total)
+        ) AS v(pos, amt)
+        WHERE v.amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/annualreturn/{regno}/{cyc}/{ord}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasFinancialItem ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/finitem/{regno}/{cyc}/{ord}/{pos}" ]
+    ] .
+
+# 4c. The position code list (SKOS) — 37 concepts
+# The positions are schema constants (SORP categories), not data -
+# nevertheless they exist as a real table (sofa_position, see schema.sql).
+#
+# Why no inline VALUES: Ontop 5.4.0 does not pass column names through from a
+# "SELECT ... FROM (VALUES ...) AS p(pos,lbl)" as soon as a
+# CASE alias is added - startup fails with
+#   InvalidMappingSourceQueriesException: The placeholder(s) grp in the target
+#   do(es) not occur in source query
+# This is the same class of pitfall as "no CASE alias next to
+# CROSS JOIN LATERAL": Ontop parses the projection itself and loses
+# derived aliases in the process. Solution: materialise the code list.
+
+<#FinancialPositionMap>
+    rr:logicalTable [ rr:tableName "sofa_position" ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/position/{pos}" ;
+        rr:class ccew:FinancialPosition
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "pos" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "lbl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "lbl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:positionGroup ;
+        rr:objectMap [ rr:column "grp" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 5. Annual return history  (1,245,957 rows)
+# Level contrast to Part B: here all charities report, but only two
+# gross totals instead of 37 positions.
+#
+# Note (Ontop pitfall): the IRI template columns
+# (regno/cyc/pstart) are stored generated varchar columns of the table
+# (schema.sql). Ontop merges the
+# TriplesMaps internally via SQL UNION; without the cast, integer
+# (registered_charity_number) meets text from other maps and PostgreSQL aborts
+# the query with
+#     error: UNION types text and integer cannot be matched
+# The endpoint nevertheless stays "healthy" and silently returns 0 results
+# for the affected class - the error only shows up when checked against SQL.
+# This is why verify_sparql.py checks every class
+# individually against the database.
+
+<#AnnualReturnSummaryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, pstart,
+               fin_period_start_date, fin_period_end_date,
+               reporting_due_date, date_annual_return_received,
+               date_accounts_received, accounts_qualified,
+               suppression_ind, suppression_type
+        FROM charity_annual_return_history
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/arsummary/{regno}/{cyc}/{pstart}" ;
+        rr:class ccew:AnnualReturnSummary
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:filedBy ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-0" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:cycleReference ;
+        rr:objectMap [ rr:column "cyc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:finPeriodStartDate ;
+        rr:objectMap [ rr:column "fin_period_start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:finPeriodEndDate ;
+        rr:objectMap [ rr:column "fin_period_end_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:dueDate ;
+        rr:objectMap [ rr:column "reporting_due_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:receivedDate ;
+        rr:objectMap [ rr:column "date_annual_return_received" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:accountsQualified ;
+        rr:objectMap [ rr:column "accounts_qualified" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:accountsReceivedDate ;
+        rr:objectMap [ rr:column "date_accounts_received" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isSuppressed ;
+        rr:objectMap [ rr:column "suppression_ind" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:suppressionType ;
+        rr:objectMap [ rr:column "suppression_type" ; rr:datatype xsd:string ]
+    ] .
+
+<#GrossIncomeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, pstart,
+               total_gross_income
+        FROM charity_annual_return_history
+        WHERE total_gross_income IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/grossincome/{regno}/{cyc}/{pstart}" ;
+        rr:class fibo-fnd-oac-own:Income
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "total_gross_income" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:GBP ]
+    ] .
+
+<#SummaryGrossIncomeLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, pstart
+        FROM charity_annual_return_history
+        WHERE total_gross_income IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/arsummary/{regno}/{cyc}/{pstart}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:grossIncome ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/grossincome/{regno}/{cyc}/{pstart}" ]
+    ] .
+
+<#GrossExpenditureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, pstart,
+               total_gross_expenditure
+        FROM charity_annual_return_history
+        WHERE total_gross_expenditure IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/grossexpenditure/{regno}/{cyc}/{pstart}" ;
+        rr:class fibo-fnd-acc-cur:MonetaryAmount
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "total_gross_expenditure" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:GBP ]
+    ] .
+
+<#SummaryGrossExpenditureLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, pstart
+        FROM charity_annual_return_history
+        WHERE total_gross_expenditure IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/arsummary/{regno}/{cyc}/{pstart}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:grossExpenditure ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/grossexpenditure/{regno}/{cyc}/{pstart}" ]
+    ] .
+
+
+# 6. Classification  (SKOS, 34 concepts / 1,742,637 assignments)
+
+<#ClassificationConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT classification_type AS ctype,
+               classification_code          AS ccode,
+               classification_description   AS cdesc
+        FROM charity_classification
+        WHERE classification_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/classification/{ctype}/{ccode}" ;
+        rr:class ccew:CharityClassification
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "ccode" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "cdesc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "cdesc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:classificationFacet ;
+        rr:objectMap [ rr:column "ctype" ; rr:datatype xsd:string ]
+    ] .
+
+# org:classification is reused (intended exactly for this: organisation ->
+# skos:Concept), NO term of our own.
+<#CharityClassificationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               classification_type AS ctype, classification_code AS ccode
+        FROM charity_classification
+        WHERE classification_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate org:classification ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/classification/{ctype}/{ccode}" ]
+    ] .
+
+
+# 7. Area of operation  (SKOS, 453 areas / 539,602 assignments)
+# The IRI is built from type + normalised description (the source has
+# no area code). replace() produces a stable slug.
+
+<#AreaConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT geographic_area_type AS atype,
+               geographic_area_description   AS adesc,
+               replace(replace(replace(lower(geographic_area_description),
+                       ' ', '_'), '/', '-'), '''', '') AS aslug
+        FROM charity_area_of_operation
+        WHERE geographic_area_description IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/area/{atype}/{aslug}" ;
+        rr:class ccew:AreaOfOperation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "adesc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "adesc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:areaType ;
+        rr:objectMap [ rr:column "atype" ; rr:datatype xsd:string ]
+    ] .
+
+# Parent relation as skos:broader
+<#AreaBroaderMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT geographic_area_type AS atype,
+               replace(replace(replace(lower(geographic_area_description),
+                       ' ', '_'), '/', '-'), '''', '') AS aslug,
+               parent_geographic_area_type AS ptype,
+               replace(replace(replace(lower(parent_geographic_area_description),
+                       ' ', '_'), '/', '-'), '''', '') AS pslug
+        FROM charity_area_of_operation
+        WHERE parent_geographic_area_description IS NOT NULL
+          AND geographic_area_description IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/area/{atype}/{aslug}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:broader ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/area/{ptype}/{pslug}" ]
+    ] .
+
+# Welsh flag of the area (consistent per area in the source)
+<#AreaWelshMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT geographic_area_type AS atype,
+               replace(replace(replace(lower(geographic_area_description),
+                       ' ', '_'), '/', '-'), '''', '') AS aslug,
+               welsh_ind
+        FROM charity_area_of_operation
+        WHERE geographic_area_description IS NOT NULL AND welsh_ind IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/area/{atype}/{aslug}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:isWelshArea ;
+        rr:objectMap [ rr:column "welsh_ind" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#CharityAreaMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno,
+               geographic_area_type AS atype,
+               replace(replace(replace(lower(geographic_area_description),
+                       ' ', '_'), '/', '-'), '''', '') AS aslug,
+               welsh_ind
+        FROM charity_area_of_operation
+        WHERE geographic_area_description IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:operatesIn ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/area/{atype}/{aslug}" ]
+    ] .
+
+
+# 8. The seven further register tables  (extract of 2026-11-04)
+# Tables in schema_supplementary.sql. Only rows with in_snapshot are mapped:
+# the charity is in table charity (state of 2026-08-07) and dated rows
+# (annual return received, event, report published) are on or before
+# 2026-08-07. Template keys are stored generated varchar columns.
+# 8a. Annual return Part A (onto the annual return resources)
+# Same subject as Part B for the same return (matched on charity, cycle and
+# period start); shared return data come from <#AnnualReturnMap>.
+<#AnnualReturnPartAMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, cyc, ar_key,
+               total_gross_income,
+               total_gross_expenditure,
+               charity_raises_funds_from_public,
+               charity_professional_fundraiser,
+               charity_agreement_professional_fundraiser,
+               charity_commercial_participator,
+               charity_agreement_commerical_participator,
+               grant_making_is_main_activity,
+               charity_receives_govt_funding_contracts,
+               count_govt_contracts,
+               charity_receives_govt_funding_grants,
+               count_govt_grants,
+               income_from_government_contracts,
+               income_from_government_grants,
+               charity_has_trading_subsidiary,
+               trustee_also_director_of_subsidiary,
+               does_trustee_receive_any_benefit,
+               trustee_payments_acting_as_trustee,
+               trustee_receives_payments_services,
+               trustee_receives_other_benefit,
+               trustee_resigned_employment,
+               employees_salary_over_60k,
+               count_salary_band_60001_70000,
+               count_salary_band_70001_80000,
+               count_salary_band_80001_90000,
+               count_salary_band_90001_100000,
+               count_salary_band_100001_110000,
+               count_salary_band_110001_120000,
+               count_salary_band_120001_130000,
+               count_salary_band_130001_140000,
+               count_salary_band_140001_150000,
+               count_salary_band_150001_200000,
+               count_salary_band_200001_250000,
+               count_salary_band_250001_300000,
+               count_salary_band_300001_350000,
+               count_salary_band_350001_400000,
+               count_salary_band_400001_450000,
+               count_salary_band_450001_500000,
+               count_salary_band_over_500000,
+               count_volunteers
+        FROM charity_annual_return_parta
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/annualreturn/{regno}/{cyc}/{ar_key}" ;
+        rr:class ccew:AnnualReturnPartA
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:totalGrossIncome ;
+        rr:objectMap [ rr:column "total_gross_income" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:totalGrossExpenditure ;
+        rr:objectMap [ rr:column "total_gross_expenditure" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:raisesFundsFromPublic ;
+        rr:objectMap [ rr:column "charity_raises_funds_from_public" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:worksWithProfessionalFundraiser ;
+        rr:objectMap [ rr:column "charity_professional_fundraiser" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasProfessionalFundraiserAgreement ;
+        rr:objectMap [ rr:column "charity_agreement_professional_fundraiser" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:worksWithCommercialParticipator ;
+        rr:objectMap [ rr:column "charity_commercial_participator" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasCommercialParticipatorAgreement ;
+        rr:objectMap [ rr:column "charity_agreement_commerical_participator" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:grantMakingIsMainActivity ;
+        rr:objectMap [ rr:column "grant_making_is_main_activity" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:receivesGovernmentContracts ;
+        rr:objectMap [ rr:column "charity_receives_govt_funding_contracts" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:countGovernmentContracts ;
+        rr:objectMap [ rr:column "count_govt_contracts" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:receivesGovernmentGrants ;
+        rr:objectMap [ rr:column "charity_receives_govt_funding_grants" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:countGovernmentGrants ;
+        rr:objectMap [ rr:column "count_govt_grants" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:incomeFromGovernmentContracts ;
+        rr:objectMap [ rr:column "income_from_government_contracts" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:incomeFromGovernmentGrants ;
+        rr:objectMap [ rr:column "income_from_government_grants" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasTradingSubsidiary ;
+        rr:objectMap [ rr:column "charity_has_trading_subsidiary" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:trusteeIsDirectorOfSubsidiary ;
+        rr:objectMap [ rr:column "trustee_also_director_of_subsidiary" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:trusteeReceivesAnyBenefit ;
+        rr:objectMap [ rr:column "does_trustee_receive_any_benefit" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:trusteePaidForActingAsTrustee ;
+        rr:objectMap [ rr:column "trustee_payments_acting_as_trustee" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:trusteePaidForServices ;
+        rr:objectMap [ rr:column "trustee_receives_payments_services" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:trusteeReceivesOtherBenefit ;
+        rr:objectMap [ rr:column "trustee_receives_other_benefit" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:trusteeResignedForEmployment ;
+        rr:objectMap [ rr:column "trustee_resigned_employment" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasEmployeesPaidOver60000 ;
+        rr:objectMap [ rr:column "employees_salary_over_60k" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary60001To70000 ;
+        rr:objectMap [ rr:column "count_salary_band_60001_70000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary70001To80000 ;
+        rr:objectMap [ rr:column "count_salary_band_70001_80000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary80001To90000 ;
+        rr:objectMap [ rr:column "count_salary_band_80001_90000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary90001To100000 ;
+        rr:objectMap [ rr:column "count_salary_band_90001_100000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary100001To110000 ;
+        rr:objectMap [ rr:column "count_salary_band_100001_110000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary110001To120000 ;
+        rr:objectMap [ rr:column "count_salary_band_110001_120000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary120001To130000 ;
+        rr:objectMap [ rr:column "count_salary_band_120001_130000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary130001To140000 ;
+        rr:objectMap [ rr:column "count_salary_band_130001_140000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary140001To150000 ;
+        rr:objectMap [ rr:column "count_salary_band_140001_150000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary150001To200000 ;
+        rr:objectMap [ rr:column "count_salary_band_150001_200000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary200001To250000 ;
+        rr:objectMap [ rr:column "count_salary_band_200001_250000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary250001To300000 ;
+        rr:objectMap [ rr:column "count_salary_band_250001_300000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary300001To350000 ;
+        rr:objectMap [ rr:column "count_salary_band_300001_350000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary350001To400000 ;
+        rr:objectMap [ rr:column "count_salary_band_350001_400000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary400001To450000 ;
+        rr:objectMap [ rr:column "count_salary_band_400001_450000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalary450001To500000 ;
+        rr:objectMap [ rr:column "count_salary_band_450001_500000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:employeesSalaryOver500000 ;
+        rr:objectMap [ rr:column "count_salary_band_over_500000" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:countVolunteers ;
+        rr:objectMap [ rr:column "count_volunteers" ; rr:datatype xsd:integer ]
+    ] .
+
+# 8b. Register events (registration, removal, asset transfer)
+<#RegisterEventMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, event_ord, charity_event_order,
+               event_type, date_of_event, reason, assoc_regno, assoc_linkno
+        FROM charity_event_history
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/event/{regno}-{linkno}/{event_ord}" ;
+        rr:class ccew:RegisterEvent
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:eventOf ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:eventType ;
+        rr:objectMap [ rr:column "event_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:eventDate ;
+        rr:objectMap [ rr:column "date_of_event" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:eventReason ;
+        rr:objectMap [ rr:column "reason" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:eventOrder ;
+        rr:objectMap [ rr:column "charity_event_order" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:associatedCharity ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{assoc_regno}-{assoc_linkno}" ]
+    ] .
+
+# 8c. Governing document (one per charity)
+<#CharityGoverningDocumentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, governing_document_description,
+               charitable_objects, area_of_benefit
+        FROM charity_governing_document
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:governingDocument ;
+        rr:objectMap [ rr:column "governing_document_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:charitableObjects ;
+        rr:objectMap [ rr:column "charitable_objects" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:areaOfBenefit ;
+        rr:objectMap [ rr:column "area_of_benefit" ; rr:datatype xsd:string ]
+    ] .
+
+# 8d. Other names: one map per name type, one predicate each
+<#CharityWorkingNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, charity_name
+        FROM charity_other_names
+        WHERE in_snapshot AND charity_name_type = 'Working name'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:workingName ;
+        rr:objectMap [ rr:column "charity_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#CharityPreviousNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, charity_name
+        FROM charity_other_names
+        WHERE in_snapshot AND charity_name_type = 'Previous name'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:previousName ;
+        rr:objectMap [ rr:column "charity_name" ; rr:datatype xsd:string ]
+    ] .
+
+# 8e. Other regulators (main charities)
+<#RegulatorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT regulator_key, regulator_name, regulator_web_url
+        FROM charity_other_regulators
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/regulator/{regulator_key}" ;
+        rr:class ccew:Regulator
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "regulator_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:regulatorWebsite ;
+        rr:objectMap [ rr:column "regulator_web_url" ; rr:datatype xsd:string ]
+    ] .
+
+<#CharityRegulatorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, regulator_key
+        FROM charity_other_regulators
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-0"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:otherRegulator ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/regulator/{regulator_key}" ]
+    ] .
+
+# 8f. Policies (SKOS code list of 20 policy names)
+<#PolicyConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT policy_key, policy_name
+        FROM charity_policy
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/policy/{policy_key}" ;
+        rr:class ccew:CharityPolicy
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "policy_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "policy_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#CharityPolicyMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, policy_key
+        FROM charity_policy
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:hasPolicy ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/policy/{policy_key}" ]
+    ] .
+
+# 8g. Published regulatory reports
+<#PublishedReportMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT regno, linkno, report_key, date_key,
+               report_name, report_location, date_published
+        FROM charity_published_report
+        WHERE in_snapshot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://register-of-charities.charitycommission.gov.uk/data/report/{regno}-{linkno}/{report_key}/{date_key}" ;
+        rr:class ccew:PublishedReport
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:reportAbout ;
+        rr:objectMap [ rr:template "https://register-of-charities.charitycommission.gov.uk/data/charity/{regno}-{linkno}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:reportType ;
+        rr:objectMap [ rr:column "report_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:datePublished ;
+        rr:objectMap [ rr:column "date_published" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ccew:reportLocation ;
+        rr:objectMap [ rr:column "report_location" ; rr:datatype xsd:string ]
+    ] .

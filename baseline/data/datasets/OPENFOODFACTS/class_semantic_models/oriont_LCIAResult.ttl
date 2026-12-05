@@ -1,0 +1,25 @@
+@prefix offext: <https://world.openfoodfacts.org/oriont-off-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: LCIA result
+# comment: LCIA results provided for an activity. (ORIENTING)
+oriont:LCIAResult a owl:Class ;
+    offext:hasImpactUnit xsd:string ;
+    offext:hasImpactValue xsd:decimal ;
+    offext:hasIndicatorCode xsd:string ;
+    offext:hasSourcePhase xsd:string .
+
+# offext:hasImpactUnit
+#   label: has impact unit
+#   comment: Unit of the impact value (e.g. 'kg CO2 eq/kg').
+# offext:hasImpactValue
+#   label: has impact value
+#   comment: Numeric impact value.
+# offext:hasIndicatorCode
+#   label: has indicator code
+#   comment: Which indicator this result quantifies: 'co2' (climate change) or 'ef' (single-score Environmental Footprint).
+# offext:hasSourcePhase
+#   label: has source phase
+#   comment: The life cycle phase as named by the SOURCE (agriculture, processing, packaging, transportation, distribution, consumption, total). Retained verbatim because it does not map 1:1 onto oriont:LCStage.

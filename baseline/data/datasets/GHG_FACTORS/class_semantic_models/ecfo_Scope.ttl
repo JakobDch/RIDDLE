@@ -1,0 +1,9 @@
+@prefix ecfo: <https://w3id.org/ecfo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Scope
+# comment: Type of emissions a company creates in its own operations and in its wider 'value chain'. Typically emissions fall under three categories - Scope 1, Scope 2 and Scope 3.
+ecfo:Scope a owl:Class ;
+    rdfs:label xsd:string .

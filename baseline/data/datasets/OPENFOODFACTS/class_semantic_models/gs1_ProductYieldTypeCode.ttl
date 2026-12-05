@@ -1,0 +1,8 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Product Yield Type Code
+# every gs1:ProductYieldTypeCode is also a: gs1:TypeCode, voc2:ProductYieldTypeCode, voc2:TypeCode, voc:ProductYieldTypeCode, voc:TypeCode
+gs1:ProductYieldTypeCode a owl:Class .

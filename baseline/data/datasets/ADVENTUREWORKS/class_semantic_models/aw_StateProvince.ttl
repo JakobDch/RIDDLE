@@ -1,0 +1,26 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: State or province
+aw:StateProvince a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasStateCode xsd:string ;
+    aw:isOnlyStateProvince xsd:boolean ;
+    aw:hasCountryRegion aw:CountryRegion ;
+    aw:hasTerritory aw:SalesTerritory .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasStateCode
+#   label: has state code
+# aw:isOnlyStateProvince
+#   label: is only state or province
+#   comment: True if the state/province code is unavailable and the country/region code is used instead.
+# aw:hasCountryRegion
+#   label: has country or region
+# aw:hasTerritory
+#   label: has territory

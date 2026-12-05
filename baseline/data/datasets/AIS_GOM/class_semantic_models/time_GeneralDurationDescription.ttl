@@ -1,0 +1,37 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Generalized duration description
+# comment: Description of temporal extent structured with separate values for the various elements of a calendar-clock system.
+# every time:GeneralDurationDescription is also a: time:TemporalDuration
+time:GeneralDurationDescription a owl:Class ;
+    time:days xsd:decimal ;
+    time:hours xsd:decimal ;
+    time:minutes xsd:decimal ;
+    time:months xsd:decimal ;
+    time:seconds xsd:decimal ;
+    time:weeks xsd:decimal ;
+    time:years xsd:decimal .
+
+# time:days
+#   label: days duration
+#   comment: length of, or element of the length of, a temporal extent expressed in days
+# time:hours
+#   label: hours duration
+#   comment: length of, or element of the length of, a temporal extent expressed in hours
+# time:minutes
+#   label: minutes
+#   comment: length, or element of, a temporal extent expressed in minutes
+# time:months
+#   label: months duration
+#   comment: length of, or element of the length of, a temporal extent expressed in months
+# time:seconds
+#   label: seconds duration
+#   comment: length of, or element of the length of, a temporal extent expressed in seconds
+# time:weeks
+#   label: weeks duration
+#   comment: length of, or element of the length of, a temporal extent expressed in weeks
+# time:years
+#   label: years duration
+#   comment: length of, or element of the length of, a temporal extent expressed in years

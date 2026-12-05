@@ -1,0 +1,12 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pv: <https://data.uspto.gov/ontology/patentsview#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: assignee type
+# comment: USPTO assignee classification: 1 unassigned, 2 US company, 3 foreign company, 4 US individual, 5 foreign individual, 6 US federal government, 7 foreign government, 8 US county government, 9 US state government. A leading '1' marks part interest.
+# every pv:AssigneeType is also a: skos:Concept
+pv:AssigneeType a owl:Class ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString .

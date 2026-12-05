@@ -1,0 +1,7 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Continuous Drop Off
+# comment: A type of drop off where a rider can alight the vehicle anywhere along the vehicle's travel path.
+# every gtfs:ContinuousDropOff is also a: gtfs:DropOffType
+gtfs:ContinuousDropOff a owl:Class .

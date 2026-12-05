@@ -1,0 +1,14 @@
+@prefix cwdx: <https://cwd.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Occurrence
+# comment: The loss event behind a claim, with the dates on which it began and ended.
+cwdx:Occurrence a owl:Class ;
+    cwdx:occurrenceBeginDate xsd:date ;
+    cwdx:occurrenceEndDate xsd:date .
+
+# cwdx:occurrenceBeginDate
+#   label: occurrence begin date
+# cwdx:occurrenceEndDate
+#   label: occurrence end date

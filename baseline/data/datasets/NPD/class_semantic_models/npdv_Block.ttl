@@ -1,0 +1,13 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Block is also a: geo:SpatialObject, n11:Entity, npdv:Area, snap:Continuant
+npdv:Block a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:name xsd:string ;
+    npdv:containsWellbore n11:Entity ;
+    npdv:quadrantLocation n11:Entity .

@@ -1,0 +1,269 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Battery Pass
+# comment: The battery pass describes information collected during the lifecycle of a battery
+cx:BatteryPass a owl:Class ;
+    cx:batteryIDDMCCode xsd:string ;
+    cx:batteryModel xsd:string ;
+    cx:batteryType xsd:string ;
+    cx:cO2FootprintTotal xsd:double ;
+    cx:capacityFade xsd:double ;
+    cx:capacityThresholdExhaustion xsd:double ;
+    cx:cellInternalResistance xsd:double ;
+    cx:componentsPartNumber xsd:string ;
+    cx:contactEmail xsd:string ;
+    cx:contactFaxNumber xsd:string ;
+    cx:contactPhoneNumber xsd:string ;
+    cx:contactWebsite xsd:string ;
+    cx:criticalRawMaterials xsd:string ;
+    cx:cycleLifeTestCRate xsd:double ;
+    cx:cycleLifeTestDepthOfDischarge xsd:double ;
+    cx:dateOfManufacturing xsd:date ;
+    cx:datePlacedOnMarket xsd:date ;
+    cx:diameter xsd:double ;
+    cx:energyRoundtripEfficiency xsd:double ;
+    cx:energyRoundtripEfficiencyChange xsd:double ;
+    cx:expectedLifetime xsd:double ;
+    cx:height xsd:double ;
+    cx:length xsd:double ;
+    cx:manufacturerAddressCountryShortName xsd:string ;
+    cx:manufacturerAddressLocalityTechnicalKey xsd:string ;
+    cx:manufacturerAddressLocalityValue xsd:string ;
+    cx:manufacturerAddressPostCodeTechnicalKey xsd:string ;
+    cx:manufacturerAddressPostCodeValue xsd:string ;
+    cx:manufacturerAddressPostalDeliveryPointTechnicalKey xsd:string ;
+    cx:manufacturerAddressPostalDeliveryPointValue xsd:string ;
+    cx:manufacturerAddressPremiseTechnicalKey xsd:string ;
+    cx:manufacturerAddressPremiseValue xsd:string ;
+    cx:manufacturerAddressThoroughfareNumber xsd:string ;
+    cx:manufacturerAddressThoroughfareTechnicalKey xsd:string ;
+    cx:manufacturerAddressThoroughfareValue xsd:string ;
+    cx:manufacturerName xsd:string ;
+    cx:manufacturingAddressCountryShortName xsd:string ;
+    cx:manufacturingAddressLocalityTechnicalKey xsd:string ;
+    cx:manufacturingAddressLocalityValue xsd:string ;
+    cx:manufacturingAddressPostCodeTechnicalKey xsd:string ;
+    cx:manufacturingAddressPostCodeValue xsd:string ;
+    cx:manufacturingAddressPostalDeliveryPointTechnicalKey xsd:string ;
+    cx:manufacturingAddressPostalDeliveryPointValue xsd:string ;
+    cx:manufacturingAddressPremiseTechnicalKey xsd:string ;
+    cx:manufacturingAddressPremiseValue xsd:string ;
+    cx:manufacturingAddressThoroughfareNumber xsd:string ;
+    cx:manufacturingAddressThoroughfareTechnicalKey xsd:string ;
+    cx:manufacturingAddressThoroughfareValue xsd:string ;
+    cx:maxVoltage xsd:double ;
+    cx:maximumAllowedBatteryEnergy xsd:double ;
+    cx:maximumAllowedBatteryPower xsd:double ;
+    cx:minVoltage xsd:double ;
+    cx:nominalVoltage xsd:double ;
+    cx:originalPowerCapability xsd:double ;
+    cx:originalPowerCapabilityLimits xsd:double ;
+    cx:packInternalResistance xsd:double ;
+    cx:packInternalResistanceIncrease xsd:double ;
+    cx:powerCapabilityAt20Charge xsd:double ;
+    cx:powerCapabilityAt80Charge xsd:double ;
+    cx:powerFade xsd:double ;
+    cx:ratedCapacity xsd:double ;
+    cx:ratioMaximumAllowedBatteryPowerAndMaximumAllowedBatteryEnergy xsd:double ;
+    cx:stateOfCharge xsd:double ;
+    cx:stateOfHealth xsd:double ;
+    cx:statusBattery xsd:string ;
+    cx:temperatureRangeIdleStateLowerLimit xsd:double ;
+    cx:temperatureRangeIdleStateUpperLimit xsd:double ;
+    cx:warrantyPeriod xsd:double ;
+    cx:weight xsd:double ;
+    cx:width xsd:double ;
+    cx:hasBatteryPassDocument cx:BatteryPassDocument ;
+    cx:hasComponentsSupplier cx:BatteryComponentSupplier ;
+    cx:hasMaterial cx:BatteryMaterial .
+
+# cx:batteryIDDMCCode
+#   label: battery ID DMC code
+#   comment: Digital Matrix Code (DMC) of the battery i.e. serial number allowing for unequivocal identification of a battery is describing a regulatory requirement.
+# cx:batteryModel
+#   label: battery model
+#   comment: Battery type as described by the contents of the battery e.g. cell chemistry is describing a regulatory requirement.
+# cx:batteryType
+#   label: battery type
+#   comment: Battery type as described by the contents of the battery e.g. cell chemistry is describing a regulatory requirement.
+# cx:cO2FootprintTotal
+#   label: CO2 footprint total
+#   comment: The total carbon footprint of the battery, calculated as kg of carbon dioxide equivalent is describing a regulatory requirement.
+# cx:capacityFade
+#   label: capacity fade
+#   comment: The decrease over time and upon usage in the amount of charge that a battery can deliver at the rated voltage, with respect to the original rated capacity declared by the manufacturer is describing a regulatory requirement.
+# cx:capacityThresholdExhaustion
+#   label: capacity threshold exhaustion
+#   comment: Capacity threshold for exhaustion as percentage value is describing a regulatory requirement.
+# cx:cellInternalResistance
+#   label: cell internal resistance
+#   comment: The resistance offered by the cell in the flow of the current
+# cx:componentsPartNumber
+#   label: components part number
+#   comment: The unique serial numbers of the different parts of a battery is describing a regulatory requirement.
+# cx:contactEmail
+#   label: contact email
+# cx:contactFaxNumber
+#   label: contact fax number
+# cx:contactPhoneNumber
+#   label: contact phone number
+# cx:contactWebsite
+#   label: contact website
+# cx:criticalRawMaterials
+#   label: critical raw materials
+#   comment: List of critical raw materials (CRM) as specified by EU in a battery is describing a regulatory requirement.
+# cx:cycleLifeTestCRate
+#   label: cycle life test c-rate
+#   comment: C-rate of Relevant Cycle-life Test is describing a regulatory requirement.
+# cx:cycleLifeTestDepthOfDischarge
+#   label: cycle-life test depth of discharge
+#   comment: Depth of discharge in the cycle-life test is describing a regulatory requirement.
+# cx:dateOfManufacturing
+#   label: date of manufacturing
+#   comment: Manufacturing date of the battery is describing a regulatory requirement.
+# cx:datePlacedOnMarket
+#   label: date placed on market
+#   comment: Date on which vehicle is produced i.e. when battery is put in the market or production date of the vehicle is describing a regulatory requirement.
+# cx:diameter
+#   label: diameter
+#   comment: Diameter of the item.
+# cx:energyRoundtripEfficiency
+#   label: energy roundtrip efficiency
+#   comment: Round-trip efficiency is the percentage of electricity put into storage is describing a regulatory requirement.
+# cx:energyRoundtripEfficiencyChange
+#   label: energy roundtrip efficiency change
+#   comment: Round-trip efficiency is the percentage of electricity put into storage is describing a regulatory requirement.
+# cx:expectedLifetime
+#   label: expected lifetime
+#   comment: Expected battery lifetime expressed in cycles, and reference test used is describing a regulatory requirement.
+# cx:height
+#   label: height
+#   comment: Height of the item is describing a business requirement.
+# cx:length
+#   label: length
+#   comment: Length of the item is describing a business requirement.
+# cx:manufacturerAddressCountryShortName
+#   label: manufacturer address country short name
+# cx:manufacturerAddressLocalityTechnicalKey
+#   label: manufacturer address locality technical key
+# cx:manufacturerAddressLocalityValue
+#   label: manufacturer address locality value
+# cx:manufacturerAddressPostCodeTechnicalKey
+#   label: manufacturer address post code technical key
+# cx:manufacturerAddressPostCodeValue
+#   label: manufacturer address post code value
+# cx:manufacturerAddressPostalDeliveryPointTechnicalKey
+#   label: manufacturer address postal delivery point technical key
+# cx:manufacturerAddressPostalDeliveryPointValue
+#   label: manufacturer address postal delivery point value
+# cx:manufacturerAddressPremiseTechnicalKey
+#   label: manufacturer address premise technical key
+# cx:manufacturerAddressPremiseValue
+#   label: manufacturer address premise value
+# cx:manufacturerAddressThoroughfareNumber
+#   label: manufacturer address thoroughfare number
+# cx:manufacturerAddressThoroughfareTechnicalKey
+#   label: manufacturer address thoroughfare technical key
+# cx:manufacturerAddressThoroughfareValue
+#   label: manufacturer address thoroughfare value
+# cx:manufacturerName
+#   label: manufacturer name
+# cx:manufacturingAddressCountryShortName
+#   label: manufacturing address country short name
+# cx:manufacturingAddressLocalityTechnicalKey
+#   label: manufacturing address locality technical key
+# cx:manufacturingAddressLocalityValue
+#   label: manufacturing address locality value
+# cx:manufacturingAddressPostCodeTechnicalKey
+#   label: manufacturing address post code technical key
+# cx:manufacturingAddressPostCodeValue
+#   label: manufacturing address post code value
+# cx:manufacturingAddressPostalDeliveryPointTechnicalKey
+#   label: manufacturing address postal delivery point technical key
+# cx:manufacturingAddressPostalDeliveryPointValue
+#   label: manufacturing address postal delivery point value
+# cx:manufacturingAddressPremiseTechnicalKey
+#   label: manufacturing address premise technical key
+# cx:manufacturingAddressPremiseValue
+#   label: manufacturing address premise value
+# cx:manufacturingAddressThoroughfareNumber
+#   label: manufacturing address thoroughfare number
+# cx:manufacturingAddressThoroughfareTechnicalKey
+#   label: manufacturing address thoroughfare technical key
+# cx:manufacturingAddressThoroughfareValue
+#   label: manufacturing address thoroughfare value
+# cx:maxVoltage
+#   label: max voltage
+#   comment: Value of the maximum voltage the battery is rated for is describing a regulatory requirement.
+# cx:maximumAllowedBatteryEnergy
+#   label: maximum allowed battery energy
+#   comment: Maximum allowed battery energy (Wh) of the battery is describing a regulatory requirement.
+# cx:maximumAllowedBatteryPower
+#   label: maximum allowed battery power
+#   comment: Maximum allowed battery power (W) of the battery is describing a business requirement.
+# cx:minVoltage
+#   label: min voltage
+#   comment: Value of the minimal voltage the battery is rated for is describing a regulatory requirement.
+# cx:nominalVoltage
+#   label: nominal voltage
+#   comment: Value of the nominal voltage the battery is rated for is describing a regulatory requirement.
+# cx:originalPowerCapability
+#   label: original power capability
+#   comment: Performance ability of the high voltage battery i.e. the amount of energy that a battery is capable to provide over a given period of time is describing a regulatory requirement.
+# cx:originalPowerCapabilityLimits
+#   label: original power capability limits
+#   comment: Performance ability of the high voltage battery according to limits i.e. how much power it can provide within given limits is describing a regulatory requirement.
+# cx:packInternalResistance
+#   label: pack internal resistance
+#   comment: Total internal resistance in a battery pack is describing a regulatory requirement.
+# cx:packInternalResistanceIncrease
+#   label: pack internal resistanceIncrease
+#   comment: Increase in internal resistance of a battery pack over a period of time is describing a regulatory requirement.
+# cx:powerCapabilityAt20Charge
+#   label: power capability at 20 charge
+#   comment: Power (capability) at 20% state of charge. Description from the regulation is describing a regulatory requirement.
+# cx:powerCapabilityAt80Charge
+#   label: power capability at 80 charge
+#   comment: Power (capability) at 80% state of charge. Description from the regulation is describing a regulatory requirement.
+# cx:powerFade
+#   label: maximum allowed battery power
+#   comment: Maximum allowed battery power (W) of the battery is describing a business requirement.
+# cx:ratedCapacity
+#   label: rated capacity
+#   comment: The total number of ampere-hours (Ah) that can be withdrawn from a fully charged battery under specific conditions is describing a regulatory requirement.
+# cx:ratioMaximumAllowedBatteryPowerAndMaximumAllowedBatteryEnergy
+#   label: ratio maximum allowed battery power and maximum allowed battery energy
+#   comment: Ratio between maximum allowed battery power (W) and battery energy (Wh) is describing a regulatory requirement.
+# cx:stateOfCharge
+#   label: state of charge
+#   comment: The value of the state of charge of the battery at the end of life i.e. when entering recycling scheme is describing a business requirement.
+# cx:stateOfHealth
+#   label: state of health
+#   comment: Evidence/Certificate of the health evaluation of a battery for its use following repurposing or remanufacturing operations is describing a business requirement.
+# cx:statusBattery
+#   label: status battery
+#   comment: Status of the battery is describing a regulatory requirement. Value list provided by the regulators.
+# cx:temperatureRangeIdleStateLowerLimit
+#   label: temperature range idle state lower limit
+#   comment: The lower range of temperature the battery can withstand when not in use is describing a regulatory requirement.
+# cx:temperatureRangeIdleStateUpperLimit
+#   label: temperature rangeIdle state upper limit
+#   comment: The upper range of temperature the battery can withstand when not in use is describing a regulatory requirement.
+# cx:warrantyPeriod
+#   label: warranty period
+#   comment: Commercial warranty period of the battery is describing a regulatory requirement.
+# cx:weight
+#   label: weight
+#   comment: Weight of the item is describing a regulatory requirement.
+# cx:width
+#   label: width
+#   comment: Width of the item is describing a business requirement.
+# cx:hasBatteryPassDocument
+#   label: has battery pass document
+# cx:hasComponentsSupplier
+#   label: has components supplier
+#   comment: Contact details of the suppliers of replacement parts / spare parts is describing a regulatory requirement. Available fields should be like: Name - Street - Number - ZIP Code - City - State - Country - Phone - Fax - Email - Website
+# cx:hasMaterial
+#   label: has material

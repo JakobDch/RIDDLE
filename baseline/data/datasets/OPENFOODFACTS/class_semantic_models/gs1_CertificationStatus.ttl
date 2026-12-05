@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Certification Status Code
+# comment: A set of codes for the status of a certification instance
+# every gs1:CertificationStatus is also a: gs1:TypeCode, voc2:CertificationStatus, voc2:TypeCode, voc:CertificationStatus, voc:TypeCode
+gs1:CertificationStatus a owl:Class .

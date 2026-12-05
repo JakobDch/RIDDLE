@@ -1,0 +1,21 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Resources that have no class. They are reached through a link or by their IRI; a query on
+# them has no type triple.
+# IRIs like http://dd.eionet.europa.eu/vocabulary/EPRTRandLCP/EPRTRPollutantCodeValue/{…} carry: eea:annexIINumber, eea:casNumber, rdfs:label, skos:notation
+rdfs:Resource a owl:Class ;
+    eea:annexIINumber xsd:integer ;
+    eea:casNumber xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string .
+
+# eea:annexIINumber
+#   label: Annex II item number
+#   comment: Position 1-91 in Annex II of Regulation (EC) No 166/2006.
+# eea:casNumber
+#   label: CAS registry number
+#   comment: CAS Registry Number of the pollutant, attached to the Eionet pollutant concept; taken from Annex II of Regulation (EC) No 166/2006. Substance groups ('Zinc and compounds') have none.

@@ -1,0 +1,6 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Stakeholder
+# comment: Person or organisation that can affect, be affected by, or perceive itself to be affected by a decision or activity”. (ISO 14050:2020)
+oriont:Stakeholder a owl:Class .

@@ -1,0 +1,27 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix ns: <http://www.w3.org/2006/vcard/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Address
+# comment: To specify the components of the delivery address for the object
+ns:Address a owl:Class ;
+    aw:hasAddressLine1 xsd:string ;
+    aw:hasAddressLine2 xsd:string ;
+    aw:hasCity xsd:string ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasPostalCode xsd:string ;
+    aw:hasStateProvince aw:StateProvince .
+
+# aw:hasAddressLine1
+#   label: has address line 1
+# aw:hasAddressLine2
+#   label: has address line 2
+# aw:hasCity
+#   label: has city
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasPostalCode
+#   label: has postal code
+# aw:hasStateProvince
+#   label: has state or province

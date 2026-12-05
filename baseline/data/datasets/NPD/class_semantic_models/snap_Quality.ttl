@@ -1,0 +1,21 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: quality
+# comment: Definition: A specifically dependent continuant [snap:SpecificallyDependentContinuant] that is exhibited if it inheres in an entity or entities at all (a categorical property).
+# every snap:Quality is also a: n11:Entity, snap:Continuant, snap:DependentContinuant, snap:SpecificallyDependentContinuant
+snap:Quality a owl:Class ;
+    npdv:dateInitialStatusTo xsd:date ;
+    npdv:dateLicenceValidTo xsd:date ;
+    npdv:dateStatusFrom xsd:date ;
+    npdv:dateStatusTo xsd:date ;
+    npdv:dateStatusValidFrom xsd:date ;
+    npdv:dateStatusValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:status xsd:string ;
+    npdv:statusForField n11:Entity ;
+    npdv:statusForLicence n11:Entity .

@@ -1,0 +1,14 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Job candidate
+# comment: An applicant; the résumé is XML in the source.
+aw:JobCandidate a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasEmployee aw:BusinessEntity .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasEmployee
+#   label: has employee

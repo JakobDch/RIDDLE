@@ -1,0 +1,49 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Calendar rule
+# comment: Defines on which days of the week for a certain period the service is available.
+# every gtfs:CalendarRule is also a: gtfs:ServiceRule
+gtfs:CalendarRule a owl:Class ;
+    gtfs:endDate xsd:date ;
+    gtfs:friday xsd:boolean ;
+    gtfs:monday xsd:boolean ;
+    gtfs:saturday xsd:boolean ;
+    gtfs:startDate xsd:date ;
+    gtfs:sunday xsd:boolean ;
+    gtfs:thursday xsd:boolean ;
+    gtfs:tuesday xsd:boolean ;
+    gtfs:wednesday xsd:boolean ;
+    gtfs:service gtfs:Service .
+
+# gtfs:endDate
+#   label: EndDate
+#   comment: End service day for the service interval or end date for which the GTFS data is valid.
+# gtfs:friday
+#   label: Friday
+#   comment: Service is available on all Fridays in the duration of the service calendar.
+# gtfs:monday
+#   label: Monday
+#   comment: Service is available on all Mondays in the duration of the service calendar.
+# gtfs:saturday
+#   label: Saturday
+#   comment: Service is available on all Saturdays in the duration of the service calendar.
+# gtfs:startDate
+#   label: StartDate
+#   comment: Start service day for the service interval or start date for which the GTFS data is valid.
+# gtfs:sunday
+#   label: Sunday
+#   comment: Service is available on all Sundays in the duration of the service calendar.
+# gtfs:thursday
+#   label: Thursday
+#   comment: Service is available on all Thursdays in the duration of the service calendar.
+# gtfs:tuesday
+#   label: Tuesday
+#   comment: Service is available on all Tuesdays in the duration of the service calendar.
+# gtfs:wednesday
+#   label: Wednesday
+#   comment: Service is available on all Wednesdays in the duration of the service calendar.
+# gtfs:service
+#   label: Service
+#   comment: Identifies a set of dates when service is available for one or more routes.

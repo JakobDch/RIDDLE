@@ -1,0 +1,25 @@
+@prefix dwd: <https://opendata.dwd.de/ontology/cdc#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:Concept a owl:Class ;
+    dwd:federalStateName xsd:string ;
+    dwd:nuts1Code xsd:string ;
+    dwd:qualityLevelCode xsd:integer ;
+    rdfs:label rdf:langString ;
+    skos:notation xsd:string ;
+    dwd:nuts1Region rdfs:Resource .
+
+# dwd:federalStateName
+#   label: federal state name
+# dwd:nuts1Code
+#   label: NUTS 1 code
+#   comment: The plain NUTS-1 code (DE1 ... DEG) next to the IRI.
+# dwd:qualityLevelCode
+#   label: quality level code
+# dwd:nuts1Region
+#   label: NUTS 1 region
+#   comment: Points at the official EU NUTS-1 concept (http://data.europa.eu/nuts/code/DE1 ... DEG). No rdfs:range: the target is defined by the EU vocabulary, not here.

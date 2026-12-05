@@ -1,0 +1,12 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Administrative Area
+# comment: An administrative geographical area that is typically managed by a public body. It can be a country, a region, a municipality, a province, a sub-municipality area, etc.
+eurio:AdministrativeArea a owl:Class ;
+    eurio:hasNUTSCode eurio:AdministrativeArea, skos:Concept .
+
+# eurio:hasNUTSCode
+#   label: has NUTS code
+#   comment: A value representing the NUTS code of the place or address.

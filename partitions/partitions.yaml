@@ -1,0 +1,179 @@
+# Horizontal partitions along real organisational boundaries.
+#
+# The partitions give the federation many participants with the same schema
+# and different data. Without them, endpoint selection would be solvable from
+# the vocabulary alone.
+#
+# Each family is split into one endpoint per reporting organisation (ten
+# partitions) plus a remainder endpoint for everything outside the ten,
+# published as the agency that collects the reports. Ontology and R2RML of
+# the parent dataset are reused unchanged: every partition is a PostgreSQL
+# schema of views named like the base tables, selected through
+# `currentSchema` in the JDBC URL. IRIs are therefore identical across the
+# partitions of a family, as with the Catena-X role endpoints.
+# README.md describes how the partitions are built and served.
+
+port_base: 19001
+
+families:
+
+  eea_industrial:
+    dataset: eea_industrial
+    db: eea_industrial
+    ontology: eea_industrial/ontology/eea_industrial.ttl
+    mapping: eea_industrial/mapping/eea_industrial.r2rml.ttl
+    key_column: country_code            # on eea_facility (ISO-2)
+    main_table: eea_facility
+    main_class: https://www.eea.europa.eu/ontology/industrial#ProductionFacility
+    reality: >
+      Under E-PRTR/IED every member state's competent authority reports its
+      facilities, releases and transfers to the EEA; the EEA Industrial
+      Reporting Database is the aggregate. National PRTR portals (thru.de,
+      PRTR-España, IRZ, …) publish the same facilities nationally.
+    role_template: "National PRTR reporting authority of {label}"
+    partitions:                          # top 10 by facility count
+      - {id: gb, key: GB, label: United Kingdom}
+      - {id: de, key: DE, label: Germany}
+      - {id: fr, key: FR, label: France}
+      - {id: it, key: IT, label: Italy}
+      - {id: es, key: ES, label: Spain}
+      - {id: nl, key: NL, label: Netherlands}
+      - {id: pl, key: PL, label: Poland}
+      - {id: cz, key: CZ, label: Czechia}
+      - {id: dk, key: DK, label: Denmark}
+      - {id: be, key: BE, label: Belgium}
+
+    remainder:                           # everything outside the 10 partitions
+      id: other
+      label: other member states
+      role: "European Environment Agency: facilities of the member states without a national PRTR portal of their own"
+      port: 19051
+  epa_aqs:
+    dataset: epa_aqs
+    db: epa_aqs
+    ontology: epa_aqs/ontology/epa_aqs_merged.ttl
+    mapping: epa_aqs/mapping/epa_aqs.r2rml.ttl
+    key_column: state_code              # FIPS, on aqs_site / aqs_monitor / aqs_hourly
+    main_table: aqs_site
+    main_class: https://www.epa.gov/aqs/ontology#MonitoringSite
+    reality: >
+      Ambient air monitoring in the US is run by state, local and tribal
+      agencies that submit their data to EPA's Air Quality System; EPA is the
+      aggregate. The state agencies publish their own monitoring data.
+    role_template: "State air monitoring agency of {label}"
+    partitions:                          # top 10 by monitoring sites
+      - {id: oh, key: "39", label: Ohio, agency: Ohio EPA}
+      - {id: ca, key: "06", label: California, agency: California Air Resources Board}
+      - {id: fl, key: "12", label: Florida, agency: Florida DEP}
+      - {id: pa, key: "42", label: Pennsylvania, agency: Pennsylvania DEP}
+      - {id: tx, key: "48", label: Texas, agency: Texas Commission on Environmental Quality}
+      - {id: ia, key: "19", label: Iowa, agency: Iowa DNR}
+      - {id: wi, key: "55", label: Wisconsin, agency: Wisconsin DNR}
+      - {id: ny, key: "36", label: New York, agency: New York State DEC}
+      - {id: tn, key: "47", label: Tennessee, agency: Tennessee DEC}
+      - {id: mt, key: "30", label: Montana, agency: Montana DEQ}
+
+    remainder:                           # everything outside the 10 partitions
+      id: other
+      label: other states
+      role: "US EPA Air Quality System: monitoring sites of the states that do not publish their own data"
+      port: 19052
+  eia860:
+    dataset: eia860
+    db: eia860
+    ontology: eia860/ontology/eia860_all.ttl
+    mapping: eia860/mapping/eia860.r2rml.ttl
+    key_column: utility_id              # on every table
+    main_table: eia860_generator
+    main_class: https://www.eia.gov/ontology/eia860#Generator
+    reality: >
+      Form EIA-860 is filed by every utility for its own plants and
+      generators; EIA publishes the aggregate. The utilities are the data
+      owners.
+    role_template: "Utility filing Form EIA-860: {label}"
+    partitions:                          # top 10 utilities by generators
+      - {id: sce, key: 17609, label: Southern California Edison Co}
+      - {id: ipg, key: 55938, label: Industrial Power Generating Company LLC}
+      - {id: tva, key: 18642, label: Tennessee Valley Authority}
+      - {id: fpl, key: 6452, label: Florida Power & Light Co}
+      - {id: wmr, key: 54842, label: WM Renewable Energy LLC}
+      - {id: aes, key: 61012, label: AES Distributed Energy}
+      - {id: pdg, key: 64812, label: Power Depot Group A, LLC}
+      - {id: wmt, key: 64315, label: Walmart Stores Texas, LLC}
+      - {id: ccr, key: 61060, label: Cypress Creek Renewables}
+      - {id: mn8, key: 61944, label: MN8 Energy LLC}
+
+    remainder:                           # everything outside the 10 partitions
+      id: other
+      label: other utilities
+      role: "US Energy Information Administration: Form EIA-860 filings of all other utilities"
+      port: 19053
+  ted:
+    dataset: ted
+    db: ted
+    ontology: ted/ontology/ted_all.ttl
+    mapping: ted/mapping/ted.r2rml.ttl
+    key_column: buyer_country           # derived: country of ORG-0001 of the notice
+    main_table: ted_notice
+    main_class: http://data.europa.eu/a4g/ontology#Notice
+    reality: >
+      Contracting authorities publish through national portals and eSenders;
+      TED (Publications Office) is the EU-wide aggregate. The national
+      procurement portal of each country holds the notices of its buyers.
+    role_template: "National procurement portal of {label}"
+    partitions:                          # top 10 by notices (buyer = ORG-0001)
+      - {id: pol, key: POL, label: Poland}
+      - {id: fra, key: FRA, label: France}
+      - {id: hrv, key: HRV, label: Croatia}
+      - {id: rou, key: ROU, label: Romania}
+      - {id: ita, key: ITA, label: Italy}
+      - {id: ltu, key: LTU, label: Lithuania}
+      - {id: esp, key: ESP, label: Spain}
+      - {id: prt, key: PRT, label: Portugal}
+      - {id: fin, key: FIN, label: Finland}
+      - {id: deu, key: DEU, label: Germany}
+
+    remainder:                           # everything outside the 10 partitions
+      id: other
+      label: other countries
+      role: "EU Publications Office (TED): notices of buyers in the countries without a national portal of their own"
+      port: 19054
+  gleif_l1:
+    # not deployed: gleif_l1 is served as one endpoint (see README.md)
+    retired: 'gleif_l1 is served as one endpoint: a GLEIF question spans the LEI issuers, and a federation over
+      these 11 partitions does not answer within the time limit. These partitions are not in the catalogue, the federation or
+      scripts/setup.py.'
+    dataset: gleif_l1
+    db: gleif
+    ontology: gleif_l1/ontology/gleif_l1_all.ttl
+    mapping: gleif_l1/mapping/gleif_l1.r2rml.ttl
+    key_column: reg_managing_lou        # on lei_entity
+    main_table: lei_entity
+    main_class: https://www.gleif.org/ontology/L1/LegalEntity   # gleif-L1:LegalEntity
+    # the mapping also types the managing LOU itself as a LegalEntity (+1 per partition)
+    main_count_sql: >
+      SELECT (SELECT count(*) FROM lei_entity)
+           + (SELECT count(DISTINCT reg_managing_lou) FROM lei_entity
+              WHERE reg_managing_lou IS NOT NULL AND reg_managing_lou <> '')
+    reality: >
+      LEIs are issued and maintained by accredited Local Operating Units
+      (LOUs); GLEIF consolidates their files into the Global LEI Index. Each
+      LOU holds the records it manages. Names resolved via the GLEIF API on
+      2026-09-28.
+    role_template: "LEI issuer (LOU): {label}"
+    partitions:                          # top 10 LOUs in the sample
+      - {id: insee, key: 969500Q2MA9VBQ8BG884, label: INSEE (France)}
+      - {id: ubisecure, key: 529900T8BM49AURSDO55, label: Ubisecure Oy (Finland)}
+      - {id: infocamere, key: 815600EAD78C57FCE690, label: InfoCamere (Italy)}
+      - {id: nordic, key: 549300O897ZC5H7CY412, label: Nordic Legal Entity Identifier AB (Sweden)}
+      - {id: eqs, key: 529900F6BNUR3RJ2WH29, label: EQS Group GmbH (Germany)}
+      - {id: nasdaqcsd, key: 485100001PLJJ09NZT59, label: Nasdaq CSD SE (Latvia)}
+      - {id: leiindia, key: 335800FVH4MOKZS9VH40, label: Legal Entity Identifier India Limited}
+      - {id: ise, key: 635400DZBUIMTBCXGA12, label: Irish Stock Exchange plc}
+      - {id: wm, key: 5299000J2N45DDNE4Y28, label: WM Datenservice (Germany)}
+      - {id: bundesanzeiger, key: 39120001KULK7200U106, label: Bundesanzeiger Verlag GmbH (Germany)}
+    remainder:                           # everything outside the 10 partitions
+      id: other
+      label: other LEI issuers
+      role: "Global LEI Foundation: LEI records managed by the other LEI issuers"
+      port: 19055

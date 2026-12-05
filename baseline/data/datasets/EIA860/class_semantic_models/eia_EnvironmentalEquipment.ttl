@@ -1,0 +1,223 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: environmental equipment (boiler)
+# comment: A boiler of a plant with combustible-fueled steam-electric generators, with its emission standards, control strategies and design parameters. Linked to the generators it supplies with steam (eia:feedsGenerator) and to its cooling systems, pollution controls and stacks or flues.
+eia:EnvironmentalEquipment a owl:Class ;
+    eia:airFlowFullLoadCFM xsd:double ;
+    eia:boilerId xsd:string ;
+    eia:efficiencyFullLoad xsd:double ;
+    eia:efficiencyHalfLoad xsd:double ;
+    eia:equipmentRetirementMonth xsd:integer ;
+    eia:equipmentRetirementYear xsd:integer ;
+    eia:firingRateCoal xsd:double ;
+    eia:firingRateGas xsd:double ;
+    eia:firingRateOtherFuels xsd:double ;
+    eia:firingRatePetroleum xsd:double ;
+    eia:firingType xsd:string ;
+    eia:flyAshReinjection xsd:string ;
+    eia:heatRecoverySteamGenerator xsd:string ;
+    eia:inServiceMonth xsd:integer ;
+    eia:inServiceYear xsd:integer ;
+    eia:maxSteamFlow xsd:double ;
+    eia:mercuryComplianceYear xsd:integer ;
+    eia:mercuryExistingStrategy xsd:string ;
+    eia:mercuryProposedStrategy xsd:string ;
+    eia:mercuryRegulation xsd:string ;
+    eia:newSourceReview xsd:string ;
+    eia:newSourceReviewMonth xsd:integer ;
+    eia:newSourceReviewPermit xsd:string ;
+    eia:newSourceReviewYear xsd:integer ;
+    eia:nitrogenComplianceYear xsd:integer ;
+    eia:nitrogenRegulation xsd:string ;
+    eia:nitrogenStandardPeriod xsd:string ;
+    eia:nitrogenStandardRate xsd:double ;
+    eia:nitrogenStandardUnit xsd:string ;
+    eia:noxExistingStrategy xsd:string ;
+    eia:noxProposedStrategy xsd:string ;
+    eia:particulateComplianceYear xsd:integer ;
+    eia:particulateRegulation xsd:string ;
+    eia:particulateStandardPeriod xsd:string ;
+    eia:particulateStandardRate xsd:double ;
+    eia:particulateStandardUnit xsd:string ;
+    eia:primaryFuel xsd:string ;
+    eia:so2ExistingStrategy xsd:string ;
+    eia:so2ProposedStrategy xsd:string ;
+    eia:state xsd:string ;
+    eia:status xsd:string ;
+    eia:sulfurComplianceYear xsd:integer ;
+    eia:sulfurRegulation xsd:string ;
+    eia:sulfurStandardPercentScrubbed xsd:double ;
+    eia:sulfurStandardPeriod xsd:string ;
+    eia:sulfurStandardRate xsd:double ;
+    eia:sulfurStandardUnit xsd:string ;
+    eia:turndownRatio xsd:double ;
+    eia:typeOfBoiler xsd:string ;
+    eia:wasteHeatInput xsd:double ;
+    eia:wetOrDryBottom xsd:string ;
+    eia:atPlant eia:Plant ;
+    eia:feedsGenerator eia:Generator, oeo:OEO_00000165 ;
+    eia:hasCoolingSystem eia:CoolingSystem ;
+    eia:hasMercuryControl eia:MercuryControl ;
+    eia:hasNOxControl eia:NOxControl ;
+    eia:hasParticulateControl eia:ParticulateControl ;
+    eia:hasSO2Control eia:SO2Control ;
+    eia:hasStackFlue eia:StackFlue ;
+    eia:operatedByUtility eia:Utility .
+
+# eia:airFlowFullLoadCFM
+#   label: air flow at 100 % load (cubic feet per minute)
+# eia:boilerId
+#   label: boiler ID
+# eia:efficiencyFullLoad
+#   label: efficiency at 100 % load
+#   comment: Boiler efficiency in percent when burning at full load.
+# eia:efficiencyHalfLoad
+#   label: efficiency at 50 % load
+#   comment: Boiler efficiency in percent when burning at half load.
+# eia:equipmentRetirementMonth
+#   label: retirement month (equipment)
+#   comment: Month in which a boiler or emission control equipment was retired.
+# eia:equipmentRetirementYear
+#   label: retirement year (equipment)
+#   comment: Year in which a boiler or emission control equipment was retired.
+# eia:firingRateCoal
+#   label: firing rate using coal (0.1 tons per hour)
+#   comment: Design firing rate when burning coal, in tenths of short tons per hour.
+# eia:firingRateGas
+#   label: firing rate using gas (0.1 Mcf per hour)
+#   comment: Design firing rate when burning gas, in tenths of thousand cubic feet per hour.
+# eia:firingRateOtherFuels
+#   label: firing rate using other fuels
+# eia:firingRatePetroleum
+#   label: firing rate using petroleum (0.1 barrels per hour)
+#   comment: Design firing rate when burning petroleum, in tenths of barrels per hour.
+# eia:firingType
+#   label: firing type code
+#   comment: Firing type of a boiler, e.g. "TF" tangential, "WF" wall-fired, "CY" cyclone, "FB" fluidized bed (up to three per boiler).
+# eia:flyAshReinjection
+#   label: fly ash reinjection
+#   comment: "Y" if the boiler reinjects fly ash, "N" if not.
+# eia:heatRecoverySteamGenerator
+#   label: heat recovery steam generator
+#   comment: "Y" if the boiler is a heat recovery steam generator, "N" if not.
+# eia:inServiceMonth
+#   label: in-service month
+#   comment: Month in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:inServiceYear
+#   label: in-service year
+#   comment: Year in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:maxSteamFlow
+#   label: maximum steam flow (thousand pounds per hour)
+# eia:mercuryComplianceYear
+#   label: mercury compliance year
+# eia:mercuryExistingStrategy
+#   label: existing mercury control strategy
+# eia:mercuryProposedStrategy
+#   label: proposed mercury control strategy
+# eia:mercuryRegulation
+#   label: mercury regulation level
+#   comment: Level of the most stringent mercury regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown.
+# eia:newSourceReview
+#   label: new source review
+#   comment: "Y" if the boiler was subject to a New Source Review permit under the Clean Air Act, otherwise "N".
+# eia:newSourceReviewMonth
+#   label: new source review month
+# eia:newSourceReviewPermit
+#   label: new source review permit number
+# eia:newSourceReviewYear
+#   label: new source review year
+# eia:nitrogenComplianceYear
+#   label: nitrogen oxide compliance year
+# eia:nitrogenRegulation
+#   label: nitrogen oxide regulation level
+#   comment: Level of the most stringent nitrogen oxide regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown.
+# eia:nitrogenStandardPeriod
+#   label: nitrogen oxide standard period
+# eia:nitrogenStandardRate
+#   label: nitrogen oxide standard rate
+#   comment: Numeric limit of the most stringent nitrogen oxide regulation, in the unit given by eia:nitrogenStandardUnit.
+# eia:nitrogenStandardUnit
+#   label: nitrogen oxide standard unit
+# eia:noxExistingStrategy
+#   label: existing nitrogen oxide control strategy
+# eia:noxProposedStrategy
+#   label: proposed nitrogen oxide control strategy
+# eia:particulateComplianceYear
+#   label: particulate matter compliance year
+# eia:particulateRegulation
+#   label: particulate matter regulation level
+#   comment: Level of the most stringent particulate matter regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown.
+# eia:particulateStandardPeriod
+#   label: particulate matter standard period
+# eia:particulateStandardRate
+#   label: particulate matter standard rate
+#   comment: Numeric limit of the most stringent particulate matter regulation, in the unit given by eia:particulateStandardUnit.
+# eia:particulateStandardUnit
+#   label: particulate matter standard unit
+# eia:primaryFuel
+#   label: primary fuel code
+#   comment: Energy source code of a primary fuel of a boiler (up to four per boiler).
+# eia:so2ExistingStrategy
+#   label: existing sulfur dioxide control strategy
+# eia:so2ProposedStrategy
+#   label: proposed sulfur dioxide control strategy
+# eia:state
+#   label: state
+# eia:status
+#   label: operating status code
+#   comment: Status code of a generator or boiler as reported (e.g. OP operating, SB standby, RE retired, CN cancelled); see eia:statusName for generators.
+# eia:sulfurComplianceYear
+#   label: sulfur dioxide compliance year
+# eia:sulfurRegulation
+#   label: sulfur dioxide regulation level
+#   comment: Level of the most stringent sulfur dioxide regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown.
+# eia:sulfurStandardPercentScrubbed
+#   label: sulfur dioxide standard percent scrubbed
+# eia:sulfurStandardPeriod
+#   label: sulfur dioxide standard period
+#   comment: Averaging period code of the sulfur dioxide standard.
+# eia:sulfurStandardRate
+#   label: sulfur dioxide standard rate
+#   comment: Numeric limit of the most stringent sulfur dioxide regulation, in the unit given by eia:sulfurStandardUnit.
+# eia:sulfurStandardUnit
+#   label: sulfur dioxide standard unit
+#   comment: Unit code of the sulfur dioxide standard rate.
+# eia:turndownRatio
+#   label: turndown ratio
+#   comment: Ratio of maximum to minimum firing rate of the boiler.
+# eia:typeOfBoiler
+#   label: type of boiler
+# eia:wasteHeatInput
+#   label: waste heat input (million Btu per hour)
+# eia:wetOrDryBottom
+#   label: wet or dry bottom
+#   comment: "W" wet bottom (slag tanks at the furnace throat), "D" dry bottom.
+# eia:atPlant
+#   label: at plant
+# eia:feedsGenerator
+#   label: feeds generator
+#   comment: Links a boiler to a generator it supplies with steam (Schedule 6A boiler/generator association).
+# eia:hasCoolingSystem
+#   label: has cooling system
+#   comment: Links a boiler to a cooling system that serves it.
+# eia:hasMercuryControl
+#   label: has mercury control
+#   comment: Links a boiler to a mercury control that serves it.
+# eia:hasNOxControl
+#   label: has nitrogen oxide control
+#   comment: Links a boiler to a nitrogen oxide control that serves it.
+# eia:hasParticulateControl
+#   label: has particulate matter control
+#   comment: Links a boiler to a particulate matter control that serves it.
+# eia:hasSO2Control
+#   label: has sulfur dioxide control
+#   comment: Links a boiler to a sulfur dioxide control that serves it.
+# eia:hasStackFlue
+#   label: has stack or flue
+#   comment: Links a boiler to a stack or flue through which its flue gas leaves.
+# eia:operatedByUtility
+#   label: operated by utility
+#   comment: Links a plant, generator or ownership record to the operating utility. No rdfs:domain is declared.

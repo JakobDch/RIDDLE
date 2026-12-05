@@ -1,0 +1,9 @@
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: licence party
+# comment: Resolved role from the comma-separated multi-value fields LICORG/SUBOPORG. The raw columns are retained in addition.
+nsta:LicenceParty a owl:Class ;
+    rdfs:label xsd:string .

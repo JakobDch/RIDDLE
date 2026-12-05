@@ -1,0 +1,26 @@
+@prefix ecfox: <https://w3id.org/ecfo-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Emission factor registry
+# comment: A published collection of emission conversion factors, e.g. the UK DEFRA/DESNZ conversion factors or the US EPA Emission Factors Hub. Made a first-class entity so that factors from different registries can be compared and attributed.
+ecfox:Registry a owl:Class ;
+    ecfox:hasLicence xsd:string ;
+    ecfox:hasPublisherName xsd:string ;
+    ecfox:hasRegistryName xsd:string ;
+    ecfox:hasReportingYear xsd:integer ;
+    ecfox:hasSourceUrl xsd:string ;
+    rdfs:label xsd:string .
+
+# ecfox:hasLicence
+#   label: has licence
+# ecfox:hasPublisherName
+#   label: has publisher name
+# ecfox:hasRegistryName
+#   label: has registry name
+# ecfox:hasReportingYear
+#   label: has reporting year
+#   comment: Factors are revised annually; the year is essential for reproducibility of a carbon accounting figure.
+# ecfox:hasSourceUrl
+#   label: has source URL

@@ -1,0 +1,6 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Single Pickup
+# every gtfs:SinglePickup is also a: gtfs:PickupType
+gtfs:SinglePickup a owl:Class .

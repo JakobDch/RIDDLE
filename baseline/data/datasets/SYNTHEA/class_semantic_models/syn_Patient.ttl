@@ -1,0 +1,80 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Patient
+# comment: A person receiving healthcare. Synthetic — no real individual.
+syn:Patient a owl:Class ;
+    syn:hasAddress xsd:string ;
+    syn:hasBirthDate xsd:date ;
+    syn:hasBirthplace xsd:string ;
+    syn:hasCity xsd:string ;
+    syn:hasCounty xsd:string ;
+    syn:hasCountyFips xsd:string ;
+    syn:hasDeathDate xsd:date ;
+    syn:hasEthnicity xsd:string ;
+    syn:hasFirstName xsd:string ;
+    syn:hasGender xsd:string ;
+    syn:hasHealthcareCoverage xsd:double ;
+    syn:hasHealthcareExpenses xsd:double ;
+    syn:hasIncome xsd:double ;
+    syn:hasLastName xsd:string ;
+    syn:hasLatitude xsd:double ;
+    syn:hasLongitude xsd:double ;
+    syn:hasMaidenName xsd:string ;
+    syn:hasMaritalStatus xsd:string ;
+    syn:hasMiddleName xsd:string ;
+    syn:hasNamePrefix xsd:string ;
+    syn:hasNameSuffix xsd:string ;
+    syn:hasRace xsd:string ;
+    syn:hasState xsd:string ;
+    syn:hasZip xsd:string .
+
+# syn:hasAddress
+#   label: has address
+# syn:hasBirthDate
+#   label: has birth date
+# syn:hasBirthplace
+#   label: has birthplace
+# syn:hasCity
+#   label: has city
+# syn:hasCounty
+#   label: has county
+# syn:hasCountyFips
+#   label: has county FIPS code
+# syn:hasDeathDate
+#   label: has death date
+# syn:hasEthnicity
+#   label: has ethnicity
+# syn:hasFirstName
+#   label: has first name
+# syn:hasGender
+#   label: has gender
+# syn:hasHealthcareCoverage
+#   label: has healthcare coverage
+# syn:hasHealthcareExpenses
+#   label: has healthcare expenses
+# syn:hasIncome
+#   label: has income
+# syn:hasLastName
+#   label: has last name
+# syn:hasLatitude
+#   label: has latitude
+# syn:hasLongitude
+#   label: has longitude
+# syn:hasMaidenName
+#   label: has maiden name
+# syn:hasMaritalStatus
+#   label: has marital status
+# syn:hasMiddleName
+#   label: has middle name
+# syn:hasNamePrefix
+#   label: has name prefix
+# syn:hasNameSuffix
+#   label: has name suffix
+# syn:hasRace
+#   label: has race
+# syn:hasState
+#   label: has state
+# syn:hasZip
+#   label: has ZIP code

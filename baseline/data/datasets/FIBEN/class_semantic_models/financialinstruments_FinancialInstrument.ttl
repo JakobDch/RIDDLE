@@ -1,0 +1,12 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix financialinstruments: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: financial instrument
+financialinstruments:FinancialInstrument a owl:Class ;
+    fiben:isTransferable xsd:string .
+
+# fiben:isTransferable
+#   label: isTransferable
+#   comment: Maps FIBEN column 'ISTRANSFERABLE'.

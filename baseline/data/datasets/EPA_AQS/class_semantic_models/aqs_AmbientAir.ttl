@@ -1,0 +1,19 @@
+@prefix aqs: <https://www.epa.gov/aqs/ontology#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: ambient air at a monitoring site
+# comment: The feature of interest of every AQS observation: the outdoor air at one monitoring site. AQS does not model this entity itself, so one AmbientAir individual is materialised per site (not per monitor, since several monitors at a site sample the same air), keeping sosa:hasFeatureOfInterest populated for generic SOSA queries.
+# every aqs:AmbientAir is also a: sosa:FeatureOfInterest
+aqs:AmbientAir a owl:Class ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    sosa:isFeatureOfInterestOf sosa:Observation .
+
+# sosa:isFeatureOfInterestOf
+#   label: is feature of interest of
+#   comment: A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it.

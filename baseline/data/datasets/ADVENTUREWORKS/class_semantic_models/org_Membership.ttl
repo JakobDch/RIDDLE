@@ -1,0 +1,30 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Membership
+# comment: Indicates the nature of an Agent's membership of an organization. Represents an n-ary relation between an Agent, an Organization and a Role. It is possible to directly indicate membership, independent of the specific Role, through use of the `org:memberOf` property.
+org:Membership a owl:Class ;
+    aw:hasEndDate xsd:date ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasStartDate xsd:date ;
+    aw:hasDepartment foaf:Agent ;
+    aw:hasEmployee aw:BusinessEntity ;
+    aw:hasShift aw:Shift .
+
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasDepartment
+#   label: has department
+# aw:hasEmployee
+#   label: has employee
+# aw:hasShift
+#   label: has shift

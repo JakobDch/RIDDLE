@@ -1,0 +1,30 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Vendor
+# comment: A supplier of parts, with credit rating and preferred status.
+# every aw:Vendor is also a: aw:BusinessEntity
+aw:Vendor a owl:Class ;
+    aw:hasAccountNumber xsd:string ;
+    aw:hasCreditRating xsd:integer ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasWebServiceUrl xsd:string ;
+    aw:isActiveVendor xsd:boolean ;
+    aw:isPreferredVendor xsd:boolean .
+
+# aw:hasAccountNumber
+#   label: has account number
+# aw:hasCreditRating
+#   label: has credit rating
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasWebServiceUrl
+#   label: has purchasing web service URL
+# aw:isActiveVendor
+#   label: is active vendor
+# aw:isPreferredVendor
+#   label: is preferred vendor

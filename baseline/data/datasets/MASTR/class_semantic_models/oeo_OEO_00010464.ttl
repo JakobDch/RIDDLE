@@ -1,0 +1,23 @@
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: subsector
+# every oeo:OEO_00010464 is also a: obo:BFO_0000001, obo:BFO_0000002, obo:BFO_0000031, oeo:OEO_00000367
+oeo:OEO_00010464 a owl:Class ;
+    obo:BFO_0000050 obo:BFO_0000001 ;
+    obo:BFO_0000051 obo:BFO_0000001 ;
+    oeo:OEO_00000504 obo:BFO_0000001 ;
+    oeo:OEO_00010466 obo:BFO_0000001 ;
+    oeo:OEO_00010467 obo:BFO_0000001 .
+
+# obo:BFO_0000050
+#   label: part of
+# obo:BFO_0000051
+#   label: has part
+# oeo:OEO_00000504
+#   label: is defined by
+# oeo:OEO_00010466
+#   label: subsector of
+# oeo:OEO_00010467
+#   label: has subsector

@@ -1,0 +1,24 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Frequency
+# comment: An alternative to defining departures and arrivals as StopTimes: define frequencies for transit vehicle
+gtfs:Frequency a owl:Class ;
+    gtfs:endTime xsd:string ;
+    gtfs:headwaySeconds xsd:integer ;
+    gtfs:startTime xsd:string ;
+    gtfs:trip gtfs:Trip .
+
+# gtfs:endTime
+#   label: End Time
+#   comment: Indicates the time at which service changes to a different frequency (or ceases) at the first stop in the trip.
+# gtfs:headwaySeconds
+#   label: Headway Seconds
+#   comment: Indicates the time between departures from the same stop (headway) for this trip type, during the time interval specified by gtfs:startTime and gtfs:endTime.
+# gtfs:startTime
+#   label: Start Time
+#   comment: Specifies the time at which service begins with the specified frequency
+# gtfs:trip
+#   label: Trip
+#   comment: Indicates that this is part of a certain gtfs:Trip

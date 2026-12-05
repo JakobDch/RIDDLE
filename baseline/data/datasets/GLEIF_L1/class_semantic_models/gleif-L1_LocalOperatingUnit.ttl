@@ -1,0 +1,20 @@
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: local operating unit
+# comment: An entity that supplies registration, renewal and other services, and acts as the primary interface for legal entities wishing to obtain an LEI. Only organizations duly accredited by the Global Legal Entity Identifier Foundation (GLEIF) are authorized to issue LEIs.
+# every gleif-L1:LocalOperatingUnit is also a: gleif-L1:LegalEntity, gleif-L1:RegisteredEntity, gleif-base:Entity, gleif-base:LegalPerson
+gleif-L1:LocalOperatingUnit a owl:Class ;
+    gleif-L1:LEI xsd:string ;
+    gleif-base:hasTag xsd:string ;
+    skos:notation xsd:string .
+
+# gleif-L1:LEI
+#   label: LEI
+#   comment: The ISO 17442 compatible identifier for the legal entity recorded.
+# gleif-base:hasTag
+#   label: has tag
+#   comment: Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies.

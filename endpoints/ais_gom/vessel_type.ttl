@@ -1,0 +1,189 @@
+@prefix ais:  <https://marinecadastre.gov/ontology/ais#> .
+@prefix vt:   <https://marinecadastre.gov/codelist/vesseltype/> .
+@prefix vtg:  <https://marinecadastre.gov/codelist/vesseltypegroup/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# AIS vessel type code list (ITU-R M.1371 "Ship and cargo type")
+# Source of the codes
+# Authoritative is ITU-R M.1371 ("Technical characteristics for an automatic
+# identification system using time division multiple access in the VHF maritime
+# mobile frequency band"), table "Ship and cargo type". The number transmitted
+# in the AIS field has two digits; from 20 upwards the tens digit carries the
+# coarse class and the units digit the cargo/hazard category (0 = all,
+# 1-3 = hazard categories A-C, 4 = category D, 9 = no additional information).
+# Below 60 this scheme does not hold: there, 30-39 and 50-59 are
+# individual codes for special operations (fishing, towing, pilot, SAR ...).
+# The group assignment therefore cannot be computed throughout and is stated
+# explicitly here (skos:broader) instead of being derived from the tens digit.
+#
+# Second reference / use in the dataset: NOAA Office for Coastal Management,
+# MarineCadastre "AIS Data Handler" and the field VesselType in the
+# Nationwide AIS deliveries (InPort item 73064).
+#
+# Coverage: included are all codes that occur in the filtered GoM extract
+# 2023-01 (determined from the data), plus the complete scheme of the groups
+# 60-89, so that the code list also holds for other extracts of the same
+# schema. The pleasure craft / sailing codes (36, 37) and 40-49 (high-speed
+# craft) are deliberately not included: the privacy filter excludes them
+# (see sources/ais_gom/README.md).
+
+<https://marinecadastre.gov/codelist/vesseltype>
+    a skos:ConceptScheme ;
+    dct:title "AIS vessel type codes (ITU-R M.1371)"@en ;
+    dct:source <https://www.itu.int/rec/R-REC-M.1371/en> ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    skos:prefLabel "AIS vessel type codes"@en .
+
+# Groups
+vtg:Fishing a ais:VesselTypeGroup ; skos:prefLabel "Fishing"@en ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vtg:TugTowing a ais:VesselTypeGroup ; skos:prefLabel "Tug and towing"@en ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:scopeNote """Im Golf von Mexiko die betriebswirtschaftlich wichtigste
+        Gruppe: Versorger und Schlepper der Offshore-Industrie melden sich
+        ueberwiegend als 31/32 (Towing) oder 52 (Tug)."""@en .
+vtg:SpecialOperations a ais:VesselTypeGroup ; skos:prefLabel "Special operations"@en ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vtg:Passenger a ais:VesselTypeGroup ; skos:prefLabel "Passenger"@en ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vtg:Cargo a ais:VesselTypeGroup ; skos:prefLabel "Cargo"@en ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vtg:Tanker a ais:VesselTypeGroup ; skos:prefLabel "Tanker"@en ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+
+# Individual codes 30-59 — special operations, no scheme in the units digit
+vt:30 a ais:VesselTypeCode ; ais:typeCode 30 ; skos:notation "30" ;
+    skos:prefLabel "Fishing"@en ; skos:broader vtg:Fishing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:31 a ais:VesselTypeCode ; ais:typeCode 31 ; skos:notation "31" ;
+    skos:prefLabel "Towing"@en ; skos:broader vtg:TugTowing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:32 a ais:VesselTypeCode ; ais:typeCode 32 ; skos:notation "32" ;
+    skos:prefLabel "Towing, length > 200 m or breadth > 25 m"@en ;
+    skos:broader vtg:TugTowing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:33 a ais:VesselTypeCode ; ais:typeCode 33 ; skos:notation "33" ;
+    skos:prefLabel "Dredging or underwater operations"@en ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:34 a ais:VesselTypeCode ; ais:typeCode 34 ; skos:notation "34" ;
+    skos:prefLabel "Diving operations"@en ; skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:35 a ais:VesselTypeCode ; ais:typeCode 35 ; skos:notation "35" ;
+    skos:prefLabel "Military operations"@en ; skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:50 a ais:VesselTypeCode ; ais:typeCode 50 ; skos:notation "50" ;
+    skos:prefLabel "Pilot vessel"@en ; skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:51 a ais:VesselTypeCode ; ais:typeCode 51 ; skos:notation "51" ;
+    skos:prefLabel "Search and rescue vessel"@en ; skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:52 a ais:VesselTypeCode ; ais:typeCode 52 ; skos:notation "52" ;
+    skos:prefLabel "Tug"@en ; skos:broader vtg:TugTowing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:53 a ais:VesselTypeCode ; ais:typeCode 53 ; skos:notation "53" ;
+    skos:prefLabel "Port tender"@en ; skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:55 a ais:VesselTypeCode ; ais:typeCode 55 ; skos:notation "55" ;
+    skos:prefLabel "Law enforcement vessel"@en ; skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+
+# 60-69 passenger / 70-79 cargo / 80-89 tanker
+# Units digit = hazard/cargo category: 0 all, 1 cat. A, 2 cat. B,
+# 3 cat. C, 4 cat. D, 5-8 reserved, 9 no additional information.
+vt:60 a ais:VesselTypeCode ; ais:typeCode 60 ; skos:notation "60" ;
+    skos:prefLabel "Passenger, all ships of this type"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:61 a ais:VesselTypeCode ; ais:typeCode 61 ; skos:notation "61" ;
+    skos:prefLabel "Passenger, hazardous category A"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:62 a ais:VesselTypeCode ; ais:typeCode 62 ; skos:notation "62" ;
+    skos:prefLabel "Passenger, hazardous category B"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:63 a ais:VesselTypeCode ; ais:typeCode 63 ; skos:notation "63" ;
+    skos:prefLabel "Passenger, hazardous category C"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:64 a ais:VesselTypeCode ; ais:typeCode 64 ; skos:notation "64" ;
+    skos:prefLabel "Passenger, hazardous category D"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:65 a ais:VesselTypeCode ; ais:typeCode 65 ; skos:notation "65" ;
+    skos:prefLabel "Passenger, reserved"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:66 a ais:VesselTypeCode ; ais:typeCode 66 ; skos:notation "66" ;
+    skos:prefLabel "Passenger, reserved"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:67 a ais:VesselTypeCode ; ais:typeCode 67 ; skos:notation "67" ;
+    skos:prefLabel "Passenger, reserved"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:68 a ais:VesselTypeCode ; ais:typeCode 68 ; skos:notation "68" ;
+    skos:prefLabel "Passenger, reserved"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:69 a ais:VesselTypeCode ; ais:typeCode 69 ; skos:notation "69" ;
+    skos:prefLabel "Passenger, no additional information"@en ; skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+
+vt:70 a ais:VesselTypeCode ; ais:typeCode 70 ; skos:notation "70" ;
+    skos:prefLabel "Cargo, all ships of this type"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:71 a ais:VesselTypeCode ; ais:typeCode 71 ; skos:notation "71" ;
+    skos:prefLabel "Cargo, hazardous category A"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:72 a ais:VesselTypeCode ; ais:typeCode 72 ; skos:notation "72" ;
+    skos:prefLabel "Cargo, hazardous category B"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:73 a ais:VesselTypeCode ; ais:typeCode 73 ; skos:notation "73" ;
+    skos:prefLabel "Cargo, hazardous category C"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:74 a ais:VesselTypeCode ; ais:typeCode 74 ; skos:notation "74" ;
+    skos:prefLabel "Cargo, hazardous category D"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:75 a ais:VesselTypeCode ; ais:typeCode 75 ; skos:notation "75" ;
+    skos:prefLabel "Cargo, reserved"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:76 a ais:VesselTypeCode ; ais:typeCode 76 ; skos:notation "76" ;
+    skos:prefLabel "Cargo, reserved"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:77 a ais:VesselTypeCode ; ais:typeCode 77 ; skos:notation "77" ;
+    skos:prefLabel "Cargo, reserved"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:78 a ais:VesselTypeCode ; ais:typeCode 78 ; skos:notation "78" ;
+    skos:prefLabel "Cargo, reserved"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:79 a ais:VesselTypeCode ; ais:typeCode 79 ; skos:notation "79" ;
+    skos:prefLabel "Cargo, no additional information"@en ; skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+
+vt:80 a ais:VesselTypeCode ; ais:typeCode 80 ; skos:notation "80" ;
+    skos:prefLabel "Tanker, all ships of this type"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:81 a ais:VesselTypeCode ; ais:typeCode 81 ; skos:notation "81" ;
+    skos:prefLabel "Tanker, hazardous category A"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:82 a ais:VesselTypeCode ; ais:typeCode 82 ; skos:notation "82" ;
+    skos:prefLabel "Tanker, hazardous category B"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:83 a ais:VesselTypeCode ; ais:typeCode 83 ; skos:notation "83" ;
+    skos:prefLabel "Tanker, hazardous category C"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:84 a ais:VesselTypeCode ; ais:typeCode 84 ; skos:notation "84" ;
+    skos:prefLabel "Tanker, hazardous category D"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:85 a ais:VesselTypeCode ; ais:typeCode 85 ; skos:notation "85" ;
+    skos:prefLabel "Tanker, reserved"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:86 a ais:VesselTypeCode ; ais:typeCode 86 ; skos:notation "86" ;
+    skos:prefLabel "Tanker, reserved"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:87 a ais:VesselTypeCode ; ais:typeCode 87 ; skos:notation "87" ;
+    skos:prefLabel "Tanker, reserved"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:88 a ais:VesselTypeCode ; ais:typeCode 88 ; skos:notation "88" ;
+    skos:prefLabel "Tanker, reserved"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .
+vt:89 a ais:VesselTypeCode ; ais:typeCode 89 ; skos:notation "89" ;
+    skos:prefLabel "Tanker, no additional information"@en ; skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> .

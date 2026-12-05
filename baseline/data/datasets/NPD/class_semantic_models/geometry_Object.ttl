@@ -1,0 +1,4 @@
+@prefix geometry: <http://def.seegrid.csiro.au/isotc211/iso19107/2003/geometry#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+geometry:Object a owl:Class .

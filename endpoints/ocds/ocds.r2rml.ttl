@@ -1,0 +1,836 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix epo:   <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+
+# R2RML: OCDS (Paraguay DNCP) -> ePO + OCDS extension
+# Source : mapping/schema.sql (flattened from OCDS JSON releases)
+# Target : ePO v5.2.0 (reused from endpoints/ted) + epo-ocds-ext
+# Engine : Ontop (PostgreSQL)
+#
+# Role — second alignment case
+# The same domain as endpoints/ted under a different standard. Deliberately not
+# joined by key: OCDS uses a global ocid, eForms uses notice-local ids; this
+# publisher classifies items with its own catalogue (catalogoNivel5DNCP), not
+# CPV. Comparison is only possible semantically.
+#
+# The vocabulary is shared with endpoints/ted (both use ePO), so a federated query
+# can ask the same question of both — which is exactly the point.
+#
+# IRI strategy
+#   ContractingProcess  https://standard.open-contracting.org/data/process/{ocid}
+#   Party               .../data/party/{ocid}/{party_id}
+#   Lot                 .../data/lot/{ocid}/{lot_id}
+#   Item                .../data/item/{ocid}/{item_id}
+#   Award               .../data/award/{ocid}/{award_id}
+#   Contract            .../data/contract/{ocid}/{contract_id}
+#   Transaction         .../data/transaction/{ocid}/{transaction_id}
+#   Bid                 .../data/bid/{ocid}/{bid_id}
+
+
+# 1. Contracting process (also typed as epo:Notice for cross-source queries)
+
+<#ProcessMap>
+    rr:logicalTable [ rr:tableName "ocds_release" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}" ;
+        rr:class ocdsx:ContractingProcess
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasOcid ;
+        rr:objectMap [ rr:column "ocid" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "tender_title" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasReleaseDate ;
+        rr:objectMap [ rr:column "release_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderStatus ;
+        rr:objectMap [ rr:column "tender_status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasProcurementMethod ;
+        rr:objectMap [ rr:column "procurement_method" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasProcurementCategory ;
+        rr:objectMap [ rr:column "main_procurement_category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAwardCriteria ;
+        rr:objectMap [ rr:column "award_criteria" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasInitiationType ;
+        rr:objectMap [ rr:column "initiation_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasReleaseId ;
+        rr:objectMap [ rr:column "release_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderId ;
+        rr:objectMap [ rr:column "tender_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderStatusDetails ;
+        rr:objectMap [ rr:column "tender_status_details" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasProcurementMethodDetails ;
+        rr:objectMap [ rr:column "procurement_method_details" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasSubmissionMethod ;
+        rr:objectMap [ rr:column "submission_method" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasDatePublished ;
+        rr:objectMap [ rr:column "date_published" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderPeriodStart ;
+        rr:objectMap [ rr:column "tender_period_start" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderPeriodEnd ;
+        rr:objectMap [ rr:column "tender_period_end" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAwardPeriodStart ;
+        rr:objectMap [ rr:column "award_period_start" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasEnquiries ;
+        rr:objectMap [ rr:column "has_enquiries" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasNumberOfTenderers ;
+        rr:objectMap [ rr:column "number_of_tenderers" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasBudgetDescription ;
+        rr:objectMap [ rr:column "budget_description" ; rr:datatype xsd:string ]
+    ] .
+# Deliberately unmapped: language (always "es"), award_period_end (empty).
+
+
+# Additionally typed as epo:Notice so that questions can range over both
+# endpoints/ted and this dataset with one vocabulary.
+<#ProcessAsNoticeMap>
+    rr:logicalTable [ rr:sqlQuery "SELECT ocid, tender_title FROM ocds_release" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}" ;
+        rr:class epo:Notice
+    ] .
+
+<#ProcessTagMap>
+    rr:logicalTable [ rr:tableName "ocds_release_tag" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasReleaseTag ;
+        rr:objectMap [ rr:column "tag" ; rr:datatype xsd:string ]
+    ] .
+
+# Tender value as epo:MonetaryValue
+<#ProcessValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, tender_value_amount, tender_value_currency
+        FROM ocds_release WHERE tender_value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/tender/{ocid}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "tender_value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "tender_value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProcessValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid FROM ocds_release WHERE tender_value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasEstimatedValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/tender/{ocid}" ]
+    ] .
+
+
+# 2. Parties
+
+<#PartyMap>
+    rr:logicalTable [ rr:tableName "ocds_party" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/party/{ocid}/{party_id}" ;
+        rr:class epo:Business
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasIdentifierScheme ;
+        rr:objectMap [ rr:column "identifier_scheme" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasIdentifierId ;
+        rr:objectMap [ rr:column "identifier_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasLegalName ;
+        rr:objectMap [ rr:column "identifier_legal_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCountryName ;
+        rr:objectMap [ rr:column "country_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasLocality ;
+        rr:objectMap [ rr:column "locality" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasRegion ;
+        rr:objectMap [ rr:column "region" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasStreetAddress ;
+        rr:objectMap [ rr:column "street_address" ; rr:datatype xsd:string ]
+    ] .
+
+<#PartyRoleMap>
+    rr:logicalTable [ rr:tableName "ocds_party_role" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/party/{ocid}/{party_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasPartyRole ;
+        rr:objectMap [ rr:column "role" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Lots and items
+
+<#LotMap>
+    rr:logicalTable [ rr:tableName "ocds_lot" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/lot/{ocid}/{lot_id}" ;
+        rr:class epo:Lot
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "title" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] .
+# ocds_lot.description is deliberately unmapped: empty in the source.
+
+<#ItemMap>
+    rr:logicalTable [ rr:tableName "ocds_item" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/item/{ocid}/{item_id}" ;
+        rr:class ocdsx:Item
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasClassificationScheme ;
+        rr:objectMap [ rr:column "classification_scheme" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasClassificationId ;
+        rr:objectMap [ rr:column "classification_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasClassificationDescription ;
+        rr:objectMap [ rr:column "classification_description" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasQuantity ;
+        rr:objectMap [ rr:column "quantity" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasUnitName ;
+        rr:objectMap [ rr:column "unit_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#ItemProcessMap>
+    rr:logicalTable [ rr:sqlQuery "SELECT ocid, item_id FROM ocds_item" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasItem ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/item/{ocid}/{item_id}" ]
+    ] .
+
+# Only lots present in the tender: 6,279 items refer to 202 lot ids that the
+# release does not list in tender.lots (not mapped, as for awards).
+<#ItemLotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT i.ocid, i.item_id, i.related_lot FROM ocds_item i JOIN ocds_lot l ON l.ocid = i.ocid AND l.lot_id = i.related_lot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/item/{ocid}/{item_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:relatedToLot ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/lot/{ocid}/{related_lot}" ]
+    ] .
+
+
+# 4. Awards
+
+<#AwardMap>
+    rr:logicalTable [ rr:tableName "ocds_award" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/award/{ocid}/{award_id}" ;
+        rr:class epo:AwardDecision
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAwardStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAwardDate ;
+        rr:objectMap [ rr:column "award_date" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#AwardValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, award_id, value_amount, value_currency
+        FROM ocds_award WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/award/{ocid}/{award_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#AwardSupplierMap>
+    rr:logicalTable [ rr:tableName "ocds_award_supplier" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/award/{ocid}/{award_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasSupplier ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/party/{ocid}/{supplier_party_id}" ]
+    ] .
+
+# 5. Further source columns
+
+# Buyer and procuring entity of the process (both are parties of the same process)
+<#ProcessBuyerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, buyer_party_id FROM ocds_release WHERE buyer_party_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasBuyer ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/party/{ocid}/{buyer_party_id}" ]
+    ] .
+
+<#ProcessProcuringEntityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, procuring_entity_id FROM ocds_release WHERE procuring_entity_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasProcuringEntity ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/party/{ocid}/{procuring_entity_id}" ]
+    ] .
+
+# Planning budget
+<#ProcessBudgetValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, budget_amount, budget_currency FROM ocds_release WHERE budget_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/budget/{ocid}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "budget_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "budget_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProcessBudgetLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid FROM ocds_release WHERE budget_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasBudgetValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/budget/{ocid}" ]
+    ] .
+
+# Lots belong to their process; lot value = estimated value of the lot
+<#ProcessLotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, lot_id FROM ocds_lot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:announcesLot ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/lot/{ocid}/{lot_id}" ]
+    ] .
+
+<#LotValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, lot_id, value_amount, value_currency FROM ocds_lot WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/lot/{ocid}/{lot_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#LotValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, lot_id FROM ocds_lot WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/lot/{ocid}/{lot_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasEstimatedValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/lot/{ocid}/{lot_id}" ]
+    ] .
+
+# Unit price of an item
+<#ItemUnitPriceValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, item_id, unit_value_amount, unit_value_currency FROM ocds_item WHERE unit_value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/unitprice/{ocid}/{item_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "unit_value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "unit_value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#ItemUnitPriceLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, item_id FROM ocds_item WHERE unit_value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/item/{ocid}/{item_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasUnitPrice ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/unitprice/{ocid}/{item_id}" ]
+    ] .
+
+# Additional item classifications (UNSPSC)
+<#ItemClassificationMap>
+    rr:logicalTable [ rr:tableName "ocds_item_classification" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/itemclassification/{ocid}/{item_id}/{scheme}/{class_id}" ;
+        rr:class ocdsx:ItemClassification
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasSchemeCode ;
+        rr:objectMap [ rr:column "scheme" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCode ;
+        rr:objectMap [ rr:column "class_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCodeDescription ;
+        rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ]
+    ] .
+
+<#ItemClassificationLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, item_id, scheme, class_id FROM ocds_item_classification
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/item/{ocid}/{item_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAdditionalClassification ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/itemclassification/{ocid}/{item_id}/{scheme}/{class_id}" ]
+    ] .
+
+# Awards belong to their process; award value; awarded lots (only lots present in
+# the tender: 128 award-lot references point to lots the release does not contain)
+<#ProcessAwardMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, award_id FROM ocds_award
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:announcesAwardDecision ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/award/{ocid}/{award_id}" ]
+    ] .
+
+<#AwardValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, award_id FROM ocds_award WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/award/{ocid}/{award_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasAwardedValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/award/{ocid}/{award_id}" ]
+    ] .
+
+<#AwardLotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT al.ocid, al.award_id, al.lot_id FROM ocds_award_lot al JOIN ocds_lot l ON l.ocid = al.ocid AND l.lot_id = al.lot_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/award/{ocid}/{award_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:awardsLot ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/lot/{ocid}/{lot_id}" ]
+    ] .
+
+# Contracts: only contracts[] entries with an award or a value. The other 27,302
+# entries carry only a budget code and budget allocation data (see
+# <#ProcessBudgetEntryMap>).
+<#ContractMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id, status, status_details, date_signed, period_start, period_end FROM ocds_contract WHERE award_id IS NOT NULL OR value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}" ;
+        rr:class epo:Contract
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "contract_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasContractStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasContractStatusDetails ;
+        rr:objectMap [ rr:column "status_details" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasContractConclusionDate ;
+        rr:objectMap [ rr:column "date_signed" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasContractPeriodStart ;
+        rr:objectMap [ rr:column "period_start" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasContractPeriodEnd ;
+        rr:objectMap [ rr:column "period_end" ; rr:datatype xsd:dateTime ]
+    ] .
+
+<#ProcessContractMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id FROM ocds_contract WHERE award_id IS NOT NULL OR value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:announcesContract ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}" ]
+    ] .
+
+<#ContractAwardMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT k.ocid, k.contract_id, k.award_id FROM ocds_contract k JOIN ocds_award a ON a.ocid = k.ocid AND a.award_id = k.award_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:implementsAward ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/award/{ocid}/{award_id}" ]
+    ] .
+
+<#ContractValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id, value_amount, value_currency FROM ocds_contract WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/contract/{ocid}/{contract_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#ContractValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id FROM ocds_contract WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasContractValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/contract/{ocid}/{contract_id}" ]
+    ] .
+
+
+# 6. Further source entries
+
+# Budget entries: contracts[] entries without award and value (27,302; only a
+# budget code and contracts[].implementation.financialProgress, not loaded)
+<#ProcessBudgetEntryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id FROM ocds_contract WHERE award_id IS NULL AND value_amount IS NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasBudgetEntry ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}" ]
+    ] .
+
+<#BudgetEntryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id FROM ocds_contract WHERE award_id IS NULL AND value_amount IS NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "contract_id" ; rr:datatype xsd:string ]
+    ] .
+
+# Payments (contracts[].implementation.transactions)
+<#TransactionMap>
+    rr:logicalTable [ rr:tableName "ocds_transaction" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/transaction/{ocid}/{transaction_id}" ;
+        rr:class ocdsx:Transaction
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTransactionId ;
+        rr:objectMap [ rr:column "transaction_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTransactionDate ;
+        rr:objectMap [ rr:column "transaction_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasPaymentRequestDate ;
+        rr:objectMap [ rr:column "request_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasSourceSystem ;
+        rr:objectMap [ rr:column "source_system" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasFinancialCode ;
+        rr:objectMap [ rr:column "financial_code" ; rr:datatype xsd:string ]
+    ] .
+
+<#ContractTransactionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, contract_id, transaction_id FROM ocds_transaction
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/contract/{ocid}/{contract_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTransaction ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/transaction/{ocid}/{transaction_id}" ]
+    ] .
+
+<#TransactionValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, transaction_id, value_amount, value_currency FROM ocds_transaction WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/transaction/{ocid}/{transaction_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#TransactionValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, transaction_id FROM ocds_transaction WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/transaction/{ocid}/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTransactionValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/transaction/{ocid}/{transaction_id}" ]
+    ] .
+
+# Payer and payee: only parties listed in the same process (128 payer
+# references point to parties the release does not list; not mapped)
+<#TransactionPayerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.ocid, t.transaction_id, t.payer_party_id FROM ocds_transaction t JOIN ocds_party p ON p.ocid = t.ocid AND p.party_id = t.payer_party_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/transaction/{ocid}/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasPayer ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/party/{ocid}/{payer_party_id}" ]
+    ] .
+
+<#TransactionPayeeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.ocid, t.transaction_id, t.payee_party_id FROM ocds_transaction t JOIN ocds_party p ON p.ocid = t.ocid AND p.party_id = t.payee_party_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/transaction/{ocid}/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasPayee ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/party/{ocid}/{payee_party_id}" ]
+    ] .
+
+# Bids (OCDS bids extension, bids.details[])
+<#BidMap>
+    rr:logicalTable [ rr:tableName "ocds_bid" ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/bid/{ocid}/{bid_id}" ;
+        rr:class epo:Tender
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasBidStatus ;
+        rr:objectMap [ rr:column "status" ; rr:datatype xsd:string ]
+    ] .
+
+<#ProcessBidMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, bid_id FROM ocds_bid
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/process/{ocid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasBid ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/bid/{ocid}/{bid_id}" ]
+    ] .
+
+<#BidValueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, bid_id, value_amount, value_currency FROM ocds_bid WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/amount/bid/{ocid}/{bid_id}" ;
+        rr:class epo:MonetaryValue
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasAmountValue ;
+        rr:objectMap [ rr:column "value_amount" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasCurrencyCode ;
+        rr:objectMap [ rr:column "value_currency" ; rr:datatype xsd:string ]
+    ] .
+
+<#BidValueLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ocid, bid_id FROM ocds_bid WHERE value_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/bid/{ocid}/{bid_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:hasFinancialOfferValue ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/amount/bid/{ocid}/{bid_id}" ]
+    ] .
+
+# Tenderers: only parties listed in the same process (1,715 of 7,937 references
+# point to parties the release does not list; not mapped)
+<#BidTendererMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.ocid, t.bid_id, t.tenderer_party_id FROM ocds_bid_tenderer t JOIN ocds_party p ON p.ocid = t.ocid AND p.party_id = t.tenderer_party_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/bid/{ocid}/{bid_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ocdsx:hasTenderer ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/party/{ocid}/{tenderer_party_id}" ]
+    ] .
+
+# Lots of a bid: relatedLot of the tender items the bid items refer to; only
+# lots present in the tender
+<#BidLotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT b.ocid, b.bid_id, b.lot_id FROM ocds_bid_lot b JOIN ocds_lot l ON l.ocid = b.ocid AND l.lot_id = b.lot_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://standard.open-contracting.org/data/bid/{ocid}/{bid_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate epo:concernsLot ;
+        rr:objectMap [ rr:template "https://standard.open-contracting.org/data/lot/{ocid}/{lot_id}" ]
+    ] .

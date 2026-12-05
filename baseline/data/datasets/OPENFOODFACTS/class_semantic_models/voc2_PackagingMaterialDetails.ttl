@@ -1,0 +1,18 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix offext: <https://world.openfoodfacts.org/oriont-off-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every voc2:PackagingMaterialDetails is also a: gs1:PackagingMaterialDetails, voc:PackagingMaterialDetails
+voc2:PackagingMaterialDetails a owl:Class ;
+    offext:hasMaterialTag xsd:string ;
+    offext:hasMaterialWeightGram xsd:decimal .
+
+# offext:hasMaterialTag
+#   label: has material tag
+#   comment: Packaging material as an OFF taxonomy tag (e.g. 'en:pet-1-polyethylene-terephthalate'). Not a gs1:PackagingMaterialTypeCode.
+# offext:hasMaterialWeightGram
+#   label: has material weight in gram
+#   comment: Measured weight of this packaging component in grams.

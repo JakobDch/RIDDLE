@@ -1,0 +1,20 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Business entity contact
+# comment: Links a store or vendor to a contact person, with the contact type.
+aw:BusinessEntityContact a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasBusinessEntity aw:BusinessEntity ;
+    aw:hasContactType aw:ContactType ;
+    aw:hasPerson aw:BusinessEntity .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasBusinessEntity
+#   label: has business entity
+# aw:hasContactType
+#   label: has contact type
+# aw:hasPerson
+#   label: has person

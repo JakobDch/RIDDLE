@@ -1,0 +1,27 @@
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Location
+# comment: Location, country or region the data set represents. (eILCD)
+oriont:Location a owl:Class ;
+    lciaext:hasLatitude xsd:double ;
+    lciaext:hasLocationCategory xsd:string ;
+    lciaext:hasLocationCode xsd:string ;
+    lciaext:hasLongitude xsd:double ;
+    rdfs:label xsd:string .
+
+# lciaext:hasLatitude
+#   label: has latitude
+#   comment: Latitude of a representative point of the location (WGS 84).
+# lciaext:hasLocationCategory
+#   label: has location category
+#   comment: Kind of location, e.g. 'Country' or 'Subdivision/United States of America'.
+# lciaext:hasLocationCode
+#   label: has location code
+#   comment: ISO 3166 code of the location, e.g. 'US' or 'US-AL'.
+# lciaext:hasLongitude
+#   label: has longitude
+#   comment: Longitude of a representative point of the location (WGS 84).

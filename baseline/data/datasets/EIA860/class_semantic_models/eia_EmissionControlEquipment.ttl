@@ -1,0 +1,63 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: emission control equipment
+# comment: A piece of emission control equipment (scrubber, baghouse, electrostatic precipitator, catalytic reduction, sorbent or carbon injection, ...) of a plant, with its status, dates and cost. Linked to the particulate, sulfur dioxide, nitrogen oxide and mercury controls it belongs to.
+eia:EmissionControlEquipment a owl:Class ;
+    eia:acidGasControl xsd:string ;
+    eia:equipmentRetirementMonth xsd:integer ;
+    eia:equipmentRetirementYear xsd:integer ;
+    eia:equipmentStatus xsd:string ;
+    eia:equipmentType xsd:string ;
+    eia:equipmentTypeName xsd:string ;
+    eia:inServiceMonth xsd:integer ;
+    eia:inServiceYear xsd:integer ;
+    eia:totalCostThousandUSD xsd:double ;
+    eia:atPlant eia:Plant ;
+    eia:partOfMercuryControl eia:MercuryControl ;
+    eia:partOfNOxControl eia:NOxControl ;
+    eia:partOfParticulateControl eia:ParticulateControl ;
+    eia:partOfSO2Control eia:SO2Control .
+
+# eia:acidGasControl
+#   label: acid gas control
+#   comment: "Y" if the equipment controls acid (HCl) gas.
+# eia:equipmentRetirementMonth
+#   label: retirement month (equipment)
+#   comment: Month in which a boiler or emission control equipment was retired.
+# eia:equipmentRetirementYear
+#   label: retirement year (equipment)
+#   comment: Year in which a boiler or emission control equipment was retired.
+# eia:equipmentStatus
+#   label: equipment status code
+#   comment: Status code of a cooling system, stack or flue, or emission control equipment (e.g. "OP" operating, "SB" standby, "OS" out of service, "RE" retired, "CN" cancelled).
+# eia:equipmentType
+#   label: emission control equipment type code
+#   comment: Equipment type code; see eia:equipmentTypeName.
+# eia:equipmentTypeName
+#   label: emission control equipment type
+#   comment: Readable name of the equipment type code (eia:equipmentType), e.g. "Selective catalytic reduction".
+# eia:inServiceMonth
+#   label: in-service month
+#   comment: Month in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:inServiceYear
+#   label: in-service year
+#   comment: Year in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:totalCostThousandUSD
+#   label: total cost (thousand dollars)
+#   comment: Total installed cost of the cooling system, flue gas desulfurization unit or emission control equipment, in thousands of US dollars.
+# eia:atPlant
+#   label: at plant
+# eia:partOfMercuryControl
+#   label: part of mercury control
+#   comment: Links a piece of emission control equipment to the mercury control it belongs to.
+# eia:partOfNOxControl
+#   label: part of nitrogen oxide control
+#   comment: Links a piece of emission control equipment to the nitrogen oxide control it belongs to.
+# eia:partOfParticulateControl
+#   label: part of particulate matter control
+#   comment: Links a piece of emission control equipment to the particulate matter control it belongs to.
+# eia:partOfSO2Control
+#   label: part of sulfur dioxide control
+#   comment: Links a piece of emission control equipment to the sulfur dioxide control it belongs to.

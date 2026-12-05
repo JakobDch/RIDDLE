@@ -1,0 +1,21 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: specifically_dependent_continuant
+# comment: Definition: A continuant [snap:Continuant] that inheres in or is borne by other entities. Every instance of A requires some specific instance of B which must always be the same.
+# every snap:SpecificallyDependentContinuant is also a: n11:Entity, snap:Continuant, snap:DependentContinuant
+snap:SpecificallyDependentContinuant a owl:Class ;
+    npdv:dateInitialStatusTo xsd:date ;
+    npdv:dateLicenceValidTo xsd:date ;
+    npdv:dateStatusFrom xsd:date ;
+    npdv:dateStatusTo xsd:date ;
+    npdv:dateStatusValidFrom xsd:date ;
+    npdv:dateStatusValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:status xsd:string ;
+    npdv:statusForField n11:Entity ;
+    npdv:statusForLicence n11:Entity .

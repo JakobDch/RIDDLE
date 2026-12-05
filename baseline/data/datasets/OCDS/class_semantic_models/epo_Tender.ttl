@@ -1,0 +1,24 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Information submitted by the Economic Operator to specify its Offer regarding a specific Lot, in response to the call for Tender.
+# every epo:Tender is also a: epo:MaskableObject
+epo:Tender a owl:Class ;
+    ocdsx:hasBidStatus xsd:string ;
+    epo:concernsLot epo:MaskableObject, epo:ProcurementElement ;
+    epo:hasFinancialOfferValue epo:MaskableObject ;
+    ocdsx:hasTenderer org:Organization .
+
+# ocdsx:hasBidStatus
+#   label: has bid status
+#   comment: Status from the OCDS bid status code list: invited | pending | valid | disqualified | withdrawn.
+# epo:concernsLot
+#   comment: Relates to Lot.
+# epo:hasFinancialOfferValue
+#   comment: The value offered by the Tenderer for a Lot. Additional Information: This value is normally the one awarded for a winning Tender Lot. In case of negotiated procedures the original financial value may be reviewed and the offer updated.
+# ocdsx:hasTenderer
+#   label: has tenderer
+#   comment: Party that submitted the bid.

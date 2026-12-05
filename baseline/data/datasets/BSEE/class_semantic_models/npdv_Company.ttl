@@ -1,0 +1,57 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+npdv:Company a owl:Class ;
+    bsee:city xsd:string ;
+    bsee:country xsd:string ;
+    bsee:isActive xsd:boolean ;
+    bsee:mmsCompanyNumber xsd:string ;
+    bsee:postalCode xsd:string ;
+    bsee:qualificationDate xsd:date ;
+    bsee:qualificationEndDate xsd:date ;
+    bsee:qualifiedInRegion xsd:string ;
+    bsee:stateCode xsd:string ;
+    bsee:streetAddress xsd:string ;
+    bsee:streetAddressLine2 xsd:string ;
+    bsee:terminationCode xsd:string ;
+    bsee:terminationEffectiveDate xsd:date ;
+    bsee:terminationRemark xsd:string ;
+    rdfs:label xsd:string .
+
+# bsee:city
+#   label: city
+# bsee:country
+#   label: country
+# bsee:isActive
+#   label: is active company
+# bsee:mmsCompanyNumber
+#   label: MMS company number
+# bsee:postalCode
+#   label: postal code
+# bsee:qualificationDate
+#   label: qualification date
+#   comment: Date from which the company is qualified to do business with the regulator on the OCS (the start of its earliest name record).
+# bsee:qualificationEndDate
+#   label: qualification end date
+#   comment: Date on which the qualification of the company ended.
+# bsee:qualifiedInRegion
+#   label: qualified in OCS region
+#   comment: Code of an OCS region in which the company is qualified, using the same codes as bsee:regionCode (G = Gulf, P = Pacific, Y = Alaska, A = Atlantic).
+# bsee:stateCode
+#   label: state code
+#   comment: Postal abbreviation of the US state of the company address.
+# bsee:streetAddress
+#   label: street address
+# bsee:streetAddressLine2
+#   label: street address, second line
+# bsee:terminationCode
+#   label: termination code
+#   comment: Code for the reason the company ended its qualification.
+# bsee:terminationEffectiveDate
+#   label: termination action effective date
+# bsee:terminationRemark
+#   label: termination remark
+#   comment: Free-text note on the end of the qualification of the company or on a change of its name.

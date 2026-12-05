@@ -1,0 +1,1569 @@
+@prefix eia:   <https://www.eia.gov/ontology/eia860#> .
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix oeo:   <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+
+# EIA-860 — Ontology for the US power plant register
+# Approach: the same OEO anchors as `mastr`, but a namespace of its own.
+#
+# Rationale: `mastr` aligns its technology classes via rdfs:subClassOf to
+# the Open Energy Ontology (OEO_00000308 wind, OEO_00000165 PV, ...). Exactly
+# these anchors are reused here — this makes "all wind turbines"
+# answerable across sources without any post-hoc alignment
+# being necessary.
+#
+# What is not reused is `mastr:Unit` itself: the German "Einheit" (unit) and the
+# US "generator" are not the same. MaStR keeps one flat unit per
+# installation; EIA-860 has three levels (Utility -> Plant -> Generator), and a plant
+# can have dozens of generators. Equating them would silently distort counting
+# questions. Instead: own classes, shared OEO superclasses.
+#
+# OEO itself has only 8 DatatypeProperties (all metadata) — for the 73
+#    generator columns it offers no attachment points. The same situation as
+#    for `mastr`, hence our own
+#    DatatypeProperties here too.
+
+<https://www.eia.gov/ontology/eia860#>
+    a owl:Ontology ;
+    dct:title "EIA-860 US Power Plant Register Ontology"@en ;
+    dct:description """Vocabulary for the US power plant register (Form EIA-860).
+        Three levels Utility/Plant/Generator, with ownership interests per generator,
+        boilers with their cooling systems, pollution controls and stacks.
+        Technology classes are aligned to the same OEO terms as
+        mastr, so that cross-source technology questions work without
+        post-hoc alignment."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <https://openenergyplatform.org/ontology/oeo/> ,
+                 <https://marktstammdatenregister.de/ontology/> ;
+    owl:versionInfo "1.2 (2026-11-04)" .
+
+
+# 1. The three levels — the core difference from mastr
+
+eia:Utility a owl:Class ;
+    rdfs:label "utility"@en ;
+    rdfs:comment """The utility company obligated to report on EIA Form 860, identified by Utility ID."""@en .
+
+eia:Plant a owl:Class ;
+    rdfs:label "power plant"@en ;
+    rdfs:comment """A power plant site bundling one or more generators, identified by Plant Code."""@en .
+
+eia:Generator a owl:Class ;
+    rdfs:label "generator"@en ;
+    rdfs:comment """A single generator at a plant. The key is composite: (Plant Code, Generator ID)."""@en .
+
+# Technology classes: aligned to the same OEO terms as mastr
+
+eia:WindGenerator a owl:Class ;
+    rdfs:subClassOf eia:Generator ;
+    rdfs:subClassOf <https://openenergyplatform.org/ontology/oeo/OEO_00000308> ;
+    rdfs:label "wind generator"@en ;
+    rdfs:comment """A generator driven by wind turbines."""@en .
+
+eia:SolarGenerator a owl:Class ;
+    rdfs:subClassOf eia:Generator ;
+    rdfs:subClassOf <https://openenergyplatform.org/ontology/oeo/OEO_00000165> ;
+    rdfs:label "solar generator"@en ;
+    rdfs:comment """A generator using solar photovoltaic or solar thermal technology."""@en .
+
+eia:StorageGenerator a owl:Class ;
+    rdfs:subClassOf eia:Generator ;
+    rdfs:label "energy storage unit"@en ;
+    rdfs:comment """A generator reported on the energy storage sheet of the form (batteries, flywheels, compressed air and similar)."""@en .
+
+eia:EnvironmentalEquipment a owl:Class ;
+    rdfs:label "environmental equipment (boiler)"@en ;
+    rdfs:comment """A boiler of a plant with combustible-fueled steam-electric generators, with its emission standards, control strategies and design parameters. Linked to the generators it supplies with steam (eia:feedsGenerator) and to its cooling systems, pollution controls and stacks or flues."""@en .
+
+eia:CoolingSystem a owl:Class ;
+    rdfs:label "cooling system"@en ;
+    rdfs:comment """A cooling system of a steam-electric plant, identified per plant by its cooling ID."""@en .
+
+eia:ParticulateControl a owl:Class ;
+    rdfs:label "particulate matter control"@en ;
+    rdfs:comment """A particulate matter control (flue gas particulate collector) of a plant, identified per plant by its control ID."""@en .
+
+eia:SO2Control a owl:Class ;
+    rdfs:label "sulfur dioxide control"@en ;
+    rdfs:comment """A sulfur dioxide control (flue gas desulfurization unit, including dry sorbent injection) of a plant, identified per plant by its control ID."""@en .
+
+eia:NOxControl a owl:Class ;
+    rdfs:label "nitrogen oxide control"@en ;
+    rdfs:comment """A nitrogen oxide control of a plant, identified per plant by its control ID."""@en .
+
+eia:MercuryControl a owl:Class ;
+    rdfs:label "mercury control"@en ;
+    rdfs:comment """A mercury control of a plant, identified per plant by its control ID."""@en .
+
+eia:StackFlue a owl:Class ;
+    rdfs:label "stack or flue"@en ;
+    rdfs:comment """A stack or flue of a plant, identified per plant by its stack or flue ID."""@en .
+
+eia:EmissionControlEquipment a owl:Class ;
+    rdfs:label "emission control equipment"@en ;
+    rdfs:comment """A piece of emission control equipment (scrubber, baghouse, electrostatic precipitator, catalytic reduction, sorbent or carbon injection, ...) of a plant, with its status, dates and cost. Linked to the particulate, sulfur dioxide, nitrogen oxide and mercury controls it belongs to."""@en .
+
+# 2. Ownership interests — the most important gain compared with mastr
+
+eia:OwnershipInterest a owl:Class ;
+    rdfs:label "ownership interest in a generator"@en ;
+    rdfs:comment """An owner's stake in one generator. Entries exist for generators with Ownership = 'J' (jointly owned) or 'W' (wholly owned by an entity other than the operating utility); for 'S' (single ownership by the operating utility) there is no entry."""@en .
+
+eia:hasOwnershipInterest a owl:ObjectProperty ;
+    rdfs:range eia:OwnershipInterest ;
+    rdfs:label "has ownership interest"@en .
+
+eia:ownerName a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:string ;
+    rdfs:label "owner name"@en ; skos:notation "Owner Name" .
+
+eia:percentOwned a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:double ;
+    rdfs:label "percent owned"@en ;
+    rdfs:comment """Share of the generator held by the owner, as a fraction between 0 and 1 (1 = 100 %)."""@en ;
+    skos:notation "Percent Owned" .
+
+# -----------------------------------------------------------------------------
+# 3. RELATIONS
+# -----------------------------------------------------------------------------
+# Properties that occur in several classes deliberately get NO
+# rdfs:domain.
+
+eia:atPlant a owl:ObjectProperty ;
+    rdfs:range eia:Plant ; rdfs:label "at plant"@en .
+
+eia:operatedByUtility a owl:ObjectProperty ;
+    rdfs:range eia:Utility ; rdfs:label "operated by utility"@en ;
+    rdfs:comment """Links a plant, generator or ownership record to the operating utility. No rdfs:domain is declared."""@en .
+
+# 4. Capacity figures — three values for the same unit
+# mastr carries gross and net capacity. EIA-860 carries nameplate, summer and
+# winter capacity. "How big is generator X?" thus has three legitimate
+# answers — and none of them corresponds directly to the MaStR gross capacity.
+
+eia:capacity a owl:DatatypeProperty ;
+    rdfs:label "capacity"@en ;
+    rdfs:comment """A generic capacity term that is never populated directly, only through its more specific subtypes."""@en .
+
+eia:nameplateCapacityMW a owl:DatatypeProperty ;
+    rdfs:subPropertyOf eia:capacity ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:MegaW ;
+    rdfs:label "nameplate capacity (MW)"@en ;
+    skos:notation "Nameplate Capacity (MW)" .
+
+eia:summerCapacityMW a owl:DatatypeProperty ;
+    rdfs:subPropertyOf eia:capacity ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:MegaW ;
+    rdfs:label "summer capacity (MW)"@en ;
+    rdfs:comment """Summer net capacity of the generator in megawatts (MW), as reported by the source."""@en ;
+    skos:notation "Summer Capacity (MW)" .
+
+eia:winterCapacityMW a owl:DatatypeProperty ;
+    rdfs:subPropertyOf eia:capacity ; rdfs:range xsd:double ;
+    qudt:hasUnit unit:MegaW ;
+    rdfs:label "winter capacity (MW)"@en ;
+    skos:notation "Winter Capacity (MW)" .
+
+eia:nameplateEnergyCapacityMWh a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW-HR ;
+    rdfs:label "nameplate energy capacity (MWh)"@en ;
+    rdfs:comment """Nameplate energy storage capacity in megawatt-hours (MWh), applicable only to storage units."""@en ;
+    skos:notation "Nameplate Energy Capacity (MWh)" .
+
+# 5. Lifecycle — the source separates by sheet, not by column
+
+eia:lifecycle a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "lifecycle stage"@en ;
+    rdfs:comment """Lifecycle stage of the generator: OPERABLE, PROPOSED or RETIRED. In the source these are three separate Excel sheets rather than a single field; RETIRED stands for the sheet "Retired and Canceled", which also lists cancelled and indefinitely postponed projects."""@en .
+
+eia:status a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "operating status code"@en ;
+    rdfs:comment """Status code of a generator or boiler as reported (e.g. OP operating, SB standby, RE retired, CN cancelled); see eia:statusName for generators."""@en ;
+    skos:notation "Status" .
+
+eia:technology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "technology"@en ;
+    skos:notation "Technology" .
+
+eia:primeMover a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "prime mover code"@en ;
+    skos:notation "Prime Mover" .
+
+eia:operatingYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "operating year"@en ;
+    skos:notation "Operating Year" .
+
+eia:plannedRetirementYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "planned retirement year"@en ;
+    rdfs:comment "Decommissioning planning — no counterpart in mastr."@en ;
+    skos:notation "Planned Retirement Year" .
+
+# Energy sources: up to six per generator (repeating group)
+eia:energySource a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "energy source code"@en ;
+    rdfs:comment """Fuel or energy source of the generator, drawn from the source columns Energy Source 1..6, which form a repeating group resolved via UNION in the R2RML mapping."""@en .
+
+eia:multipleFuels a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "multiple fuels"@en ;
+    skos:notation "Multiple Fuels?" .
+
+eia:carbonCapture a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "carbon capture technology"@en ;
+    skos:notation "Carbon Capture Technology?" .
+
+# Master data
+eia:utilityId a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "utility ID"@en ; skos:notation "Utility ID" .
+eia:plantCode a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "plant code"@en ; skos:notation "Plant Code" .
+eia:generatorId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "generator ID"@en ; skos:notation "Generator ID" .
+eia:state a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "state"@en ; skos:notation "State" .
+eia:county a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "county"@en ; skos:notation "County" .
+eia:nercRegion a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "NERC region"@en ; skos:notation "NERC Region" .
+eia:balancingAuthorityCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "balancing authority code"@en ;
+    rdfs:comment """Balancing authority code of the plant."""@en ;
+    skos:notation "Balancing Authority Code" .
+eia:sectorName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "sector name"@en ; skos:notation "Sector Name" .
+eia:entityType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "entity type"@en ; skos:notation "Entity Type" .
+eia:latitude a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "latitude"@en ; skos:notation "Latitude" .
+eia:longitude a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "longitude"@en ; skos:notation "Longitude" .
+eia:numberOfTurbines a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "number of turbines"@en ;
+    rdfs:comment """Number of turbines, applicable only to wind generators."""@en ;
+    skos:notation "Number of Turbines" .
+eia:turbineHubHeightFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "turbine hub height (ft)"@en ;
+    rdfs:comment "In FEET — mastr records hub height in metres."@en ;
+    skos:notation "Turbine Hub Height (Feet)" .
+eia:typeOfBoiler a owl:DatatypeProperty ;
+    rdfs:domain eia:EnvironmentalEquipment ; rdfs:range xsd:string ;
+    rdfs:label "type of boiler"@en ; skos:notation "Type of Boiler" .
+
+
+# 6. Further source columns
+
+# Addresses (utility and plant)
+eia:streetAddress a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "street address"@en ; skos:notation "Street Address" .
+eia:city a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "city"@en ; skos:notation "City" .
+eia:zip a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "ZIP code"@en ; skos:notation "Zip" .
+
+# Utility
+eia:entityTypeName a owl:DatatypeProperty ;
+    rdfs:domain eia:Utility ; rdfs:range xsd:string ;
+    rdfs:label "entity type name"@en ;
+    rdfs:comment """Readable name of the entity type code (eia:entityType): cooperative, federal, investor-owned, municipal, political subdivision, independent power producer or qualifying facility, state, commercial, industrial."""@en .
+eia:ownerOfPlants a owl:DatatypeProperty ;
+    rdfs:domain eia:Utility ; rdfs:range xsd:string ;
+    rdfs:label "owner of plants reported on form"@en ;
+    rdfs:comment """"Y" if the utility owns plants reported on the form; absent otherwise."""@en ;
+    skos:notation "Owner of Plants Reported on Form?" .
+eia:operatorOfPlants a owl:DatatypeProperty ;
+    rdfs:domain eia:Utility ; rdfs:range xsd:string ;
+    rdfs:label "operator of plants reported on form"@en ;
+    rdfs:comment """"Y" if the utility operates plants reported on the form; absent otherwise."""@en ;
+    skos:notation "Operator of Plants Reported on Form?" .
+eia:assetManagerOfPlants a owl:DatatypeProperty ;
+    rdfs:domain eia:Utility ; rdfs:range xsd:string ;
+    rdfs:label "asset manager of plants reported on form"@en ;
+    rdfs:comment """"Y" if the utility is asset manager of plants reported on the form; absent otherwise."""@en ;
+    skos:notation "Asset Manager of Plants Reported on Form?" .
+eia:otherRelationshipsWithPlants a owl:DatatypeProperty ;
+    rdfs:domain eia:Utility ; rdfs:range xsd:string ;
+    rdfs:label "other relationships with plants reported on form"@en ;
+    rdfs:comment """"Y" if the utility has another relationship with plants reported on the form; absent otherwise."""@en ;
+    skos:notation "Other Relationships with Plants Reported on Form?" .
+
+# Plant
+eia:balancingAuthorityName a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "balancing authority name"@en ; skos:notation "Balancing Authority Name" .
+eia:waterSourceName a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "name of water source"@en ;
+    rdfs:comment """Name of the water source used by the plant (e.g. for cooling or hydropower)."""@en ;
+    skos:notation "Name of Water Source" .
+eia:primaryPurposeNaics a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "primary purpose (NAICS code)"@en ;
+    rdfs:comment """North American Industry Classification System code of the plant's primary purpose."""@en ;
+    skos:notation "Primary Purpose (NAICS Code)" .
+eia:regulatoryStatus a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "regulatory status"@en ;
+    rdfs:comment """"RE" = regulated, "NR" = non-regulated."""@en ;
+    skos:notation "Regulatory Status" .
+eia:sectorCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "sector code"@en ;
+    rdfs:comment """Numeric code 1-7 of the sector named by eia:sectorName."""@en ;
+    skos:notation "Sector" .
+eia:fercCogenerationStatus a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "FERC cogeneration status"@en ;
+    rdfs:comment """"Y" if the plant has FERC qualifying facility status as a cogenerator, otherwise "N"."""@en ;
+    skos:notation "FERC Cogeneration Status" .
+eia:fercSmallPowerProducerStatus a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "FERC small power producer status"@en ;
+    rdfs:comment """"Y" if the plant has FERC qualifying facility status as a small power producer, otherwise "N"."""@en ;
+    skos:notation "FERC Small Power Producer Status" .
+eia:fercExemptWholesaleGeneratorStatus a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "FERC exempt wholesale generator status"@en ;
+    rdfs:comment """"Y" if the plant has FERC exempt wholesale generator status, otherwise "N"."""@en ;
+    skos:notation "FERC Exempt Wholesale Generator Status" .
+eia:ashImpoundment a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "ash impoundment"@en ;
+    rdfs:comment """"Y" if the plant has an ash impoundment (surface impoundment for coal combustion residuals), otherwise "N"."""@en ;
+    skos:notation "Ash Impoundment?" .
+eia:ashImpoundmentLined a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "ash impoundment lined"@en ;
+    rdfs:comment """"Y" if the ash impoundment is lined, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Ash Impoundment Lined?" .
+eia:ashImpoundmentStatus a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "ash impoundment status"@en ;
+    rdfs:comment """Status code of the ash impoundment: "OP" operating, "SB" standby/backup, "OA" out of service but expected to return to service next calendar year, "OS" out of service and not expected to return to service next calendar year."""@en ;
+    skos:notation "Ash Impoundment Status" .
+eia:transmissionOwnerName a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "transmission or distribution system owner"@en ;
+    rdfs:comment """Name of the owner of the transmission or distribution system the plant is connected to."""@en ;
+    skos:notation "Transmission or Distribution System Owner" .
+eia:transmissionOwnerId a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "transmission or distribution system owner ID"@en ;
+    rdfs:comment """EIA ID of the owner of the transmission or distribution system the plant is connected to."""@en ;
+    skos:notation "Transmission or Distribution System Owner ID" .
+eia:gridVoltageKV a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:double ; qudt:hasUnit unit:KiloV ;
+    rdfs:label "grid voltage (kV)"@en ;
+    rdfs:comment """Voltage of the (first) grid connection of the plant in kilovolts."""@en ;
+    skos:notation "Grid Voltage (kV)" .
+eia:gridVoltage2KV a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:double ; qudt:hasUnit unit:KiloV ;
+    rdfs:label "grid voltage 2 (kV)"@en ;
+    rdfs:comment """Voltage of the second grid connection of the plant in kilovolts."""@en ;
+    skos:notation "Grid Voltage 2 (kV)" .
+eia:gridVoltage3KV a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:double ; qudt:hasUnit unit:KiloV ;
+    rdfs:label "grid voltage 3 (kV)"@en ;
+    rdfs:comment """Voltage of the third grid connection of the plant in kilovolts."""@en ;
+    skos:notation "Grid Voltage 3 (kV)" .
+eia:hasEnergyStorage a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "energy storage at plant"@en ;
+    rdfs:comment """"Y" if the plant has energy storage, otherwise "N"."""@en ;
+    skos:notation "Energy Storage" .
+eia:naturalGasLdcName a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "natural gas local distribution company"@en ;
+    rdfs:comment """Name of the local distribution company that delivers natural gas to the plant."""@en ;
+    skos:notation "Natural Gas LDC Name" .
+eia:naturalGasPipelineName a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "natural gas pipeline name"@en ;
+    rdfs:comment """Name of an interstate or intrastate pipeline that delivers natural gas to the plant (up to three per plant)."""@en ;
+    skos:notation "Natural Gas Pipeline Name 1" , "Natural Gas Pipeline Name 2" , "Natural Gas Pipeline Name 3" .
+eia:naturalGasStorage a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "natural gas storage"@en ;
+    rdfs:comment """"Y" if the plant has on-site natural gas storage, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Natural Gas Storage" .
+eia:liquefiedNaturalGasStorage a owl:DatatypeProperty ;
+    rdfs:domain eia:Plant ; rdfs:range xsd:string ;
+    rdfs:label "liquefied natural gas storage"@en ;
+    rdfs:comment """"Y" if the plant has on-site liquefied natural gas storage, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Liquefied Natural Gas Storage" .
+
+# Generator
+eia:unitCode a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "unit code"@en ;
+    rdfs:comment """Code that groups generators operating together as one unit, e.g. the parts of a combined-cycle unit."""@en ;
+    skos:notation "Unit Code" .
+eia:ownershipCode a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "ownership code"@en ;
+    rdfs:comment """"S" single ownership by the respondent, "J" jointly owned with another entity, "W" wholly owned by an entity other than the respondent."""@en ;
+    skos:notation "Ownership" .
+eia:ownershipName a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "ownership type"@en ;
+    rdfs:comment """Readable name of the ownership code (eia:ownershipCode)."""@en .
+eia:statusName a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "operating status"@en ;
+    rdfs:comment """Readable name of the status code (eia:status) of a generator."""@en .
+eia:primeMoverName a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "prime mover"@en ;
+    rdfs:comment """Readable name of the prime mover code (eia:primeMover)."""@en .
+eia:energySourceName a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "energy source"@en ;
+    rdfs:comment """Readable name of an energy source code (eia:energySource) of the generator."""@en .
+eia:minimumLoadMW a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "minimum load (MW)"@en ;
+    rdfs:comment """Lowest load in megawatts at which the generator can operate continuously."""@en ;
+    skos:notation "Minimum Load (MW)" .
+eia:nameplatePowerFactor a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:double ;
+    rdfs:label "nameplate power factor"@en ; skos:notation "Nameplate Power Factor" .
+eia:operatingMonth a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "operating month"@en ;
+    rdfs:comment """Month in which the generator began commercial operation (with eia:operatingYear)."""@en ;
+    skos:notation "Operating Month" .
+eia:plannedRetirementMonth a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "planned retirement month"@en ; skos:notation "Planned Retirement Month" .
+eia:retirementMonth a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "retirement month"@en ;
+    rdfs:comment """Month in which a retired generator was retired (with eia:retirementYear)."""@en ;
+    skos:notation "Retirement Month" .
+eia:retirementYear a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "retirement year"@en ;
+    rdfs:comment """Year in which a retired generator was retired. Cancelled and indefinitely postponed projects have none."""@en ;
+    skos:notation "Retirement Year" .
+eia:plannedOperatingMonth a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "planned operating month"@en ;
+    rdfs:comment """For a proposed generator: month in which commercial operation is currently expected."""@en ;
+    skos:notation "Current Month" .
+eia:plannedOperatingYear a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "planned operating year"@en ;
+    rdfs:comment """For a proposed generator: year in which commercial operation is currently expected."""@en ;
+    skos:notation "Current Year" .
+eia:statusEffectiveMonth a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "status effective month"@en ;
+    rdfs:comment """For a proposed generator: month since which the reported status applies."""@en ;
+    skos:notation "Effective Month" .
+eia:statusEffectiveYear a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:integer ;
+    rdfs:label "status effective year"@en ;
+    rdfs:comment """For a proposed generator: year since which the reported status applies."""@en ;
+    skos:notation "Effective Year" .
+eia:synchronizedToGrid a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "synchronized to transmission grid"@en ;
+    rdfs:comment """"Y" if the generator is synchronized to the transmission grid, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Synchronized to Transmission Grid" .
+eia:associatedWithCHP a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "associated with combined heat and power system"@en ;
+    rdfs:comment """"Y" if the generator is part of a combined heat and power system, otherwise "N"."""@en ;
+    skos:notation "Associated with Combined Heat and Power System" .
+eia:cofireFuels a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "cofire fuels"@en ;
+    rdfs:comment """"Y" if the generator can burn several fuels at the same time, otherwise "N"."""@en ;
+    skos:notation "Cofire Fuels?" .
+eia:solidFuelGasification a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "solid fuel gasification system"@en ;
+    rdfs:comment """"Y" if the generator is part of a solid fuel gasification system, otherwise "N"."""@en ;
+    skos:notation "Solid Fuel Gasification System?" .
+eia:plannedNewPrimeMover a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "planned new prime mover"@en ;
+    rdfs:comment """Prime mover code after a planned repowering of the generator."""@en ;
+    skos:notation "Planned New Prime Mover" .
+eia:plannedEnergySource a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:string ;
+    rdfs:label "planned energy source"@en ;
+    rdfs:comment """Energy source code after a planned repowering of the generator."""@en ;
+    skos:notation "Planned Energy Source 1" .
+eia:plannedNewNameplateCapacityMW a owl:DatatypeProperty ;
+    rdfs:domain eia:Generator ; rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "planned new nameplate capacity (MW)"@en ;
+    rdfs:comment """Nameplate capacity in megawatts after a planned repowering of the generator."""@en ;
+    skos:notation "Planned New Nameplate Capacity (MW)" .
+
+# Technology sheets
+eia:turbineManufacturer a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "predominant turbine manufacturer"@en ; skos:notation "Predominant Turbine Manufacturer" .
+eia:turbineModel a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "predominant turbine model number"@en ; skos:notation "Predominant Turbine Model Number" .
+eia:designWindSpeedMph a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MI-PER-HR ;
+    rdfs:label "design wind speed (mph)"@en ;
+    rdfs:comment """Average annual wind speed the turbines were designed for, in miles per hour."""@en ;
+    skos:notation "Design Wind Speed (mph)" .
+eia:singleAxisTracking a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "single-axis tracking"@en ;
+    rdfs:comment """"Y" if the solar generator uses single-axis tracking."""@en ;
+    skos:notation "Single-Axis Tracking?" .
+eia:dualAxisTracking a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "dual-axis tracking"@en ;
+    rdfs:comment """"Y" if the solar generator uses dual-axis tracking."""@en ;
+    skos:notation "Dual-Axis Tracking?" .
+eia:fixedTilt a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "fixed tilt"@en ;
+    rdfs:comment """"Y" if the solar generator uses fixed-tilt mounting."""@en ;
+    skos:notation "Fixed Tilt?" .
+eia:crystallineSilicon a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "crystalline silicon"@en ;
+    rdfs:comment """"Y" if the solar generator uses crystalline silicon panels."""@en ;
+    skos:notation "Crystalline Silicon?" .
+eia:thinFilmCdTe a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "thin-film (CdTe)"@en ;
+    rdfs:comment """"Y" if the solar generator uses cadmium telluride thin-film panels."""@en ;
+    skos:notation "Thin-Film (CdTe)?" .
+eia:storageTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "storage technology"@en ;
+    rdfs:comment """Code of a storage technology of an energy storage unit, e.g. "LIB" lithium-ion battery (up to four per unit)."""@en ;
+    skos:notation "Storage Technology 1" , "Storage Technology 2" , "Storage Technology 3" , "Storage Technology 4" .
+
+# Ownership interest
+eia:ownerId a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:string ;
+    rdfs:label "owner ID"@en ;
+    rdfs:comment """EIA identifier of the owner. The same owner holds interests in many generators under the same ID; where the owner is itself a reporting utility, the ID equals its Utility ID."""@en ;
+    skos:notation "Ownership ID" .
+eia:ownerStreetAddress a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:string ;
+    rdfs:label "owner street address"@en ; skos:notation "Owner Street Address" .
+eia:ownerCity a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:string ;
+    rdfs:label "owner city"@en ; skos:notation "Owner City" .
+eia:ownerState a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:string ;
+    rdfs:label "owner state"@en ; skos:notation "Owner State" .
+eia:ownerZip a owl:DatatypeProperty ;
+    rdfs:domain eia:OwnershipInterest ; rdfs:range xsd:string ;
+    rdfs:label "owner ZIP code"@en ; skos:notation "Owner Zip" .
+
+# Boiler
+eia:boilerId a owl:DatatypeProperty ;
+    rdfs:domain eia:EnvironmentalEquipment ; rdfs:range xsd:string ;
+    rdfs:label "boiler ID"@en ; skos:notation "Boiler ID" .
+eia:newSourceReview a owl:DatatypeProperty ;
+    rdfs:domain eia:EnvironmentalEquipment ; rdfs:range xsd:string ;
+    rdfs:label "new source review"@en ;
+    rdfs:comment """"Y" if the boiler was subject to a New Source Review permit under the Clean Air Act, otherwise "N"."""@en ;
+    skos:notation "New Source Review" .
+
+# 7. Schedules 
+# Properties without rdfs:domain: several are attached to the generator IRI
+# from supplementary sheets or are shared by several equipment types.
+
+# Links
+eia:feedsGenerator a owl:ObjectProperty ;
+    rdfs:label "feeds generator"@en ;
+    rdfs:comment """Links a boiler to a generator it supplies with steam (Schedule 6A boiler/generator association)."""@en .
+eia:hasCoolingSystem a owl:ObjectProperty ;
+    rdfs:label "has cooling system"@en ;
+    rdfs:comment """Links a boiler to a cooling system that serves it."""@en .
+eia:hasParticulateControl a owl:ObjectProperty ;
+    rdfs:label "has particulate matter control"@en ;
+    rdfs:comment """Links a boiler to a particulate matter control that serves it."""@en .
+eia:hasSO2Control a owl:ObjectProperty ;
+    rdfs:label "has sulfur dioxide control"@en ;
+    rdfs:comment """Links a boiler to a sulfur dioxide control that serves it."""@en .
+eia:hasNOxControl a owl:ObjectProperty ;
+    rdfs:label "has nitrogen oxide control"@en ;
+    rdfs:comment """Links a boiler to a nitrogen oxide control that serves it."""@en .
+eia:hasMercuryControl a owl:ObjectProperty ;
+    rdfs:label "has mercury control"@en ;
+    rdfs:comment """Links a boiler to a mercury control that serves it."""@en .
+eia:hasStackFlue a owl:ObjectProperty ;
+    rdfs:label "has stack or flue"@en ;
+    rdfs:comment """Links a boiler to a stack or flue through which its flue gas leaves."""@en .
+eia:partOfParticulateControl a owl:ObjectProperty ;
+    rdfs:label "part of particulate matter control"@en ;
+    rdfs:comment """Links a piece of emission control equipment to the particulate matter control it belongs to."""@en .
+eia:partOfSO2Control a owl:ObjectProperty ;
+    rdfs:label "part of sulfur dioxide control"@en ;
+    rdfs:comment """Links a piece of emission control equipment to the sulfur dioxide control it belongs to."""@en .
+eia:partOfNOxControl a owl:ObjectProperty ;
+    rdfs:label "part of nitrogen oxide control"@en ;
+    rdfs:comment """Links a piece of emission control equipment to the nitrogen oxide control it belongs to."""@en .
+eia:partOfMercuryControl a owl:ObjectProperty ;
+    rdfs:label "part of mercury control"@en ;
+    rdfs:comment """Links a piece of emission control equipment to the mercury control it belongs to."""@en .
+eia:directlySupportsGenerator a owl:ObjectProperty ;
+    rdfs:label "directly supports generator"@en ;
+    rdfs:comment """Links an energy storage unit to a generator it is dedicated to (firming or storing its excess generation)."""@en ;
+    skos:notation "Direct Support Plant ID 1" , "Direct Support Gen ID 1" .
+
+# Identifiers and repeating groups
+eia:coolingId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "cooling ID"@en ; skos:notation "Cooling ID" .
+eia:controlId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "control ID"@en ;
+    rdfs:comment """Identifier of a particulate matter, sulfur dioxide, nitrogen oxide or mercury control within its plant."""@en ;
+    skos:notation "Particulate Matter Control ID" , "SO2 Control ID" , "NOx Control ID" , "Mercury Control ID" .
+eia:stackFlueId a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "stack or flue ID"@en ; skos:notation "Stack or Flue ID" .
+eia:steamPlantType a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "steam plant type"@en ;
+    rdfs:comment """1 = combustible-fueled steam-electric capacity of 100 MW or more; 2 = 10 MW or more but less than 100 MW; 3 = nuclear, combined cycle without duct firing or solar thermal steam capacity of 100 MW or more; 4 = other plants. Determines which parts of Schedule 6 the plant reports."""@en ;
+    skos:notation "Steam Plant Type" .
+eia:startupSource a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "startup energy source code"@en ;
+    rdfs:comment """Energy source code used to start the generator (up to four per generator)."""@en ;
+    skos:notation "Startup Source 1" , "Startup Source 2" , "Startup Source 3" , "Startup Source 4" .
+eia:cofireEnergySource a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "cofire energy source code"@en ;
+    rdfs:comment """Energy source code the generator can burn at the same time as others (up to six per generator)."""@en ;
+    skos:notation "Cofire Energy Source 1" , "Cofire Energy Source 2" , "Cofire Energy Source 3" ,
+                  "Cofire Energy Source 4" , "Cofire Energy Source 5" , "Cofire Energy Source 6" .
+eia:firingType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "firing type code"@en ;
+    rdfs:comment """Firing type of a boiler, e.g. "TF" tangential, "WF" wall-fired, "CY" cyclone, "FB" fluidized bed (up to three per boiler)."""@en ;
+    skos:notation "Firing Type 1" , "Firing Type 2" , "Firing Type 3" .
+eia:primaryFuel a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "primary fuel code"@en ;
+    rdfs:comment """Energy source code of a primary fuel of a boiler (up to four per boiler)."""@en ;
+    skos:notation "Primary Fuel 1" , "Primary Fuel 2" , "Primary Fuel 3" , "Primary Fuel 4" .
+eia:so2ExistingStrategy a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "existing sulfur dioxide control strategy"@en ;
+    skos:notation "Sulfur Dioxide Control Existing Strategy 1" , "Sulfur Dioxide Control Existing Strategy 2" , "Sulfur Dioxide Control Existing Strategy 3" .
+eia:so2ProposedStrategy a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "proposed sulfur dioxide control strategy"@en ;
+    skos:notation "Sulfur Dioxide Control Proposed Strategy 1" , "Sulfur Dioxide Control Proposed Strategy 2" , "Sulfur Dioxide Control Proposed Strategy 3" .
+eia:noxExistingStrategy a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "existing nitrogen oxide control strategy"@en ;
+    skos:notation "Nitrogen Oxide Control Existing Strategy 1" , "Nitrogen Oxide Control Existing Strategy 2" , "Nitrogen Oxide Control Existing Strategy 3" .
+eia:noxProposedStrategy a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "proposed nitrogen oxide control strategy"@en ;
+    skos:notation "Nitrogen Oxide Control Proposed Strategy 1" , "Nitrogen Oxide Control Proposed Strategy 2" , "Nitrogen Oxide Control Proposed Strategy 3" .
+eia:mercuryExistingStrategy a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "existing mercury control strategy"@en ;
+    skos:notation "Mercury Control Existing Strategy 1" , "Mercury Control Existing Strategy 2" , "Mercury Control Existing Strategy 3" .
+eia:mercuryProposedStrategy a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "proposed mercury control strategy"@en ;
+    skos:notation "Mercury Control Proposed Strategy 1" , "Mercury Control Proposed Strategy 2" , "Mercury Control Proposed Strategy 3" .
+eia:coolingType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "cooling type code"@en ;
+    rdfs:comment """Type of a cooling system, e.g. once-through or recirculating (up to four per system)."""@en ;
+    skos:notation "Cooling Type 1" , "Cooling Type 2" , "Cooling Type 3" , "Cooling Type 4" .
+eia:towerType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "cooling tower type code"@en ;
+    skos:notation "Tower Type 1" , "Tower Type 2" , "Tower Type 3" , "Tower Type 4" .
+eia:collectorType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "particulate collector type code"@en ;
+    rdfs:comment """Type of a particulate matter control, e.g. "BP" pulse baghouse, "EK" cold-side electrostatic precipitator (up to three per control)."""@en ;
+    skos:notation "Collector Type 1" , "Collector Type 2" , "Collector Type 3" .
+eia:so2ControlType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "sulfur dioxide control type code"@en ;
+    rdfs:comment """Type of a sulfur dioxide control, e.g. "SP" spray type wet scrubber, "SD" spray dryer, "DSI" dry sorbent injection (up to four per control)."""@en ;
+    skos:notation "SO2 Type 1" , "SO2 Type 2" , "SO2 Type 3" , "SO2 Type 4" .
+eia:sorbentType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "sorbent type code"@en ;
+    rdfs:comment """Sorbent used by a sulfur dioxide control, e.g. "LS" limestone, "LI" lime, "TR" trona (up to four per control)."""@en ;
+    skos:notation "Sorbent Type 1" , "Sorbent Type 2" , "Sorbent Type 3" , "Sorbent Type 4" .
+eia:equipmentTypeName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "emission control equipment type"@en ;
+    rdfs:comment """Readable name of the equipment type code (eia:equipmentType), e.g. "Selective catalytic reduction"."""@en .
+
+# Datatype properties by schedule
+eia:inServiceMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "in-service month"@en ;
+    rdfs:comment """Month in which the boiler, cooling system, stack or flue, or emission control equipment entered service."""@en ;
+    skos:notation "Inservice Month" .
+eia:inServiceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "in-service year"@en ;
+    rdfs:comment """Year in which the boiler, cooling system, stack or flue, or emission control equipment entered service."""@en ;
+    skos:notation "Inservice Year" .
+eia:equipmentRetirementMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "retirement month (equipment)"@en ;
+    rdfs:comment """Month in which a boiler or emission control equipment was retired."""@en ;
+    skos:notation "Retirement Month" .
+eia:equipmentRetirementYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "retirement year (equipment)"@en ;
+    rdfs:comment """Year in which a boiler or emission control equipment was retired."""@en ;
+    skos:notation "Retirement Year" .
+eia:equipmentStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "equipment status code"@en ;
+    rdfs:comment """Status code of a cooling system, stack or flue, or emission control equipment (e.g. "OP" operating, "SB" standby, "OS" out of service, "RE" retired, "CN" cancelled)."""@en ;
+    skos:notation "Status" .
+eia:totalCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "total cost (thousand dollars)"@en ;
+    rdfs:comment """Total installed cost of the cooling system, flue gas desulfurization unit or emission control equipment, in thousands of US dollars."""@en ;
+    skos:notation "Total Cost (Thousand Dollars)" .
+
+# Generator (generator schedule)
+eia:ductBurners a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "duct burners"@en ;
+    rdfs:comment """"Y" if the combined-cycle steam part has duct burners for supplementary firing, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Duct Burners" .
+eia:canBypassHRSG a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "can bypass heat recovery steam generator"@en ;
+    rdfs:comment """"Y" if the combustion turbine can operate while bypassing the heat recovery steam generator, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Can Bypass Heat Recovery Steam Generator?" .
+eia:rtoIsoLmpNode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "RTO/ISO LMP node designation"@en ;
+    rdfs:comment """Locational marginal price node of the generator in the market of its regional transmission organisation or independent system operator."""@en ;
+    skos:notation "RTO/ISO LMP Node Designation" .
+eia:rtoIsoLocationDesignation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "RTO/ISO location designation for wholesale sales reporting"@en ;
+    rdfs:comment """Location designation under which wholesale sales of the generator are reported to the Federal Energy Regulatory Commission."""@en ;
+    skos:notation "RTO/ISO Location Designation for Reporting Wholesale Sales Data to FERC" .
+eia:uprateOrDerateCompleted a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "uprate or derate completed during year"@en ;
+    rdfs:comment """"Y" if a capacity uprate or derate of the generator was completed during the survey year, "N" if not."""@en ;
+    skos:notation "Uprate or Derate Completed During Year" .
+eia:uprateOrDerateMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "month uprate or derate completed"@en ;
+    skos:notation "Month Uprate or Derate Completed" .
+eia:uprateOrDerateYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "year uprate or derate completed"@en ;
+    skos:notation "Year Uprate or Derate Completed" .
+eia:toppingOrBottoming a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "topping or bottoming cycle"@en ;
+    rdfs:comment """For a generator in a combined heat and power system: "T" topping cycle, "B" bottoming cycle, "X" not applicable."""@en ;
+    skos:notation "Topping or Bottoming" .
+eia:numberOfTurbinesOrBuoys a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "turbines or hydrokinetic buoys"@en ;
+    rdfs:comment """Number of turbines or hydrokinetic buoys of the generator, as reported on the generator schedule."""@en ;
+    skos:notation "Turbines or Hydrokinetic Buoys" .
+eia:timeColdShutdownToFullLoad a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "time from cold shutdown to full load"@en ;
+    rdfs:comment """"10M" up to 10 minutes, "1H" 10 minutes to 1 hour, "12H" 1 to 12 hours, "OVER" more than 12 hours."""@en ;
+    skos:notation "Time from Cold Shutdown to Full Load" .
+eia:fluidizedBedTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "fluidized bed technology"@en ;
+    rdfs:comment """"Y" if the generator uses fluidized bed combustion, "N" if not."""@en ;
+    skos:notation "Fluidized Bed Technology?" .
+eia:pulverizedCoalTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "pulverized coal technology"@en ;
+    rdfs:comment """"Y" if the generator uses pulverized coal combustion, "N" if not."""@en ;
+    skos:notation "Pulverized Coal Technology?" .
+eia:stokerTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "stoker technology"@en ;
+    rdfs:comment """"Y" if the generator uses stoker combustion, "N" if not."""@en ;
+    skos:notation "Stoker Technology?" .
+eia:otherCombustionTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "other combustion technology"@en ;
+    rdfs:comment """"Y" if the generator uses another solid-fuel combustion technology, "N" if not."""@en ;
+    skos:notation "Other Combustion Technology?" .
+eia:subcriticalTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "subcritical technology"@en ;
+    rdfs:comment """"Y" if the steam cycle of the generator is subcritical, "N" if not."""@en ;
+    skos:notation "Subcritical Technology?" .
+eia:supercriticalTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "supercritical technology"@en ;
+    rdfs:comment """"Y" if the steam cycle of the generator is supercritical, "N" if not."""@en ;
+    skos:notation "Supercritical Technology?" .
+eia:ultrasupercriticalTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "ultrasupercritical technology"@en ;
+    rdfs:comment """"Y" if the steam cycle of the generator is ultrasupercritical, "N" if not."""@en ;
+    skos:notation "Ultrasupercritical Technology?" .
+eia:plannedSummerUprateMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "planned net summer capacity uprate (MW)"@en ;
+    skos:notation "Planned Net Summer Capacity Uprate (MW)" .
+eia:plannedWinterUprateMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "planned net winter capacity uprate (MW)"@en ;
+    skos:notation "Planned Net Winter Capacity Uprate (MW)" .
+eia:plannedUprateMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "planned uprate month"@en ;
+    skos:notation "Planned Uprate Month" .
+eia:plannedUprateYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "planned uprate year"@en ;
+    skos:notation "Planned Uprate Year" .
+eia:plannedSummerDerateMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "planned net summer capacity derate (MW)"@en ;
+    skos:notation "Planned Net Summer Capacity Derate (MW)" .
+eia:plannedWinterDerateMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "planned net winter capacity derate (MW)"@en ;
+    skos:notation "Planned Net Winter Capacity Derate (MW)" .
+eia:plannedDerateMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "planned derate month"@en ;
+    skos:notation "Planned Derate Month" .
+eia:plannedDerateYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "planned derate year"@en ;
+    skos:notation "Planned Derate Year" .
+eia:plannedRepowerMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "planned repower month"@en ;
+    rdfs:comment """Month of a planned repowering of the generator."""@en ;
+    skos:notation "Planned Repower Month" .
+eia:plannedRepowerYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "planned repower year"@en ;
+    rdfs:comment """Year of a planned repowering of the generator."""@en ;
+    skos:notation "Planned Repower Year" .
+eia:otherPlannedModifications a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "other planned modifications"@en ;
+    rdfs:comment """"Y" if other modifications of the generator are planned, "N" if not."""@en ;
+    skos:notation "Other Planned Modifications?" .
+eia:otherModificationsMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "other modifications month"@en ;
+    skos:notation "Other Modifications Month" .
+eia:otherModificationsYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "other modifications year"@en ;
+    skos:notation "Other Modifications Year" .
+eia:switchBetweenOilAndGas a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "can switch between oil and natural gas"@en ;
+    rdfs:comment """"Y" if the generator can switch between oil and natural gas, "N" if not, "U" unknown."""@en ;
+    skos:notation "Switch Between Oil and Natural Gas?" .
+eia:previouslyCanceled a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "previously canceled"@en ;
+    rdfs:comment """For a proposed generator: "Y" if the project had been reported as cancelled before, "N" if not."""@en ;
+    skos:notation "Previously Canceled" .
+
+# Plant
+eia:fercCogenerationDocket a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "FERC cogeneration docket number"@en ;
+    skos:notation "FERC Cogeneration Docket Number" .
+eia:fercSmallPowerProducerDocket a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "FERC small power producer docket number"@en ;
+    skos:notation "FERC Small Power Producer Docket Number" .
+eia:fercExemptWholesaleGeneratorDocket a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "FERC exempt wholesale generator docket number"@en ;
+    skos:notation "FERC Exempt Wholesale Generator Docket Number" .
+eia:transmissionOwnerState a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "transmission or distribution system owner state"@en ;
+    rdfs:comment """State of the owner of the transmission or distribution system the plant is connected to."""@en ;
+    skos:notation "Transmission or Distribution System Owner State" .
+eia:pipelineNotes a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "pipeline notes"@en ;
+    rdfs:comment """Free-text notes of the respondent on the natural gas supply of the plant."""@en ;
+    skos:notation "Pipeline Notes" .
+
+# Wind
+eia:windQualityClass a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "wind quality class"@en ;
+    rdfs:comment """Wind quality class of the turbines: 1 high wind (10 m/s annual average), 2 medium (8.5 m/s), 3 low (7.5 m/s), 4 very low (6 m/s)."""@en ;
+    skos:notation "Wind Quality Class" .
+
+# Solar
+eia:lensesMirrors a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "lenses or mirrors"@en ;
+    rdfs:comment """"Y" if the solar generator concentrates light with lenses or mirrors, "N" if not."""@en ;
+    skos:notation "Lenses / Mirrors?" .
+eia:bifacial a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "bifacial panels"@en ;
+    rdfs:comment """"Y" if the solar generator uses bifacial panels, "N" if not."""@en ;
+    skos:notation "Bifacial?" .
+eia:eastWestFixedTilt a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "east-west fixed tilt"@en ;
+    rdfs:comment """"Y" if the panels are mounted east-west at a fixed tilt, "N" if not."""@en ;
+    skos:notation "East West Fixed Tilt?" .
+eia:parabolicTrough a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "parabolic trough"@en ;
+    rdfs:comment """"Y" if the solar thermal generator uses parabolic troughs, "N" if not."""@en ;
+    skos:notation "Parabolic Trough?" .
+eia:linearFresnel a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "linear Fresnel"@en ;
+    rdfs:comment """"Y" if the solar thermal generator uses linear Fresnel reflectors, "N" if not."""@en ;
+    skos:notation "Linear Fresnel?" .
+eia:powerTower a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "power tower"@en ;
+    rdfs:comment """"Y" if the solar thermal generator uses a power tower, "N" if not."""@en ;
+    skos:notation "Power Tower?" .
+eia:dishEngine a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "dish engine"@en ;
+    rdfs:comment """"Y" if the solar thermal generator uses dish engines, "N" if not."""@en ;
+    skos:notation "Dish Engine?" .
+eia:otherSolarTechnology a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "other solar technology"@en ;
+    rdfs:comment """"Y" if the solar generator uses another technology, "N" if not."""@en ;
+    skos:notation "Other Solar Technology?" .
+eia:azimuthAngle a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG ;
+    rdfs:label "azimuth angle"@en ;
+    rdfs:comment """Azimuth angle of fixed-tilt or single-axis panels in degrees."""@en ;
+    skos:notation "Azimuth Angle" .
+eia:tiltAngle a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG ;
+    rdfs:label "tilt angle"@en ;
+    rdfs:comment """Tilt angle of fixed-tilt or single-axis panels in degrees."""@en ;
+    skos:notation "Tilt Angle" .
+eia:dcNetCapacityMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "DC net capacity (MW)"@en ;
+    rdfs:comment """Direct-current net capacity of the solar generator in megawatts."""@en ;
+    skos:notation "DC Net Capacity (MW)" .
+eia:thinFilmASi a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "thin-film (A-Si)"@en ;
+    rdfs:comment """"Y" if the solar generator uses amorphous silicon thin-film panels, "N" if not."""@en ;
+    skos:notation "Thin-Film (A-Si)?" .
+eia:thinFilmCIGS a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "thin-film (CIGS)"@en ;
+    rdfs:comment """"Y" if the solar generator uses copper indium gallium selenide thin-film panels, "N" if not."""@en ;
+    skos:notation "Thin-Film (CIGS)?" .
+eia:thinFilmOther a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "thin-film (other)"@en ;
+    rdfs:comment """"Y" if the solar generator uses other thin-film panels, "N" if not."""@en ;
+    skos:notation "Thin-Film (Other)?" .
+eia:otherPanelMaterials a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "other panel materials"@en ;
+    rdfs:comment """"Y" if the solar generator uses panels of other materials, "N" if not."""@en ;
+    skos:notation "Other Materials?" .
+eia:netMeteringAgreement a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "net metering agreement"@en ;
+    rdfs:comment """"Y" if the output is part of a net metering agreement, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Net Metering Agreement?" .
+eia:netMeteringDCCapacityMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "net metering DC capacity (MW)"@en ;
+    skos:notation "Net Metering DC Capacity (MW)" .
+eia:virtualNetMeteringAgreement a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "virtual net metering agreement"@en ;
+    rdfs:comment """"Y" if the output is part of a virtual net metering agreement, "N" if not, "X" if not applicable."""@en ;
+    skos:notation "Virtual Net Metering Agreement?" .
+eia:virtualNetMeteringDCCapacityMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "virtual net metering DC capacity (MW)"@en ;
+    skos:notation "Virtual Net Metering DC Capacity (MW)" .
+
+# Energy storage
+eia:maximumChargeRateMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "maximum charge rate (MW)"@en ;
+    skos:notation "Maximum Charge Rate (MW)" .
+eia:maximumDischargeRateMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "maximum discharge rate (MW)"@en ;
+    skos:notation "Maximum Discharge Rate (MW)" .
+eia:nameplateReactivePowerRating a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "nameplate reactive power rating"@en ;
+    skos:notation "Nameplate Reactive Power Rating" .
+eia:storageEnclosureType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "storage enclosure type"@en ;
+    rdfs:comment """Code of the enclosure in which the storage unit is housed."""@en ;
+    skos:notation "Storage Enclosure Type" .
+eia:usedForArbitrage a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for arbitrage"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Arbitrage" .
+eia:usedForFrequencyRegulation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for frequency regulation"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Frequency Regulation" .
+eia:usedForLoadFollowing a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for load following"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Load Following" .
+eia:usedForRampingSpinningReserve a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for ramping or spinning reserve"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Ramping / Spinning Reserve" .
+eia:usedForCoLocatedRenewableFirming a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for co-located renewable firming"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Co-Located Renewable Firming" .
+eia:usedForTransmissionDistributionDeferral a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for transmission and distribution deferral"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Transmission and Distribution Deferral" .
+eia:usedForSystemPeakShaving a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for system peak shaving"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "System Peak Shaving" .
+eia:usedForLoadManagement a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for load management"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Load Management" .
+eia:usedForVoltageSupport a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for voltage or reactive power support"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Voltage or Reactive Power Support" .
+eia:usedForBackupPower a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for backup power"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Backup Power" .
+eia:usedForExcessWindSolarGeneration a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "used for excess wind and solar generation"@en ;
+    rdfs:comment """Storage application: "PR" primary application, "Y" served this application during the year, "N" not."""@en ;
+    skos:notation "Excess Wind and Solar Generation" .
+eia:acCoupled a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "AC coupled"@en ;
+    rdfs:comment """"Y" if the storage unit is AC-coupled with another generator."""@en ;
+    skos:notation "AC Coupled" .
+eia:dcCoupled a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "DC coupled"@en ;
+    rdfs:comment """"Y" if the storage unit is DC-coupled with another generator."""@en ;
+    skos:notation "DC Coupled" .
+eia:dcTightlyCoupled a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "DC tightly coupled"@en ;
+    rdfs:comment """"Y" if the storage unit is tightly DC-coupled with another generator."""@en ;
+    skos:notation "DC Tightly Coupled" .
+eia:independentStorage a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "independent (not coupled)"@en ;
+    rdfs:comment """"Y" if the storage unit is not coupled with another generator."""@en ;
+    skos:notation "Independent" .
+eia:directSupportOfAnotherUnit a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "direct support of another unit"@en ;
+    rdfs:comment """"Y" if the storage unit is intended for dedicated firming or for storing excess generation of other generators, "N" if not."""@en ;
+    skos:notation "Direct Support of Another Unit" .
+eia:supportsTransmissionDistributionAsset a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "supports a transmission or distribution asset"@en ;
+    rdfs:comment """"Y" if the storage unit is intended to support a specific substation, transmission or distribution asset, "N" if not."""@en ;
+    skos:notation "Support T&D Asset" .
+
+# Fuel switching (multifuel schedule)
+eia:switchWhenOperating a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "can switch fuels while operating"@en ;
+    rdfs:comment """"Y" if the generator can switch between oil and natural gas while operating, "N" if not."""@en ;
+    skos:notation "Switch When Operating?" .
+eia:netSummerCapacityNaturalGasMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "net summer capacity with natural gas (MW)"@en ;
+    skos:notation "Net Summer Capacity with Natural Gas (MW)" .
+eia:netWinterCapacityNaturalGasMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "net winter capacity with natural gas (MW)"@en ;
+    skos:notation "Net Winter Capacity with Natural Gas (MW)" .
+eia:netSummerCapacityOilMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "net summer capacity with oil (MW)"@en ;
+    skos:notation "Net Summer Capacity with Oil (MW)" .
+eia:netWinterCapacityOilMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "net winter capacity with oil (MW)"@en ;
+    skos:notation "Net Winter Capacity with Oil (MW)" .
+eia:timeToSwitchGasToOil a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "time to switch from gas to oil"@en ;
+    rdfs:comment """"1H" up to 1 hour, "6H" 1 to 6 hours, "24H" 6 to 24 hours, "72H" 24 to 72 hours, "OVER" more than 72 hours, "UNK" unknown."""@en ;
+    skos:notation "Time to Switch From Gas to Oil" .
+eia:timeToSwitchOilToGas a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "time to switch from oil to gas"@en ;
+    rdfs:comment """"1H" up to 1 hour, "6H" 1 to 6 hours, "24H" 6 to 24 hours, "72H" 24 to 72 hours, "OVER" more than 72 hours, "UNK" unknown."""@en ;
+    skos:notation "Time to Switch From Oil to Gas" .
+eia:factorsLimitSwitching a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "factors limit fuel switching"@en ;
+    rdfs:comment """"Y" if factors limit the ability of the generator to switch between oil and natural gas, "N" if not."""@en ;
+    skos:notation "Factors that Limit Switching?" .
+eia:switchingLimitedByStorage a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "fuel switching limited by fuel storage"@en ;
+    rdfs:comment """"Y" if limited on-site fuel storage limits switching between oil and natural gas."""@en ;
+    skos:notation "Storage Limits?" .
+eia:switchingLimitedByAirPermit a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "fuel switching limited by air permit"@en ;
+    rdfs:comment """"Y" if air permit limits restrict switching between oil and natural gas."""@en ;
+    skos:notation "Air Permit Limits?" .
+eia:switchingLimitedByOther a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "fuel switching limited by other factors"@en ;
+    rdfs:comment """"Y" if other factors limit switching between oil and natural gas."""@en ;
+    skos:notation "Other Limits?" .
+
+# Boiler
+eia:newSourceReviewPermit a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "new source review permit number"@en ;
+    skos:notation "New Source Review Permit" .
+eia:newSourceReviewMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "new source review month"@en ;
+    skos:notation "New Source Review Month" .
+eia:newSourceReviewYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "new source review year"@en ;
+    skos:notation "New Source Review Year" .
+eia:sulfurRegulation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "sulfur dioxide regulation level"@en ;
+    rdfs:comment """Level of the most stringent sulfur dioxide regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown."""@en ;
+    skos:notation "Regulation Sulfur" .
+eia:sulfurStandardRate a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "sulfur dioxide standard rate"@en ;
+    rdfs:comment """Numeric limit of the most stringent sulfur dioxide regulation, in the unit given by eia:sulfurStandardUnit."""@en ;
+    skos:notation "Standard Sulfur Rate" .
+eia:sulfurStandardPercentScrubbed a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "sulfur dioxide standard percent scrubbed"@en ;
+    skos:notation "Standard Sulfur Percent Scrubbed" .
+eia:sulfurStandardUnit a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "sulfur dioxide standard unit"@en ;
+    rdfs:comment """Unit code of the sulfur dioxide standard rate."""@en ;
+    skos:notation "Unit Sulfur" .
+eia:sulfurStandardPeriod a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "sulfur dioxide standard period"@en ;
+    rdfs:comment """Averaging period code of the sulfur dioxide standard."""@en ;
+    skos:notation "Period Sulfur" .
+eia:sulfurComplianceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "sulfur dioxide compliance year"@en ;
+    skos:notation "Compliance Year Sulfur" .
+eia:nitrogenRegulation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "nitrogen oxide regulation level"@en ;
+    rdfs:comment """Level of the most stringent nitrogen oxide regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown."""@en ;
+    skos:notation "Regulation Nitrogen" .
+eia:nitrogenStandardRate a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "nitrogen oxide standard rate"@en ;
+    rdfs:comment """Numeric limit of the most stringent nitrogen oxide regulation, in the unit given by eia:nitrogenStandardUnit."""@en ;
+    skos:notation "Standard Nitrogen Rate" .
+eia:nitrogenStandardUnit a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "nitrogen oxide standard unit"@en ;
+    skos:notation "Unit Nitrogen" .
+eia:nitrogenStandardPeriod a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "nitrogen oxide standard period"@en ;
+    skos:notation "Period Nitrogen" .
+eia:nitrogenComplianceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "nitrogen oxide compliance year"@en ;
+    skos:notation "Compliance Year Nitrogen" .
+eia:particulateRegulation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "particulate matter regulation level"@en ;
+    rdfs:comment """Level of the most stringent particulate matter regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown."""@en ;
+    skos:notation "Regulation Particulate" .
+eia:particulateStandardRate a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "particulate matter standard rate"@en ;
+    rdfs:comment """Numeric limit of the most stringent particulate matter regulation, in the unit given by eia:particulateStandardUnit."""@en ;
+    skos:notation "Standard Particulate Rate" .
+eia:particulateStandardUnit a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "particulate matter standard unit"@en ;
+    skos:notation "Unit Particulate" .
+eia:particulateStandardPeriod a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "particulate matter standard period"@en ;
+    skos:notation "Period Particulate" .
+eia:particulateComplianceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "particulate matter compliance year"@en ;
+    skos:notation "Compliance Year Particulate" .
+eia:mercuryRegulation a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "mercury regulation level"@en ;
+    rdfs:comment """Level of the most stringent mercury regulation under which the boiler operates: "FD" federal, "ST" state, "LO" local, "NA" unavailable or unknown."""@en ;
+    skos:notation "Regulation Mercury" .
+eia:mercuryComplianceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "mercury compliance year"@en ;
+    skos:notation "Compliance Year Mercury" .
+eia:heatRecoverySteamGenerator a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "heat recovery steam generator"@en ;
+    rdfs:comment """"Y" if the boiler is a heat recovery steam generator, "N" if not."""@en ;
+    skos:notation "HRSG" .
+eia:maxSteamFlow a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "maximum steam flow (thousand pounds per hour)"@en ;
+    skos:notation "Max Steam Flow (Thousand Pounds per Hour)" .
+eia:firingRateCoal a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "firing rate using coal (0.1 tons per hour)"@en ;
+    rdfs:comment """Design firing rate when burning coal, in tenths of short tons per hour."""@en ;
+    skos:notation "Firing Rate Using Coal (0.1 Tons per Hour)" .
+eia:firingRatePetroleum a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "firing rate using petroleum (0.1 barrels per hour)"@en ;
+    rdfs:comment """Design firing rate when burning petroleum, in tenths of barrels per hour."""@en ;
+    skos:notation "Firing Rate Using Petroleum (0.1 Barrels per Hour)" .
+eia:firingRateGas a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "firing rate using gas (0.1 Mcf per hour)"@en ;
+    rdfs:comment """Design firing rate when burning gas, in tenths of thousand cubic feet per hour."""@en ;
+    skos:notation "Firing Rate Using Gas (0.1 MCF per Hour)" .
+eia:firingRateOtherFuels a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "firing rate using other fuels"@en ;
+    skos:notation "Firing Rate Using Other Fuels" .
+eia:wasteHeatInput a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "waste heat input (million Btu per hour)"@en ;
+    skos:notation "Waste Heat Input (Million BTU per Hour)" .
+eia:turndownRatio a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "turndown ratio"@en ;
+    rdfs:comment """Ratio of maximum to minimum firing rate of the boiler."""@en ;
+    skos:notation "Turndown Ratio" .
+eia:efficiencyFullLoad a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "efficiency at 100 % load"@en ;
+    rdfs:comment """Boiler efficiency in percent when burning at full load."""@en ;
+    skos:notation "Efficiency 100% Load" .
+eia:efficiencyHalfLoad a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "efficiency at 50 % load"@en ;
+    rdfs:comment """Boiler efficiency in percent when burning at half load."""@en ;
+    skos:notation "Efficiency 50% Load" .
+eia:airFlowFullLoadCFM a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "air flow at 100 % load (cubic feet per minute)"@en ;
+    skos:notation "Air Flow 100% Load (Cubic Feet per Minute)" .
+eia:wetOrDryBottom a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "wet or dry bottom"@en ;
+    rdfs:comment """"W" wet bottom (slag tanks at the furnace throat), "D" dry bottom."""@en ;
+    skos:notation "Wet Dry Bottom" .
+eia:flyAshReinjection a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "fly ash reinjection"@en ;
+    rdfs:comment """"Y" if the boiler reinjects fly ash, "N" if not."""@en ;
+    skos:notation "Fly Ash Reinjection" .
+
+# Cooling system
+eia:percentDryCooling a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "percent dry cooling"@en ;
+    rdfs:comment """Percent of the cooling load served by dry cooling components."""@en ;
+    skos:notation "Percent Dry Cooling" .
+eia:coolingWaterSource a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "cooling water source"@en ;
+    rdfs:comment """Name of the source of cooling water."""@en ;
+    skos:notation "Cooling Water Source" .
+eia:coolingWaterDischarge a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "cooling water discharge"@en ;
+    rdfs:comment """Name of the water body receiving the cooling water discharge."""@en ;
+    skos:notation "Cooling Water Discharge" .
+eia:coolingWaterSourceCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "cooling water source code"@en ;
+    skos:notation "Water Source Code" .
+eia:coolingWaterTypeCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "cooling water type code"@en ;
+    skos:notation "Water Type Code" .
+eia:intakeRateGPM a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "intake rate at 100 % (gallons per minute)"@en ;
+    skos:notation "Intake Rate at 100% (Gallons per Minute)" .
+eia:chlorineInServiceMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "chlorine equipment in-service month"@en ;
+    skos:notation "Chlorine Inservice Month" .
+eia:chlorineInServiceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "chlorine equipment in-service year"@en ;
+    skos:notation "Chlorine Inservice Year" .
+eia:pondInServiceMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "cooling pond in-service month"@en ;
+    skos:notation "Pond Inservice Month" .
+eia:pondInServiceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "cooling pond in-service year"@en ;
+    skos:notation "Pond Inservice Year" .
+eia:pondSurfaceAreaAcres a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:AC ;
+    rdfs:label "pond surface area (acres)"@en ;
+    skos:notation "Pond Surface Area (Acres)" .
+eia:pondVolumeAcreFeet a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:AC-FT ;
+    rdfs:label "pond volume (acre-feet)"@en ;
+    skos:notation "Pond Volume (Acre Feet)" .
+eia:towerInServiceMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "cooling tower in-service month"@en ;
+    skos:notation "Tower Inservice Month" .
+eia:towerInServiceYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "cooling tower in-service year"@en ;
+    skos:notation "Tower Inservice Year" .
+eia:towerWaterRateGPM a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "tower water rate (gallons per minute)"@en ;
+    skos:notation "Tower Water Rate (Gallons per Minute)" .
+eia:powerRequirementMW a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "power requirement (MW)"@en ;
+    rdfs:comment """Electric power used by the cooling system in megawatts."""@en ;
+    skos:notation "Power Requirement (MW)" .
+eia:pondCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "cost of ponds (thousand dollars)"@en ;
+    skos:notation "Cost Ponds (Thousand Dollars)" .
+eia:towerCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "cost of towers (thousand dollars)"@en ;
+    skos:notation "Cost Towers (Thousand Dollars)" .
+eia:chlorineEquipmentCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "cost of chlorine equipment (thousand dollars)"@en ;
+    skos:notation "Cost Chlorine Equipment (Thousand Dollars)" .
+eia:intakeDistanceShoreFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "intake distance from shore (feet)"@en ;
+    skos:notation "Intake Distance Shore (Feet)" .
+eia:outletDistanceShoreFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "outlet distance from shore (feet)"@en ;
+    skos:notation "Outlet Distance Shore (Feet)" .
+eia:intakeDistanceSurfaceFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "intake depth below surface (feet)"@en ;
+    skos:notation "Intake Distance Surface (Feet)" .
+eia:outletDistanceSurfaceFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "outlet depth below surface (feet)"@en ;
+    skos:notation "Outlet Distance Surface (Feet)" .
+
+# Particulate matter control (FGP)
+eia:coalAshSpecification a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "design coal ash content (percent)"@en ;
+    rdfs:comment """Design fuel specification for ash when burning coal or petroleum coke, percent by weight."""@en ;
+    skos:notation "Fuel Specification Ash Coal" .
+eia:petroleumAshSpecification a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "design petroleum ash content (percent)"@en ;
+    skos:notation "Fuel Specification Ash Petroleum" .
+eia:coalSulfurSpecification a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "design coal sulfur content (percent)"@en ;
+    rdfs:comment """Design fuel specification for sulfur when burning coal or petroleum coke, percent by weight."""@en ;
+    skos:notation "Fuel Specification Sulfur Coal" .
+eia:petroleumSulfurSpecification a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "design petroleum sulfur content (percent)"@en ;
+    skos:notation "Fuel Specification Sulfur Petroleum" .
+eia:collectionEfficiency a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "collection efficiency (percent)"@en ;
+    rdfs:comment """Particulate collection efficiency at full generator load, in percent."""@en ;
+    skos:notation "Collection Efficiency" .
+eia:particulateEmissionRateLbPerHour a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "particulate emission rate (pounds per hour)"@en ;
+    skos:notation "Emission Rate (Pounds per Hour)" .
+eia:gasExitRateCFM a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "flue gas exit rate (cubic feet per minute)"@en ;
+    skos:notation "Gas Exit Rate (Cubic Feet per Minute)" .
+eia:gasExitTemperatureF a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG_F ;
+    rdfs:label "flue gas exit temperature (Fahrenheit)"@en ;
+    skos:notation "Gas Exit Temperature (Fahrenheit)" .
+
+# Sulfur dioxide control (FGD)
+eia:byproductRecovery a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "byproduct recovery"@en ;
+    rdfs:comment """"Y" if the desulfurization unit recovers a salable byproduct, "N" if not."""@en ;
+    skos:notation "Byproduct Recovery?" .
+eia:pondLandfillRequirement a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "pond and landfill requirement (acre-feet per year)"@en ;
+    skos:notation "Pond Landfill Requirements (Acre Foot per Year)" .
+eia:sludgePond a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "sludge pond"@en ;
+    rdfs:comment """"Y" if the desulfurization unit has a sludge pond, "N" if not."""@en ;
+    skos:notation "Sludge Pond" .
+eia:sludgePondLined a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "sludge pond lined"@en ;
+    rdfs:comment """"Y" if the sludge pond is lined, "N" if not, "NA" not applicable."""@en ;
+    skos:notation "Sludge Pond Lined" .
+eia:flueGasBypass a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "flue gas can bypass the desulfurization unit"@en ;
+    rdfs:comment """"Y"/"N" as reported (the source also uses lower-case "y"/"n")."""@en ;
+    skos:notation "Flue Gas Bypass FGD?" .
+eia:fgdTrainsTotal a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "scrubber trains (total)"@en ;
+    rdfs:comment """Total number of scrubber trains of the desulfurization unit."""@en ;
+    skos:notation "FGD Trains Total" .
+eia:fgdTrainsFullLoad a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ;
+    rdfs:label "scrubber trains operated at full load"@en ;
+    skos:notation "FGD Trains 100%" .
+eia:sulfurRemovalEfficiency a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "sulfur dioxide removal efficiency (percent)"@en ;
+    rdfs:comment """Design sulfur dioxide removal efficiency at full load, in percent."""@en ;
+    skos:notation "Removal Efficiency of Sulfur" .
+eia:sulfurEmissionRateLbPerHour a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "sulfur dioxide emission rate (pounds per hour)"@en ;
+    skos:notation "Sulfur Emission Rate (Pounds per Hour)" .
+eia:flueGasEnteringPercent a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "flue gas entering the unit (percent of total)"@en ;
+    skos:notation "Flue Gas Entering FGD (Percent of Total)" .
+eia:structureCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "cost of structures (thousand dollars)"@en ;
+    skos:notation "Cost Structure (Thousand Dollars)" .
+eia:disposalCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "cost of disposal facilities (thousand dollars)"@en ;
+    skos:notation "Cost Disposal (Thousand Dollars)" .
+eia:otherCostThousandUSD a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "other costs (thousand dollars)"@en ;
+    skos:notation "Cost Other (Thousand Dollars)" .
+
+# Stack or flue
+eia:stackHeightFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "stack height (feet)"@en ;
+    skos:notation "Stack Height (Feet)" .
+eia:areaAtTopSqFt a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT2 ;
+    rdfs:label "area at top (square feet)"@en ;
+    skos:notation "Area at Top (Square Feet)" .
+eia:exitRateFullLoadCFM a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "exit rate at 100 % load (cubic feet per minute)"@en ;
+    skos:notation "Exit Rate 100% (Cubic Feet per Minute)" .
+eia:exitRateHalfLoadCFM a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "exit rate at 50 % load (cubic feet per minute)"@en ;
+    skos:notation "Exit Rate 50% (Cubic Feet per Minute)" .
+eia:exitTemperatureFullLoadF a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG_F ;
+    rdfs:label "exit temperature at 100 % load (Fahrenheit)"@en ;
+    skos:notation "Exit Temperature 100% (Fahrenheit)" .
+eia:exitTemperatureHalfLoadF a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG_F ;
+    rdfs:label "exit temperature at 50 % load (Fahrenheit)"@en ;
+    skos:notation "Exit Temperature 50% (Fahrenheit)" .
+eia:exitVelocityFullLoadFtPerSec a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT-PER-SEC ;
+    rdfs:label "exit velocity at 100 % load (feet per second)"@en ;
+    skos:notation "Exit Velocity 100% (Feet per Second)" .
+eia:exitVelocityHalfLoadFtPerSec a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT-PER-SEC ;
+    rdfs:label "exit velocity at 50 % load (feet per second)"@en ;
+    skos:notation "Exit Velocity 50% (Feet per Second)" .
+eia:exitTemperatureSummerF a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG_F ;
+    rdfs:label "exit temperature in summer (Fahrenheit)"@en ;
+    skos:notation "Exit Temperature Summer (Fahrenheit)" .
+eia:exitTemperatureWinterF a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:DEG_F ;
+    rdfs:label "exit temperature in winter (Fahrenheit)"@en ;
+    skos:notation "Exit Temperature Winter (Fahrenheit)" .
+eia:exitTemperatureMeasuredOrEstimated a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "exit temperature measured or estimated"@en ;
+    rdfs:comment """"M" measured, "E" estimated."""@en ;
+    skos:notation "Exit Temperature Measured or Estimated?" .
+
+# Emission control equipment
+eia:equipmentType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "emission control equipment type code"@en ;
+    rdfs:comment """Equipment type code; see eia:equipmentTypeName."""@en ;
+    skos:notation "Equipment Type" .
+eia:acidGasControl a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "acid gas control"@en ;
+    rdfs:comment """"Y" if the equipment controls acid (HCl) gas."""@en ;
+    skos:notation "Acid Gas Control?" .

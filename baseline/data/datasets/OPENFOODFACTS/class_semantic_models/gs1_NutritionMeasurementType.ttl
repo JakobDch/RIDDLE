@@ -1,0 +1,28 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix offext: <https://world.openfoodfacts.org/oriont-off-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Nutrition Measurement Type
+# comment: A class providing nutritional value and intake percent.
+# every gs1:NutritionMeasurementType is also a: gs1:QuantitativeValue, voc2:NutritionMeasurementType, voc2:QuantitativeValue, voc:NutritionMeasurementType, voc:QuantitativeValue
+gs1:NutritionMeasurementType a owl:Class ;
+    gs1:unitCode xsd:string ;
+    gs1:value xsd:float ;
+    offext:hasNutrientKey xsd:string ;
+    offext:hasValueModifier xsd:string .
+
+# gs1:unitCode
+#   label: Measurement Unit
+#   comment: A string value indicating a Measurement Unit from UN/ECE Recommendation 20, Units of Measure used in International Trade e.g. GRM = gram - see http://www.unece.org/fileadmin/DAM/cefact/recommendations/rec20/rec20_rev3_Annex3e.pdf
+# gs1:value
+#   label: Measurement Value
+#   comment: A floating-point numeric value that is qualified by the corresponding measurement unit code - see gs1:unitCode
+# offext:hasNutrientKey
+#   label: has nutrient key
+#   comment: Open Food Facts identifier of the nutrient (e.g. 'saturated-fat', 'energy-kcal', 'added-sugars').
+# offext:hasValueModifier
+#   label: has value modifier
+#   comment: Qualifier of the value: '<' or '≤' (less than), '>' or '≥' (more than), '~' (approximate).

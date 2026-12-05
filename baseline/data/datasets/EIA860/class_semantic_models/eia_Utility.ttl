@@ -1,0 +1,48 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: utility
+# comment: The utility company obligated to report on EIA Form 860, identified by Utility ID.
+eia:Utility a owl:Class ;
+    eia:assetManagerOfPlants xsd:string ;
+    eia:city xsd:string ;
+    eia:entityType xsd:string ;
+    eia:entityTypeName xsd:string ;
+    eia:operatorOfPlants xsd:string ;
+    eia:otherRelationshipsWithPlants xsd:string ;
+    eia:ownerOfPlants xsd:string ;
+    eia:state xsd:string ;
+    eia:streetAddress xsd:string ;
+    eia:utilityId xsd:integer ;
+    eia:zip xsd:string ;
+    rdfs:label xsd:string .
+
+# eia:assetManagerOfPlants
+#   label: asset manager of plants reported on form
+#   comment: "Y" if the utility is asset manager of plants reported on the form; absent otherwise.
+# eia:city
+#   label: city
+# eia:entityType
+#   label: entity type
+# eia:entityTypeName
+#   label: entity type name
+#   comment: Readable name of the entity type code (eia:entityType): cooperative, federal, investor-owned, municipal, political subdivision, independent power producer or qualifying facility, state, commercial, industrial.
+# eia:operatorOfPlants
+#   label: operator of plants reported on form
+#   comment: "Y" if the utility operates plants reported on the form; absent otherwise.
+# eia:otherRelationshipsWithPlants
+#   label: other relationships with plants reported on form
+#   comment: "Y" if the utility has another relationship with plants reported on the form; absent otherwise.
+# eia:ownerOfPlants
+#   label: owner of plants reported on form
+#   comment: "Y" if the utility owns plants reported on the form; absent otherwise.
+# eia:state
+#   label: state
+# eia:streetAddress
+#   label: street address
+# eia:utilityId
+#   label: utility ID
+# eia:zip
+#   label: ZIP code
