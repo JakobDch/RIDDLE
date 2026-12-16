@@ -1,0 +1,75 @@
+@prefix eiastat: <https://www.eia.gov/ontology/eia-stats#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Concept
+# comment: An idea or notion; a unit of thought.
+skos:Concept a owl:Class ;
+    eiastat:eia860Code xsd:string ;
+    eiastat:isAggregate xsd:boolean ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string ;
+    skos:scopeNote xsd:string ;
+    skos:broadMatch skos:Concept ;
+    skos:broader skos:Concept ;
+    skos:broaderTransitive skos:Concept ;
+    skos:closeMatch skos:Concept ;
+    skos:exactMatch skos:Concept ;
+    skos:inScheme skos:ConceptScheme ;
+    skos:mappingRelation skos:Concept ;
+    skos:narrowMatch skos:Concept ;
+    skos:narrower skos:Concept ;
+    skos:narrowerTransitive skos:Concept ;
+    skos:semanticRelation skos:Concept .
+
+# eiastat:eia860Code
+#   label: corresponding EIA-860 code
+#   comment: The energy source code that the eia860 register uses for the same fact.
+# eiastat:isAggregate
+#   label: is aggregate code
+#   comment: True when the code is a sum over other codes of the same scheme (US, TOT, ALL, 99, ...).
+# skos:notation
+#   label: notation
+#   comment: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme.
+# skos:prefLabel
+#   label: preferred label
+#   comment: A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.
+# skos:scopeNote
+#   label: scope note
+#   comment: A note that helps to clarify the meaning and/or the use of a concept.
+# skos:broadMatch
+#   label: has broader match
+#   comment: skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes.
+# skos:broader
+#   label: has broader
+#   comment: Broader concepts are typically rendered as parents in a concept hierarchy (tree).
+# skos:broaderTransitive
+#   label: has broader transitive
+#   comment: skos:broaderTransitive is a transitive superproperty of skos:broader.
+# skos:closeMatch
+#   label: has close match
+#   comment: skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of "compound errors" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property.
+# skos:exactMatch
+#   label: has exact match
+#   comment: skos:exactMatch is disjoint with each of the properties skos:broadMatch and skos:relatedMatch.
+# skos:inScheme
+#   label: is in scheme
+#   comment: Relates a resource (for example a concept) to a concept scheme in which it is included.
+# skos:mappingRelation
+#   label: is in mapping relation with
+#   comment: These concept mapping relations mirror semantic relations, and the data model defined below is similar (with the exception of skos:exactMatch) to the data model defined for semantic relations. A distinct vocabulary is provided for concept mapping relations, to provide a convenient way to differentiate links within a concept scheme from links between concept schemes. However, this pattern of usage is not a formal requirement of the SKOS data model, and relies on informal definitions of best practice.
+# skos:narrowMatch
+#   label: has narrower match
+#   comment: skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes.
+# skos:narrower
+#   label: has narrower
+#   comment: Narrower concepts are typically rendered as children in a concept hierarchy (tree).
+# skos:narrowerTransitive
+#   label: has narrower transitive
+#   comment: skos:narrowerTransitive is a transitive superproperty of skos:narrower.
+# skos:semanticRelation
+#   label: is in semantic relation with
+#   comment: Links a concept to a concept related by meaning.

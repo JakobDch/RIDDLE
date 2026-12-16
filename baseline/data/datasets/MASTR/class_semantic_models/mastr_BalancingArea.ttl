@@ -1,0 +1,32 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Balancing area
+# comment: Balancing area of a grid connection point (MaStR source table 'balancing_area', 6 columns).
+mastr:BalancingArea a owl:Class ;
+    mastr:hasBalancingAreaOfGridConnectionPoint xsd:string ;
+    mastr:hasControlAreaOfGridConnectionPoint xsd:string ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasId xsd:string ;
+    mastr:hasYeic xsd:string .
+
+# mastr:hasBalancingAreaOfGridConnectionPoint
+#   label: has balancing area of grid connection point
+#   comment: Maps MaStR source column 'BilanzierungsgebietNetzanschlusspunkt'.
+# mastr:hasControlAreaOfGridConnectionPoint
+#   label: has control area of grid connection point
+#   comment: Maps MaStR source column 'RegelzoneNetzanschlusspunkt'.
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasId
+#   label: has ID
+#   comment: Maps MaStR source column 'Id'.
+# mastr:hasYeic
+#   label: has YEIC
+#   comment: Maps MaStR source column 'Yeic'.

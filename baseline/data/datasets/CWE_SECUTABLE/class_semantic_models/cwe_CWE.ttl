@@ -1,0 +1,75 @@
+@prefix cwe: <http://w3id.org/sepses/vocab/ref/cwe#> .
+@prefix cwex: <http://w3id.org/sepses/vocab/ref/cwe-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: CWE
+cwe:CWE a owl:Class ;
+    cwe:abstraction xsd:string ;
+    cwe:backgroundDetail xsd:string ;
+    cwe:extendedDescription xsd:string ;
+    cwe:status xsd:string ;
+    cwe:weaknessOrdinality xsd:string ;
+    cwex:affectedResource xsd:string ;
+    cwex:alternateTerm xsd:string ;
+    cwex:description xsd:string ;
+    cwex:functionalArea xsd:string ;
+    cwex:note xsd:string ;
+    cwex:observedExample xsd:string ;
+    cwex:relatedAttackPattern xsd:string ;
+    cwex:taxonomyMapping xsd:string ;
+    rdfs:label xsd:string ;
+    cwe:hasApplicablePlatform cwe:ApplicablePlatform ;
+    cwe:hasCommonConsequence cwe:CommonConsequence ;
+    cwe:hasDetectionMethod cwe:DetectionMethod ;
+    cwe:hasModeOfIntroduction cwe:ModeOfIntroduction ;
+    cwe:hasPotentialMitigation cwe:PotentialMitigation ;
+    cwe:hasRelatedWeakness cwe:RelatedWeakness .
+
+# cwe:abstraction
+#   label: abstraction
+# cwe:backgroundDetail
+#   label: backgroundDetail
+# cwe:extendedDescription
+#   label: extendedDescription
+# cwe:status
+#   label: status
+# cwe:weaknessOrdinality
+#   label: weaknessOrdinality
+# cwex:affectedResource
+#   label: affected resource
+#   comment: System resources affected by the weakness (CWE field 'Affected Resources'), as a '::...::' list.
+# cwex:alternateTerm
+#   label: alternate term
+#   comment: Other names used for the weakness (CWE field 'Alternate Terms'), as a '::TERM:...:DESCRIPTION:...::' list.
+# cwex:description
+#   label: description
+#   comment: The main description of the weakness (CWE field 'Description').
+# cwex:functionalArea
+#   label: functional area
+#   comment: Functional areas of software in which the weakness tends to occur (CWE field 'Functional Areas'), as a '::...::' list.
+# cwex:note
+#   label: note
+#   comment: Editorial notes on the weakness (CWE field 'Notes'), as a '::TYPE:...:NOTE:...::' list.
+# cwex:observedExample
+#   label: observed example
+#   comment: Documented occurrences of the weakness, usually CVE records (CWE field 'Observed Examples'), as a '::REFERENCE:...:DESCRIPTION:...:LINK:...::' list.
+# cwex:relatedAttackPattern
+#   label: related attack pattern
+#   comment: Identifiers of related CAPEC attack patterns (CWE field 'Related Attack Patterns'), as a '::<id>::<id>::' list.
+# cwex:taxonomyMapping
+#   label: taxonomy mapping
+#   comment: Corresponding entries in other weakness taxonomies (CWE field 'Taxonomy Mappings'), as a '::TAXONOMY NAME:...:ENTRY NAME:...::' list.
+# cwe:hasApplicablePlatform
+#   label: hasApplicablePlatform
+# cwe:hasCommonConsequence
+#   label: hasCommonConsequence
+# cwe:hasDetectionMethod
+#   label: hasDetectionMethod
+# cwe:hasModeOfIntroduction
+#   label: hasModeOfIntroduction
+# cwe:hasPotentialMitigation
+#   label: hasPotentialMitigation
+# cwe:hasRelatedWeakness
+#   label: hasRelatedWeakness

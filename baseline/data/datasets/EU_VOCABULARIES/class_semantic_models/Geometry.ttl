@@ -1,0 +1,28 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix locn: <https://www.w3.org/ns/locn#> .
+@prefix nuts: <http://data.europa.eu/nuts/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+locn:Geometry
+    nuts:projection xsd:string ;
+    nuts:scale xsd:string ;
+    nuts:spatiality xsd:string ;
+    owl:versionInfo xsd:string ;
+    dcat:distribution dcat:Distribution .
+
+# nuts:projection
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:scale
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:spatiality
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# dcat:Distribution
+#   label: Distribution
+#   comment: A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above).
+#   definition: A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above).
+# dcat:distribution
+#   label: distribution
+#   comment: An available distribution of the dataset.
+#   definition: An available distribution of the dataset.

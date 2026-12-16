@@ -1,0 +1,15 @@
+@prefix agriext: <https://orienting.eu/oriont-agri-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Life cycle stage
+# comment: Stage of a product system; the stages defined in ORIENTING are “Design - R&D”, “Raw material acquisition”, “Manufacturing”, “Installation/distribution/retail”, “Use”, “Maintenance, repair, refurbishment”, and “End-of-life”; “Design - R&D” and “Maintenance, repair, refurbishment” are additional to the minimum stages defined in the PEFCR guidance (ORIENTING)
+oriont:LCStage a owl:Class ;
+    agriext:hasStageNameFrench xsd:string ;
+    rdfs:label rdf:langString .
+
+# agriext:hasStageNameFrench
+#   label: has stage name (French)

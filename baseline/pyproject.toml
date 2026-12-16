@@ -1,0 +1,51 @@
+[project]
+name = "riddle-baseline"
+version = "1.0.0"
+description = "Baseline agent, simulated user and evaluation of the RIDDLE benchmark (ambiguous KGQA in federated data spaces)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+dependencies = [
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.3.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "rdflib>=7.0.0",
+    "pyyaml>=6.0.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# other model providers than OpenAI-compatible APIs
+anthropic = ["langchain-anthropic>=0.2.0"]
+ollama = ["langchain-ollama>=0.2.0"]
+# figures of paper_results
+plots = ["matplotlib>=3.8"]
+# scripts/build_csm.py --from-database
+sql = ["psycopg2-binary>=2.9"]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["riddle_baseline"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501", "B008", "SIM108"]

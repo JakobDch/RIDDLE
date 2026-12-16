@@ -1,0 +1,41 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Care plan
+# every syn:CarePlan is also a: syn:ClinicalEvent
+syn:CarePlan a owl:Class ;
+    syn:hasCode xsd:string ;
+    syn:hasCodeSystem xsd:string ;
+    syn:hasDescription xsd:string ;
+    syn:hasReasonCode xsd:string ;
+    syn:hasReasonDescription xsd:string ;
+    syn:hasStart xsd:date ;
+    syn:hasStop xsd:date ;
+    syn:hasEncounter syn:Encounter ;
+    syn:hasPatient syn:Patient .
+
+# syn:hasCode
+#   label: has code
+#   comment: Terminology code as a literal. The issuing system is given by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT requires an affiliate licence, LOINC restricts redistribution.
+# syn:hasCodeSystem
+#   label: has code system
+#   comment: e.g. http://snomed.info/sct, http://loinc.org
+# syn:hasDescription
+#   label: has description
+#   comment: Human-readable term for the code.
+# syn:hasReasonCode
+#   label: has reason code
+# syn:hasReasonDescription
+#   label: has reason description
+# syn:hasStart
+#   label: has start
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasStop
+#   label: has stop
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasEncounter
+#   label: has encounter
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.

@@ -1,0 +1,18 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: A qualitative, quantitative or strategic subdivision of the goods, services or works to be procured, allowing the award of one or more Contracts.
+# every epo:Lot is also a: epo:MaskableObject, epo:ProcurementElement, epo:ProcurementObject
+epo:Lot a owl:Class ;
+    ocdsx:hasTenderStatus xsd:string ;
+    rdfs:label xsd:string ;
+    epo:hasEstimatedValue epo:MaskableObject .
+
+# ocdsx:hasTenderStatus
+#   label: has tender status
+#   comment: Status from the OCDS tender status code list: planning | planned | active | cancelled | unsuccessful | complete. Used for the tender of a contracting process and for single lots.
+# epo:hasEstimatedValue
+#   comment: A forecast of the value of the procurement before competition. Additional Information: Different cases of estimated values may refer to a lot, the global value of the procedure, or of a combinatorial value of a group of lots. The forecast is calculated by the buyer and covers all revenues whether coming from the buyer or third parties. See for example recital (19), Article 5 of Directive 2014/24/EU and other articles from the rest of Directives about procurement. In the case of framework agreements and dynamic purchasing systems this refers to the maximum estimated value.

@@ -1,0 +1,32 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Concept association
+xkos:ConceptAssociation
+    dct:created xsd:date ;
+    dct:description xsd:string ;
+    dct:modified xsd:date ;
+    xkos:sourceConcept skos:Concept ;
+    xkos:targetConcept skos:Concept .
+
+# dct:created
+#   label: Date Created
+#   comment: Date of creation of the resource.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:description
+#   label: Description
+#   comment: An account of the resource.
+#   description: Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource.
+# dct:modified
+#   label: Date Modified
+#   comment: Date on which the resource was changed.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# xkos:sourceConcept
+#   label: source concept
+# xkos:targetConcept
+#   label: target concept
+# skos:Concept
+#   label: Concept
+#   definition: An idea or notion; a unit of thought.

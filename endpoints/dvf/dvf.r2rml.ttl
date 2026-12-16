@@ -1,0 +1,634 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:     <http://purl.org/dc/terms/> .
+@prefix geo:     <http://www.opengis.net/ont/geosparql#> .
+@prefix locn:    <http://www.w3.org/ns/locn#> .
+@prefix dvf:     <https://w3id.org/benchmark/dvf#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+
+# R2RML: DVF (FR) -> dvf ontology + realign alignment
+# IRI strategy
+#   Mutation     .../data/mutation/{id_mutation}
+#   Disposition  .../data/disposition/{ligne_id}     <- surrogate, the source has none
+#   Parcel       .../data/parcel/{id_parcelle}       <- domain cadastral key
+#   Built unit   .../data/built-unit/{unit_id}       <- derived, {id_mutation}-{n}; the source has none
+#   Commune      .../data/commune/{code_commune}     <- INSEE
+#   Departement  .../data/departement/{code_departement}
+#   NUTS region  http://data.europa.eu/nuts/code/{nuts3_code}   <- external IRI!
+#   Code lists   .../code/nature-mutation/{...}, .../code/type-local/{...}
+#
+# Pitfalls deliberately addressed here:
+#  1. rr:datatype is mandatory everywhere (otherwise UnknownDatatypeException).
+#  2. Column names in PostgreSQL are lowercase — used that way throughout.
+#  3. No rr:languageColumn (that is RML, not R2RML).
+#  4. NUTS IRIs are only referenced, not typed: the target vocabulary
+#     (eu_vocabularies) brings its own skos:Concept statements. Setting
+#     rr:class here would invent triples about external instances.
+#  5. Aggregates over template IRIs are expensive -> indexes in schema.sql.
+
+
+# 1. Mutation — the transaction. Price exactly once.
+<#MutationMap>
+    rr:logicalTable [ rr:tableName "dvf_mutation" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}" ;
+        rr:class dvf:Mutation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:landValue ;
+        rr:objectMap [ rr:column "valeur_fonciere" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:mutationDate ;
+        rr:objectMap [ rr:column "date_mutation" ; rr:datatype xsd:date ]
+    ] ;
+    # The alignment terms are asserted here, on the mutation only. dvf:landValue,
+    # dvf:mutationDate and dvf:hasNature are not subproperties of them, because
+    # the row (dvf:Disposition) carries those too and would otherwise be
+    # inferred to be a realign:PropertyTransaction. dct:date follows from
+    # realign:transactionDate rdfs:subPropertyOf dct:date.
+    rr:predicateObjectMap [
+        rr:predicate realign:transactionDate ;
+        rr:objectMap [ rr:column "date_mutation" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:transactionPrice ;
+        rr:objectMap [ rr:column "valeur_fonciere" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:registerJurisdiction ;
+        rr:objectMap [ rr:constant "FR" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:vintage ;
+        rr:objectMap [ rr:column "annee" ; rr:datatype xsd:gYear ]
+    ] ;
+    # the metrics that make the row trap measurable
+    rr:predicateObjectMap [
+        rr:predicate dvf:rowCount ;
+        rr:objectMap [ rr:column "n_lignes" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:parcelCount ;
+        rr:objectMap [ rr:column "n_parcelles" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:localCount ;
+        rr:objectMap [ rr:column "n_locaux" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:communeCount ;
+        rr:objectMap [ rr:column "n_communes" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:builtArea ;
+        rr:objectMap [ rr:column "surface_reelle_bati_totale" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:landArea ;
+        rr:objectMap [ rr:column "surface_terrain_totale" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:postalCode ;
+        rr:objectMap [ rr:column "code_postal" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate locn:postCode ;
+        rr:objectMap [ rr:column "code_postal" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "nom_commune" ; rr:datatype xsd:string ]
+    ] ;
+    # Links
+    rr:predicateObjectMap [
+        rr:predicate dvf:hasNature ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/code/nature-mutation/{nature_mutation}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:hasCategory ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/code/nature-mutation/{nature_mutation}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:inCommune ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/commune/{code_commune}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:inDepartement ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/departement/{code_departement}" ]
+    ] .
+
+# priceIsRepeatedAcrossRows: separate TriplesMap
+# A CASE alias must not be in the same logical table as a
+# CROSS JOIN LATERAL. Here a simple
+# predicate filter per value suffices anyway — two lean views instead of one
+# CASE column.
+<#MutationRepeatedTrueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id_mutation FROM dvf_mutation WHERE n_lignes > 1
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:priceIsRepeatedAcrossRows ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#MutationRepeatedFalseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT id_mutation FROM dvf_mutation WHERE n_lignes = 1
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:priceIsRepeatedAcrossRows ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+# NUTS anchor: Mutation -> NUTS IRIs (external IRIs, not typed)
+# FR is the clean case: 101/101 NUTS3 codes and 14/14 NUTS1 codes are
+# valid in NUTS 2021 (checked against GISCO). Both levels are therefore
+# carried as realign:nutsRegion.
+#
+# The common denominator with uk_price_paid is the NUTS1 level: there
+# only 67 % of the ITL3 codes mirror onto valid NUTS3 concepts (post-Brexit
+# redrawing), whereas NUTS1 does so at 100 %. A federated question across both
+# countries therefore joins on NUTS1; NUTS3 remains usable for FR-internal questions.
+#
+# Both levels come from one TriplesMap over a UNION ALL. With one
+# map per level, Ontop 5.4's ungrouped COUNT(*) over realign:nutsRegion returns one
+# row per mutation instead of two.
+<#MutationNutsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT m.id_mutation, d.nuts3_code AS nuts_code
+        FROM dvf_mutation m
+        JOIN dvf_departement d ON d.code_departement = m.code_departement
+        UNION ALL
+        SELECT m.id_mutation, d.nuts1_code AS nuts_code
+        FROM dvf_mutation m
+        JOIN dvf_departement d ON d.code_departement = m.code_departement
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:nutsRegion ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts_code}" ]
+    ] .
+
+
+# 2. Disposition — the raw row. Price repeated (the trap).
+<#DispositionMap>
+    rr:logicalTable [ rr:tableName "dvf_disposition" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}" ;
+        rr:class dvf:Disposition
+    ] ;
+    # The same amount as on the mutation — but here per row. Intentional.
+    rr:predicateObjectMap [
+        rr:predicate dvf:landValue ;
+        rr:objectMap [ rr:column "valeur_fonciere" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:mutationDate ;
+        rr:objectMap [ rr:column "date_mutation" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:dispositionOf ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:builtArea ;
+        rr:objectMap [ rr:column "surface_reelle_bati" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:landArea ;
+        rr:objectMap [ rr:column "surface_terrain" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:roomCount ;
+        rr:objectMap [ rr:column "nombre_pieces_principales" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:lotCount ;
+        rr:objectMap [ rr:column "nombre_lots" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:natureCulture ;
+        rr:objectMap [ rr:column "nature_culture" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:natureCultureCode ;
+        rr:objectMap [ rr:column "code_nature_culture" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:dispositionNumber ;
+        rr:objectMap [ rr:column "numero_disposition" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:vintage ;
+        rr:objectMap [ rr:column "annee" ; rr:datatype xsd:gYear ]
+    ] ;
+    # Postal code and nature of the row. The mutation carries
+    # the MIN over its rows; a mutation spanning several communes, and a few
+    # others, has rows with further postal codes, and a few mutations have rows
+    # with two natures.
+    rr:predicateObjectMap [
+        rr:predicate dvf:postalCode ;
+        rr:objectMap [ rr:column "code_postal" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate locn:postCode ;
+        rr:objectMap [ rr:column "code_postal" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:hasNature ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/code/nature-mutation/{nature_mutation}" ]
+    ] .
+
+# Disposition -> Mutation (inverse direction, explicit)
+<#MutationHasDispositionMap>
+    rr:logicalTable [ rr:tableName "dvf_disposition" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:hasDisposition ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}" ]
+    ] .
+
+# Disposition -> parcel
+<#DispositionParcelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ligne_id, id_parcelle FROM dvf_disposition
+        WHERE id_parcelle IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:concernsParcel ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}" ]
+    ] .
+
+# Mutation -> parcel, alignment term
+# realign:involvesProperty has the domain realign:PropertyTransaction, so it
+# sits on the mutation (the transaction), not on the row.
+<#MutationParcelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT id_mutation, id_parcelle FROM dvf_disposition
+        WHERE id_parcelle IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:involvesProperty ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}" ]
+    ] .
+
+# Disposition -> type of built unit
+<#DispositionTypeLocalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT ligne_id, code_type_local FROM dvf_disposition
+        WHERE code_type_local IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:hasTypeLocal ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/code/type-local/{code_type_local}" ]
+    ] .
+
+
+# 3. Parcel — with GeoSPARQL geometry
+# The geometry does not hang directly on the feature: geo:hasGeometry points to a
+# separate geo:Geometry instance, and only that one carries geo:asWKT. Anything else
+# would violate GeoSPARQL (same solution as in ais_gom).
+<#ParcelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT ON (id_parcelle)
+               id_parcelle, code_commune, code_departement, longitude, latitude
+        FROM dvf_disposition
+        WHERE id_parcelle IS NOT NULL
+        ORDER BY id_parcelle, longitude NULLS LAST
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}" ;
+        rr:class dvf:CadastralParcel
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:cadastralReference ;
+        rr:objectMap [ rr:column "id_parcelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:inCommune ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/commune/{code_commune}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:hasGeometry ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}/geometry" ]
+    ] .
+
+# WKT is built in SQL via CONCAT so that geo:asWKT remains a pure column
+# mapping. geo:wktLiteral as rr:datatype is mandatory.
+<#ParcelGeometryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT ON (id_parcelle)
+               id_parcelle,
+               'POINT(' || longitude || ' ' || latitude || ')' AS wkt,
+               longitude, latitude
+        FROM dvf_disposition
+        WHERE id_parcelle IS NOT NULL
+          AND longitude IS NOT NULL AND latitude IS NOT NULL
+        ORDER BY id_parcelle
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}/geometry" ;
+        rr:class geo:Geometry ;
+        rr:class geo:Point
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:asWKT ;
+        rr:objectMap [ rr:column "wkt" ; rr:datatype geo:wktLiteral ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate locn:geometry ;
+        rr:objectMap [ rr:column "wkt" ; rr:datatype geo:wktLiteral ]
+    ] .
+
+
+# 4. Territorial units
+<#CommuneMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT code_commune, nom_commune, code_departement
+        FROM dvf_disposition WHERE code_commune IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/commune/{code_commune}" ;
+        rr:class dvf:Commune
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:inseeCode ;
+        rr:objectMap [ rr:column "code_commune" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "nom_commune" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:inDepartement ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/departement/{code_departement}" ]
+    ] .
+
+<#DepartementMap>
+    rr:logicalTable [ rr:tableName "dvf_departement" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/departement/{code_departement}" ;
+        rr:class dvf:Departement
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:departementCode ;
+        rr:objectMap [ rr:column "code_departement" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "nuts3_name" ; rr:datatype xsd:string ]
+    ] ;
+    # The departement node points to the NUTS3 region. External IRI, not typed.
+    rr:predicateObjectMap [
+        rr:predicate realign:nutsRegion ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts3_code}" ]
+    ] .
+
+
+# 5. Code lists as SKOS
+<#NatureMutationMap>
+    rr:logicalTable [ rr:tableName "dvf_nature_mutation" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/code/nature-mutation/{nature_mutation}" ;
+        rr:class dvf:NatureMutation ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "nature_mutation" ; rr:datatype xsd:string ]
+    ] ;
+    # rr:language (constant) is valid R2RML — rr:languageColumn would be RML.
+    # One TriplesMap per label language, so that no predicate
+    # repeats within a map.
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_fr" ; rr:language "fr" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant dvf:natureMutationScheme ]
+    ] .
+
+<#NatureMutationLabelEnMap>
+    rr:logicalTable [ rr:tableName "dvf_nature_mutation" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/code/nature-mutation/{nature_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] .
+
+<#TypeLocalMap>
+    rr:logicalTable [ rr:tableName "dvf_type_local" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/code/type-local/{code_type_local}" ;
+        rr:class dvf:TypeLocal ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code_type_local" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "type_local" ; rr:language "fr" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant dvf:typeLocalScheme ]
+    ] .
+
+<#TypeLocalLabelEnMap>
+    rr:logicalTable [ rr:tableName "dvf_type_local" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/code/type-local/{code_type_local}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] .
+
+
+# 6. Row detail and co-ownership lots
+# Source columns loaded into two side tables keyed by ligne_id.
+# Unmapped on dvf_disposition: code_commune, nom_commune, code_departement
+# (reachable via the parcel, which carries dvf:inCommune), type_local (label of
+# the type-local code list). nature_mutation and code_postal are mapped on the
+# row as well (DispositionMap), because a mutation can have rows with other
+# values than its MIN.
+<#DispositionDetailMap>
+    rr:logicalTable [ rr:tableName "dvf_disposition_detail" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:streetNumber ;
+        rr:objectMap [ rr:column "adresse_numero" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:streetNumberSuffix ;
+        rr:objectMap [ rr:column "adresse_suffixe" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:streetName ;
+        rr:objectMap [ rr:column "adresse_nom_voie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:streetCode ;
+        rr:objectMap [ rr:column "adresse_code_voie" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:volumeNumber ;
+        rr:objectMap [ rr:column "numero_volume" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:specialNatureCulture ;
+        rr:objectMap [ rr:column "nature_culture_speciale" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:specialNatureCultureCode ;
+        rr:objectMap [ rr:column "code_nature_culture_speciale" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:formerInseeCode ;
+        rr:objectMap [ rr:column "ancien_code_commune" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:formerCommuneName ;
+        rr:objectMap [ rr:column "ancien_nom_commune" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:formerCadastralReference ;
+        rr:objectMap [ rr:column "ancien_id_parcelle" ; rr:datatype xsd:string ]
+    ] .
+
+# Lots: IRI = parcel + lot number. The lot list belongs to the disposition and
+# parcel; it is repeated on every built-unit row of that parcel.
+<#DispositionLotMap>
+    rr:logicalTable [ rr:tableName "dvf_disposition_lot" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:concernsLot ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}/lot/{lot_numero}" ]
+    ] .
+
+<#LotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT id_parcelle, lot_numero FROM dvf_disposition_lot
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}/lot/{lot_numero}" ;
+        rr:class dvf:Lot
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:lotNumber ;
+        rr:objectMap [ rr:column "lot_numero" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:lotOnParcel ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}" ]
+    ] .
+
+<#LotCarrezMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT id_parcelle, lot_numero, surface_carrez FROM dvf_disposition_lot
+        WHERE surface_carrez IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}/lot/{lot_numero}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:carrezArea ;
+        rr:objectMap [ rr:column "surface_carrez" ; rr:datatype xsd:decimal ]
+    ] .
+
+
+# 7. Built units — the houses, flats, outbuildings and premises themselves
+# The source has no identifier for a built unit and repeats it once per land-use
+# row of its parcel, so the rows (dvf:Disposition) count some units more than
+# once. dvf_built_unit (built_units.sql) states every unit once, with the rule
+# that dvf:localCount of the mutation already follows (load_dvf.unit_stats):
+# the number of dvf:BuiltUnit of a mutation equals its dvf:localCount.
+<#BuiltUnitMap>
+    rr:logicalTable [ rr:tableName "dvf_built_unit" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/built-unit/{unit_id}" ;
+        rr:class dvf:BuiltUnit
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:builtUnitOf ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:hasTypeLocal ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/code/type-local/{code_type_local}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:builtArea ;
+        rr:objectMap [ rr:column "surface_reelle_bati" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:roomCount ;
+        rr:objectMap [ rr:column "nombre_pieces_principales" ; rr:datatype xsd:integer ]
+    ] .
+
+# Built unit -> parcel
+<#BuiltUnitParcelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT unit_id, id_parcelle FROM dvf_built_unit
+        WHERE id_parcelle IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/built-unit/{unit_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:unitOnParcel ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/parcel/{id_parcelle}" ]
+    ] .
+
+# Mutation -> built unit (inverse direction, explicit)
+<#MutationHasBuiltUnitMap>
+    rr:logicalTable [ rr:tableName "dvf_built_unit" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/mutation/{id_mutation}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:hasBuiltUnit ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/built-unit/{unit_id}" ]
+    ] .
+
+# Source row -> the built unit it repeats
+<#DispositionBuiltUnitMap>
+    rr:logicalTable [ rr:tableName "dvf_disposition_built_unit" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/dvf/data/disposition/{ligne_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dvf:concernsBuiltUnit ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/dvf/data/built-unit/{unit_id}" ]
+    ] .

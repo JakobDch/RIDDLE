@@ -1,0 +1,31 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Employee department assignment
+# comment: A time-bounded assignment of an employee to a department and shift, with start date and (for past assignments) end date.
+# every aw:EmployeeDepartmentAssignment is also a: org:Membership
+aw:EmployeeDepartmentAssignment a owl:Class ;
+    aw:hasEndDate xsd:date ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasStartDate xsd:date ;
+    aw:hasDepartment foaf:Agent ;
+    aw:hasEmployee aw:BusinessEntity ;
+    aw:hasShift aw:Shift .
+
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasDepartment
+#   label: has department
+# aw:hasEmployee
+#   label: has employee
+# aw:hasShift
+#   label: has shift

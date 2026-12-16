@@ -1,0 +1,26 @@
+@prefix currencyamount: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix relations: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix securitieslistings: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: listed security
+securitieslistings:ListedSecurity a owl:Class ;
+    fiben:hasListingdate xsd:dateTime ;
+    fiben:hasTickersymbol xsd:string ;
+    rdfs:label xsd:string ;
+    relations:hasLegalName xsd:string ;
+    fiben:hasLasttradedvalue currencyamount:MonetaryAmount .
+
+# fiben:hasListingdate
+#   label: hasListingdate
+#   comment: Maps FIBEN column 'HASLISTINGDATE'.
+# fiben:hasTickersymbol
+#   label: hasTickersymbol
+#   comment: Maps FIBEN column 'HASTICKERSYMBOL'.
+# relations:hasLegalName
+#   label: has legal name
+# fiben:hasLasttradedvalue
+#   label: hasLasttradedvalue

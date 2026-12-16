@@ -1,0 +1,7 @@
+/data/
+*docker-compose.yml
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+*.egg-info/

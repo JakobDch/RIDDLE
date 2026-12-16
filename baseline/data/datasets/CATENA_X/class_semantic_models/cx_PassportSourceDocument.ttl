@@ -1,0 +1,36 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Passport source document
+# comment: Different sources in relation to the product.
+cx:PassportSourceDocument a owl:Class ;
+    cx:sourceCategory xsd:string ;
+    cx:sourceContent xsd:string ;
+    cx:sourceGroup xsd:string ;
+    cx:sourceHeader xsd:string ;
+    cx:sourceName xsd:string ;
+    cx:sourceProperty xsd:string ;
+    cx:sourceType xsd:string .
+
+# cx:sourceCategory
+#   label: Category
+#   comment: The category in which the document can be sorted.
+# cx:sourceContent
+#   label: Content
+#   comment: The content of the document e.g a link.
+# cx:sourceGroup
+#   label: source group
+#   comment: Whether the source document is listed as mandatory or optional.
+# cx:sourceHeader
+#   label: Header
+#   comment: The header as a short description of the document with a maximum of 100 characters.
+# cx:sourceName
+#   label: name
+#   comment: The name of the product type.
+# cx:sourceProperty
+#   label: source property
+#   comment: Name of the SAMM property under which the source document is listed.
+# cx:sourceType
+#   label: Type
+#   comment: The complex description of the type.

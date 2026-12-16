@@ -1,0 +1,32 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Usage as planned edge
+# comment: Set of parent parts, in which the given child object is assembled in (one structural level up).
+cx:UsageAsPlannedEdge a owl:Class ;
+    cx:createdOn xsd:dateTime ;
+    cx:lastModifiedOn xsd:dateTime ;
+    cx:measurementUnit xsd:string ;
+    cx:quantityNumber xsd:double ;
+    cx:validFrom xsd:dateTime ;
+    cx:validTo xsd:dateTime ;
+    cx:hasParent cx:DigitalTwin, cx:PartAsPlanned .
+
+# cx:createdOn
+#   label: created on
+# cx:lastModifiedOn
+#   label: last modified on
+# cx:measurementUnit
+#   label: Measurement Unit
+#   comment: Unit of measurement for the quantity of serialized objects.
+# cx:quantityNumber
+#   label: Quantity Number
+#   comment: The number of objects related to the measurement unit.
+# cx:validFrom
+#   label: valid from
+# cx:validTo
+#   label: valid to
+# cx:hasParent
+#   label: has parent
+#   comment: Declared without an rdfs:domain because both BomEdge and UsageEdge use it.

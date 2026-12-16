@@ -1,0 +1,23 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pv: <https://data.uspto.gov/ontology/patentsview#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: CPC assignment
+# comment: The reified act of classifying one patent under one CPC concept. Carries the sequence and the inventional/additional distinction, which cannot hang on either the patent or the concept alone.
+pv:CPCAssignment a owl:Class ;
+    pv:cpcSequence xsd:integer ;
+    pv:cpcType xsd:string ;
+    pv:cpcAssignmentOf dct:BibliographicResource ;
+    pv:cpcConcept skos:Concept .
+
+# pv:cpcSequence
+#   label: CPC sequence
+# pv:cpcType
+#   label: CPC type
+#   comment: inventional or additional.
+# pv:cpcAssignmentOf
+#   label: CPC assignment of
+# pv:cpcConcept
+#   label: CPC concept

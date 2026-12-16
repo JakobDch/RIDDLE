@@ -1,0 +1,18 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:JackUp3LegsFacility is also a: n11:Entity, npdv:Facility, snap:Continuant
+npdv:JackUp3LegsFacility a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:facilityFunction xsd:string ;
+    npdv:facilityType xsd:string ;
+    npdv:idNPD xsd:integer ;
+    npdv:name xsd:string ;
+    npdv:currentResponsibleCompany n11:Entity ;
+    npdv:factPageURL rdfs:Resource ;
+    npdv:registeredInCountry rdfs:Resource .

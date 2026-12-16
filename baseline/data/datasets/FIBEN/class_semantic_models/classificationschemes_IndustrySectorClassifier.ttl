@@ -1,0 +1,27 @@
+@prefix classificationschemes: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/> .
+@prefix currencyamount: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix designators: <https://www.omg.org/spec/Commons/Designators/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix relations: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: industry sector classifier
+classificationschemes:IndustrySectorClassifier a owl:Class ;
+    currencyamount:hasNumericCode xsd:string ;
+    designators:hasDescription xsd:string ;
+    fiben:hasUniqueidentifier xsd:string ;
+    relations:hasFormalName xsd:string ;
+    fiben:isDefinedby classificationschemes:IndustrySectorClassificationScheme .
+
+# currencyamount:hasNumericCode
+#   label: has numeric code
+# designators:hasDescription
+#   label: has description
+# fiben:hasUniqueidentifier
+#   label: hasUniqueidentifier
+#   comment: Maps FIBEN column 'HASUNIQUEIDENTIFIER'.
+# relations:hasFormalName
+#   label: has formal name
+# fiben:isDefinedby
+#   label: isDefinedby

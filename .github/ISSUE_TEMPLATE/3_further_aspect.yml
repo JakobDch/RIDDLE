@@ -1,0 +1,47 @@
+name: Further aspect
+description: A question has an ambiguity aspect that the block does not list.
+title: "[aspect] <block id>: "
+labels: ["further aspect"]
+body:
+  - type: input
+    id: block
+    attributes:
+      label: Block id
+    validations:
+      required: true
+  - type: input
+    id: cell
+    attributes:
+      label: Cell
+      description: AA, AR, RA or RR.
+  - type: input
+    id: phrase
+    attributes:
+      label: Phrase
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: See `docs/AMBIGUITY_TAXONOMY.md`.
+      options:
+        - attachment
+        - quantifier scope
+        - collective/distributive
+        - anaphora
+        - deixis
+        - gradable vagueness
+        - unit left unnamed
+        - class
+        - property
+        - source
+        - value
+        - not sure
+  - type: textarea
+    id: readings
+    attributes:
+      label: Readings
+      description: The readings of the aspect, each with a SPARQL query and its result if you have them.
+    validations:
+      required: true

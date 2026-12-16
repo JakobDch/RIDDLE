@@ -1,0 +1,18 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ptl: <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Owner is also a: n11:Entity, npdv:Agent, snap:Continuant, snap:DependentContinuant
+npdv:Owner a owl:Class ;
+    npdv:TUFOwnerShare xsd:decimal ;
+    npdv:dateFieldOwnerFrom xsd:date ;
+    npdv:dateFieldOwnerTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateTUFOwnerValidFrom xsd:date ;
+    npdv:dateTUFOwnerValidTo xsd:date ;
+    npdv:ownerForField n11:Entity ;
+    ptl:TUFOwnerCompany n11:Entity ;
+    ptl:TUFOwnerForLicence n11:Entity .

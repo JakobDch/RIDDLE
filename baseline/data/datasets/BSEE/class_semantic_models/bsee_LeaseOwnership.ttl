@@ -1,0 +1,37 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: lease ownership interest
+# comment: An ownership interest in a lease, normalised with a percentage and a validity period.
+bsee:LeaseOwnership a owl:Class ;
+    bsee:aliquotCode xsd:string ;
+    bsee:approvalDate xsd:date ;
+    bsee:assignmentPercentage xsd:double ;
+    bsee:assignmentStatusCode xsd:string ;
+    bsee:effectiveDate xsd:date ;
+    rdfs:label xsd:string ;
+    bsee:onLease bsee:Lease ;
+    bsee:ownershipHolder npdv:Company .
+
+# bsee:aliquotCode
+#   label: aliquot code
+#   comment: Code that distinguishes separately owned parts of a lease created by partial assignments.
+# bsee:approvalDate
+#   label: approval date
+#   comment: Date on which the regulator approved the application, assignment or permit.
+# bsee:assignmentPercentage
+#   label: assignment percentage
+# bsee:assignmentStatusCode
+#   label: assignment status code
+#   comment: Code for the stage of the underlying assignment in the approval process.
+# bsee:effectiveDate
+#   label: effective date
+#   comment: Date from which a record takes effect, such as a cost estimate or a lease ownership interest.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.
+# bsee:ownershipHolder
+#   label: ownership holder

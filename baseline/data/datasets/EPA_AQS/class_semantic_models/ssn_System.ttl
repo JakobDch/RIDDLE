@@ -1,0 +1,132 @@
+@prefix aqs: <https://www.epa.gov/aqs/ontology#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: System
+# comment: System is a unit of abstraction for pieces of infrastructure that implement Procedures. A System may have components, its subsystems, which are other systems.
+ssn:System a owl:Class ;
+    aqs:cbsaName xsd:string ;
+    aqs:collectingAgency xsd:string ;
+    aqs:countyCode xsd:string ;
+    aqs:countyName xsd:string ;
+    aqs:exclusions xsd:string ;
+    aqs:extractionDate xsd:date ;
+    aqs:firstYearOfData xsd:integer ;
+    aqs:geodeticDatum xsd:string ;
+    aqs:lastMethodCode xsd:string ;
+    aqs:lastMethodName xsd:string ;
+    aqs:lastSampleDate xsd:date ;
+    aqs:measurementScale xsd:string ;
+    aqs:measurementScaleDefinition xsd:string ;
+    aqs:monitorType xsd:string ;
+    aqs:monitoringObjective xsd:string ;
+    aqs:naaqsPrimaryMonitor xsd:string ;
+    aqs:networks xsd:string ;
+    aqs:parameterCode xsd:string ;
+    aqs:parameterName xsd:string ;
+    aqs:poc xsd:integer ;
+    aqs:pqao xsd:string ;
+    aqs:qaPrimaryMonitor xsd:string ;
+    aqs:reportingAgency xsd:string ;
+    aqs:siteNumber xsd:string ;
+    aqs:stateCode xsd:string ;
+    aqs:stateName xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    aqs:measuresParameter skos:Concept, ssn:Property ;
+    sosa:isHostedBy sosa:Platform ;
+    sosa:madeObservation sosa:Observation ;
+    sosa:observes skos:Concept, ssn:Property ;
+    ssn:forProperty skos:Concept, ssn:Property .
+
+# aqs:cbsaName
+#   label: CBSA name
+#   comment: Core Based Statistical Area — the US metropolitan-area concept, built from commuting patterns.
+# aqs:collectingAgency
+#   label: collecting agency
+# aqs:countyCode
+#   label: FIPS county code
+#   comment: Three-digit zero-padded county code, unique WITHIN a state.
+# aqs:countyName
+#   label: county name
+# aqs:exclusions
+#   label: exclusions
+#   comment: Periods excluded from regulatory use; usually empty.
+# aqs:extractionDate
+#   label: extraction date
+#   comment: Date the master file snapshot was extracted from AQS.
+# aqs:firstYearOfData
+#   label: first year of data
+# aqs:geodeticDatum
+#   label: geodetic datum
+#   comment: Geodetic datum of the reported latitude/longitude (WGS84, NAD83, NAD27 or UNKNOWN); the coordinates are given as reported, not re-projected.
+# aqs:lastMethodCode
+#   label: last method code
+# aqs:lastMethodName
+#   label: last method name
+# aqs:lastSampleDate
+#   label: last sample date
+#   comment: Monitors whose last sample predates the observation year are historic; the master file keeps them.
+# aqs:measurementScale
+#   label: measurement scale
+#   comment: MICROSCALE | MIDDLE SCALE | NEIGHBORHOOD | URBAN SCALE | REGIONAL SCALE — the spatial representativeness of the monitor.
+# aqs:measurementScaleDefinition
+#   label: measurement scale definition
+#   comment: Distance range that defines the measurement scale, e.g. '500 M TO 4KM' for NEIGHBORHOOD.
+# aqs:monitorType
+#   label: monitor type
+#   comment: SLAMS | NCORE | SPM | INDUSTRIAL | TRIBAL | OTHER ... — the regulatory network role. Determines whether a monitor's data counts towards NAAQS compliance.
+# aqs:monitoringObjective
+#   label: monitoring objective
+#   comment: POPULATION EXPOSURE | HIGHEST CONCENTRATION | SOURCE ORIENTED | REGIONAL TRANSPORT | ... — why the monitor was sited.
+# aqs:naaqsPrimaryMonitor
+#   label: NAAQS primary monitor
+#   comment: Marks the monitor whose data is authoritative for National Ambient Air Quality Standards comparison where several monitors cover one site.
+# aqs:networks
+#   label: networks
+#   comment: Comma-separated list of named networks; often empty.
+# aqs:parameterCode
+#   label: AQS parameter code
+#   comment: Five-digit code, kept as string (leading zeros occur in the full code table). No domain: carried by parameter, monitor and observation.
+# aqs:parameterName
+#   label: parameter name
+# aqs:poc
+#   label: parameter occurrence code (POC)
+#   comment: Parameter Occurrence Code distinguishing several monitors that measure the same parameter at the same site (1, 2, 3, ...); the US source has no separate monitor identifier, only this counter.
+# aqs:pqao
+#   label: primary quality assurance organization
+#   comment: The organisation responsible for the quality assurance of the monitor.
+# aqs:qaPrimaryMonitor
+#   label: QA primary monitor
+# aqs:reportingAgency
+#   label: reporting agency
+# aqs:siteNumber
+#   label: site number
+#   comment: Four-digit zero-padded site number, unique within a county. Note the source's own inconsistency: the master file spells the column "Site Number", the hourly files spell it "Site Num" — same key.
+# aqs:stateCode
+#   label: FIPS state code
+#   comment: Two-digit FIPS state code, zero-padded as in the source ("01" = Alabama).
+# aqs:stateName
+#   label: state name
+#   comment: State or jurisdiction name as reported by AQS; includes non-state jurisdictions such as Puerto Rico, Virgin Islands, District Of Columbia, and border monitors reported under Country Of Mexico or Canada.
+# aqs:measuresParameter
+#   label: measures parameter
+#   comment: Sub-property of sosa:observes, narrowed to the AQS parameter code list. Declared separately only to carry the domain/range restriction; sosa:observes is asserted as well by the mapping.
+# sosa:isHostedBy
+#   label: is hosted by
+#   comment: Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by.
+# sosa:madeObservation
+#   label: made observation
+#   comment: Relation between a Sensor and an Observation made by the Sensor.
+# sosa:observes
+#   label: observes
+#   comment: Relation between a Sensor and an ObservableProperty that it is capable of sensing.
+# ssn:forProperty
+#   label: for property
+#   comment: A relation between some aspect of an entity and a Property.

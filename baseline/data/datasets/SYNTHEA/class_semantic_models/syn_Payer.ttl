@@ -1,0 +1,61 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Payer
+# comment: An insurance company or payer. FHIR would model this as an Organization with a payer role; kept separate here because the data carries payer-specific aggregate figures (covered/uncovered encounters, revenue).
+syn:Payer a owl:Class ;
+    syn:hasAmountCovered xsd:double ;
+    syn:hasAmountUncovered xsd:double ;
+    syn:hasCoveredEncounters xsd:integer ;
+    syn:hasCoveredImmunizations xsd:integer ;
+    syn:hasCoveredMedications xsd:integer ;
+    syn:hasCoveredProcedures xsd:integer ;
+    syn:hasMemberMonths xsd:integer ;
+    syn:hasName xsd:string ;
+    syn:hasOwnership xsd:string ;
+    syn:hasQolsAverage xsd:double ;
+    syn:hasRevenue xsd:double ;
+    syn:hasUncoveredEncounters xsd:integer ;
+    syn:hasUncoveredImmunizations xsd:integer ;
+    syn:hasUncoveredMedications xsd:integer ;
+    syn:hasUncoveredProcedures xsd:integer ;
+    syn:hasUniqueCustomers xsd:integer .
+
+# syn:hasAmountCovered
+#   label: has amount covered
+#   comment: Total amount paid by the payer for its members' care.
+# syn:hasAmountUncovered
+#   label: has amount uncovered
+#   comment: Total amount of its members' care not paid by the payer.
+# syn:hasCoveredEncounters
+#   label: has number of covered encounters
+# syn:hasCoveredImmunizations
+#   label: has number of covered immunizations
+# syn:hasCoveredMedications
+#   label: has number of covered medications
+# syn:hasCoveredProcedures
+#   label: has number of covered procedures
+# syn:hasMemberMonths
+#   label: has member months
+#   comment: Total number of months that members were enrolled with the payer.
+# syn:hasName
+#   label: has name
+# syn:hasOwnership
+#   label: has ownership
+#   comment: Ownership of the payer, e.g. GOVERNMENT or PRIVATE.
+# syn:hasQolsAverage
+#   label: has average quality of life score
+#   comment: Average quality-of-life score (QOLS) of the payer's members.
+# syn:hasRevenue
+#   label: has revenue
+# syn:hasUncoveredEncounters
+#   label: has number of uncovered encounters
+# syn:hasUncoveredImmunizations
+#   label: has number of uncovered immunizations
+# syn:hasUncoveredMedications
+#   label: has number of uncovered medications
+# syn:hasUncoveredProcedures
+#   label: has number of uncovered procedures
+# syn:hasUniqueCustomers
+#   label: has number of unique customers

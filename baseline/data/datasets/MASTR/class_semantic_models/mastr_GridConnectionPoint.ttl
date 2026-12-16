@@ -1,0 +1,82 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Grid connection point
+# comment: Point at which a location connects to a grid (MaStR source table 'grid_connections', 18 columns).
+mastr:GridConnectionPoint a owl:Class ;
+    mastr:hasBalancingAreaOfGridConnectionPointId xsd:string ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasGasQuality xsd:string ;
+    mastr:hasGridConnectionCapacity xsd:decimal ;
+    mastr:hasGridConnectionPointLabel xsd:string ;
+    mastr:hasGridConnectionPointMastrNumber xsd:string ;
+    mastr:hasLastChange xsd:string ;
+    mastr:hasLocationType xsd:string ;
+    mastr:hasMaximumFeedInCapacity xsd:decimal ;
+    mastr:hasMaximumWithdrawalCapacity xsd:decimal ;
+    mastr:hasMeteringLocation xsd:string ;
+    mastr:hasNetBottleneckCapacity xsd:decimal ;
+    mastr:hasStillInPlanning xsd:string ;
+    mastr:hasTechnicalLocationName xsd:string ;
+    mastr:hasVoltageLevel xsd:string ;
+    rdfs:label xsd:string ;
+    mastr:belongsToGrid mastr:Grid ;
+    mastr:gridConnectionPointLocation mastr:Location .
+
+# mastr:hasBalancingAreaOfGridConnectionPointId
+#   label: has balancing area of grid connection point ID
+#   comment: Maps MaStR source column 'BilanzierungsgebietNetzanschlusspunktId'.
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasGasQuality
+#   label: has gas quality
+#   comment: Maps MaStR source column 'Gasqualitaet'.
+# mastr:hasGridConnectionCapacity
+#   label: has grid connection capacity
+#   comment: Maps MaStR source column 'Netzanschlusskapazitaet'.
+# mastr:hasGridConnectionPointLabel
+#   label: has grid connection point label
+#   comment: Maps MaStR source column 'NetzanschlusspunktBezeichnung'.
+# mastr:hasGridConnectionPointMastrNumber
+#   label: has grid connection point MaStR number
+#   comment: Maps MaStR source column 'NetzanschlusspunktMastrNummer'.
+# mastr:hasLastChange
+#   label: has last change
+#   comment: Maps MaStR source column 'LetzteAenderung'.
+# mastr:hasLocationType
+#   label: has location type
+#   comment: Maps MaStR source column 'Lokationtyp'.
+# mastr:hasMaximumFeedInCapacity
+#   label: has maximum feed in capacity
+#   comment: Maps MaStR source column 'MaximaleEinspeiseleistung'.
+# mastr:hasMaximumWithdrawalCapacity
+#   label: has maximum withdrawal capacity
+#   comment: Maps MaStR source column 'MaximaleAusspeiseleistung'.
+# mastr:hasMeteringLocation
+#   label: has metering location
+#   comment: Maps MaStR source column 'Messlokation'.
+# mastr:hasNetBottleneckCapacity
+#   label: has net bottleneck capacity
+#   comment: Maps MaStR source column 'Nettoengpassleistung'.
+# mastr:hasStillInPlanning
+#   label: has still in planning
+#   comment: Maps MaStR source column 'NochInPlanung'.
+# mastr:hasTechnicalLocationName
+#   label: has technical location name
+#   comment: Maps MaStR source column 'NameDerTechnischenLokation'.
+# mastr:hasVoltageLevel
+#   label: has voltage level
+#   comment: Maps MaStR source column 'Spannungsebene'.
+# mastr:belongsToGrid
+#   label: belongs to grid
+#   comment: Derived from MaStR source column 'NetzMastrNummer'.
+# mastr:gridConnectionPointLocation
+#   label: location of the grid connection point
+#   comment: The location (technical site) served by the grid connection point.

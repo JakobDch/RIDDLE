@@ -1,0 +1,110 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: cooling system
+# comment: A cooling system of a steam-electric plant, identified per plant by its cooling ID.
+eia:CoolingSystem a owl:Class ;
+    eia:chlorineEquipmentCostThousandUSD xsd:double ;
+    eia:chlorineInServiceMonth xsd:integer ;
+    eia:chlorineInServiceYear xsd:integer ;
+    eia:coolingId xsd:string ;
+    eia:coolingType xsd:string ;
+    eia:coolingWaterDischarge xsd:string ;
+    eia:coolingWaterSource xsd:string ;
+    eia:coolingWaterSourceCode xsd:string ;
+    eia:coolingWaterTypeCode xsd:string ;
+    eia:equipmentStatus xsd:string ;
+    eia:inServiceMonth xsd:integer ;
+    eia:inServiceYear xsd:integer ;
+    eia:intakeDistanceShoreFt xsd:double ;
+    eia:intakeDistanceSurfaceFt xsd:double ;
+    eia:intakeRateGPM xsd:double ;
+    eia:outletDistanceShoreFt xsd:double ;
+    eia:outletDistanceSurfaceFt xsd:double ;
+    eia:percentDryCooling xsd:double ;
+    eia:pondCostThousandUSD xsd:double ;
+    eia:pondInServiceMonth xsd:integer ;
+    eia:pondInServiceYear xsd:integer ;
+    eia:pondSurfaceAreaAcres xsd:double ;
+    eia:pondVolumeAcreFeet xsd:double ;
+    eia:powerRequirementMW xsd:double ;
+    eia:totalCostThousandUSD xsd:double ;
+    eia:towerCostThousandUSD xsd:double ;
+    eia:towerInServiceMonth xsd:integer ;
+    eia:towerInServiceYear xsd:integer ;
+    eia:towerType xsd:string ;
+    eia:towerWaterRateGPM xsd:double ;
+    eia:atPlant eia:Plant .
+
+# eia:chlorineEquipmentCostThousandUSD
+#   label: cost of chlorine equipment (thousand dollars)
+# eia:chlorineInServiceMonth
+#   label: chlorine equipment in-service month
+# eia:chlorineInServiceYear
+#   label: chlorine equipment in-service year
+# eia:coolingId
+#   label: cooling ID
+# eia:coolingType
+#   label: cooling type code
+#   comment: Type of a cooling system, e.g. once-through or recirculating (up to four per system).
+# eia:coolingWaterDischarge
+#   label: cooling water discharge
+#   comment: Name of the water body receiving the cooling water discharge.
+# eia:coolingWaterSource
+#   label: cooling water source
+#   comment: Name of the source of cooling water.
+# eia:coolingWaterSourceCode
+#   label: cooling water source code
+# eia:coolingWaterTypeCode
+#   label: cooling water type code
+# eia:equipmentStatus
+#   label: equipment status code
+#   comment: Status code of a cooling system, stack or flue, or emission control equipment (e.g. "OP" operating, "SB" standby, "OS" out of service, "RE" retired, "CN" cancelled).
+# eia:inServiceMonth
+#   label: in-service month
+#   comment: Month in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:inServiceYear
+#   label: in-service year
+#   comment: Year in which the boiler, cooling system, stack or flue, or emission control equipment entered service.
+# eia:intakeDistanceShoreFt
+#   label: intake distance from shore (feet)
+# eia:intakeDistanceSurfaceFt
+#   label: intake depth below surface (feet)
+# eia:intakeRateGPM
+#   label: intake rate at 100 % (gallons per minute)
+# eia:outletDistanceShoreFt
+#   label: outlet distance from shore (feet)
+# eia:outletDistanceSurfaceFt
+#   label: outlet depth below surface (feet)
+# eia:percentDryCooling
+#   label: percent dry cooling
+#   comment: Percent of the cooling load served by dry cooling components.
+# eia:pondCostThousandUSD
+#   label: cost of ponds (thousand dollars)
+# eia:pondInServiceMonth
+#   label: cooling pond in-service month
+# eia:pondInServiceYear
+#   label: cooling pond in-service year
+# eia:pondSurfaceAreaAcres
+#   label: pond surface area (acres)
+# eia:pondVolumeAcreFeet
+#   label: pond volume (acre-feet)
+# eia:powerRequirementMW
+#   label: power requirement (MW)
+#   comment: Electric power used by the cooling system in megawatts.
+# eia:totalCostThousandUSD
+#   label: total cost (thousand dollars)
+#   comment: Total installed cost of the cooling system, flue gas desulfurization unit or emission control equipment, in thousands of US dollars.
+# eia:towerCostThousandUSD
+#   label: cost of towers (thousand dollars)
+# eia:towerInServiceMonth
+#   label: cooling tower in-service month
+# eia:towerInServiceYear
+#   label: cooling tower in-service year
+# eia:towerType
+#   label: cooling tower type code
+# eia:towerWaterRateGPM
+#   label: tower water rate (gallons per minute)
+# eia:atPlant
+#   label: at plant

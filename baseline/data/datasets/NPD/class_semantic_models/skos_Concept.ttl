@@ -1,0 +1,33 @@
+@prefix gts-30: <http://resource.geosciml.org/ontology/timescale/gts-30#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Concept
+# comment: An idea or notion; a unit of thought.
+skos:Concept a owl:Class ;
+    skos:notation xsd:string ;
+    skos:broader gts-30:GeochronologicEra, skos:Concept ;
+    skos:broaderTransitive gts-30:GeochronologicEra, skos:Concept ;
+    skos:narrower gts-30:GeochronologicEra, skos:Concept ;
+    skos:narrowerTransitive gts-30:GeochronologicEra, skos:Concept ;
+    skos:semanticRelation gts-30:GeochronologicEra, skos:Concept .
+
+# skos:notation
+#   label: notation
+#   comment: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme.
+# skos:broader
+#   label: has broader
+#   comment: Broader concepts are typically rendered as parents in a concept hierarchy (tree).
+# skos:broaderTransitive
+#   label: has broader transitive
+#   comment: skos:broaderTransitive is a transitive superproperty of skos:broader.
+# skos:narrower
+#   label: has narrower
+#   comment: Narrower concepts are typically rendered as children in a concept hierarchy (tree).
+# skos:narrowerTransitive
+#   label: has narrower transitive
+#   comment: skos:narrowerTransitive is a transitive superproperty of skos:narrower.
+# skos:semanticRelation
+#   label: is in semantic relation with
+#   comment: Links a concept to a concept related by meaning.

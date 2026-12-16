@@ -1,0 +1,45 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Classification level
+xkos:ClassificationLevel
+    dct:modified xsd:date ;
+    xkos:depth xsd:positiveInteger ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string ;
+    xkos:organizedBy owl:Thing ;
+    skos:member skos:Concept ;
+    skosxl:prefLabel skosxl:Label .
+
+# dct:modified
+#   label: Date Modified
+#   comment: Date on which the resource was changed.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# xkos:depth
+#   label: depth
+# xkos:organizedBy
+#   label: organized by
+# skos:Concept
+#   label: Concept
+#   definition: An idea or notion; a unit of thought.
+# skos:member
+#   label: has member
+#   definition: Relates a collection to one of its members.
+# skos:notation
+#   label: notation
+#   definition: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme.
+# skos:prefLabel
+#   label: preferred label
+#   comment: A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.
+#   definition: The preferred lexical label for a resource, in a given language.
+# skosxl:Label
+#   label: Label
+#   definition: A special class of lexical entities.
+# skosxl:prefLabel
+#   label: preferred label
+#   comment: If C skosxl:prefLabel L and L skosxl:literalForm V, then X skos:prefLabel V.
+#   definition: The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel.

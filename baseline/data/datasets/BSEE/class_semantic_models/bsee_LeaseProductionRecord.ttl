@@ -1,0 +1,39 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: monthly lease production record
+# comment: Production recorded at LEASE level.
+bsee:LeaseProductionRecord a owl:Class ;
+    bsee:leaseCondensateProduction xsd:double ;
+    bsee:leaseGasWellGasProduction xsd:double ;
+    bsee:leaseOilProduction xsd:double ;
+    bsee:leaseOilWellGasProduction xsd:double ;
+    bsee:leaseWaterProduction xsd:double ;
+    bsee:producingCompletions xsd:integer ;
+    bsee:productionMonth xsd:integer ;
+    bsee:productionYear xsd:integer ;
+    bsee:onLease bsee:Lease .
+
+# bsee:leaseCondensateProduction
+#   label: lease condensate production
+#   comment: Monthly quantity of condensate produced from the lease, in barrels.
+# bsee:leaseGasWellGasProduction
+#   label: lease gas-well gas production
+# bsee:leaseOilProduction
+#   label: lease oil production
+# bsee:leaseOilWellGasProduction
+#   label: lease oil-well gas production
+#   comment: Monthly volume of gas produced from oil wells on the lease (associated gas), in thousand cubic feet (Mcf).
+# bsee:leaseWaterProduction
+#   label: lease water production
+# bsee:producingCompletions
+#   label: number of producing completions
+#   comment: Number of well completions on the lease that produced in the month.
+# bsee:productionMonth
+#   label: production month
+# bsee:productionYear
+#   label: production year
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

@@ -1,0 +1,76 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:DevelopmentWellbore is also a: n11:Entity, npdv:Wellbore, snap:Continuant
+npdv:DevelopmentWellbore a owl:Class ;
+    npdext:drillingOperatorGroup xsd:string ;
+    npdv:codeEW xsd:string ;
+    npdv:codeNS xsd:string ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:dateUpdatedMax xsd:date ;
+    npdv:dateWDSSQC xsd:date ;
+    npdv:dateWellboreCompletion xsd:date ;
+    npdv:dateWellboreEntry xsd:date ;
+    npdv:decimalDegreesEW xsd:decimal ;
+    npdv:decimalDegreesNS xsd:decimal ;
+    npdv:degreesEW xsd:integer ;
+    npdv:degreesNS xsd:integer ;
+    npdv:drillPermit xsd:string ;
+    npdv:geodeticDatum xsd:string ;
+    npdv:idNPD xsd:integer ;
+    npdv:isDiscoveryWellbore xsd:string ;
+    npdv:isMultilateral xsd:string ;
+    npdv:minutesEW xsd:integer ;
+    npdv:minutesNS xsd:integer ;
+    npdv:name xsd:string ;
+    npdv:secondsEW xsd:decimal ;
+    npdv:secondsNS xsd:decimal ;
+    npdv:utmEW xsd:decimal ;
+    npdv:utmNS xsd:decimal ;
+    npdv:utmZone xsd:integer ;
+    npdv:wellboreCompletionYear xsd:integer ;
+    npdv:wellboreContent xsd:string ;
+    npdv:wellboreEntryYear xsd:integer ;
+    npdv:wellboreFinalVerticalDepth xsd:decimal ;
+    npdv:wellboreKellyBushElevation xsd:decimal ;
+    npdv:wellboreLicensingActivity xsd:string ;
+    npdv:wellboreNamePart1 xsd:integer ;
+    npdv:wellboreNamePart2 xsd:integer ;
+    npdv:wellboreNamePart3 xsd:string ;
+    npdv:wellboreNamePart4 xsd:integer ;
+    npdv:wellboreNamePart5 xsd:string ;
+    npdv:wellboreParent xsd:string ;
+    npdv:wellborePlannedContent xsd:string ;
+    npdv:wellborePlannedPurpose xsd:string ;
+    npdv:wellborePlotSymbol xsd:integer ;
+    npdv:wellboreTotalDepth xsd:decimal ;
+    npdv:wellboreType xsd:string ;
+    npdv:wellboreWaterDepth xsd:decimal ;
+    npdv:wellboreWellType xsd:string ;
+    geo:hasGeometry n11:Entity ;
+    npdv:belongsToWell n11:Entity ;
+    npdv:developmentWellboreForField n11:Entity ;
+    npdv:developmentWellboreForLicence n11:Entity ;
+    npdv:drillingFacility n11:Entity ;
+    npdv:drillingOperatorCompany n11:Entity ;
+    npdv:factMapURL rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource ;
+    npdv:productionFacility n11:Entity ;
+    npdv:reclassedFromWellbore n11:Entity ;
+    npdv:wellOperator n11:Entity ;
+    npdv:wellboreForDiscovery n11:Entity ;
+    npdv:wellboreForField n11:Entity .
+
+# npdext:drillingOperatorGroup
+#   label: drilling operator group
+#   comment: Short name of the corporate group of the drilling operator (column: wlbDrillingOperatorGroup).
+# geo:hasGeometry
+#   label: hasGeometry
+#   comment: A spatial representation for a given feature.

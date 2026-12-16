@@ -1,0 +1,6 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Transfers Allowed Type
+# comment: Instances of this class describe whether tickets remain valid when transferring
+gtfs:TransfersAllowedType a owl:Class .

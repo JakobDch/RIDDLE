@@ -1,0 +1,25 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix elix: <http://data.europa.eu/eli/ontology-ext#> .
+@prefix frbroo: <http://iflastandards.info/ns/fr/frbr/frbroo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Expression
+# comment: The intellectual realisation of a Work in the form of identifiable immaterial objects, such as, but not limited to, text. The substance of Expression is signs. An Expression cannot exist without a physical carrier but do not depend on a specific physical carrier and can exist on one or more carriers simultaneously.
+# every eli:Expression is also a: frbroo:F22_Self-Contained_Expression
+eli:Expression a owl:Class ;
+    eli:title rdf:langString ;
+    eli:language skos:Concept ;
+    eli:realizes elix:ReferencedLegalResource, frbroo:F1_Work ;
+    frbroo:R3i_realises elix:ReferencedLegalResource, frbroo:F1_Work .
+
+# eli:title
+#   label: title
+#   comment: The title, or name, of an expression. Note that, if needed, a title can also be stated on a legal resource using the Dublin Core "title" property.
+# eli:language
+#   label: language
+#   comment: The language of an expression. EU Publications Office provides a list of languages at https://op.europa.eu/en/web/eu-vocabularies/at-dataset/-/resource/dataset/language. This list is large enough so that member states should not have to declare local values. Note that, if needed, a language can also be stated on a legal resource using the DublinCore "language" property.
+# eli:realizes
+#   label: realizes
+#   comment: Relates an expression to a work realised through that expression. Inverse of "is_realized_by".

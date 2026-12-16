@@ -1,0 +1,30 @@
+@prefix agriext: <https://orienting.eu/oriont-agri-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Characterised result
+# comment: One numeric impact assessment result for a given product (or ingredient of a product), a given impact category and optionally a given life cycle stage. Specialises oriont:LCIAResult with a value and a category link.
+# every agriext:CharacterisedResult is also a: oriont:LCIAResult
+agriext:CharacterisedResult a owl:Class ;
+    agriext:hasResultValue xsd:double ;
+    agriext:forImpactCategory oriont:ImpactCategory ;
+    agriext:forLifeCycleStage oriont:LCStage ;
+    agriext:resultOf skos:ConceptScheme ;
+    agriext:resultOfIngredient agriext:Ingredient .
+
+# agriext:hasResultValue
+#   label: has result value
+#   comment: The characterised impact value, in the unit of its category.
+# agriext:forImpactCategory
+#   label: for impact category
+# agriext:forLifeCycleStage
+#   label: for life cycle stage
+#   comment: Life cycle stage a stage-resolved result refers to; results for the whole life cycle have no stage.
+# agriext:resultOf
+#   label: result of
+#   comment: The product (modelled as an ORIONT Activity) this result belongs to.
+# agriext:resultOfIngredient
+#   label: result of ingredient
+#   comment: The ingredient of a composite product this result belongs to.

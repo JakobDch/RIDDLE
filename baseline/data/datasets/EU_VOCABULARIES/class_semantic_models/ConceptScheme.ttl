@@ -1,0 +1,138 @@
+@prefix at: <http://publications.europa.eu/ontology/authority/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Concept Scheme
+# definition: A set of concepts, optionally including statements about semantic relationships between those concepts.
+skos:ConceptScheme
+    eli:version_date xsd:date ;
+    at:prefLabel rdf:langString ;
+    at:table.id xsd:string ;
+    at:table.version.number xsd:string ;
+    dct:created xsd:date ;
+    dct:creator xsd:string ;
+    dct:description rdf:PlainLiteral ;
+    dct:identifier xsd:string ;
+    dct:issued xsd:date ;
+    dct:modified xsd:date ;
+    dct:source rdf:PlainLiteral ;
+    dct:source xsd:string ;
+    xkos:numberOfLevels xsd:positiveInteger ;
+    schema:startDate xsd:date ;
+    rdfs:label rdf:langString ;
+    owl:versionInfo xsd:string ;
+    skos:altLabel rdf:langString ;
+    skos:changeNote xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString ;
+    skos:prefLabel xsd:string ;
+    eli:based_on owl:Thing ;
+    dct:creator owl:Thing ;
+    dct:isReferencedBy xkos:Correspondence ;
+    xkos:belongsTo owl:Thing ;
+    xkos:covers skos:Concept ;
+    xkos:follows skos:ConceptScheme ;
+    xkos:levels xkos:ClassificationLevel ;
+    xkos:levels skos:Collection ;
+    xkos:variant skos:ConceptScheme ;
+    skos:hasTopConcept skos:Concept ;
+    skosxl:prefLabel skosxl:Label .
+
+# eli:based_on
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# eli:version_date
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:prefLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:table.id
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:table.version.number
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# dct:created
+#   label: Date Created
+#   comment: Date of creation of the resource.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:creator
+#   label: Creator
+#   comment: An entity responsible for making the resource.
+#   description: Recommended practice is to identify the creator with a URI. If this is not possible or feasible, a literal value that identifies the creator may be provided.
+# dct:description
+#   label: Description
+#   comment: An account of the resource.
+#   description: Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource.
+# dct:identifier
+#   label: Identifier
+#   comment: An unambiguous reference to the resource within a given context.
+#   description: Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN). Persistent identifiers should be provided as HTTP URIs.
+# dct:isReferencedBy
+#   label: Is Referenced By
+#   comment: A related resource that references, cites, or otherwise points to the described resource.
+#   description: This property is intended to be used with non-literal values. This property is an inverse property of References.
+# dct:issued
+#   label: Date Issued
+#   comment: Date of formal issuance of the resource.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:modified
+#   label: Date Modified
+#   comment: Date on which the resource was changed.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:source
+#   label: Source
+#   comment: A related resource from which the described resource is derived.
+#   description: This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system.
+# xkos:ClassificationLevel
+#   label: Classification level
+# xkos:Correspondence
+#   label: Correspondence
+# xkos:belongsTo
+#   label: belongs to
+# xkos:covers
+#   label: covers
+# xkos:follows
+#   label: follows
+# xkos:levels
+#   label: level list
+# xkos:numberOfLevels
+#   label: number of levels
+# xkos:variant
+#   label: variant
+# schema:startDate
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# skos:Collection
+#   label: Collection
+#   definition: A meaningful collection of concepts.
+# skos:Concept
+#   label: Concept
+#   definition: An idea or notion; a unit of thought.
+# skos:altLabel
+#   label: alternative label
+#   comment: The range of skos:altLabel is the class of RDF plain literals.
+#   definition: An alternative lexical label for a resource.
+# skos:changeNote
+#   label: change note
+#   definition: A note about a modification to a concept.
+# skos:hasTopConcept
+#   label: has top concept
+#   definition: Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies.
+# skos:notation
+#   label: notation
+#   definition: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme.
+# skos:prefLabel
+#   label: preferred label
+#   comment: A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.
+#   definition: The preferred lexical label for a resource, in a given language.
+# skosxl:Label
+#   label: Label
+#   definition: A special class of lexical entities.
+# skosxl:prefLabel
+#   label: preferred label
+#   comment: If C skosxl:prefLabel L and L skosxl:literalForm V, then X skos:prefLabel V.
+#   definition: The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel.

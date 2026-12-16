@@ -1,0 +1,6 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Sustainability topic
+# comment: Sustainability topics in ORIENTING include the three classic sustainability domains or pillars (LCA, social LCA and Life Cycle Costing) as well as (material) Criticality and (material) Circularity (ORIENTING)
+oriont:SustainabilityTopic a owl:Class .

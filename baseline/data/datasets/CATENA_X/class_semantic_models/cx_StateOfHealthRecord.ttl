@@ -1,0 +1,20 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: State of health record
+# comment: the current state of health of the battery. The state of health is defined as the ratio of the maximum battery charge to its rated capacity
+cx:StateOfHealthRecord a owl:Class ;
+    cx:currentStateOfHealthPhase xsd:string ;
+    cx:currentStateOfHealthTimestamp xsd:date ;
+    cx:currentStateOfHealthValue xsd:double .
+
+# cx:currentStateOfHealthPhase
+#   label: currentStateOfHealthPhase
+#   comment: current state of health phase of the battery as enumeration
+# cx:currentStateOfHealthTimestamp
+#   label: current State of Health Timestamp
+#   comment: timestamp of the input for the current state of health
+# cx:currentStateOfHealthValue
+#   label: current State of Health Value
+#   comment: current value as percentage of the state of health attribute

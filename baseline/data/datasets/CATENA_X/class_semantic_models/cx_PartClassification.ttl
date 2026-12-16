@@ -1,0 +1,17 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Part classification
+# comment: Classification of a part under an industry standard (IEC, GIN …).
+cx:PartClassification a owl:Class ;
+    cx:classificationDescription xsd:string ;
+    cx:classificationId xsd:string ;
+    cx:classificationStandard xsd:string .
+
+# cx:classificationDescription
+#   label: classification description
+# cx:classificationId
+#   label: classification ID
+# cx:classificationStandard
+#   label: classification standard

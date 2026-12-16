@@ -1,0 +1,40 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Storage plant
+# comment: Storage plant (plant perspective, not unit perspective) (MaStR source table 'storage_units', 8 columns).
+mastr:StoragePlant a owl:Class ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasLastUpdateDate xsd:dateTime ;
+    mastr:hasLinkedUnit xsd:string ;
+    mastr:hasMastrNumber xsd:string ;
+    mastr:hasPlantOperationalStatus xsd:string ;
+    mastr:hasRegistrationDate xsd:dateTime ;
+    mastr:hasUsableStorageCapacity xsd:decimal .
+
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasLastUpdateDate
+#   label: has last update date
+#   comment: Maps MaStR source column 'DatumLetzeAktualisierung'.
+# mastr:hasLinkedUnit
+#   label: has linked unit
+#   comment: Maps MaStR source column 'VerknuepfteEinheit'.
+# mastr:hasMastrNumber
+#   label: has MaStR number
+#   comment: Maps MaStR source column 'MastrNummer'.
+# mastr:hasPlantOperationalStatus
+#   label: has plant operational status
+#   comment: Maps MaStR source column 'AnlageBetriebsstatus'.
+# mastr:hasRegistrationDate
+#   label: has registration date
+#   comment: Maps MaStR source column 'Registrierungsdatum'.
+# mastr:hasUsableStorageCapacity
+#   label: has usable storage capacity
+#   comment: Maps MaStR source column 'NutzbareSpeicherkapazitaet'.

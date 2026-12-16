@@ -1,0 +1,343 @@
+@prefix rr:      <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix locn:    <http://www.w3.org/ns/locn#> .
+@prefix ukpp:    <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+
+# R2RML: UK Price Paid -> ukpp ontology + realign alignment
+# IRI strategy
+#   Transaction  .../data/transaction/{transaction_id}   <- register GUID
+#   District     .../data/postcode-district/{postcode_district}
+#   LAD          .../data/lad/{lad_code}                 <- ONS GSS code
+#   ITL region   .../data/itl/{itl_code}                 <- ONS ITL code (levels 1-3)
+#   NUTS region  http://data.europa.eu/nuts/code/{nuts3_code}   <- external IRI
+#   Code lists   .../code/property-type/{code} etc.
+#
+# Licence: There is no address and no geometry TriplesMap here. The
+# columns PAON/SAON/Street/Locality/Town/District/County do not exist in the
+# database at all (the loader does not load them), so the mapping cannot
+# expose them by accident either. The only location reference is the
+# outward code.
+#
+# Pitfalls (as in dvf):
+#   rr:datatype mandatory · PG columns lowercase · no rr:languageColumn ·
+#   do not type external IRIs (NUTS) · indexes for template aggregates.
+
+
+# 1. Transaction — one row, one property, one price
+<#TransactionMap>
+    rr:logicalTable [ rr:tableName "ukpp_transaction" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/transaction/{transaction_id}" ;
+        rr:class ukpp:Transaction
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:pricePaid ;
+        rr:objectMap [ rr:column "price" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:transactionPrice ;
+        rr:objectMap [ rr:column "price" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:dateOfTransfer ;
+        rr:objectMap [ rr:column "date_of_transfer" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:transactionDate ;
+        rr:objectMap [ rr:column "date_of_transfer" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:registerJurisdiction ;
+        rr:objectMap [ rr:constant "EW" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:vintage ;
+        rr:objectMap [ rr:column "annee" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:recordStatus ;
+        rr:objectMap [ rr:column "record_status" ; rr:datatype xsd:string ]
+    ] ;
+    # Code list references
+    rr:predicateObjectMap [
+        rr:predicate ukpp:hasPropertyType ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/code/property-type/{property_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:hasTenure ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/code/tenure/{duration}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:hasPPDCategory ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/code/ppd-category/{ppd_category_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:hasCategory ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/code/ppd-category/{ppd_category_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:inPostcodeDistrict ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/data/postcode-district/{postcode_district}" ]
+    ] .
+
+# New-build flag: Y/N -> xsd:boolean
+# Two lean views instead of a CASE column (CASE alias and CROSS JOIN
+# LATERAL do not get along in the same logical table in Ontop).
+<#TransactionNewBuildTrueMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT transaction_id FROM ukpp_transaction WHERE old_new = 'Y'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/transaction/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:isNewBuild ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#TransactionNewBuildFalseMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT transaction_id FROM ukpp_transaction WHERE old_new = 'N'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/transaction/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:isNewBuild ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+# NUTS anchor: transaction -> NUTS IRI
+# The join runs via the postcode district. Transactions without a postcode
+# (measured: 4,975 in 2023+2024) get no regional reference — this is
+# correct and is reported as a difference in the verification.
+#
+# Why the anchor is at NUTS1:
+# The ITL geography has been redrawn since Brexit. Measured against the
+# GISCO list NUTS 2021, only 122 of 182 ITL3 codes (67.0 %) mirror to an
+# existing NUTS3 concept; at ITL1/NUTS1 it is 12 of 12 (100 %).
+# The reliable common geo anchor between FR and UK is therefore the
+# NUTS1 level — it carries realign:nutsRegion.
+# The NUTS3 counterpart is kept as ukpp:nuts3BestEffort (own
+# predicate, not realign:) so that a federated query does not accidentally
+# join on a level that is only partially valid.
+<#TransactionNuts1Map>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.transaction_id, d.nuts1_code
+        FROM ukpp_transaction t
+        JOIN ukpp_postcode_district d
+          ON d.postcode_district = t.postcode_district
+        WHERE d.nuts1_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/transaction/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate realign:nutsRegion ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts1_code}" ]
+    ] .
+
+<#TransactionNuts3Map>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.transaction_id, d.nuts3_code
+        FROM ukpp_transaction t
+        JOIN ukpp_postcode_district d
+          ON d.postcode_district = t.postcode_district
+        WHERE d.nuts3_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/transaction/{transaction_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:nuts3BestEffort ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts3_code}" ]
+    ] .
+
+
+# 2. Postcode district (the only location reference) + LAD
+<#PostcodeDistrictMap>
+    rr:logicalTable [ rr:tableName "ukpp_postcode_district" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/postcode-district/{postcode_district}" ;
+        rr:class ukpp:PostcodeDistrict
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:outwardCode ;
+        rr:objectMap [ rr:column "postcode_district" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate locn:postCode ;
+        rr:objectMap [ rr:column "postcode_district" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "postcode_district" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:itl3Code ;
+        rr:objectMap [ rr:column "itl3_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:ladShare ;
+        rr:objectMap [ rr:column "lad_share" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:inLocalAuthority ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/data/lad/{lad_code}" ]
+    ] ;
+    # NUTS1 = the reliable anchor (100 % valid), NUTS3 only best effort.
+    rr:predicateObjectMap [
+        rr:predicate realign:nutsRegion ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts1_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:nuts3BestEffort ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts3_code}" ]
+    ] .
+
+<#LocalAuthorityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT lad_code, lad_name, itl3_code, itl3_name,
+               itl2_code, itl2_name, itl1_code, itl1_name
+        FROM ukpp_postcode_district
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/lad/{lad_code}" ;
+        rr:class ukpp:LocalAuthorityDistrict
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:gssCode ;
+        rr:objectMap [ rr:column "lad_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "lad_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:itl3Code ;
+        rr:objectMap [ rr:column "itl3_code" ; rr:datatype xsd:string ]
+    ] ;
+    # Each LAD lies in exactly one ITL3/ITL2/ITL1 region (measured: 318 LADs,
+    # 318 distinct LAD-ITL3 pairs), so each link below is single-valued.
+    rr:predicateObjectMap [
+        rr:predicate ukpp:inITL1Region ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/data/itl/{itl1_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:inITL2Region ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/data/itl/{itl2_code}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:inITL3Region ;
+        rr:objectMap [ rr:template "https://w3id.org/benchmark/uk-price-paid/data/itl/{itl3_code}" ]
+    ] .
+
+# ITL regions (levels 1-3) as nodes
+# One map over UNION ALL, so each region node gets its code, name and level
+# from exactly one TriplesMap (10 + 39 + 153 = 202 regions). ITL codes are
+# unique across levels (TLI / TLI3 / TLI31), so the IRIs cannot collide.
+<#ITLRegionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT itl1_code AS itl_code, itl1_name AS itl_name, 1 AS itl_level
+        FROM ukpp_postcode_district WHERE itl1_code IS NOT NULL
+        UNION ALL
+        SELECT DISTINCT itl2_code, itl2_name, 2
+        FROM ukpp_postcode_district WHERE itl2_code IS NOT NULL
+        UNION ALL
+        SELECT DISTINCT itl3_code, itl3_name, 3
+        FROM ukpp_postcode_district WHERE itl3_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/data/itl/{itl_code}" ;
+        rr:class ukpp:ITLRegion
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:itlCode ;
+        rr:objectMap [ rr:column "itl_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "itl_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate ukpp:itlLevel ;
+        rr:objectMap [ rr:column "itl_level" ; rr:datatype xsd:integer ]
+    ] .
+
+
+# 3. Code lists as SKOS
+<#PropertyTypeMap>
+    rr:logicalTable [ rr:tableName "ukpp_property_type" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/code/property-type/{code}" ;
+        rr:class ukpp:PropertyType ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:definition ;
+        rr:objectMap [ rr:column "definition" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant ukpp:propertyTypeScheme ]
+    ] .
+
+<#TenureMap>
+    rr:logicalTable [ rr:tableName "ukpp_tenure" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/code/tenure/{code}" ;
+        rr:class ukpp:Tenure ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:definition ;
+        rr:objectMap [ rr:column "definition" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant ukpp:tenureScheme ]
+    ] .
+
+# The A/B category — the "does this count as a sale?" case.
+<#PPDCategoryMap>
+    rr:logicalTable [ rr:tableName "ukpp_ppd_category" ] ;
+    rr:subjectMap [
+        rr:template "https://w3id.org/benchmark/uk-price-paid/code/ppd-category/{code}" ;
+        rr:class ukpp:PPDCategory ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:definition ;
+        rr:objectMap [ rr:column "definition" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant ukpp:ppdCategoryScheme ]
+    ] .

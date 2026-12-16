@@ -1,0 +1,24 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:SlidingScaleBAA is also a: n11:Entity, npdv:Agent, npdv:BAA, snap:Continuant, snap:DependentContinuant
+npdv:SlidingScaleBAA a owl:Class ;
+    npdv:dateApproved xsd:date ;
+    npdv:dateBaaValidFrom xsd:date ;
+    npdv:dateBaaValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:name xsd:string ;
+    geo:hasGeometry n11:Entity ;
+    npdv:baaOperatorCompany n11:Entity ;
+    npdv:factMapURL rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource .
+
+# geo:hasGeometry
+#   label: hasGeometry
+#   comment: A spatial representation for a given feature.

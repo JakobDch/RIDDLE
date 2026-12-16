@@ -1,0 +1,379 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix gbp:  <https://www.globalbattery.org/ontology/battery-passport#> .
+
+# R2RML: BatteryPass-12K  ->  gbp ontology (aligned to cx:Part / org:Organization)
+# IRI strategy
+#   Passport      https://www.globalbattery.org/data/batterypass/passport/{serial_number}
+#   Battery       https://www.globalbattery.org/data/batterypass/battery/{serial_number}
+#   Pilot         https://www.globalbattery.org/data/batterypass/pilot/{pilot_slug}
+#   Organisation  https://www.globalbattery.org/data/batterypass/organisation/{org_slug}
+#   Material      .../passport/{serial_number}/material/{material_rank}
+#   Share         .../passport/{serial_number}/material/{material_rank}/share/{seq}
+#   Country       http://publications.europa.eu/resource/authority/country/{code}   <- foreign IRI (eu_vocabularies)
+#
+# Passport and battery share the serial number but are distinct resources: the
+# passport is the data product (tracing period, indicators, conformance), the
+# battery the physical object (chemistry, mass, capacity, producers).
+#
+# Values whose JSON type varies in the source are mapped twice: the typed
+# column (absent where the source value does not parse) and the *_raw literal.
+# rr:datatype is explicit everywhere.
+
+
+# 1. Pilots
+<#PilotMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT p.pilot_id, lower(replace(p.pilot_id, ' ', '-')) AS pilot_slug,
+               p.pilot_year, p.source_url, p.programme, p.n_passports,
+               o.org_slug AS primary_slug
+        FROM bp_pilot p
+        LEFT JOIN bp_organisation o ON o.org_name = p.primary_company
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/pilot/{pilot_slug}" ;
+        rr:class gbp:Pilot
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "pilot_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:pilotId ;
+        rr:objectMap [ rr:column "pilot_id" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:pilotYear ;
+        rr:objectMap [ rr:column "pilot_year" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:sourceUrl ;
+        rr:objectMap [ rr:column "source_url" ; rr:datatype xsd:anyURI ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:programme ;
+        rr:objectMap [ rr:column "programme" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:passportCount ;
+        rr:objectMap [ rr:column "n_passports" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:primaryCompany ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{primary_slug}" ] ] .
+
+<#PilotPartnerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT lower(replace(pp.pilot_id, ' ', '-')) AS pilot_slug, o.org_slug
+        FROM bp_pilot_partner pp
+        JOIN bp_organisation o ON o.org_name = pp.partner_name
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/pilot/{pilot_slug}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:hasPartner ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{org_slug}" ] ] .
+
+
+# 2. Organisations
+<#OrganisationMap>
+    rr:logicalTable [ rr:tableName "bp_organisation" ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/organisation/{org_slug}" ;
+        rr:class gbp:Organisation
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "org_name" ; rr:datatype xsd:string ] ] .
+
+
+# 3. Passports (the data product)
+<#PassportMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT p.serial_number, lower(replace(p.pilot_id, ' ', '-')) AS pilot_slug,
+               p.dataset_split, p.is_conformant, p.conformant_group,
+               p.num_inconsistencies, p.num_changed_fields,
+               p.tracing_period_start, p.tracing_period_end,
+               p.tracing_period_start_raw, p.tracing_period_end_raw,
+               p.traceability_score, p.traceability_level,
+               p.interoperability_score, p.interoperability_level,
+               p.verification_score, p.verification_level,
+               p.raw_materials_count, p.raw_materials_share_percent,
+               p.recycled_materials_share_percent,
+               p.materials_traceability_percent, p.materials_traceability_raw,
+               p.hazardous_components_traceability_percent, p.esg_summary_raw
+        FROM bp_passport p
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ;
+        rr:class gbp:BatteryPassport
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "Battery passport {serial_number}" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:describesBattery ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/battery/{serial_number}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:fromPilot ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/pilot/{pilot_slug}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:datasetSplit ;
+        rr:objectMap [ rr:column "dataset_split" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:isConformant ;
+        rr:objectMap [ rr:column "is_conformant" ; rr:datatype xsd:boolean ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:conformantGroup ;
+        rr:objectMap [ rr:column "conformant_group" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:numInconsistencies ;
+        rr:objectMap [ rr:column "num_inconsistencies" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:numChangedFields ;
+        rr:objectMap [ rr:column "num_changed_fields" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracingPeriodStart ;
+        rr:objectMap [ rr:column "tracing_period_start" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracingPeriodEnd ;
+        rr:objectMap [ rr:column "tracing_period_end" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracingPeriodStartRaw ;
+        rr:objectMap [ rr:column "tracing_period_start_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracingPeriodEndRaw ;
+        rr:objectMap [ rr:column "tracing_period_end_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:traceabilityScore ;
+        rr:objectMap [ rr:column "traceability_score" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:traceabilityLevel ;
+        rr:objectMap [ rr:column "traceability_level" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:interoperabilityScore ;
+        rr:objectMap [ rr:column "interoperability_score" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:interoperabilityLevel ;
+        rr:objectMap [ rr:column "interoperability_level" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:verificationScore ;
+        rr:objectMap [ rr:column "verification_score" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:verificationLevel ;
+        rr:objectMap [ rr:column "verification_level" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:rawMaterialsCount ;
+        rr:objectMap [ rr:column "raw_materials_count" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:rawMaterialsSharePercent ;
+        rr:objectMap [ rr:column "raw_materials_share_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:recycledMaterialsSharePercent ;
+        rr:objectMap [ rr:column "recycled_materials_share_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:materialsTraceabilityPercent ;
+        rr:objectMap [ rr:column "materials_traceability_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:materialsTraceabilityRaw ;
+        rr:objectMap [ rr:column "materials_traceability_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:hazardousComponentsTraceabilityPercent ;
+        rr:objectMap [ rr:column "hazardous_components_traceability_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:esgSummary ;
+        rr:objectMap [ rr:column "esg_summary_raw" ; rr:datatype xsd:string ] ] .
+
+<#InconsistencyMap>
+    rr:logicalTable [ rr:tableName "bp_inconsistency" ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:inconsistencyType ;
+        rr:objectMap [ rr:column "inconsistency_type" ; rr:datatype xsd:string ] ] .
+
+# Comments and disclaimers by passport section. Both properties are
+# subproperties of gbp:disclaimer, which therefore returns every comment.
+<#CommentBatteryInformationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT serial_number, comment_text FROM bp_comment WHERE section = 'battery_information'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:batteryInformationDisclaimer ;
+        rr:objectMap [ rr:column "comment_text" ; rr:datatype xsd:string ] ] .
+
+<#CommentBillOfMaterialsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT serial_number, comment_text FROM bp_comment WHERE section = 'bill_of_materials'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:billOfMaterialsDisclaimer ;
+        rr:objectMap [ rr:column "comment_text" ; rr:datatype xsd:string ] ] .
+
+# Assurance parties. Rows whose "organisation" is 'not applicable' / 'no
+# applicable' have no counterpart in bp_organisation and therefore produce no
+# link (inner join).
+<#DataCollectionAssuranceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.serial_number, o.org_slug
+        FROM bp_assurance a JOIN bp_organisation o ON o.org_name = a.org_name
+        WHERE a.assurance_role = 'data_collection'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:dataCollectionAssuredBy ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{org_slug}" ] ] .
+
+<#DataVerificationAssuranceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT a.serial_number, o.org_slug
+        FROM bp_assurance a JOIN bp_organisation o ON o.org_name = a.org_name
+        WHERE a.assurance_role = 'data_verification'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:dataVerificationAssuredBy ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{org_slug}" ] ] .
+
+
+# 4. Batteries (the physical object)
+# The six LEFT JOINs live in the view bp_battery_v
+# (sources/batterypass12k/mapping/schema.sql): as an rr:sqlQuery, Ontop 5.4.0
+# cannot type the subject column for ASK queries,
+# which FedX needs for source selection.
+<#BatteryMap>
+    rr:logicalTable [ rr:tableName "bp_battery_v" ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/battery/{serial_number}" ;
+        rr:class gbp:Battery
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "{battery_model} {serial_number}" ; rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:serialNumber ;
+        rr:objectMap [ rr:column "serial_number" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:chemistry ;
+        rr:objectMap [ rr:column "battery_chemistry" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:model ;
+        rr:objectMap [ rr:column "battery_model" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:cellType ;
+        rr:objectMap [ rr:column "battery_cell_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:status ;
+        rr:objectMap [ rr:column "battery_status" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:materialFlowAggregation ;
+        rr:objectMap [ rr:column "material_flow_aggregation" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:cellsPerBattery ;
+        rr:objectMap [ rr:column "cells_per_battery" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:weightKg ;
+        rr:objectMap [ rr:column "weight_kg" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:lithiumCarbonateWeightNoteKg ;
+        rr:objectMap [ rr:column "lithium_carbonate_weight_note_kg" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:totalEnergyKwh ;
+        rr:objectMap [ rr:column "total_energy_kwh" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:ratedCapacityAh ;
+        rr:objectMap [ rr:column "rated_capacity_ah" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:energyDensityWhPerKg ;
+        rr:objectMap [ rr:column "energy_density_wh_per_kg" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:voltageMinV ;
+        rr:objectMap [ rr:column "voltage_min_v" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:voltageNominalV ;
+        rr:objectMap [ rr:column "voltage_nominal_v" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:voltageMaxV ;
+        rr:objectMap [ rr:column "voltage_max_v" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:voltageRaw ;
+        rr:objectMap [ rr:column "voltage_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:temperatureMinC ;
+        rr:objectMap [ rr:column "temperature_min_c" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:temperatureMaxC ;
+        rr:objectMap [ rr:column "temperature_max_c" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:temperatureRaw ;
+        rr:objectMap [ rr:column "temperature_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:expectedLifetimeCycles ;
+        rr:objectMap [ rr:column "expected_lifetime_cycles" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:expectedLifetimeRaw ;
+        rr:objectMap [ rr:column "expected_lifetime_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:manufacturingMonth ;
+        rr:objectMap [ rr:column "manufacturing_month" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:manufacturingDateRaw ;
+        rr:objectMap [ rr:column "manufacturing_date_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:evManufacturerName ;
+        rr:objectMap [ rr:column "ev_oem" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:batteryProducer ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{producer_slug}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:cellProducer ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{cell_slug}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:evManufacturer ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/organisation/{oem_slug}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:producedIn ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{battery_cc}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:cellProducedIn ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{cell_cc}" ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:vehicleProducedIn ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{ev_cc}" ] ] .
+
+# Subclass typing by material flow aggregation (same subject template as <#BatteryMap>)
+<#SerialisedBatteryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT serial_number FROM bp_passport WHERE material_flow_aggregation = 'individual battery'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/battery/{serial_number}" ;
+        rr:class gbp:SerialisedBattery
+    ] .
+
+<#BatteryBatchMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT serial_number FROM bp_passport WHERE material_flow_aggregation = 'batch of batteries'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/battery/{serial_number}" ;
+        rr:class gbp:BatteryBatch
+    ] .
+
+
+# 5. Traced materials and supplier shares
+# Rows whose material is 'not applicable' (pilots that traced only one
+# material) are not materialised.
+<#TracedMaterialMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT m.serial_number, m.material_rank, m.material_name,
+               m.physical_amount_raw, m.physical_amount_kg,
+               m.traced_amount_raw, m.traced_amount_kg,
+               m.company_share_percent, m.origin_country, m.esg_performance,
+               m.other_companies_share_raw, m.other_companies_share_percent,
+               m.other_companies_traceability,
+               c.eu_country_code AS origin_cc
+        FROM bp_traced_material m
+        LEFT JOIN bp_country c ON c.country_name = m.origin_country
+        WHERE m.material_name IS NOT NULL AND m.material_name <> 'not applicable'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}/material/{material_rank}" ;
+        rr:class gbp:TracedMaterial
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "material_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:materialName ;
+        rr:objectMap [ rr:column "material_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:materialRank ;
+        rr:objectMap [ rr:column "material_rank" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:physicalAmountKg ;
+        rr:objectMap [ rr:column "physical_amount_kg" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:physicalAmountRaw ;
+        rr:objectMap [ rr:column "physical_amount_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracedAmountKg ;
+        rr:objectMap [ rr:column "traced_amount_kg" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracedAmountRaw ;
+        rr:objectMap [ rr:column "traced_amount_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:companySharePercent ;
+        rr:objectMap [ rr:column "company_share_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:esgPerformance ;
+        rr:objectMap [ rr:column "esg_performance" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:otherCompaniesSharePercent ;
+        rr:objectMap [ rr:column "other_companies_share_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:otherCompaniesShareRaw ;
+        rr:objectMap [ rr:column "other_companies_share_raw" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:otherCompaniesTraceability ;
+        rr:objectMap [ rr:column "other_companies_traceability" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:originCountry ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{origin_cc}" ] ] .
+
+<#PassportTracedMaterialLink>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT serial_number, material_rank FROM bp_traced_material
+        WHERE material_name IS NOT NULL AND material_name <> 'not applicable'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:tracedMaterial ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}/material/{material_rank}" ] ] .
+
+<#SupplierShareMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT s.serial_number, s.material_rank, s.seq, s.company_name, s.share_percent,
+               s.origin_country, s.esg_performance, s.traceability,
+               c.eu_country_code AS origin_cc
+        FROM bp_material_share s
+        JOIN bp_traced_material m ON m.serial_number = s.serial_number AND m.material_rank = s.material_rank
+        LEFT JOIN bp_country c ON c.country_name = s.origin_country
+        WHERE m.material_name IS NOT NULL AND m.material_name <> 'not applicable'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}/material/{material_rank}/share/{seq}" ;
+        rr:class gbp:SupplierShare
+    ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:sharePercent ;
+        rr:objectMap [ rr:column "share_percent" ; rr:datatype xsd:decimal ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:supplierName ;
+        rr:objectMap [ rr:column "company_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:esgPerformance ;
+        rr:objectMap [ rr:column "esg_performance" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:traceability ;
+        rr:objectMap [ rr:column "traceability" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:originCountry ;
+        rr:objectMap [ rr:template "http://publications.europa.eu/resource/authority/country/{origin_cc}" ] ] .
+
+<#MaterialShareLink>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT s.serial_number, s.material_rank, s.seq
+        FROM bp_material_share s
+        JOIN bp_traced_material m ON m.serial_number = s.serial_number AND m.material_rank = s.material_rank
+        WHERE m.material_name IS NOT NULL AND m.material_name <> 'not applicable'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}/material/{material_rank}" ] ;
+    rr:predicateObjectMap [ rr:predicate gbp:supplierShare ;
+        rr:objectMap [ rr:template "https://www.globalbattery.org/data/batterypass/passport/{serial_number}/material/{material_rank}/share/{seq}" ] ] .

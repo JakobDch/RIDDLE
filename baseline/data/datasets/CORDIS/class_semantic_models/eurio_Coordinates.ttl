@@ -1,0 +1,16 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Coordinates
+# comment: The geo coordinates for a location of entities that participate in or form part of research projects.
+eurio:Coordinates a owl:Class ;
+    eurio:latitude xsd:decimal ;
+    eurio:longitude xsd:decimal .
+
+# eurio:latitude
+#   label: latitude
+#   comment: The latitude of a location. For example 37.42242 (WGS 84).
+# eurio:longitude
+#   label: longitude
+#   comment: The longitude of a location. For example -122.08585 (WGS 84).

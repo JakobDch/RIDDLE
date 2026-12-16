@@ -1,0 +1,134 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gbp: <https://www.globalbattery.org/ontology/battery-passport#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Serial part
+# comment: Individually serialised item.
+# every cx:SerialPart is also a: cx:Part
+cx:SerialPart a owl:Class ;
+    gbp:cellType xsd:string ;
+    gbp:cellsPerBattery xsd:integer ;
+    gbp:chemistry xsd:string ;
+    gbp:energyDensityWhPerKg xsd:decimal ;
+    gbp:evManufacturerName xsd:string ;
+    gbp:expectedLifetimeCycles xsd:integer ;
+    gbp:expectedLifetimeRaw xsd:string ;
+    gbp:lithiumCarbonateWeightNoteKg xsd:decimal ;
+    gbp:manufacturingDateRaw xsd:string ;
+    gbp:manufacturingMonth xsd:date ;
+    gbp:materialFlowAggregation xsd:string ;
+    gbp:model xsd:string ;
+    gbp:ratedCapacityAh xsd:decimal ;
+    gbp:serialNumber xsd:string ;
+    gbp:status xsd:string ;
+    gbp:temperatureMaxC xsd:decimal ;
+    gbp:temperatureMinC xsd:decimal ;
+    gbp:temperatureRaw xsd:string ;
+    gbp:totalEnergyKwh xsd:decimal ;
+    gbp:voltageMaxV xsd:decimal ;
+    gbp:voltageMinV xsd:decimal ;
+    gbp:voltageNominalV xsd:decimal ;
+    gbp:voltageRaw xsd:string ;
+    gbp:weightKg xsd:decimal ;
+    rdfs:label xsd:string ;
+    gbp:batteryProducer foaf:Agent ;
+    gbp:cellProducedIn skos:Concept ;
+    gbp:cellProducer foaf:Agent ;
+    gbp:evManufacturer foaf:Agent ;
+    gbp:producedIn skos:Concept ;
+    gbp:vehicleProducedIn skos:Concept .
+
+# gbp:cellType
+#   label: cell type
+#   comment: Cell format, e.g. 'prismatic' or 'blade'.
+# gbp:cellsPerBattery
+#   label: cells per battery
+#   comment: Number of cells in the pack.
+# gbp:chemistry
+#   label: chemistry
+#   comment: Cell chemistry code, e.g. 'LFP' or 'NCM'. Non-conformant passports may carry an invalid code.
+# gbp:energyDensityWhPerKg
+#   label: energy density (Wh/kg)
+#   comment: Gravimetric energy density in watt hours per kilogram.
+# gbp:evManufacturerName
+#   label: EV OEM (as printed)
+#   comment: The EV OEM field as printed, including the value 'not applicable'.
+# gbp:expectedLifetimeCycles
+#   label: expected lifetime (number)
+#   comment: The numeric part of the source's expected lifetime value. The source gives the value either as a bare number or with the suffix 'cycles'; no unit is stated for the bare numbers.
+# gbp:expectedLifetimeRaw
+#   label: expected lifetime (raw)
+#   comment: Expected lifetime exactly as printed in the source, e.g. '1200' or '2000 cycles'.
+# gbp:lithiumCarbonateWeightNoteKg
+#   label: lithium carbonate weight note (kg)
+#   comment: Mass of lithium carbonate referred to in the pilot's weight note, in kilograms (only some pilots).
+# gbp:manufacturingDateRaw
+#   label: manufacturing date (raw)
+#   comment: Manufacturing date exactly as printed in the source, e.g. 'Jul 2024'.
+# gbp:manufacturingMonth
+#   label: manufacturing month
+#   comment: Month of manufacture, given as the first day of that month (the source states month and year only).
+# gbp:materialFlowAggregation
+#   label: material flow aggregation
+#   comment: Whether the passport refers to an individual battery or a batch of batteries.
+# gbp:model
+#   label: model
+#   comment: Battery model designation.
+# gbp:ratedCapacityAh
+#   label: rated capacity (Ah)
+#   comment: Rated capacity in ampere hours.
+# gbp:serialNumber
+#   label: serial number
+#   comment: Battery serial number; for a batch passport the batch identifier.
+# gbp:status
+#   label: battery status
+#   comment: Lifecycle status of the battery, e.g. 'Original'.
+# gbp:temperatureMaxC
+#   label: maximum operating temperature (°C)
+#   comment: Upper bound of the operating temperature range in degrees Celsius.
+# gbp:temperatureMinC
+#   label: minimum operating temperature (°C)
+#   comment: Lower bound of the operating temperature range in degrees Celsius.
+# gbp:temperatureRaw
+#   label: temperature range (raw)
+#   comment: The temperature range array exactly as printed in the source.
+# gbp:totalEnergyKwh
+#   label: total energy (kWh)
+#   comment: Total energy of the pack in kilowatt hours.
+# gbp:voltageMaxV
+#   label: maximum voltage (V)
+#   comment: Maximum voltage in volts.
+# gbp:voltageMinV
+#   label: minimum voltage (V)
+#   comment: Minimum voltage in volts (first element of the source's [min, nominal, max] array).
+# gbp:voltageNominalV
+#   label: nominal voltage (V)
+#   comment: Nominal voltage in volts.
+# gbp:voltageRaw
+#   label: voltage array (raw)
+#   comment: The voltage array exactly as printed in the source; the typed voltage properties are absent when the array does not have three elements.
+# gbp:weightKg
+#   label: weight (kg)
+#   comment: Mass of the battery pack in kilograms.
+# gbp:batteryProducer
+#   label: battery producer
+#   comment: The company that produced the battery pack.
+# gbp:cellProducedIn
+#   label: cells produced in
+#   comment: Country of cell production, as an EU Vocabularies country concept.
+# gbp:cellProducer
+#   label: cell producer
+#   comment: The company that produced the battery cells.
+# gbp:evManufacturer
+#   label: EV manufacturer
+#   comment: The vehicle manufacturer (EV OEM) the battery is built for; absent when the source states 'not applicable'.
+# gbp:producedIn
+#   label: battery produced in
+#   comment: Country of battery (pack) production, as an EU Vocabularies country concept.
+# gbp:vehicleProducedIn
+#   label: vehicle produced in
+#   comment: Country of production of the vehicle the battery is built for, as an EU Vocabularies country concept.

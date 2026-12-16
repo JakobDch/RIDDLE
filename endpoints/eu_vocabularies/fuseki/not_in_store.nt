@@ -1,0 +1,243 @@
+<http://data.europa.eu/eli/ontology#based_on> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/eli/ontology#version_date> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/border> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/borderCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/borderLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/coastal> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/coastalCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/coastalLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/countryOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/island> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/islandStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/level> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/metro> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/metroCode> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/metroLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/metroStatus> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/mountain> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/mountainCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/mountainLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/projection> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/regionOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/scale> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/spatiality> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/urbanRural> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/urbanRuralCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/urbanRuralLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/urbanRuralRemoteness> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/urbanRuralRemotenessCategory> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://data.europa.eu/nuts/urbanRuralRemotenessLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/MappedCode> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/affected-table> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/authority-code> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/deprecated> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/end.use> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/legacy-code> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/op-code> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/op-mapped-code> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/prefLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/protocol-order> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/protocol.order> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/start.use> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/table.id> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/authority/table.version.number> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/euvoc#order> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/euvoc#protocolOrder> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/ontology/euvoc#status> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://publications.europa.eu/resource/authority/op-code> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://purl.org/dc/elements/1.1/identifier> <http://purl.org/dc/terms/description> "Recommended practice is to identify the resource by means of a string conforming to an identification system."@en .
+<http://purl.org/dc/elements/1.1/identifier> <http://www.w3.org/2000/01/rdf-schema#comment> "An unambiguous reference to the resource within a given context."@en .
+<http://purl.org/dc/elements/1.1/identifier> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/elements/1.1/> .
+<http://purl.org/dc/elements/1.1/identifier> <http://www.w3.org/2000/01/rdf-schema#label> "Identifier"@en .
+<http://purl.org/dc/elements/1.1/source> <http://purl.org/dc/terms/description> "The described resource may be derived from the related resource in whole or in part. Recommended best practice is to identify the related resource by means of a string conforming to a formal identification system."@en .
+<http://purl.org/dc/elements/1.1/source> <http://www.w3.org/2000/01/rdf-schema#comment> "A related resource from which the described resource is derived."@en .
+<http://purl.org/dc/elements/1.1/source> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/elements/1.1/> .
+<http://purl.org/dc/elements/1.1/source> <http://www.w3.org/2000/01/rdf-schema#label> "Source"@en .
+<http://purl.org/dc/terms/Comment> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://purl.org/dc/terms/created> <http://purl.org/dc/terms/description> "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en .
+<http://purl.org/dc/terms/created> <http://www.w3.org/2000/01/rdf-schema#comment> "Date of creation of the resource."@en .
+<http://purl.org/dc/terms/created> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/created> <http://www.w3.org/2000/01/rdf-schema#label> "Date Created"@en .
+<http://purl.org/dc/terms/creator> <http://purl.org/dc/terms/description> "Recommended practice is to identify the creator with a URI.  If this is not possible or feasible, a literal value that identifies the creator may be provided."@en .
+<http://purl.org/dc/terms/creator> <http://www.w3.org/2000/01/rdf-schema#comment> "An entity responsible for making the resource."@en .
+<http://purl.org/dc/terms/creator> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/creator> <http://www.w3.org/2000/01/rdf-schema#label> "Creator"@en .
+<http://purl.org/dc/terms/description> <http://purl.org/dc/terms/description> "Description may include but is not limited to: an abstract, a table of contents, a graphical representation, or a free-text account of the resource."@en .
+<http://purl.org/dc/terms/description> <http://www.w3.org/2000/01/rdf-schema#comment> "An account of the resource."@en .
+<http://purl.org/dc/terms/description> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/description> <http://www.w3.org/2000/01/rdf-schema#label> "Description"@en .
+<http://purl.org/dc/terms/format> <http://purl.org/dc/terms/description> "Recommended practice is to use a controlled vocabulary where available. For example, for file formats one could use the list of Internet Media Types [[MIME](https://www.iana.org/assignments/media-types/media-types.xhtml)].  Examples of dimensions include size and duration."@en .
+<http://purl.org/dc/terms/format> <http://www.w3.org/2000/01/rdf-schema#comment> "The file format, physical medium, or dimensions of the resource."@en .
+<http://purl.org/dc/terms/format> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/format> <http://www.w3.org/2000/01/rdf-schema#label> "Format"@en .
+<http://purl.org/dc/terms/identifier> <http://purl.org/dc/terms/description> "Recommended practice is to identify the resource by means of a string conforming to an identification system. Examples include International Standard Book Number (ISBN), Digital Object Identifier (DOI), and Uniform Resource Name (URN).  Persistent identifiers should be provided as HTTP URIs."@en .
+<http://purl.org/dc/terms/identifier> <http://www.w3.org/2000/01/rdf-schema#comment> "An unambiguous reference to the resource within a given context."@en .
+<http://purl.org/dc/terms/identifier> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/identifier> <http://www.w3.org/2000/01/rdf-schema#label> "Identifier"@en .
+<http://purl.org/dc/terms/isReferencedBy> <http://purl.org/dc/terms/description> "This property is intended to be used with non-literal values. This property is an inverse property of References."@en .
+<http://purl.org/dc/terms/isReferencedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "A related resource that references, cites, or otherwise points to the described resource."@en .
+<http://purl.org/dc/terms/isReferencedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/isReferencedBy> <http://www.w3.org/2000/01/rdf-schema#label> "Is Referenced By"@en .
+<http://purl.org/dc/terms/isReplacedBy> <http://purl.org/dc/terms/description> "This property is intended to be used with non-literal values. This property is an inverse property of Replaces."@en .
+<http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/2000/01/rdf-schema#comment> "A related resource that supplants, displaces, or supersedes the described resource."@en .
+<http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/isReplacedBy> <http://www.w3.org/2000/01/rdf-schema#label> "Is Replaced By"@en .
+<http://purl.org/dc/terms/issued> <http://purl.org/dc/terms/description> "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en .
+<http://purl.org/dc/terms/issued> <http://www.w3.org/2000/01/rdf-schema#comment> "Date of formal issuance of the resource."@en .
+<http://purl.org/dc/terms/issued> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/issued> <http://www.w3.org/2000/01/rdf-schema#label> "Date Issued"@en .
+<http://purl.org/dc/terms/license> <http://purl.org/dc/terms/description> "Recommended practice is to identify the license document with a URI. If this is not possible or feasible, a literal value that identifies the license may be provided."@en .
+<http://purl.org/dc/terms/license> <http://www.w3.org/2000/01/rdf-schema#comment> "A legal document giving official permission to do something with the resource."@en .
+<http://purl.org/dc/terms/license> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/license> <http://www.w3.org/2000/01/rdf-schema#label> "License"@en .
+<http://purl.org/dc/terms/modified> <http://purl.org/dc/terms/description> "Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty."@en .
+<http://purl.org/dc/terms/modified> <http://www.w3.org/2000/01/rdf-schema#comment> "Date on which the resource was changed."@en .
+<http://purl.org/dc/terms/modified> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/modified> <http://www.w3.org/2000/01/rdf-schema#label> "Date Modified"@en .
+<http://purl.org/dc/terms/replaces> <http://purl.org/dc/terms/description> "This property is intended to be used with non-literal values. This property is an inverse property of Is Replaced By."@en .
+<http://purl.org/dc/terms/replaces> <http://www.w3.org/2000/01/rdf-schema#comment> "A related resource that is supplanted, displaced, or superseded by the described resource."@en .
+<http://purl.org/dc/terms/replaces> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/replaces> <http://www.w3.org/2000/01/rdf-schema#label> "Replaces"@en .
+<http://purl.org/dc/terms/source> <http://purl.org/dc/terms/description> "This property is intended to be used with non-literal values. The described resource may be derived from the related resource in whole or in part. Best practice is to identify the related resource by means of a URI or a string conforming to a formal identification system."@en .
+<http://purl.org/dc/terms/source> <http://www.w3.org/2000/01/rdf-schema#comment> "A related resource from which the described resource is derived."@en .
+<http://purl.org/dc/terms/source> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/source> <http://www.w3.org/2000/01/rdf-schema#label> "Source"@en .
+<http://purl.org/dc/terms/type> <http://purl.org/dc/terms/description> "Recommended practice is to use a controlled vocabulary such as the DCMI Type Vocabulary [[DCMI-TYPE](http://dublincore.org/documents/dcmi-type-vocabulary/)]. To describe the file format, physical medium, or dimensions of the resource, use the property Format."@en .
+<http://purl.org/dc/terms/type> <http://www.w3.org/2000/01/rdf-schema#comment> "The nature or genre of the resource."@en .
+<http://purl.org/dc/terms/type> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://purl.org/dc/terms/> .
+<http://purl.org/dc/terms/type> <http://www.w3.org/2000/01/rdf-schema#label> "Type"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#ClassificationLevel> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#ClassificationLevel> <http://www.w3.org/2000/01/rdf-schema#label> "Classification level"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#ConceptAssociation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#ConceptAssociation> <http://www.w3.org/2000/01/rdf-schema#label> "Concept association"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#Correspondence> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#Correspondence> <http://www.w3.org/2000/01/rdf-schema#label> "Correspondence"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#belongsTo> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#belongsTo> <http://www.w3.org/2000/01/rdf-schema#label> "belongs to"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#compares> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#compares> <http://www.w3.org/2000/01/rdf-schema#label> "compares"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#covers> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#covers> <http://www.w3.org/2000/01/rdf-schema#label> "covers"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#depth> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#depth> <http://www.w3.org/2000/01/rdf-schema#label> "depth"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#follows> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#follows> <http://www.w3.org/2000/01/rdf-schema#label> "follows"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#levels> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#levels> <http://www.w3.org/2000/01/rdf-schema#label> "level list"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#madeOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#madeOf> <http://www.w3.org/2000/01/rdf-schema#label> "made of"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#numberOfLevels> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#numberOfLevels> <http://www.w3.org/2000/01/rdf-schema#label> "number of levels"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#organizedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#organizedBy> <http://www.w3.org/2000/01/rdf-schema#label> "organized by"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#sourceConcept> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#sourceConcept> <http://www.w3.org/2000/01/rdf-schema#label> "source concept"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#targetConcept> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#targetConcept> <http://www.w3.org/2000/01/rdf-schema#label> "target concept"@en .
+<http://rdf-vocabulary.ddialliance.org/xkos#variant> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://rdf-vocabulary.ddialliance.org/xkos> .
+<http://rdf-vocabulary.ddialliance.org/xkos#variant> <http://www.w3.org/2000/01/rdf-schema#label> "variant"@en .
+<http://schema.org/startDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<http://www.lexinfo.net/ontology/2.0/lexinfo#romanization> <http://www.w3.org/2000/01/rdf-schema#comment> "Transcription or transliteration from non-Latin script into Latin script."@en .
+<http://www.lexinfo.net/ontology/2.0/lexinfo#romanization> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.lexinfo.net/ontology/2.0/lexinfo> .
+<http://www.lexinfo.net/ontology/2.0/lexinfo#romanization> <http://www.w3.org/2000/01/rdf-schema#label> "romanization"@en .
+<http://www.lexinfo.net/ontology/2.0/lexinfo#transliteration> <http://www.w3.org/2000/01/rdf-schema#comment> "Form resulting from the conversion of one writing system into another"@en .
+<http://www.lexinfo.net/ontology/2.0/lexinfo#transliteration> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.lexinfo.net/ontology/2.0/lexinfo> .
+<http://www.lexinfo.net/ontology/2.0/lexinfo#transliteration> <http://www.w3.org/2000/01/rdf-schema#label> "transliteration"@en .
+<http://www.w3.org/2004/02/skos/core#Collection> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#Collection> <http://www.w3.org/2000/01/rdf-schema#label> "Collection"@en .
+<http://www.w3.org/2004/02/skos/core#Collection> <http://www.w3.org/2004/02/skos/core#definition> "A meaningful collection of concepts."@en .
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2000/01/rdf-schema#label> "Concept"@en .
+<http://www.w3.org/2004/02/skos/core#Concept> <http://www.w3.org/2004/02/skos/core#definition> "An idea or notion; a unit of thought."@en .
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/2000/01/rdf-schema#label> "Concept Scheme"@en .
+<http://www.w3.org/2004/02/skos/core#ConceptScheme> <http://www.w3.org/2004/02/skos/core#definition> "A set of concepts, optionally including statements about semantic relationships between those concepts."@en .
+<http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "The range of skos:altLabel is the class of RDF plain literals."@en .
+<http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/2000/01/rdf-schema#label> "alternative label"@en .
+<http://www.w3.org/2004/02/skos/core#altLabel> <http://www.w3.org/2004/02/skos/core#definition> "An alternative lexical label for a resource."@en .
+<http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/2000/01/rdf-schema#comment> "Broader concepts are typically rendered as parents in a concept hierarchy (tree)."@en .
+<http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/2000/01/rdf-schema#label> "has broader"@en .
+<http://www.w3.org/2004/02/skos/core#broader> <http://www.w3.org/2004/02/skos/core#definition> "Relates a concept to a concept that is more general in meaning."@en .
+<http://www.w3.org/2004/02/skos/core#changeNote> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#changeNote> <http://www.w3.org/2000/01/rdf-schema#label> "change note"@en .
+<http://www.w3.org/2004/02/skos/core#changeNote> <http://www.w3.org/2004/02/skos/core#definition> "A note about a modification to a concept."@en .
+<http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/2000/01/rdf-schema#label> "has close match"@en .
+<http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/2004/02/skos/core#definition> "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property."@en .
+<http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/2000/01/rdf-schema#label> "definition"@en .
+<http://www.w3.org/2004/02/skos/core#definition> <http://www.w3.org/2004/02/skos/core#definition> "A statement or formal explanation of the meaning of a concept."@en .
+<http://www.w3.org/2004/02/skos/core#hasTopConcept> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#hasTopConcept> <http://www.w3.org/2000/01/rdf-schema#label> "has top concept"@en .
+<http://www.w3.org/2004/02/skos/core#hasTopConcept> <http://www.w3.org/2004/02/skos/core#definition> "Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies."@en .
+<http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "The range of skos:hiddenLabel is the class of RDF plain literals."@en .
+<http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/2000/01/rdf-schema#label> "hidden label"@en .
+<http://www.w3.org/2004/02/skos/core#hiddenLabel> <http://www.w3.org/2004/02/skos/core#definition> "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations."@en .
+<http://www.w3.org/2004/02/skos/core#historyNote> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#historyNote> <http://www.w3.org/2000/01/rdf-schema#label> "history note"@en .
+<http://www.w3.org/2004/02/skos/core#historyNote> <http://www.w3.org/2004/02/skos/core#definition> "A note about the past state/use/meaning of a concept."@en .
+<http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/2000/01/rdf-schema#label> "is in scheme"@en .
+<http://www.w3.org/2004/02/skos/core#inScheme> <http://www.w3.org/2004/02/skos/core#definition> "Relates a resource (for example a concept) to a concept scheme in which it is included."@en .
+<http://www.w3.org/2004/02/skos/core#member> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#member> <http://www.w3.org/2000/01/rdf-schema#label> "has member"@en .
+<http://www.w3.org/2004/02/skos/core#member> <http://www.w3.org/2004/02/skos/core#definition> "Relates a collection to one of its members."@en .
+<http://www.w3.org/2004/02/skos/core#narrower> <http://www.w3.org/2000/01/rdf-schema#comment> "Narrower concepts are typically rendered as children in a concept hierarchy (tree)."@en .
+<http://www.w3.org/2004/02/skos/core#narrower> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#narrower> <http://www.w3.org/2000/01/rdf-schema#label> "has narrower"@en .
+<http://www.w3.org/2004/02/skos/core#narrower> <http://www.w3.org/2004/02/skos/core#definition> "Relates a concept to a concept that is more specific in meaning."@en .
+<http://www.w3.org/2004/02/skos/core#notation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#notation> <http://www.w3.org/2000/01/rdf-schema#label> "notation"@en .
+<http://www.w3.org/2004/02/skos/core#notation> <http://www.w3.org/2004/02/skos/core#definition> "A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme."@en .
+<http://www.w3.org/2004/02/skos/core#note> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#note> <http://www.w3.org/2000/01/rdf-schema#label> "note"@en .
+<http://www.w3.org/2004/02/skos/core#note> <http://www.w3.org/2004/02/skos/core#definition> "A general note, for any purpose."@en .
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag."@en .
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2000/01/rdf-schema#label> "preferred label"@en .
+<http://www.w3.org/2004/02/skos/core#prefLabel> <http://www.w3.org/2004/02/skos/core#definition> "The preferred lexical label for a resource, in a given language."@en .
+<http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/2000/01/rdf-schema#comment> "skos:related is disjoint with skos:broaderTransitive"@en .
+<http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/2000/01/rdf-schema#label> "has related"@en .
+<http://www.w3.org/2004/02/skos/core#related> <http://www.w3.org/2004/02/skos/core#definition> "Relates a concept to a concept with which there is an associative semantic relationship."@en .
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/2000/01/rdf-schema#label> "scope note"@en .
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/2004/02/skos/core#definition> "A note that helps to clarify the meaning and/or the use of a concept."@en .
+<http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2004/02/skos/core> .
+<http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/2000/01/rdf-schema#label> "is top concept in scheme"@en .
+<http://www.w3.org/2004/02/skos/core#topConceptOf> <http://www.w3.org/2004/02/skos/core#definition> "Relates a concept to the concept scheme that it is a top level concept of."@en .
+<http://www.w3.org/2008/05/skos-xl#Label> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2008/05/skos-xl> .
+<http://www.w3.org/2008/05/skos-xl#Label> <http://www.w3.org/2000/01/rdf-schema#label> "Label"@en .
+<http://www.w3.org/2008/05/skos-xl#Label> <http://www.w3.org/2004/02/skos/core#definition> "A special class of lexical entities."@en .
+<http://www.w3.org/2008/05/skos-xl#altLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "If C skosxl:altLabel L and L skosxl:literalForm V, then X skos:altLabel V."@en .
+<http://www.w3.org/2008/05/skos-xl#altLabel> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2008/05/skos-xl> .
+<http://www.w3.org/2008/05/skos-xl#altLabel> <http://www.w3.org/2000/01/rdf-schema#label> "alternative label"@en .
+<http://www.w3.org/2008/05/skos-xl#altLabel> <http://www.w3.org/2004/02/skos/core#definition> "The property skosxl:altLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:altLabel."@en .
+<http://www.w3.org/2008/05/skos-xl#literalForm> <http://www.w3.org/2000/01/rdf-schema#comment> "If two instances of the class skosxl:Label have the same literal form, they are not necessarily the same resource."@en .
+<http://www.w3.org/2008/05/skos-xl#literalForm> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2008/05/skos-xl> .
+<http://www.w3.org/2008/05/skos-xl#literalForm> <http://www.w3.org/2000/01/rdf-schema#label> "literal form"@en .
+<http://www.w3.org/2008/05/skos-xl#literalForm> <http://www.w3.org/2004/02/skos/core#definition> "The property skosxl:literalForm is used to give the literal form of an skosxl:Label."@en .
+<http://www.w3.org/2008/05/skos-xl#prefLabel> <http://www.w3.org/2000/01/rdf-schema#comment> "If C skosxl:prefLabel L and L skosxl:literalForm V, then X skos:prefLabel V."@en .
+<http://www.w3.org/2008/05/skos-xl#prefLabel> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2008/05/skos-xl> .
+<http://www.w3.org/2008/05/skos-xl#prefLabel> <http://www.w3.org/2000/01/rdf-schema#label> "preferred label"@en .
+<http://www.w3.org/2008/05/skos-xl#prefLabel> <http://www.w3.org/2004/02/skos/core#definition> "The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel."@en .
+<http://www.w3.org/ns/adms#status> <http://www.w3.org/2000/01/rdf-schema#comment> "The status of the Asset in the context of a particular workflow process."@en .
+<http://www.w3.org/ns/adms#status> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/adms> .
+<http://www.w3.org/ns/adms#status> <http://www.w3.org/2000/01/rdf-schema#label> "status"@en .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#comment> "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/TR/vocab-dcat/> .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2000/01/rdf-schema#label> "Distribution"@en .
+<http://www.w3.org/ns/dcat#Distribution> <http://www.w3.org/2004/02/skos/core#definition> "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."@en .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#comment> "An available distribution of the dataset."@en .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/TR/vocab-dcat/> .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2000/01/rdf-schema#label> "distribution"@en .
+<http://www.w3.org/ns/dcat#distribution> <http://www.w3.org/2004/02/skos/core#definition> "An available distribution of the dataset."@en .
+<http://www.w3.org/ns/dcat#downloadURL> <http://www.w3.org/2000/01/rdf-schema#comment> "The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution's dcterms:format and/or dcat:mediaType."@en .
+<http://www.w3.org/ns/dcat#downloadURL> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/TR/vocab-dcat/> .
+<http://www.w3.org/ns/dcat#downloadURL> <http://www.w3.org/2000/01/rdf-schema#label> "download URL"@en .
+<http://www.w3.org/ns/dcat#downloadURL> <http://www.w3.org/2004/02/skos/core#definition> "The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution's dcterms:format and/or dcat:mediaType."@en .
+<https://www.w3.org/ns/locn#Geometry> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .
+<https://www.w3.org/ns/locn#geometry> <http://www.w3.org/2000/01/rdf-schema#comment> "Term of the published EU vocabulary files; no machine-readable definition is published at its namespace."@en .

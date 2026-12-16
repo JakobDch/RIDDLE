@@ -1,0 +1,4 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx: <http://purl.org/linked-data/sdmx#> .
+
+sdmx:PrimaryMeasureRole a owl:Class .

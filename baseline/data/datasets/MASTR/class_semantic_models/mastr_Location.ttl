@@ -1,0 +1,46 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Location
+# comment: Technical location grouping units and grid connection points (MaStR source table 'locations_extended', 8 columns).
+mastr:Location a owl:Class ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasGridConnectionPoints xsd:string ;
+    mastr:hasLastUpdateDate xsd:dateTime ;
+    mastr:hasLinkedUnits xsd:string ;
+    mastr:hasLocationType xsd:string ;
+    mastr:hasMastrNumber xsd:string ;
+    mastr:hasTechnicalLocationName xsd:string ;
+    rdfs:label xsd:string ;
+    mastr:hasUnit mastr:Unit, obo:BFO_0000001 .
+
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasGridConnectionPoints
+#   label: has grid connection points
+#   comment: Maps MaStR source column 'Netzanschlusspunkte'.
+# mastr:hasLastUpdateDate
+#   label: has last update date
+#   comment: Maps MaStR source column 'DatumLetzeAktualisierung'.
+# mastr:hasLinkedUnits
+#   label: has linked units
+#   comment: Maps MaStR source column 'VerknuepfteEinheiten'.
+# mastr:hasLocationType
+#   label: has location type
+#   comment: Maps MaStR source column 'Lokationtyp'.
+# mastr:hasMastrNumber
+#   label: has MaStR number
+#   comment: Maps MaStR source column 'MastrNummer'.
+# mastr:hasTechnicalLocationName
+#   label: has technical location name
+#   comment: Maps MaStR source column 'NameDerTechnischenLokation'.
+# mastr:hasUnit
+#   label: has unit

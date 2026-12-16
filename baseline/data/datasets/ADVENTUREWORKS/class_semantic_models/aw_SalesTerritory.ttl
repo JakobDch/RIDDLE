@@ -1,0 +1,27 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sales territory
+# comment: A sales region with year-to-date and last-year figures. Territory hierarchies are covered by no third-party vocabulary.
+aw:SalesTerritory a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasSalesLastYear xsd:decimal ;
+    aw:hasSalesYTD xsd:decimal ;
+    aw:hasTerritoryGroup xsd:string ;
+    aw:hasCountryRegion aw:CountryRegion .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasSalesLastYear
+#   label: has sales last year
+# aw:hasSalesYTD
+#   label: has sales year-to-date
+# aw:hasTerritoryGroup
+#   label: has territory group
+#   comment: North America, Europe, Pacific.
+# aw:hasCountryRegion
+#   label: has country or region

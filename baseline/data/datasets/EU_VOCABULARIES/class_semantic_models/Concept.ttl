@@ -1,0 +1,272 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix at: <http://publications.europa.eu/ontology/authority/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix euvoc: <http://publications.europa.eu/ontology/euvoc#> .
+@prefix locn: <https://www.w3.org/ns/locn#> .
+@prefix nuts: <http://data.europa.eu/nuts/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Concept
+# definition: An idea or notion; a unit of thought.
+skos:Concept
+    nuts:borderCategory xsd:integer ;
+    nuts:borderLabel xsd:string ;
+    nuts:coastalCategory xsd:integer ;
+    nuts:coastalLabel xsd:string ;
+    nuts:countryOrder xsd:integer ;
+    nuts:islandStatus xsd:boolean ;
+    nuts:level xsd:string ;
+    nuts:metroCode xsd:string ;
+    nuts:metroLabel xsd:string ;
+    nuts:metroStatus xsd:boolean ;
+    nuts:mountainCategory xsd:integer ;
+    nuts:mountainLabel xsd:string ;
+    nuts:regionOrder xsd:integer ;
+    nuts:urbanRuralCategory xsd:integer ;
+    nuts:urbanRuralLabel xsd:string ;
+    nuts:urbanRuralRemotenessCategory xsd:integer ;
+    nuts:urbanRuralRemotenessLabel xsd:string ;
+    at:authority-code xsd:string ;
+    at:deprecated xsd:string ;
+    at:end.use xsd:string ;
+    at:op-code xsd:string ;
+    at:protocol-order xsd:string ;
+    at:protocol.order xsd:string ;
+    at:start.use xsd:string ;
+    euvoc:order xsd:string ;
+    euvoc:protocolOrder xsd:string ;
+    <http://publications.europa.eu/resource/authority/op-code> xsd:string ;
+    dc:identifier xsd:string ;
+    dct:created xsd:date ;
+    dct:modified xsd:date ;
+    owl:deprecated xsd:boolean ;
+    owl:versionInfo xsd:string ;
+    skos:altLabel rdf:langString ;
+    skos:altLabel xsd:string ;
+    skos:changeNote rdf:langString ;
+    skos:definition rdf:langString ;
+    skos:hiddenLabel rdf:langString ;
+    skos:historyNote rdf:langString ;
+    skos:notation euvoc:EP ;
+    skos:notation euvoc:FD_010 ;
+    skos:notation euvoc:FD_040 ;
+    skos:notation euvoc:FD_050 ;
+    skos:notation euvoc:FD_110 ;
+    skos:notation euvoc:FD_140 ;
+    skos:notation euvoc:FD_160 ;
+    skos:notation euvoc:FD_290 ;
+    skos:notation euvoc:FD_361 ;
+    skos:notation euvoc:FD_375 ;
+    skos:notation euvoc:FD_380 ;
+    skos:notation euvoc:FD_400 ;
+    skos:notation euvoc:IANA_DOMAIN ;
+    skos:notation euvoc:IBAN_COU ;
+    skos:notation euvoc:ISG_COU ;
+    skos:notation euvoc:ISO_3166_1_ALPHA_2 ;
+    skos:notation euvoc:ISO_3166_1_ALPHA_3 ;
+    skos:notation euvoc:ISO_3166_1_NUM ;
+    skos:notation euvoc:ISO_3166_3 ;
+    skos:notation euvoc:MNE ;
+    skos:notation euvoc:NAC ;
+    skos:notation euvoc:NUTS ;
+    skos:notation euvoc:PHONE_PREFIX ;
+    skos:notation euvoc:PUB_LOC ;
+    skos:notation euvoc:TED ;
+    skos:notation euvoc:TED_SCHEMA ;
+    skos:notation euvoc:TIR ;
+    skos:notation euvoc:UNSD_GEOSCHEME ;
+    skos:notation euvoc:UNSD_M49 ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString ;
+    skos:prefLabel xsd:string ;
+    skos:scopeNote rdf:langString ;
+    nuts:border owl:Thing ;
+    nuts:coastal owl:Thing ;
+    nuts:island owl:Thing ;
+    nuts:metro owl:Thing ;
+    nuts:mountain owl:Thing ;
+    nuts:urbanRural owl:Thing ;
+    nuts:urbanRuralRemoteness owl:Thing ;
+    at:op-mapped-code at:MappedCode ;
+    euvoc:status owl:Thing ;
+    dct:isReplacedBy skos:Concept ;
+    dct:replaces skos:Concept ;
+    skos:broader skos:Concept ;
+    skos:closeMatch skos:Concept ;
+    skos:inScheme skos:ConceptScheme ;
+    skos:narrower skos:Concept ;
+    skos:related skos:Concept ;
+    skos:topConceptOf skos:ConceptScheme ;
+    skosxl:altLabel skosxl:Label ;
+    skosxl:prefLabel skosxl:Label ;
+    adms:status owl:Thing ;
+    locn:geometry locn:Geometry .
+
+# nuts:border
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:borderCategory
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:borderLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:coastal
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:coastalCategory
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:coastalLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:countryOrder
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:island
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:islandStatus
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:level
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:metro
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:metroCode
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:metroLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:metroStatus
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:mountain
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:mountainCategory
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:mountainLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:regionOrder
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:urbanRural
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:urbanRuralCategory
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:urbanRuralLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:urbanRuralRemoteness
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:urbanRuralRemotenessCategory
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# nuts:urbanRuralRemotenessLabel
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:MappedCode
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:authority-code
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:deprecated
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:end.use
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:op-code
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:op-mapped-code
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:protocol-order
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:protocol.order
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:start.use
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# euvoc:order
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# euvoc:protocolOrder
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# euvoc:status
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# <http://publications.europa.eu/resource/authority/op-code>
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# dc:identifier
+#   label: Identifier
+#   comment: An unambiguous reference to the resource within a given context.
+#   description: Recommended practice is to identify the resource by means of a string conforming to an identification system.
+# dct:created
+#   label: Date Created
+#   comment: Date of creation of the resource.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:isReplacedBy
+#   label: Is Replaced By
+#   comment: A related resource that supplants, displaces, or supersedes the described resource.
+#   description: This property is intended to be used with non-literal values. This property is an inverse property of Replaces.
+# dct:modified
+#   label: Date Modified
+#   comment: Date on which the resource was changed.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:replaces
+#   label: Replaces
+#   comment: A related resource that is supplanted, displaced, or superseded by the described resource.
+#   description: This property is intended to be used with non-literal values. This property is an inverse property of Is Replaced By.
+# skos:ConceptScheme
+#   label: Concept Scheme
+#   definition: A set of concepts, optionally including statements about semantic relationships between those concepts.
+# skos:altLabel
+#   label: alternative label
+#   comment: The range of skos:altLabel is the class of RDF plain literals.
+#   definition: An alternative lexical label for a resource.
+# skos:broader
+#   label: has broader
+#   comment: Broader concepts are typically rendered as parents in a concept hierarchy (tree).
+#   definition: Relates a concept to a concept that is more general in meaning.
+# skos:changeNote
+#   label: change note
+#   definition: A note about a modification to a concept.
+# skos:closeMatch
+#   label: has close match
+#   definition: skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of "compound errors" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property.
+# skos:definition
+#   label: definition
+#   definition: A statement or formal explanation of the meaning of a concept.
+# skos:hiddenLabel
+#   label: hidden label
+#   comment: The range of skos:hiddenLabel is the class of RDF plain literals.
+#   definition: A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations.
+# skos:historyNote
+#   label: history note
+#   definition: A note about the past state/use/meaning of a concept.
+# skos:inScheme
+#   label: is in scheme
+#   definition: Relates a resource (for example a concept) to a concept scheme in which it is included.
+# skos:narrower
+#   label: has narrower
+#   comment: Narrower concepts are typically rendered as children in a concept hierarchy (tree).
+#   definition: Relates a concept to a concept that is more specific in meaning.
+# skos:notation
+#   label: notation
+#   definition: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme.
+# skos:prefLabel
+#   label: preferred label
+#   comment: A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.
+#   definition: The preferred lexical label for a resource, in a given language.
+# skos:related
+#   label: has related
+#   comment: skos:related is disjoint with skos:broaderTransitive
+#   definition: Relates a concept to a concept with which there is an associative semantic relationship.
+# skos:scopeNote
+#   label: scope note
+#   definition: A note that helps to clarify the meaning and/or the use of a concept.
+# skos:topConceptOf
+#   label: is top concept in scheme
+#   definition: Relates a concept to the concept scheme that it is a top level concept of.
+# skosxl:Label
+#   label: Label
+#   definition: A special class of lexical entities.
+# skosxl:altLabel
+#   label: alternative label
+#   comment: If C skosxl:altLabel L and L skosxl:literalForm V, then X skos:altLabel V.
+#   definition: The property skosxl:altLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:altLabel.
+# skosxl:prefLabel
+#   label: preferred label
+#   comment: If C skosxl:prefLabel L and L skosxl:literalForm V, then X skos:prefLabel V.
+#   definition: The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel.
+# adms:status
+#   label: status
+#   comment: The status of the Asset in the context of a particular workflow process.
+# locn:Geometry
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# locn:geometry
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.

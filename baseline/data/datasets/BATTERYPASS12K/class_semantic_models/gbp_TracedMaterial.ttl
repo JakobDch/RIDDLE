@@ -1,0 +1,63 @@
+@prefix gbp: <https://www.globalbattery.org/ontology/battery-passport#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: traced raw material
+# comment: A raw material (lithium, graphite, nickel, cobalt) traced in the pilot for one battery: physical and traced mass in kilograms, the share sourced from the pilot's own supplier, origin country and ESG reporting status.
+gbp:TracedMaterial a owl:Class ;
+    gbp:companySharePercent xsd:decimal ;
+    gbp:esgPerformance xsd:string ;
+    gbp:materialName xsd:string ;
+    gbp:materialRank xsd:string ;
+    gbp:otherCompaniesSharePercent xsd:decimal ;
+    gbp:otherCompaniesShareRaw xsd:string ;
+    gbp:otherCompaniesTraceability xsd:string ;
+    gbp:physicalAmountKg xsd:decimal ;
+    gbp:physicalAmountRaw xsd:string ;
+    gbp:tracedAmountKg xsd:decimal ;
+    gbp:tracedAmountRaw xsd:string ;
+    rdfs:label xsd:string ;
+    gbp:originCountry skos:Concept ;
+    gbp:supplierShare gbp:SupplierShare .
+
+# gbp:companySharePercent
+#   label: company share (%)
+#   comment: Share of the material sourced from the pilot's named supplier, in percent.
+# gbp:esgPerformance
+#   label: ESG performance
+#   comment: Whether ESG performance was reported for the supplier ('reported' / 'not reported'). Used on gbp:TracedMaterial and gbp:SupplierShare.
+# gbp:materialName
+#   label: material
+#   comment: Name of the raw material, e.g. 'Lithium', 'Graphite', 'Nickel', 'Cobalt'.
+# gbp:materialRank
+#   label: material rank
+#   comment: 'primary' or 'secondary' traced material of the passport.
+# gbp:otherCompaniesSharePercent
+#   label: other companies share (%)
+#   comment: Share of the material sourced from other suppliers, in percent.
+# gbp:otherCompaniesShareRaw
+#   label: other companies share (raw)
+#   comment: Other companies' share exactly as printed.
+# gbp:otherCompaniesTraceability
+#   label: other companies traceability
+#   comment: Traceability status of the other suppliers' share, e.g. 'not traced'.
+# gbp:physicalAmountKg
+#   label: physical amount (kg)
+#   comment: Mass of the material physically contained in the battery, in kilograms.
+# gbp:physicalAmountRaw
+#   label: physical amount (raw)
+#   comment: Physical amount exactly as printed, including 'not disclosed'.
+# gbp:tracedAmountKg
+#   label: traced amount (kg)
+#   comment: Mass of the material that was traced back through the supply chain, in kilograms.
+# gbp:tracedAmountRaw
+#   label: traced amount (raw)
+#   comment: Traced amount exactly as printed.
+# gbp:originCountry
+#   label: origin country
+#   comment: Country of origin of a traced material or of a supplier's share, as an EU Vocabularies country concept. Used on gbp:TracedMaterial and gbp:SupplierShare.
+# gbp:supplierShare
+#   label: supplier share
+#   comment: A supplier's share of the traced material.

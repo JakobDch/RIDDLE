@@ -1,0 +1,13 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Passport local identifier
+cx:PassportLocalIdentifier a owl:Class ;
+    cx:identifierKey xsd:string ;
+    cx:identifierValue xsd:string .
+
+# cx:identifierKey
+#   label: identifier key
+# cx:identifierValue
+#   label: identifier value

@@ -1,0 +1,7 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Ordered Collection
+# comment: An ordered collection of concepts, where both the grouping and the ordering are meaningful.
+# every skos:OrderedCollection is also a: skos:Collection
+skos:OrderedCollection a owl:Class .

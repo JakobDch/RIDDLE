@@ -1,0 +1,11 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Policy Amount
+# comment: An amount recorded for a policy coverage, such as the coverage limit or a premium.
+in:PolicyAmount a owl:Class ;
+    in:policyAmount xsd:decimal .
+
+# in:policyAmount
+#   label: Policy Amount

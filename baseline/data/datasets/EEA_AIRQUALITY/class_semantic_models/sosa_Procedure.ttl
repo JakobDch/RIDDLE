@@ -1,0 +1,44 @@
+@prefix aq: <https://www.eea.europa.eu/ontology/airquality#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Procedure
+# comment: A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results.
+sosa:Procedure a owl:Class ;
+    aq:buildingDistance xsd:double ;
+    aq:equivalenceDemonstrated xsd:string ;
+    aq:inletHeight xsd:double ;
+    aq:kerbDistance xsd:double ;
+    aq:measurementType xsd:string ;
+    aq:sampleCode xsd:string ;
+    rdfs:label xsd:string ;
+    aq:appliesToSamplingPoint ssn:System ;
+    aq:operatingPeriod time:TemporalEntity .
+
+# aq:buildingDistance
+#   label: distance to nearest building (m)
+#   comment: Distance of the sampling inlet to the nearest building; absent where not applicable.
+# aq:equivalenceDemonstrated
+#   label: equivalence demonstrated
+#   comment: Whether equivalence of the measurement method to the reference method was demonstrated: 'ref' (is the reference method), 'yes', 'no', 'noRef' (no reference method exists), 'inprogress'.
+# aq:inletHeight
+#   label: inlet height (m)
+#   comment: Height of the sampling inlet above ground.
+# aq:kerbDistance
+#   label: distance to kerb (m)
+#   comment: Distance of the sampling inlet to the kerb of the nearest road; absent where not applicable.
+# aq:measurementType
+#   label: measurement type
+#   comment: automatic / active / passive / remote.
+# aq:sampleCode
+#   label: sample identifier
+#   comment: Identifier of the sample (the sampling feature: the location of the inlet) of a sampling point or sampling process, e.g. SAM.DE_DEBB007_3.
+# aq:appliesToSamplingPoint
+#   label: applies to sampling point
+# aq:operatingPeriod
+#   label: operating period
+#   comment: Validity period of the process as an OWL-Time interval; an open end (still running) is expressed by omitting time:hasEnd, not by a sentinel date.

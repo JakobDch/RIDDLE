@@ -1,0 +1,55 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Correspondence
+xkos:Correspondence
+    dct:created xsd:date ;
+    dct:modified xsd:date ;
+    skos:changeNote xsd:string ;
+    skos:prefLabel xsd:string ;
+    dct:creator owl:Thing ;
+    xkos:compares skos:ConceptScheme ;
+    xkos:madeOf xkos:ConceptAssociation ;
+    rdfs:seeAlso xkos:Correspondence ;
+    skosxl:prefLabel skosxl:Label .
+
+# dct:created
+#   label: Date Created
+#   comment: Date of creation of the resource.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# dct:creator
+#   label: Creator
+#   comment: An entity responsible for making the resource.
+#   description: Recommended practice is to identify the creator with a URI. If this is not possible or feasible, a literal value that identifies the creator may be provided.
+# dct:modified
+#   label: Date Modified
+#   comment: Date on which the resource was changed.
+#   description: Recommended practice is to describe the date, date/time, or period of time as recommended for the property Date, of which this is a subproperty.
+# xkos:ConceptAssociation
+#   label: Concept association
+# xkos:compares
+#   label: compares
+# xkos:madeOf
+#   label: made of
+# skos:ConceptScheme
+#   label: Concept Scheme
+#   definition: A set of concepts, optionally including statements about semantic relationships between those concepts.
+# skos:changeNote
+#   label: change note
+#   definition: A note about a modification to a concept.
+# skos:prefLabel
+#   label: preferred label
+#   comment: A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.
+#   definition: The preferred lexical label for a resource, in a given language.
+# skosxl:Label
+#   label: Label
+#   definition: A special class of lexical entities.
+# skosxl:prefLabel
+#   label: preferred label
+#   comment: If C skosxl:prefLabel L and L skosxl:literalForm V, then X skos:prefLabel V.
+#   definition: The property skosxl:prefLabel is used to associate an skosxl:Label with a skos:Concept. The property is analogous to skos:prefLabel.

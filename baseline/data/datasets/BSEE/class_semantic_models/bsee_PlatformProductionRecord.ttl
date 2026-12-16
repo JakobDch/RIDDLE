@@ -1,0 +1,52 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: platform production record
+# comment: Production recorded per platform and day, a third aggregation level.
+bsee:PlatformProductionRecord a owl:Class ;
+    bsee:areaCode xsd:string ;
+    bsee:barrelsOilEquivalentPerDay xsd:double ;
+    bsee:barrelsOilPerDay xsd:double ;
+    bsee:barrelsWaterPerDay xsd:double ;
+    bsee:blockNumber xsd:string ;
+    bsee:mcfGasPerDay xsd:double ;
+    bsee:operatorName xsd:string ;
+    bsee:producingWells xsd:integer ;
+    bsee:productionDate xsd:date ;
+    bsee:regionCode xsd:string ;
+    bsee:atPlatform npdv:Facility ;
+    bsee:onLease bsee:Lease ;
+    bsee:operatedBy npdv:Company .
+
+# bsee:areaCode
+#   label: OCS area code
+# bsee:barrelsOilEquivalentPerDay
+#   label: barrels of oil equivalent per day
+# bsee:barrelsOilPerDay
+#   label: barrels of oil per day
+#   comment: A rate (barrels of oil per day), not a quantity, and therefore not directly comparable to monthly volumes.
+# bsee:barrelsWaterPerDay
+#   label: barrels of water per day
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:mcfGasPerDay
+#   label: Mcf gas per day
+# bsee:operatorName
+#   label: operator name
+#   comment: Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name.
+# bsee:producingWells
+#   label: number of producing wells
+# bsee:productionDate
+#   label: production month
+#   comment: Month of the production record, given as the last day of that month.
+# bsee:regionCode
+#   label: OCS region code
+# bsee:atPlatform
+#   label: at platform
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.
+# bsee:operatedBy
+#   label: operated by

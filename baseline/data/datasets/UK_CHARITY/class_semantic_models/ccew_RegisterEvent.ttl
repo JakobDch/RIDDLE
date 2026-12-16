@@ -1,0 +1,35 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: register event
+# comment: An entry in a charity's register history: a registration, a removal (with its reason) or a transfer of assets to or from another charity.
+# every ccew:RegisterEvent is also a: org:ChangeEvent, prov:Activity
+ccew:RegisterEvent a owl:Class ;
+    ccew:eventDate xsd:date ;
+    ccew:eventOrder xsd:integer ;
+    ccew:eventReason xsd:string ;
+    ccew:eventType xsd:string ;
+    ccew:associatedCharity foaf:Agent ;
+    ccew:eventOf foaf:Agent .
+
+# ccew:eventDate
+#   label: event date
+# ccew:eventOrder
+#   label: event order number
+#   comment: Sequence number of the event within the charity's register history.
+# ccew:eventReason
+#   label: event reason
+#   comment: Reason recorded for the event, e.g. 'Ceased to exist', 'Amalgamated', 'Does not operate'.
+# ccew:eventType
+#   label: event type
+#   comment: Kind of register event, e.g. 'Standard registration', 'CIO registration', 'Removed', 'Asset transfer in', 'Asset transfer out'.
+# ccew:associatedCharity
+#   label: associated charity
+#   comment: The other charity involved in the event, e.g. the charity that received or transferred the assets.
+# ccew:eventOf
+#   label: event of
+#   comment: The charity whose register history records the event.

@@ -1,0 +1,26 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ukpp: <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: local authority district
+# comment: ONS local authority district (GSS code, e.g. E06000026).
+ukpp:LocalAuthorityDistrict a owl:Class ;
+    rdfs:label xsd:string ;
+    ukpp:gssCode xsd:string ;
+    ukpp:itl3Code xsd:string ;
+    ukpp:inITL1Region ukpp:ITLRegion ;
+    ukpp:inITL2Region ukpp:ITLRegion ;
+    ukpp:inITL3Region ukpp:ITLRegion .
+
+# ukpp:gssCode
+#   label: GSS code
+# ukpp:itl3Code
+#   label: ITL level 3 code
+#   comment: The UK-internal successor to the NUTS3 codes (TLK41 instead of UKK41); the prefix mapping TL to UK is syntactically 1:1, but the underlying geography was redrawn after Brexit (see ukpp:nuts3BestEffort).
+# ukpp:inITL1Region
+#   label: in ITL level 1 region
+# ukpp:inITL2Region
+#   label: in ITL level 2 region
+# ukpp:inITL3Region
+#   label: in ITL level 3 region

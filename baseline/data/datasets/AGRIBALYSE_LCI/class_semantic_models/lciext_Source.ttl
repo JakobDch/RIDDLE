@@ -1,0 +1,21 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Source
+# comment: A literature or data source underpinning an activity.
+lciext:Source a owl:Class ;
+    ext:hasCategoryPath xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasSourceUrl xsd:string ;
+    rdfs:label xsd:string .
+
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# lciext:hasDescription
+#   label: has description
+# lciext:hasSourceUrl
+#   label: has source URL

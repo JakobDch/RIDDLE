@@ -1,0 +1,15 @@
+@prefix gleif-ext: <https://www.gleif.org/ontology/L1-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Affected Field
+# comment: A data field changed by a LegalEntityEvent.
+gleif-ext:AffectedField a owl:Class ;
+    gleif-ext:hasAffectedFieldName xsd:string ;
+    gleif-ext:hasAffectedFieldXPath xsd:string .
+
+# gleif-ext:hasAffectedFieldName
+#   label: has affected field name
+# gleif-ext:hasAffectedFieldXPath
+#   label: has affected field xpath
+#   comment: XPath of the affected field in the LEI-CDF XML schema.

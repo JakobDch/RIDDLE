@@ -1,0 +1,54 @@
+@prefix aq: <https://www.eea.europa.eu/ontology/airquality#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sensor
+# comment: Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms.
+# every sosa:Sensor is also a: ssn:System
+sosa:Sensor a owl:Class ;
+    aq:buildingDistance xsd:double ;
+    aq:equivalenceDemonstrated xsd:string ;
+    aq:inletHeight xsd:double ;
+    aq:kerbDistance xsd:double ;
+    aq:measurementType xsd:string ;
+    aq:sampleCode xsd:string ;
+    rdfs:label xsd:string ;
+    sosa:isHostedBy sosa:Platform ;
+    sosa:madeObservation sosa:Observation ;
+    sosa:observes skos:Concept ;
+    ssn:forProperty skos:Concept .
+
+# aq:buildingDistance
+#   label: distance to nearest building (m)
+#   comment: Distance of the sampling inlet to the nearest building; absent where not applicable.
+# aq:equivalenceDemonstrated
+#   label: equivalence demonstrated
+#   comment: Whether equivalence of the measurement method to the reference method was demonstrated: 'ref' (is the reference method), 'yes', 'no', 'noRef' (no reference method exists), 'inprogress'.
+# aq:inletHeight
+#   label: inlet height (m)
+#   comment: Height of the sampling inlet above ground.
+# aq:kerbDistance
+#   label: distance to kerb (m)
+#   comment: Distance of the sampling inlet to the kerb of the nearest road; absent where not applicable.
+# aq:measurementType
+#   label: measurement type
+#   comment: automatic / active / passive / remote.
+# aq:sampleCode
+#   label: sample identifier
+#   comment: Identifier of the sample (the sampling feature: the location of the inlet) of a sampling point or sampling process, e.g. SAM.DE_DEBB007_3.
+# sosa:isHostedBy
+#   label: is hosted by
+#   comment: Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by.
+# sosa:madeObservation
+#   label: made observation
+#   comment: Relation between a Sensor and an Observation made by the Sensor.
+# sosa:observes
+#   label: observes
+#   comment: Relation between a Sensor and an ObservableProperty that it is capable of sensing.
+# ssn:forProperty
+#   label: for property
+#   comment: A relation between some aspect of an entity and a Property.

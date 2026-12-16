@@ -1,0 +1,69 @@
+@prefix ais: <https://marinecadastre.gov/ontology/ais#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: vessel
+# comment: A vessel identified by its MMSI. The MMSI is tied to the radio installation and flag state and is reassigned on reflagging, occasionally being reused; the more stable IMO number is transmitted by only a minority of vessels in this extract. Name, mass and type are derived from the AIS static messages, i.e. self-reported by the vessel rather than from a register, and may be missing or incorrect.
+ais:Vessel a owl:Class ;
+    ais:callSign xsd:string ;
+    ais:cargoCode xsd:string ;
+    ais:draft xsd:double ;
+    ais:firstSeen xsd:dateTime ;
+    ais:flagState xsd:string ;
+    ais:imoNumber xsd:string ;
+    ais:lastSeen xsd:dateTime ;
+    ais:length xsd:double ;
+    ais:mmsi xsd:string ;
+    ais:observationCount xsd:integer ;
+    ais:transceiverClass xsd:string ;
+    ais:vesselName xsd:string ;
+    ais:width xsd:double ;
+    rdfs:label xsd:string ;
+    ais:vesselType skos:Concept ;
+    sosa:isFeatureOfInterestOf geo:Feature, sosa:Observation .
+
+# ais:callSign
+#   label: call sign
+# ais:cargoCode
+#   label: cargo code
+# ais:draft
+#   label: draught
+#   comment: Draft of the vessel. Reported statically in the AIS message; the reported value is a snapshot that changes with loading condition, not a fixed master-data value.
+# ais:firstSeen
+#   label: first report in the extract
+#   comment: Time of the earliest position report of the vessel within the extract.
+# ais:flagState
+#   label: flag state
+#   comment: The state whose flag the vessel flies, by its English name. It is the country or area to which the first three digits of the MMSI (the Maritime Identification Digits) are allocated in the ITU table; where that table names a part of a state (Alaska; the Azores and Madeira), the state is given (United States; Portugal). A vessel whose digits are allocated to no one has no flag state.
+# ais:imoNumber
+#   label: IMO number
+#   comment: Globally unique vessel number that stays stable over the vessel's lifetime. In AIS it is often empty or transmitted as 'IMO0000000'.
+# ais:lastSeen
+#   label: last report in the extract
+#   comment: Time of the latest position report of the vessel within the extract.
+# ais:length
+#   label: length overall
+# ais:mmsi
+#   label: MMSI
+#   comment: Maritime Mobile Service Identity, nine digits. The first three digits are the MID (country code of the flag state).
+# ais:observationCount
+#   label: number of position reports
+#   comment: Number of position reports for this vessel within the extract. This is a measure of presence in the data, not of activity, since a vessel lying idle for a long time continues to transmit.
+# ais:transceiverClass
+#   label: transceiver class
+#   comment: AIS transceiver class, A or B. Class B devices are predominantly fitted on small and recreational craft, which are largely excluded from this extract by the applied type filter (see README).
+# ais:vesselName
+#   label: vessel name
+#   comment: Vessel name as self-reported in the AIS static message.
+# ais:width
+#   label: beam
+# ais:vesselType
+#   label: vessel type
+#   comment: References the ITU-R M.1371 code list for vessel type. The code is self-assigned by the vessel.
+# sosa:isFeatureOfInterestOf
+#   label: is feature of interest of
+#   comment: A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it.

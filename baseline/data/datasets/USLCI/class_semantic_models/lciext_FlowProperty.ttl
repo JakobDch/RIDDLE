@@ -1,0 +1,30 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Flow property
+# comment: A quantitative property by which a flow can be measured (mass, energy, volume). Determines which unit group applies.
+lciext:FlowProperty a owl:Class ;
+    ext:hasCategoryPath xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasFlowPropertyType xsd:string ;
+    lciext:hasLibrary xsd:string ;
+    rdfs:label xsd:string ;
+    lciext:hasUnitGroup lciext:UnitGroup .
+
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# lciext:hasDescription
+#   label: has description
+# lciext:hasFlowPropertyType
+#   label: has flow property type
+#   comment: PHYSICAL_QUANTITY or ECONOMIC_QUANTITY.
+# lciext:hasLibrary
+#   label: has library
+#   comment: Identifier of the openLCA library that contains the dataset.
+# lciext:hasUnitGroup
+#   label: has unit group
+#   comment: The group of units in which a flow property is measured.

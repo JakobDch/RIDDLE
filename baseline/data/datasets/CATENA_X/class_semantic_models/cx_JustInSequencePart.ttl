@@ -1,0 +1,26 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Just-in-sequence part
+# comment: The just-in-sequence record of a part (JustInSequencePart aspect): a part delivered in production sequence, with the manufacturer and customer data stated in that record. Linked from the twin by hasJustInSequencePart.
+cx:JustInSequencePart a owl:Class ;
+    cx:customerPartId xsd:string ;
+    cx:manufacturerPartId xsd:string ;
+    cx:manufacturingCountry xsd:string ;
+    cx:manufacturingDate xsd:dateTime ;
+    cx:nameAtCustomer xsd:string ;
+    cx:nameAtManufacturer xsd:string .
+
+# cx:customerPartId
+#   label: customer part ID
+# cx:manufacturerPartId
+#   label: manufacturer part ID
+# cx:manufacturingCountry
+#   label: manufacturing country
+# cx:manufacturingDate
+#   label: manufacturing date
+# cx:nameAtCustomer
+#   label: name at customer
+# cx:nameAtManufacturer
+#   label: name at manufacturer

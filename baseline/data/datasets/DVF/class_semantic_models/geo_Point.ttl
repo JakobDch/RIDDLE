@@ -1,0 +1,7 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+geo:Point a owl:Class ;
+    geo:asWKT geo:wktLiteral ;
+    locn:geometry geo:wktLiteral .

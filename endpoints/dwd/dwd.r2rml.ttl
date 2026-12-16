@@ -1,0 +1,866 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dwd:   <https://opendata.dwd.de/ontology/cdc#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix obsx:  <https://benchmark.example.org/ontology/observation-ext#> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+# R2RML: DWD CDC  ->  SOSA/SSN + OWL-Time + QUDT + WMO
+# Language policy: predicates in English, column names remain the German
+# DWD originals. This is exactly where the bridge is: dwd:stationAltitude -> stationshoehe.
+#
+# IRI strategy (own space: .../data/ -- important for separating it from
+# the example individuals in sosa.ttl/ssn.ttl):
+#   Station      .../data/station/{stations_id}
+#   Device       .../data/device/{device_id}
+#   Observation  .../data/observation/{stations_id}/{mess_datum}/{TT|RF}
+#   Time interval .../data/observation/.../time  (+ /start, /end)
+#   FeatureOfInterest .../data/air/{stations_id}
+#   Location     .../data/location/{geography_id}
+#   Operator     .../data/operator/{operator_id}
+#   Federal state .../data/federalstate/{nuts1_code}
+#   QN level     .../data/qualitylevel/{qn_code}
+#
+# Pitfalls deliberately addressed here
+# 1. rr:datatype is mandatory (otherwise UnknownDatatypeException).
+# 2. sosa:resultTime has a hard rdfs:range xsd:dateTime -> exactly this
+#    type, otherwise MappingOntologyMismatch.
+# 3. sosa:phenomenonTime is an ObjectProperty with range time:TemporalEntity
+#    -> not a literal! A time:Interval node is minted, with
+#    time:hasBeginning/hasEnd pointing to named time:Instant IRIs (Ontop cannot
+#    create blank nodes from rr:template).
+# 4. PG folds unquoted identifiers to lowercase -> all columns in lowercase.
+# 5. No rr:languageColumn (that is RML, not R2RML) -> fixed rr:language.
+# 6. One source row carries two measured quantities -> two TriplesMaps on
+#    the same table (TT_TU / RF_TU), each with WHERE ... IS NOT NULL,
+#    so that missing values delivered as -999 and turned into NULL on loading
+#    produce no observation at all.
+# 7. The timestamp is preformatted as a string in the rr:sqlQuery
+#    (to_char) so that rr:template can use it -- Ontop cannot compute
+#    in templates. The hour is the interval [t, t+1h).
+
+
+# 1. Federal state -> NUTS-1  (federation anchor to mastr/eurostat)
+<#FederalStateMap>
+    rr:logicalTable [ rr:tableName "dwd_federal_state" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/federalstate/{nuts1_code}" ;
+        rr:class dwd:FederalState
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:federalStateName ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    # Original German term as a language-tagged literal (rr:language, not
+    # rr:languageColumn -- that does not exist in R2RML).
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "bundesland" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "name_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "bundesland" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:nuts1Code ;
+        rr:objectMap [ rr:column "nuts1_code" ; rr:datatype xsd:string ]
+    ] ;
+    # The anchor: the real NUTS IRI of the EU vocabulary.
+    rr:predicateObjectMap [
+        rr:predicate dwd:nuts1Region ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts1_code}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 2. Quality level QN_9
+<#QualityLevelMap>
+    rr:logicalTable [ rr:tableName "dwd_quality_level" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/qualitylevel/{qn_code}" ;
+        rr:class dwd:QualityLevel
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:qualityLevelCode ;
+        rr:objectMap [ rr:column "qn_code" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "beschreibung" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "qn_code" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Station = sosa:Platform
+<#StationMap>
+    rr:logicalTable [ rr:tableName "dwd_station" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/station/{stations_id}" ;
+        rr:class dwd:WeatherStation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationId ;
+        rr:objectMap [ rr:column "stations_id" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationName ;
+        rr:objectMap [ rr:column "stationsname" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "stationsname" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "geo_breite" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "geo_laenge" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:alt ;
+        rr:objectMap [ rr:column "stationshoehe" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationAltitude ;
+        rr:objectMap [ rr:column "stationshoehe" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:dataAvailability ;
+        rr:objectMap [ rr:column "abgabe" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:inFederalState ;
+        rr:objectMap [ rr:parentTriplesMap <#FederalStateMap> ;
+                       rr:joinCondition [ rr:child "bundesland" ;
+                                          rr:parent "bundesland" ] ]
+    ] ;
+    # The station observes the air at its location.
+    rr:predicateObjectMap [
+        rr:predicate sosa:hosts ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/air/{stations_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+# Operational period of the station as time:Interval.
+<#StationPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stations_id,
+               to_char(von_datum, 'YYYY-MM-DD') AS von_s,
+               to_char(bis_datum, 'YYYY-MM-DD') AS bis_s
+        FROM dwd_station
+        WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/station/{stations_id}/period" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{von_s}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{bis_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#StationHasPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stations_id FROM dwd_station WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/station/{stations_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:operationalPeriod ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/station/{stations_id}/period" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 4. Feature of interest — the air at the station location
+<#FeatureOfInterestMap>
+    rr:logicalTable [ rr:tableName "dwd_station" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/air/{stations_id}" ;
+        rr:class dwd:AtmosphericFeature
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "stationsname" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:isFeatureOfInterestOf ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/station/{stations_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 5. Device = sosa:Sensor  — the unique feature
+# Real device instances with installation/removal period. A device measures exactly one
+# quantity (the WMO concept IRI comes via the join on dwd_parameter).
+<#DeviceMap>
+    rr:logicalTable [ rr:tableName "dwd_device" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/device/{device_id}" ;
+        rr:class dwd:MeasuringDevice
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:deviceType ;
+        rr:objectMap [ rr:column "geraetetyp" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "geraetetyp" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:measurementMethod ;
+        rr:objectMap [ rr:column "messverfahren" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:sensorHeight ;
+        rr:objectMap [ rr:column "geberhoehe" ; rr:datatype xsd:decimal ]
+    ] ;
+    # The device stands at the station (sosa:isHostedBy).
+    rr:predicateObjectMap [
+        rr:predicate sosa:isHostedBy ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/station/{stations_id}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    # The device observes exactly the one measured quantity (WMO IRI).
+    rr:predicateObjectMap [
+        rr:predicate sosa:observes ;
+        rr:objectMap [ rr:parentTriplesMap <#ObservablePropertyMap> ;
+                       rr:joinCondition [ rr:child "parameter" ;
+                                          rr:parent "parameter" ] ]
+    ] .
+
+# Installation/removal period of the device as time:Interval -- OWL-Time instead
+# of own date properties. NULL bis_datum = still in service -> then there is
+# simply no time:hasEnd (the row drops out of the second map).
+<#DevicePeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT device_id,
+               to_char(von_datum, 'YYYY-MM-DD') AS von_s
+        FROM dwd_device
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/device/{device_id}/period" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{von_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#DevicePeriodEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT device_id,
+               to_char(bis_datum, 'YYYY-MM-DD') AS bis_s
+        FROM dwd_device
+        WHERE bis_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/device/{device_id}/period"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{bis_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#DeviceHasPeriodMap>
+    rr:logicalTable [ rr:tableName "dwd_device" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/device/{device_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:operationalPeriod ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/device/{device_id}/period" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+# The station hosts its devices (inverse direction of sosa:isHostedBy).
+<#StationHostsDeviceMap>
+    rr:logicalTable [ rr:tableName "dwd_device" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/station/{stations_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hosts ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/device/{device_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 6. Measured quantity — only annotation of the WMO concepts (no own IRI space)
+<#ObservablePropertyMap>
+    rr:logicalTable [ rr:tableName "dwd_parameter" ] ;
+    # rr:column + rr:termType rr:IRI, not rr:template "{wmo_variable}".
+    #    Ontop treats a template consisting only of one placeholder
+    #    as a relative IRI: it percent-encodes the column value and prepends the
+    #    base IRI -> http://example.com/base/http%3A%2F%2Fcodes.wmo.int...
+    #    With rr:column the column value is taken over as an absolute IRI.
+    rr:subjectMap [
+        rr:column "wmo_variable" ;
+        rr:termType rr:IRI ;
+        rr:class sosa:ObservableProperty
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "beschreibung" ; rr:language "de" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "label_en" ; rr:language "en" ]
+    ] ;
+    # skos:notation carries the DWD column name (TT_TU / RF_TU).
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "parameter" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate obsx:unitOfMeasureCode ;
+        rr:objectMap [ rr:column "einheit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:hasUnit ;
+        rr:objectMap [ rr:column "qudt_unit" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:hasQuantityKind ;
+        rr:objectMap [ rr:column "qudt_quantitykind" ; rr:termType rr:IRI ]
+    ] .
+
+
+# 7. Location history
+<#StationLocationMap>
+    rr:logicalTable [ rr:tableName "dwd_station_geography" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/location/{geography_id}" ;
+        rr:class dwd:StationLocation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "geo_breite" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "geo_laenge" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationAltitude ;
+        rr:objectMap [ rr:column "stationshoehe" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationName ;
+        rr:objectMap [ rr:column "stationsname" ; rr:datatype xsd:string ]
+    ] .
+
+<#StationHasLocationMap>
+    rr:logicalTable [ rr:tableName "dwd_station_geography" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/station/{stations_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:hasLocationPeriod ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/location/{geography_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#LocationPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT geography_id,
+               to_char(von_datum, 'YYYY-MM-DD') AS von_s
+        FROM dwd_station_geography
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/location/{geography_id}/period" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{von_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#LocationHasPeriodMap>
+    rr:logicalTable [ rr:tableName "dwd_station_geography" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/location/{geography_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:operationalPeriod ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/location/{geography_id}/period" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 8. Operator history
+<#OperatorMap>
+    rr:logicalTable [ rr:tableName "dwd_station_operator" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/operator/{operator_id}" ;
+        rr:class dwd:OperatorPeriod
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:operatorName ;
+        rr:objectMap [ rr:column "betreibername" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "betreibername" ; rr:language "de" ]
+    ] .
+
+<#StationHasOperatorMap>
+    rr:logicalTable [ rr:tableName "dwd_station_operator" ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/station/{stations_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:hasOperatorPeriod ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/operator/{operator_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 9. Observations — air temperature (TT_TU)
+# WHERE tt_tu IS NOT NULL: the source's missing value -999 became NULL on
+#    loading and must produce no observation at all -- an observation without
+#    a result would be a lie about the measurement series.
+# The timestamp is preformatted in SQL; Ontop does not compute in
+#    rr:template. ts_iso carries the xsd:dateTime value, ts_key the IRI part.
+<#ObservationTemperatureMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stations_id,
+               to_char(mess_datum, 'YYYYMMDDHH24')          AS ts_key,
+               to_char(mess_datum, 'YYYY-MM-DD"T"HH24:MI:SS') AS ts_iso,
+               tt_tu   AS wert,
+               qn_9,
+               quelle
+        FROM dwd_observation
+        WHERE tt_tu IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/TT" ;
+        rr:class dwd:WeatherObservation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasSimpleResult ;
+        rr:objectMap [ rr:column "wert" ; rr:datatype xsd:decimal ]
+    ] ;
+    # Hard range xsd:dateTime -- any other type is a mismatch.
+    rr:predicateObjectMap [
+        rr:predicate sosa:resultTime ;
+        rr:objectMap [ rr:column "ts_iso" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:observedProperty ;
+        rr:objectMap [ rr:constant <http://codes.wmo.int/wmdr/ObservedVariableAtmosphere/224> ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasFeatureOfInterest ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/air/{stations_id}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    # phenomenonTime is an ObjectProperty -> interval node, not a literal.
+    rr:predicateObjectMap [
+        rr:predicate sosa:phenomenonTime ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/TT/time" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:hasQualityLevel ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/qualitylevel/{qn_9}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:qualityLevelCode ;
+        rr:objectMap [ rr:column "qn_9" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:datasetPart ;
+        rr:objectMap [ rr:column "quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:hasUnit ;
+        rr:objectMap [ rr:constant <http://qudt.org/vocab/unit/DEG_C> ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationId ;
+        rr:objectMap [ rr:column "stations_id" ; rr:datatype xsd:integer ]
+    ] .
+
+# The measured hour as time:Interval [t, t+1h).
+<#ObservationTemperatureTimeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stations_id,
+               to_char(mess_datum, 'YYYYMMDDHH24')            AS ts_key,
+               to_char(mess_datum, 'YYYY-MM-DD"T"HH24:MI:SS')   AS ts_iso,
+               to_char(mess_datum + INTERVAL '1 hour',
+                       'YYYY-MM-DD"T"HH24:MI:SS')              AS ts_end_iso
+        FROM dwd_observation
+        WHERE tt_tu IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/TT/time" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{ts_iso}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{ts_end_iso}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 10. Observations — relative humidity (RF_TU)
+<#ObservationHumidityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stations_id,
+               to_char(mess_datum, 'YYYYMMDDHH24')          AS ts_key,
+               to_char(mess_datum, 'YYYY-MM-DD"T"HH24:MI:SS') AS ts_iso,
+               rf_tu   AS wert,
+               qn_9,
+               quelle
+        FROM dwd_observation
+        WHERE rf_tu IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/RF" ;
+        rr:class dwd:WeatherObservation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasSimpleResult ;
+        rr:objectMap [ rr:column "wert" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:resultTime ;
+        rr:objectMap [ rr:column "ts_iso" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:observedProperty ;
+        rr:objectMap [ rr:constant <http://codes.wmo.int/wmdr/ObservedVariableAtmosphere/12249> ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:hasFeatureOfInterest ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/air/{stations_id}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:phenomenonTime ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/RF/time" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:hasQualityLevel ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/qualitylevel/{qn_9}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:qualityLevelCode ;
+        rr:objectMap [ rr:column "qn_9" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:datasetPart ;
+        rr:objectMap [ rr:column "quelle" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qudt:hasUnit ;
+        rr:objectMap [ rr:constant <http://qudt.org/vocab/unit/PERCENT_RH> ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:stationId ;
+        rr:objectMap [ rr:column "stations_id" ; rr:datatype xsd:integer ]
+    ] .
+
+<#ObservationHumidityTimeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT stations_id,
+               to_char(mess_datum, 'YYYYMMDDHH24')            AS ts_key,
+               to_char(mess_datum, 'YYYY-MM-DD"T"HH24:MI:SS')   AS ts_iso,
+               to_char(mess_datum + INTERVAL '1 hour',
+                       'YYYY-MM-DD"T"HH24:MI:SS')              AS ts_end_iso
+        FROM dwd_observation
+        WHERE rf_tu IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/RF/time" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{ts_iso}" ;
+                       rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{ts_end_iso}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 11. Observation -> device  (sosa:madeBySensor)
+# The most demanding join of the dataset in terms of content: the measured value
+# is assigned to the device that was installed at the time of measurement.
+# Temporal validity -- not a simple foreign key but an
+#    interval join (von_datum <= time of measurement < bis_datum+1d).
+#    No other dataset of the benchmark can show exactly this.
+<#ObservationTemperatureSensorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT o.stations_id,
+               to_char(o.mess_datum, 'YYYYMMDDHH24') AS ts_key,
+               d.device_id
+        FROM dwd_observation o
+        JOIN dwd_device d
+          ON d.stations_id = o.stations_id
+         AND d.parameter   = 'TT_TU'
+         AND o.mess_datum >= d.von_datum
+         AND (d.bis_datum IS NULL
+              OR o.mess_datum < d.bis_datum + INTERVAL '1 day')
+        WHERE o.tt_tu IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/TT"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:madeBySensor ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/device/{device_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#ObservationHumiditySensorMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT o.stations_id,
+               to_char(o.mess_datum, 'YYYYMMDDHH24') AS ts_key,
+               d.device_id
+        FROM dwd_observation o
+        JOIN dwd_device d
+          ON d.stations_id = o.stations_id
+         AND d.parameter   = 'RF_TU'
+         AND o.mess_datum >= d.von_datum
+         AND (d.bis_datum IS NULL
+              OR o.mess_datum < d.bis_datum + INTERVAL '1 day')
+        WHERE o.rf_tu IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/observation/{stations_id}/{ts_key}/RF"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sosa:madeBySensor ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/device/{device_id}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+
+# 11. Period ends, operator periods, instant
+#     values
+# End of a location period (NULL = still valid -> no time:hasEnd).
+<#LocationPeriodEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT geography_id,
+               to_char(bis_datum, 'YYYY-MM-DD') AS bis_s
+        FROM dwd_station_geography
+        WHERE bis_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/location/{geography_id}/period"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{bis_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+# Operator period as time:Interval (source columns Von_Datum / Bis_Datum).
+<#OperatorHasPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT operator_id FROM dwd_station_operator WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/operator/{operator_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dwd:operationalPeriod ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/operator/{operator_id}/period" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#OperatorPeriodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT operator_id,
+               to_char(von_datum, 'YYYY-MM-DD') AS von_s
+        FROM dwd_station_operator
+        WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/operator/{operator_id}/period" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{von_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+<#OperatorPeriodEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT operator_id,
+               to_char(bis_datum, 'YYYY-MM-DD') AS bis_s
+        FROM dwd_station_operator
+        WHERE von_datum IS NOT NULL AND bis_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/operator/{operator_id}/period"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://opendata.dwd.de/data/instant/{bis_s}" ;
+                       rr:termType rr:IRI ]
+    ] .
+
+# --- Values of the named instants -------------------------------------------
+# The period instants (.../instant/YYYY-MM-DD) carry time:inXSDDate. One
+# TriplesMap per source column (no UNION in sqlQuery). The hourly observation
+# instants deliberately carry NO value: joining them back to 21.7 million rows
+# via a computed IRI would force full scans; the hour is available as
+# sosa:resultTime on every observation.
+
+<#InstantStationBeginMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(von_datum, 'YYYY-MM-DD') AS d_s, von_datum AS d
+        FROM dwd_station WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantStationEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(bis_datum, 'YYYY-MM-DD') AS d_s, bis_datum AS d
+        FROM dwd_station WHERE bis_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantDeviceBeginMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(von_datum, 'YYYY-MM-DD') AS d_s, von_datum AS d
+        FROM dwd_device WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantDeviceEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(bis_datum, 'YYYY-MM-DD') AS d_s, bis_datum AS d
+        FROM dwd_device WHERE bis_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantLocationBeginMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(von_datum, 'YYYY-MM-DD') AS d_s, von_datum AS d
+        FROM dwd_station_geography WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantLocationEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(bis_datum, 'YYYY-MM-DD') AS d_s, bis_datum AS d
+        FROM dwd_station_geography WHERE bis_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantOperatorBeginMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(von_datum, 'YYYY-MM-DD') AS d_s, von_datum AS d
+        FROM dwd_station_operator WHERE von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .
+
+<#InstantOperatorEndMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT to_char(bis_datum, 'YYYY-MM-DD') AS d_s, bis_datum AS d
+        FROM dwd_station_operator WHERE bis_datum IS NOT NULL AND von_datum IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://opendata.dwd.de/data/instant/{d_s}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate time:inXSDDate ;
+        rr:objectMap [ rr:column "d" ; rr:datatype xsd:date ]
+    ] .

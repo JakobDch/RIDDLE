@@ -1,0 +1,36 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Payer transition
+# comment: A period during which a patient was covered by a given payer.
+syn:PayerTransition a owl:Class ;
+    syn:hasMemberId xsd:string ;
+    syn:hasPlanOwnerName xsd:string ;
+    syn:hasPlanOwnership xsd:string ;
+    syn:hasStart xsd:dateTime ;
+    syn:hasStop xsd:dateTime ;
+    syn:hasPatient syn:Patient ;
+    syn:hasPayer syn:Payer ;
+    syn:hasSecondaryPayer syn:Payer .
+
+# syn:hasMemberId
+#   label: has member id
+# syn:hasPlanOwnerName
+#   label: has plan owner name
+#   comment: Name of the owner of the insurance plan (the policy holder).
+# syn:hasPlanOwnership
+#   label: has plan ownership
+# syn:hasStart
+#   label: has start
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasStop
+#   label: has stop
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.
+# syn:hasPayer
+#   label: has payer
+# syn:hasSecondaryPayer
+#   label: has secondary payer

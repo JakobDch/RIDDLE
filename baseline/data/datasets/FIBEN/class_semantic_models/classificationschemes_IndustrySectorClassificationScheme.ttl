@@ -1,0 +1,18 @@
+@prefix classificationschemes: <https://spec.edmcouncil.org/fibo/ontology/FND/Arrangements/ClassificationSchemes/> .
+@prefix designators: <https://www.omg.org/spec/Commons/Designators/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: industry sector classification scheme
+classificationschemes:IndustrySectorClassificationScheme a owl:Class ;
+    designators:hasDescription xsd:string ;
+    fiben:hasName xsd:string ;
+    rdfs:label xsd:string .
+
+# designators:hasDescription
+#   label: has description
+# fiben:hasName
+#   label: hasName
+#   comment: Maps FIBEN column 'HASNAME'.

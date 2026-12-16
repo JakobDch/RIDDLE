@@ -1,0 +1,615 @@
+@prefix tri:  <https://www.epa.gov/tri/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# EPA TRI (Toxics Release Inventory) — ontology
+# There is no official OWL/RDF vocabulary for TRI, so this is a purpose-built
+# lightweight TBox. Design decisions:
+#
+#  * Deliberate contrast to `eea_industrial` (E-PRTR/IED): the same fact —
+#    an industrial facility releasing a pollutant into an environmental
+#    medium — is modelled the way the US source models it, not harmonised:
+#      - substances are identified by CAS number + EPA SRS id (the EU side
+#        uses a CAS-less pollutant code list),
+#      - quantities stay in pounds or grams as reported (`unitOfMeasure`,
+#        plus a qudt unit IRI per quantity); no conversion to kg,
+#      - the reporting form (one facility x chemical x year submission) is a
+#        first-class entity; releases/transfers hang off the form, not off
+#        the facility (the EU side attaches releases directly to facilities).
+#
+#  * Units: every quantity-bearing entity links via tri:unit to a QUDT unit
+#    IRI (unit:LB for "Pounds", unit:GM for "Grams" — dioxin-like chemicals
+#    report in grams). QUDT is chosen over a home-grown code list because
+#    the benchmark already uses QUDT unit IRIs (eia860) and shared IRIs make
+#    the pounds-vs-kg contrast with eea_industrial machine-actionable.
+#    The original source string is kept as tri:unitOfMeasure on the form.
+#
+#  * CAS: tri:casNumber keeps the source format ("7439-92-1"; TRI category
+#    codes like "N420" appear in the CAS column for compound categories).
+#    tri:casNormalized (digits, no dashes, no leading zeros) is the hard
+#    join key towards uslci lci_flow.cas — which itself mixes dashed,
+#    dash-less and "n.a." values, so both sides of a federation join must
+#    normalise (documented in the README).
+#
+#  * The section 5 wide format (one column per release medium) is unpivoted
+#    in the R2RML into ChemicalRelease individuals; only leaf media columns
+#    become individuals, the source's subtotal columns (5.4, 5.5.1, 5.5.3)
+#    stay on the form as datatype properties, so no amount is double-counted.
+
+<https://www.epa.gov/tri/ontology#>
+    a owl:Ontology ;
+    dct:title "EPA Toxics Release Inventory (TRI) Ontology"@en ;
+    dct:description """Vocabulary for the US EPA Toxics Release Inventory
+        Basic Data Files (Form R / Form A). Facility, chemical (CAS/SRS),
+        reporting form, per-medium on-site releases, off-site transfers by
+        management code, section 8 waste-management quantities, and the
+        EPA CAMD-EIA power sector crosswalk. Quantities remain in pounds or
+        grams as reported."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <https://www.epa.gov/toxics-release-inventory-tri-program> ,
+                 <https://github.com/USEPA/camd-eia-crosswalk> ;
+    owl:versionInfo "1.0 (2026-08-07)" .
+
+# 1. Classes
+
+tri:Facility a owl:Class ;
+    rdfs:label "TRI facility"@en ;
+    rdfs:comment """A facility reporting to the Toxics Release Inventory, identified by its TRIFD. Master-data attributes (name, address, parent company, sector) are taken from the facility's most recent reporting year."""@en .
+
+tri:Chemical a owl:Class ;
+    rdfs:label "TRI chemical"@en ;
+    rdfs:comment """A TRI-listed chemical or chemical category, identified
+        by the TRI chemical/compound id. Carries CAS number (categories
+        carry N-codes instead of a real CAS), EPA SRS id, and regulatory
+        flags (carcinogen, PBT, PFAS, metal, Clean Air Act)."""@en .
+
+tri:ReportingForm a owl:Class ;
+    rdfs:label "TRI reporting form"@en ;
+    rdfs:comment """One Form R (or Form A certification) submission: one
+        facility x one chemical x one calendar year. All quantities of the
+        submission — per-medium releases, off-site transfers, section 8
+        waste management — hang off this form. The document control number
+        identifies the submission."""@en .
+
+tri:ChemicalRelease a owl:Class ;
+    rdfs:label "on-site chemical release"@en ;
+    rdfs:comment """An on-site release of the form's chemical into ONE
+        environmental medium (section 5 of Form R). Only media with a
+        non-zero reported amount are materialised as individuals; the
+        form-level totals also cover media reported as zero. The source
+        stores these as 14 wide columns — the R2RML unpivots the 11 leaf
+        columns (subtotals 5.4, 5.5.1 and 5.5.3 stay on the form)."""@en .
+
+tri:AirRelease a owl:Class ;
+    rdfs:subClassOf tri:ChemicalRelease ;
+    rdfs:label "release to air"@en ;
+    rdfs:comment "Fugitive (5.1) or stack (5.2) air emissions."@en .
+
+tri:WaterRelease a owl:Class ;
+    rdfs:subClassOf tri:ChemicalRelease ;
+    rdfs:label "release to water"@en ;
+    rdfs:comment "Discharges to receiving streams or water bodies (5.3)."@en .
+
+tri:UndergroundInjection a owl:Class ;
+    rdfs:subClassOf tri:ChemicalRelease ;
+    rdfs:label "underground injection"@en ;
+    rdfs:comment "Class I (5.4.1) or Class II-V (5.4.2) well injection."@en .
+
+tri:LandRelease a owl:Class ;
+    rdfs:subClassOf tri:ChemicalRelease ;
+    rdfs:label "release to land"@en ;
+    rdfs:comment """Landfills (5.5.1A/B), land treatment (5.5.2), surface
+        impoundments (5.5.3A/B), other disposal (5.5.4)."""@en .
+
+tri:OffsiteTransfer a owl:Class ;
+    rdfs:label "off-site transfer"@en ;
+    rdfs:comment """A transfer of the form's chemical to an off-site
+        location (section 6): to a POTW (publicly owned treatment works)
+        or to another facility under a management M-code. The US source
+        records only the M-code and the amount per form — no receiver
+        address (the EU waste-transfer model carries full receiver
+        details; deliberate asymmetry). Only non-zero amounts are
+        materialised."""@en .
+
+tri:WasteManagementQuantity a owl:Class ;
+    rdfs:label "waste management quantity"@en ;
+    rdfs:comment """A section 8 production-related waste quantity: how much of the chemical was released, recovered for energy, recycled or treated, on-site or off-site (8.1A-8.7), plus one-time releases (8.8); only non-zero amounts are materialised."""@en .
+
+tri:PowerPlantLink a owl:Class ;
+    rdfs:label "CAMD-EIA power plant link"@en ;
+    rdfs:comment """One plant-level entry of the EPA CAMD-EIA power sector crosswalk: connects an ORIS/CAMD plant id with an EIA plant code and, where available, an EPA FRS id."""@en .
+
+# 2. Object properties
+# Properties used by several classes deliberately carry no rdfs:domain
+# (OWL inference would otherwise silently re-type subjects).
+
+tri:submittedBy a owl:ObjectProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range tri:Facility ;
+    rdfs:label "submitted by facility"@en .
+
+tri:reportsChemical a owl:ObjectProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range tri:Chemical ;
+    rdfs:label "reports chemical"@en .
+
+tri:reportedOn a owl:ObjectProperty ;
+    rdfs:range tri:ReportingForm ;
+    rdfs:label "reported on form"@en ;
+    rdfs:comment """Links a release, transfer or waste-management quantity to its reporting form; facility and chemical are reached through the form."""@en .
+
+tri:unit a owl:ObjectProperty ;
+    rdfs:label "unit of measure (QUDT)"@en ;
+    rdfs:comment """QUDT unit IRI of a reported quantity: unit:LB for pounds, unit:GM for grams (dioxin-like chemicals). Values are not converted."""@en .
+
+tri:linksTriFacility a owl:ObjectProperty ;
+    rdfs:domain tri:PowerPlantLink ; rdfs:range tri:Facility ;
+    rdfs:label "links TRI facility"@en ;
+    rdfs:comment "Present where the crosswalk FRS id matches a TRI facility."@en .
+
+tri:linksEiaPlant a owl:ObjectProperty ;
+    rdfs:domain tri:PowerPlantLink ;
+    rdfs:label "links EIA-860 plant"@en ;
+    rdfs:comment """IRI of the EIA power plant (https://www.eia.gov/data/plant/{plant_code})."""@en .
+
+# 3. Facility datatype properties
+
+tri:trifd a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "TRI facility id"@en ; skos:notation "2. TRIFD" .
+
+tri:frsId a owl:DatatypeProperty ;
+    rdfs:range xsd:long ;
+    rdfs:label "FRS id"@en ;
+    rdfs:comment """EPA Facility Registry Service identifier, the cross-program facility key."""@en ;
+    skos:notation "3. FRS ID" .
+
+tri:facilityName a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "facility name"@en ; skos:notation "4. FACILITY NAME" .
+
+tri:streetAddress a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "street address"@en ; skos:notation "5. STREET ADDRESS" .
+
+tri:city a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "city"@en ; skos:notation "6. CITY" .
+
+tri:county a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "county"@en ; skos:notation "7. COUNTY" .
+
+tri:state a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "US state code"@en ; skos:notation "8. ST" .
+
+tri:zip a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "ZIP code"@en ; skos:notation "9. ZIP" .
+
+tri:tribe a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "tribe"@en ; skos:notation "11. TRIBE" .
+
+tri:latitude a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:double ;
+    rdfs:label "latitude"@en ; skos:notation "12. LATITUDE" .
+
+tri:longitude a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:double ;
+    rdfs:label "longitude"@en ; skos:notation "13. LONGITUDE" .
+
+tri:parentCompanyName a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "parent company name"@en ; skos:notation "15. PARENT CO NAME" .
+
+tri:parentCompanyDuns a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "parent company D&B DUNS number"@en ;
+    rdfs:comment """Dun & Bradstreet (DUNS) number of the US parent company."""@en ;
+    skos:notation "16. PARENT CO DB NUM" .
+
+tri:standardParentCompanyName a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "standardized parent company name"@en ;
+    skos:notation "17. STANDARD PARENT CO NAME" .
+
+tri:foreignParentCompanyName a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "foreign parent company name"@en ;
+    skos:notation "18. FOREIGN PARENT CO NAME" .
+
+tri:foreignParentCompanyDuns a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "foreign parent company D&B DUNS number"@en ;
+    skos:notation "19. FOREIGN PARENT CO DB NUM" .
+
+tri:federalFacility a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "federal facility (YES/NO)"@en ;
+    skos:notation "21. FEDERAL FACILITY" .
+
+tri:industrySectorCode a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "industry sector code"@en ;
+    skos:notation "22. INDUSTRY SECTOR CODE" .
+
+tri:industrySector a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "industry sector"@en ; skos:notation "23. INDUSTRY SECTOR" .
+
+tri:primarySic a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "primary SIC code"@en ; skos:notation "24. PRIMARY SIC" .
+
+tri:primaryNaics a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "primary NAICS code"@en ;
+    rdfs:comment """Primary NAICS industry code of the facility."""@en ;
+    skos:notation "30. PRIMARY NAICS" .
+
+tri:lastReportedYear a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:integer ;
+    rdfs:label "most recent reporting year"@en ;
+    rdfs:comment "Year from which the facility master-data snapshot is taken."@en .
+
+# 4. Chemical datatype properties
+
+tri:chemicalId a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "TRI chemical/compound id"@en ;
+    skos:notation "39. TRI CHEMICAL/COMPOUND ID" .
+
+tri:chemicalName a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "chemical name"@en ; skos:notation "37. CHEMICAL" .
+
+tri:casNumber a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "CAS number (as reported)"@en ;
+    rdfs:comment """Source format, dashed ("7439-92-1"). TRI chemical
+        CATEGORIES (e.g. "Lead compounds") carry their N-code here instead
+        of a CAS number."""@en ;
+    skos:notation "40. CAS#" .
+
+tri:casNormalized a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "CAS number (normalized)"@en ;
+    rdfs:comment """CAS number as digits only: dashes and leading zeros removed; absent for category N-codes."""@en .
+
+tri:srsId a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "EPA SRS internal tracking number"@en ;
+    rdfs:comment "EPA Substance Registry Services identifier."@en ;
+    skos:notation "41. SRS ID" .
+
+tri:cleanAirActChemical a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "Clean Air Act chemical (YES/NO)"@en ;
+    skos:notation "42. CLEAN AIR ACT CHEMICAL" .
+
+tri:classification a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "TRI classification"@en ;
+    rdfs:comment "TRI | PBT | DIOXIN — governs reporting thresholds and units."@en ;
+    skos:notation "43. CLASSIFICATION" .
+
+tri:metal a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "metal (YES/NO)"@en ; skos:notation "44. METAL" .
+
+tri:metalCategory a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "metal category"@en ; skos:notation "45. METAL CATEGORY" .
+
+tri:carcinogen a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "carcinogen (YES/NO)"@en ; skos:notation "46. CARCINOGEN" .
+
+tri:pbt a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "persistent bioaccumulative toxic (YES/NO)"@en ;
+    skos:notation "47. PBT" .
+
+tri:pfas a owl:DatatypeProperty ;
+    rdfs:domain tri:Chemical ; rdfs:range xsd:string ;
+    rdfs:label "PFAS (YES/NO)"@en ; skos:notation "48. PFAS" .
+
+# 5. Reporting form datatype properties
+
+tri:reportingYear a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:integer ;
+    rdfs:label "reporting year"@en ; skos:notation "1. YEAR" .
+
+tri:docControlNumber a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:string ;
+    rdfs:label "document control number"@en ; skos:notation "36. DOC_CTRL_NUM" .
+
+tri:formType a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:string ;
+    rdfs:label "form type"@en ;
+    rdfs:comment """Form type of the TRI report: R = full Form R report; A = Form A certification (quantities below thresholds, all amounts zero by definition)."""@en ;
+    skos:notation "49. FORM TYPE" .
+
+tri:unitOfMeasure a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:string ;
+    rdfs:label "unit of measure (as reported)"@en ;
+    rdfs:comment """"Pounds" or "Grams" — verbatim source value. Grams are
+        used for dioxin-like chemicals. See tri:unit for the QUDT IRI."""@en ;
+    skos:notation "50. UNIT OF MEASURE" .
+
+tri:elementalMetalIncluded a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:string ;
+    rdfs:label "elemental metal included"@en ;
+    skos:notation "38. ELEMENTAL METAL INCLUDED" .
+
+# Form-level totals (source subtotal/total columns stay on the form)
+
+tri:onSiteReleaseTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "on-site release total"@en ;
+    skos:notation "65. ON-SITE RELEASE TOTAL" .
+
+tri:undergroundInjectionTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "underground injection total (5.4)"@en ;
+    rdfs:comment "Subtotal of 5.4.1 + 5.4.2 — kept on the form, not unpivoted."@en ;
+    skos:notation "54. 5.4 - UNDERGROUND" .
+
+tri:landfillsTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "landfills total (5.5.1)"@en ;
+    rdfs:comment "Subtotal of 5.5.1A + 5.5.1B — kept on the form, not unpivoted."@en ;
+    skos:notation "57. 5.5.1 - LANDFILLS" .
+
+tri:surfaceImpoundmentTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "surface impoundment total (5.5.3)"@en ;
+    rdfs:comment "Subtotal of 5.5.3A + 5.5.3B — kept on the form, not unpivoted."@en ;
+    skos:notation "61. 5.5.3 - SURFACE IMPNDMNT" .
+
+tri:potwTotalTransfers a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "POTW total transfers"@en ;
+    skos:notation "68. POTW - TOTAL TRANSFERS" .
+
+tri:offSiteReleaseTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "off-site release total"@en ;
+    skos:notation "88. OFF-SITE RELEASE TOTAL" .
+
+tri:offSiteRecycledTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "off-site recycled total"@en ;
+    skos:notation "94. OFF-SITE RECYCLED TOTAL" .
+
+tri:offSiteEnergyRecoveryTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "off-site energy recovery total"@en ;
+    skos:notation "97. OFF-SITE ENERGY RECOVERY T" .
+
+tri:offSiteTreatedTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "off-site treated total"@en ;
+    skos:notation "104. OFF-SITE TREATED TOTAL" .
+
+tri:totalTransfers a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "section 6.2 total transfers"@en ;
+    skos:notation "106. 6.2 - TOTAL TRANSFER" .
+
+tri:totalReleases a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "total releases"@en ;
+    rdfs:comment """EPA's headline release total per form: on-site releases plus off-site transfers for disposal/release; excludes transfers for recycling, energy recovery or treatment under section 6."""@en ;
+    skos:notation "107. TOTAL RELEASES" .
+
+tri:productionWasteTotal a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "production-related waste (8.1-8.7)"@en ;
+    skos:notation "119. PRODUCTION WSTE (8.1-8.7)" .
+
+tri:oneTimeRelease a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "one-time (accidental/remedial) release (8.8)"@en ;
+    skos:notation "120. 8.8 - ONE-TIME RELEASE" .
+
+tri:prodRatioOrActivity a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:string ;
+    rdfs:label "production ratio or activity index flag"@en ;
+    skos:notation "121. PROD_RATIO_OR_ ACTIVITY" .
+
+tri:productionRatio a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:double ;
+    rdfs:label "production ratio"@en ;
+    skos:notation "122. 8.9 - PRODUCTION RATIO" .
+
+tri:formPrimaryNaics a owl:DatatypeProperty ;
+    rdfs:domain tri:ReportingForm ; rdfs:range xsd:string ;
+    rdfs:label "primary NAICS code on the form"@en ;
+    rdfs:comment """Primary NAICS industry code reported on this form."""@en ;
+    skos:notation "30. PRIMARY NAICS" .
+
+# 6. Quantity entities (release / transfer / waste management)
+
+tri:amount a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "amount"@en ;
+    rdfs:comment """Reported quantity in the form's unit of measure (pounds
+        or grams — see tri:unit). Used by ChemicalRelease, OffsiteTransfer
+        and WasteManagementQuantity, hence no domain."""@en .
+
+tri:mediumCode a owl:DatatypeProperty ;
+    rdfs:domain tri:ChemicalRelease ; rdfs:range xsd:string ;
+    rdfs:label "release medium code"@en ;
+    rdfs:comment """FUGITIVE_AIR | STACK_AIR | WATER | UNDERGROUND_CLASS_I |
+        UNDERGROUND_CLASS_II_V | RCRA_C_LANDFILL | OTHER_LANDFILL |
+        LAND_TREATMENT | RCRA_SURFACE_IMPOUNDMENT |
+        OTHER_SURFACE_IMPOUNDMENT | OTHER_DISPOSAL."""@en .
+
+tri:sectionCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "Form R section code"@en ;
+    rdfs:comment """The source column's section number ("5.1", "6.2 M24",
+        "8.4", ...) — preserves the original wide-column identity of each
+        unpivoted value."""@en .
+
+tri:transferCode a owl:DatatypeProperty ;
+    rdfs:domain tri:OffsiteTransfer ; rdfs:range xsd:string ;
+    rdfs:label "transfer code"@en ;
+    rdfs:comment """POTW_RELEASE / POTW_TREATMENT for section 6.1, otherwise
+        the section 6.2 management M-code (M10, M24, M40_METAL, ...,
+        UNCLASSIFIED)."""@en .
+
+tri:transferCategory a owl:DatatypeProperty ;
+    rdfs:domain tri:OffsiteTransfer ; rdfs:range xsd:string ;
+    rdfs:label "transfer category"@en ;
+    rdfs:comment """POTW | RELEASE | RECYCLING | ENERGY_RECOVERY |
+        TREATMENT | UNCLASSIFIED — the grouping the source itself uses for
+        its off-site totals (columns 88/94/97/104)."""@en .
+
+tri:activityCode a owl:DatatypeProperty ;
+    rdfs:domain tri:WasteManagementQuantity ; rdfs:range xsd:string ;
+    rdfs:label "waste management activity"@en ;
+    rdfs:comment """RELEASED_CONTAINED | RELEASED_OTHER | ENERGY_RECOVERY |
+        RECYCLING | TREATMENT | ONE_TIME_RELEASE (section 8 rows)."""@en .
+
+tri:locus a owl:DatatypeProperty ;
+    rdfs:domain tri:WasteManagementQuantity ; rdfs:range xsd:string ;
+    rdfs:label "on-site or off-site"@en ;
+    rdfs:comment "ONSITE | OFFSITE; empty for the 8.8 one-time release."@en .
+
+# 7. CAMD-EIA crosswalk datatype properties
+
+# Further source columns
+tri:biaCode a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "BIA tribal code"@en ;
+    rdfs:comment "Bureau of Indian Affairs code of the tribe on whose land the facility lies (see tri:tribe)."@en ;
+    skos:notation "10. BIA" .
+
+tri:standardForeignParentCompanyName a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "standardized foreign parent company name"@en ;
+    rdfs:comment "Foreign parent company name as standardized by EPA."@en ;
+    skos:notation "20. STANDARD FOREIGN PARENT CO NAME" .
+
+tri:secondaryNaics a owl:DatatypeProperty ;
+    rdfs:domain tri:Facility ; rdfs:range xsd:string ;
+    rdfs:label "secondary NAICS code"@en ;
+    rdfs:comment "Further NAICS industry codes reported besides the primary one (up to five)."@en ;
+    skos:notation "31.-35. NAICS 2-6" .
+
+tri:UnitMatch a owl:Class ;
+    rdfs:label "CAMD-EIA unit match"@en ;
+    rdfs:comment "One row of the EPA CAMD-EIA power sector crosswalk: a CAMD unit/generator and the EIA generator/boiler it was matched to, with the match method."@en .
+
+tri:inPowerPlantLink a owl:ObjectProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range tri:PowerPlantLink ;
+    rdfs:label "in power plant link"@en .
+
+tri:sequenceNumber a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:integer ;
+    rdfs:label "crosswalk sequence number"@en ; skos:notation "SEQUENCE_NUMBER" .
+
+tri:unitCamdPlantId a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:integer ;
+    rdfs:label "CAMD/ORIS plant id of the unit"@en ; skos:notation "CAMD_PLANT_ID" .
+
+tri:unitEiaPlantId a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:integer ;
+    rdfs:label "EIA plant code of the matched generator"@en ; skos:notation "EIA_PLANT_ID" .
+
+tri:camdUnitId a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "CAMD unit id"@en ; skos:notation "CAMD_UNIT_ID" .
+
+tri:camdGeneratorId a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "CAMD generator id"@en ; skos:notation "CAMD_GENERATOR_ID" .
+
+tri:camdNameplateCapacityMW a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "CAMD nameplate capacity (MW)"@en ; skos:notation "CAMD_NAMEPLATE_CAPACITY" .
+
+tri:camdFuelType a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "CAMD fuel type"@en ; skos:notation "CAMD_FUEL_TYPE" .
+
+tri:camdStatus a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "CAMD unit status"@en ;
+    rdfs:comment "OPR (operating), RET (retired), LTCS (long-term cold storage)."@en ;
+    skos:notation "CAMD_STATUS" .
+
+tri:camdStatusDate a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:date ;
+    rdfs:label "CAMD status date"@en ; skos:notation "CAMD_STATUS_DATE" .
+
+tri:camdRetireYear a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:integer ;
+    rdfs:label "CAMD retirement year"@en ; skos:notation "CAMD_RETIRE_YEAR" .
+
+tri:eiaGeneratorId a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "EIA generator id"@en ; skos:notation "EIA_GENERATOR_ID" .
+
+tri:eiaBoilerId a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "EIA boiler id"@en ; skos:notation "EIA_BOILER_ID" .
+
+tri:eiaNameplateCapacityMW a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:double ; qudt:hasUnit unit:MegaW ;
+    rdfs:label "EIA nameplate capacity (MW)"@en ; skos:notation "EIA_NAMEPLATE_CAPACITY" .
+
+tri:eiaUnitType a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "EIA unit (prime mover) type"@en ; skos:notation "EIA_UNIT_TYPE" .
+
+tri:eiaFuelType a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "EIA fuel type"@en ; skos:notation "EIA_FUEL_TYPE" .
+
+tri:eiaRetireYear a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:integer ;
+    rdfs:label "EIA retirement year"@en ; skos:notation "EIA_RETIRE_YEAR" .
+
+tri:plantIdChanged a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:boolean ;
+    rdfs:label "plant id changed"@en ;
+    rdfs:comment "True where the EIA plant id of the match differs from the CAMD plant id."@en ;
+    skos:notation "PLANT_ID_CHANGE_FLAG" .
+
+tri:generatorMatchType a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "generator match type"@en ;
+    rdfs:comment "Method by which the CAMD generator was matched to the EIA generator (exact, modified ids, manual, unmatched, excluded)."@en ;
+    skos:notation "MATCH_TYPE_GEN" .
+
+tri:boilerMatchType a owl:DatatypeProperty ;
+    rdfs:domain tri:UnitMatch ; rdfs:range xsd:string ;
+    rdfs:label "boiler match type"@en ;
+    rdfs:comment "Method by which the CAMD unit was matched to the EIA boiler."@en ;
+    skos:notation "MATCH_TYPE_BOILER" .
+
+tri:camdPlantId a owl:DatatypeProperty ;
+    rdfs:domain tri:PowerPlantLink ; rdfs:range xsd:integer ;
+    rdfs:label "CAMD/ORIS plant id"@en ; skos:notation "CAMD_PLANT_ID" .
+
+tri:eiaPlantId a owl:DatatypeProperty ;
+    rdfs:domain tri:PowerPlantLink ; rdfs:range xsd:integer ;
+    rdfs:label "EIA plant code"@en ;
+    rdfs:comment """EIA plant code (EIA-860 plant identifier)."""@en ;
+    skos:notation "EIA_PLANT_ID" .
+
+tri:camdFacilityName a owl:DatatypeProperty ;
+    rdfs:domain tri:PowerPlantLink ; rdfs:range xsd:string ;
+    rdfs:label "CAMD facility name"@en ; skos:notation "CAMD_FACILITY_NAME" .
+
+tri:eiaPlantName a owl:DatatypeProperty ;
+    rdfs:domain tri:PowerPlantLink ; rdfs:range xsd:string ;
+    rdfs:label "EIA plant name"@en ; skos:notation "EIA_PLANT_NAME" .

@@ -1,0 +1,97 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+npdv:Block a owl:Class ;
+    nsta:administratorName xsd:string ;
+    nsta:agreedAreaKm2 xsd:double ;
+    nsta:blockNumber xsd:integer ;
+    nsta:blockOperatorName xsd:string ;
+    nsta:blockReference xsd:string ;
+    nsta:blockStartDate xsd:date ;
+    nsta:blockSuffix xsd:string ;
+    nsta:calculatedAreaKm2 xsd:double ;
+    nsta:initialTermEndDate xsd:date ;
+    nsta:licenceBlockId xsd:integer ;
+    nsta:licenceEndDate xsd:date ;
+    nsta:licenceStatus xsd:string ;
+    nsta:licenceSubtype xsd:string ;
+    nsta:licensingRoundNumber xsd:string ;
+    nsta:licensingRoundType xsd:string ;
+    nsta:onshoreOffshore xsd:string ;
+    nsta:originalDatum xsd:string ;
+    nsta:quadrantNumber xsd:string ;
+    nsta:region xsd:string ;
+    nsta:secondTermEndDate xsd:date ;
+    nsta:administratorGroup nsta:OrganisationGroup ;
+    nsta:blockForLicence npdv:ProductionLicence ;
+    nsta:blockOperatorGroup nsta:OrganisationGroup .
+
+# nsta:administratorName
+#   label: licence administrator
+#   comment: Name of the licence administrator (the company that administers the licence on behalf of the licensees); in the block table followed by its company number in brackets.
+# nsta:agreedAreaKm2
+#   label: agreed area (km2)
+#   comment: Licensed area as agreed in the licence, in square kilometres.
+# nsta:blockNumber
+#   label: block number
+#   comment: Number of the block within its quadrant.
+# nsta:blockOperatorName
+#   label: block operator
+#   comment: Operator of the block or part block ("NO OPERATOR" if none), with the company number in brackets.
+# nsta:blockReference
+#   label: block reference
+#   comment: Quadrant/block, e.g. '21/25a'. UK-specific.
+# nsta:blockStartDate
+#   label: block start date
+#   comment: Date from which the block is (or was) part of the licence.
+# nsta:blockSuffix
+#   label: block suffix
+#   comment: Letter suffix of a part block.
+# nsta:calculatedAreaKm2
+#   label: calculated area (km2)
+#   comment: Licensed area as calculated from the geometry, in square kilometres.
+# nsta:initialTermEndDate
+#   label: initial term end date
+#   comment: End of the initial term for the block.
+# nsta:licenceBlockId
+#   label: licence block ID
+#   comment: NSTA identifier of the licensed block or part block.
+# nsta:licenceEndDate
+#   label: licence end date
+#   comment: End date of the licence for the block.
+# nsta:licenceStatus
+#   label: licence status
+# nsta:licenceSubtype
+#   label: licence subtype
+#   comment: Subtype of the licence, e.g. Traditional, Promote, Innovate with Phase C only.
+# nsta:licensingRoundNumber
+#   label: licensing round number
+#   comment: Number of the licensing round in which the licence was awarded.
+# nsta:licensingRoundType
+#   label: licensing round type
+#   comment: Type of the licensing round in which the licence was awarded (spelled out in the licence and block tables, a one-letter code in the relinquishment table).
+# nsta:onshoreOffshore
+#   label: onshore or offshore
+#   comment: Onshore or Offshore.
+# nsta:originalDatum
+#   label: original datum
+#   comment: Geodetic datum in which the block geometry was originally defined.
+# nsta:quadrantNumber
+#   label: quadrant number
+# nsta:region
+#   label: region
+#   comment: Region of the UK continental shelf, e.g. Central North Sea, West of Shetlands (comma-separated if several).
+# nsta:secondTermEndDate
+#   label: second term end date
+#   comment: End of the second term for the block.
+# nsta:administratorGroup
+#   label: corporate group of the administrator
+#   comment: Corporate group of the licence administrator.
+# nsta:blockForLicence
+#   label: block belongs to licence
+#   comment: Links a block to the licence covering it; UK licences are granted per block.
+# nsta:blockOperatorGroup
+#   label: corporate group of the block operator
+#   comment: Corporate group of the operator of the block or part block.

@@ -1,0 +1,12 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fts: <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: responsible department
+# comment: The Commission department or executive agency responsible, e.g. 'EACEA - Education, Audiovisual and Culture Executive Agency'.
+# every fts:Department is also a: foaf:Agent, foaf:Organization, org:Organization
+fts:Department a owl:Class ;
+    rdfs:label xsd:string .

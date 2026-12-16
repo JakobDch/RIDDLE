@@ -1,0 +1,7 @@
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: legislation
+# every oeo:OEO_00410009 is also a: obo:BFO_0000001, obo:BFO_0000002, obo:BFO_0000031, obo:IAO_0000030, obo:IAO_0000033, obo:IAO_0000104
+oeo:OEO_00410009 a owl:Class .

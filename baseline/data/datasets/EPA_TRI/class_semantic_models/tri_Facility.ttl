@@ -1,0 +1,87 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix tri: <https://www.epa.gov/tri/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: TRI facility
+# comment: A facility reporting to the Toxics Release Inventory, identified by its TRIFD. Master-data attributes (name, address, parent company, sector) are taken from the facility's most recent reporting year.
+tri:Facility a owl:Class ;
+    tri:biaCode xsd:string ;
+    tri:city xsd:string ;
+    tri:county xsd:string ;
+    tri:facilityName xsd:string ;
+    tri:federalFacility xsd:string ;
+    tri:foreignParentCompanyDuns xsd:string ;
+    tri:foreignParentCompanyName xsd:string ;
+    tri:frsId xsd:long ;
+    tri:industrySector xsd:string ;
+    tri:industrySectorCode xsd:string ;
+    tri:lastReportedYear xsd:integer ;
+    tri:latitude xsd:double ;
+    tri:longitude xsd:double ;
+    tri:parentCompanyDuns xsd:string ;
+    tri:parentCompanyName xsd:string ;
+    tri:primaryNaics xsd:string ;
+    tri:secondaryNaics xsd:string ;
+    tri:standardForeignParentCompanyName xsd:string ;
+    tri:standardParentCompanyName xsd:string ;
+    tri:state xsd:string ;
+    tri:streetAddress xsd:string ;
+    tri:tribe xsd:string ;
+    tri:trifd xsd:string ;
+    tri:zip xsd:string .
+
+# tri:biaCode
+#   label: BIA tribal code
+#   comment: Bureau of Indian Affairs code of the tribe on whose land the facility lies (see tri:tribe).
+# tri:city
+#   label: city
+# tri:county
+#   label: county
+# tri:facilityName
+#   label: facility name
+# tri:federalFacility
+#   label: federal facility (YES/NO)
+# tri:foreignParentCompanyDuns
+#   label: foreign parent company D&B DUNS number
+# tri:foreignParentCompanyName
+#   label: foreign parent company name
+# tri:frsId
+#   label: FRS id
+#   comment: EPA Facility Registry Service identifier, the cross-program facility key.
+# tri:industrySector
+#   label: industry sector
+# tri:industrySectorCode
+#   label: industry sector code
+# tri:lastReportedYear
+#   label: most recent reporting year
+#   comment: Year from which the facility master-data snapshot is taken.
+# tri:latitude
+#   label: latitude
+# tri:longitude
+#   label: longitude
+# tri:parentCompanyDuns
+#   label: parent company D&B DUNS number
+#   comment: Dun & Bradstreet (DUNS) number of the US parent company.
+# tri:parentCompanyName
+#   label: parent company name
+# tri:primaryNaics
+#   label: primary NAICS code
+#   comment: Primary NAICS industry code of the facility.
+# tri:secondaryNaics
+#   label: secondary NAICS code
+#   comment: Further NAICS industry codes reported besides the primary one (up to five).
+# tri:standardForeignParentCompanyName
+#   label: standardized foreign parent company name
+#   comment: Foreign parent company name as standardized by EPA.
+# tri:standardParentCompanyName
+#   label: standardized parent company name
+# tri:state
+#   label: US state code
+# tri:streetAddress
+#   label: street address
+# tri:tribe
+#   label: tribe
+# tri:trifd
+#   label: TRI facility id
+# tri:zip
+#   label: ZIP code

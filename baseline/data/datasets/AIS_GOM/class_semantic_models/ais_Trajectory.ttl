@@ -1,0 +1,65 @@
+@prefix ais: <https://marinecadastre.gov/ontology/ais#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: vessel day trajectory
+# comment: The position reports of one vessel on one calendar day (UTC), as a temporally ordered sequence.
+# every ais:Trajectory is also a: geo:Feature
+ais:Trajectory a owl:Class ;
+    ais:avgSpeed xsd:double ;
+    ais:endTime xsd:dateTime ;
+    ais:maxLatitude xsd:double ;
+    ais:maxLongitude xsd:double ;
+    ais:maxSpeed xsd:double ;
+    ais:minLatitude xsd:double ;
+    ais:minLongitude xsd:double ;
+    ais:reportCount xsd:integer ;
+    ais:startTime xsd:dateTime ;
+    ais:stationaryShare xsd:double ;
+    ais:trajectoryDate xsd:date ;
+    ais:hasPositionReport geo:Feature, sosa:Observation ;
+    ais:hasTemporalExtent time:TemporalEntity ;
+    ais:trajectoryOf ais:Vessel ;
+    time:hasTime time:TemporalEntity .
+
+# ais:avgSpeed
+#   label: mean speed over ground
+#   comment: Average speed computed across the reports (not across time); special values (102.3) are excluded.
+# ais:endTime
+#   label: last report time
+# ais:maxLatitude
+#   label: northern bound of the trajectory
+#   comment: Largest latitude (WGS84, decimal degrees) of the position reports of the daily trajectory.
+# ais:maxLongitude
+#   label: eastern bound of the trajectory
+#   comment: Largest longitude (WGS84, decimal degrees) of the position reports of the daily trajectory.
+# ais:maxSpeed
+#   label: maximum speed over ground
+# ais:minLatitude
+#   label: southern bound of the trajectory
+#   comment: Smallest latitude (WGS84, decimal degrees) of the position reports of the daily trajectory.
+# ais:minLongitude
+#   label: western bound of the trajectory
+#   comment: Smallest longitude (WGS84, decimal degrees) of the position reports of the daily trajectory.
+# ais:reportCount
+#   label: number of reports in trajectory
+# ais:startTime
+#   label: first report time
+# ais:stationaryShare
+#   label: share of reports below 0.5 kn
+#   comment: Share of reports with SOG below 0.5 kn.
+# ais:trajectoryDate
+#   label: trajectory date (UTC)
+# ais:hasPositionReport
+#   label: has position report
+# ais:hasTemporalExtent
+#   label: temporal extent
+#   comment: OWL-Time interval spanning from the first to the last report.
+# ais:trajectoryOf
+#   label: trajectory of vessel
+# time:hasTime
+#   label: has time
+#   comment: Supports the association of a temporal entity (instant or interval) to any thing

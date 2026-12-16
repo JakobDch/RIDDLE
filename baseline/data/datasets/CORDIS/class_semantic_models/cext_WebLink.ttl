@@ -1,0 +1,17 @@
+@prefix cext: <http://data.europa.eu/s66/ontology-ext#> .
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Web link
+# comment: An outbound link published by CORDIS for a project, such as a project website, a deliverable download, or a related page.
+cext:WebLink a owl:Class ;
+    cext:linkType xsd:string ;
+    eurio:url xsd:anyURI .
+
+# cext:linkType
+#   label: link type
+#   comment: The CORDIS category of the link, e.g. projectDeliverable, projectWebsite, relatedPage (column type).
+# eurio:url
+#   label: URL
+#   comment: A URL that links internet resources related to a CORDIS entity.

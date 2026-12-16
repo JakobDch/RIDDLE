@@ -1,0 +1,117 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+npdv:Pipeline a owl:Class ;
+    npdv:currentStatus xsd:string ;
+    nsta:bundleId xsd:string ;
+    nsta:description xsd:string ;
+    nsta:diameterMm xsd:double ;
+    nsta:exposureStatus xsd:string ;
+    nsta:featureId xsd:string ;
+    nsta:fluid xsd:string ;
+    nsta:infrastructureType xsd:string ;
+    nsta:insulationType xsd:string ;
+    nsta:internalDiameterMm xsd:double ;
+    nsta:legacyId xsd:string ;
+    nsta:lengthMetres xsd:double ;
+    nsta:maxOperatingPressure xsd:double ;
+    nsta:pipelineEndDate xsd:date ;
+    nsta:pipelineEndReason xsd:string ;
+    nsta:pipelineNumber xsd:string ;
+    nsta:pipelineSystem xsd:string ;
+    nsta:removed xsd:boolean ;
+    nsta:reporterIsHolder xsd:string ;
+    nsta:reporterIsOperator xsd:string ;
+    nsta:reporterIsOwner xsd:string ;
+    nsta:sourceCrsCode xsd:string ;
+    nsta:sourceCrsName xsd:string ;
+    nsta:startDate xsd:date ;
+    nsta:trenchStatus xsd:string ;
+    nsta:updateDate xsd:date ;
+    nsta:wallThicknessMm xsd:double ;
+    rdfs:label xsd:string ;
+    nsta:reportingGroup nsta:OrganisationGroup .
+
+# nsta:bundleId
+#   label: bundle ID
+#   comment: Identifier of the bundle the line is part of (0 = none).
+# nsta:description
+#   label: description
+#   comment: Free-text description of the infrastructure feature.
+# nsta:diameterMm
+#   label: diameter (mm)
+#   comment: Nominal outer diameter in millimetres.
+# nsta:exposureStatus
+#   label: exposure status
+#   comment: E exposed or B buried.
+# nsta:featureId
+#   label: feature ID
+#   comment: Unique identifier (GUID) of the infrastructure feature.
+# nsta:fluid
+#   label: conveyed fluid
+#   comment: Fluid conveyed, e.g. GAS, OIL, WATER, HYDRAULIC, CHEMICAL.
+# nsta:infrastructureType
+#   label: infrastructure type
+#   comment: Kind of infrastructure feature, e.g. PIPELINE, UMBILICAL, ROCK DUMP, MATTRESS, WELLHEAD.
+# nsta:insulationType
+#   label: insulation or coating type
+#   comment: Insulation or coating of the line.
+# nsta:internalDiameterMm
+#   label: internal diameter (mm)
+#   comment: Internal diameter in millimetres.
+# nsta:legacyId
+#   label: legacy ID
+#   comment: Identifier of the feature in the former NSTA infrastructure database.
+# nsta:lengthMetres
+#   label: length (m)
+#   comment: Length of the segment in metres.
+# nsta:maxOperatingPressure
+#   label: maximum operating pressure
+#   comment: Maximum allowable operating pressure as reported (bar).
+# nsta:pipelineEndDate
+#   label: end date
+#   comment: Date on which the infrastructure feature (pipeline, subsea point or surface installation) went out of use or was removed.
+# nsta:pipelineEndReason
+#   label: end reason
+#   comment: Reason recorded for the end date of the infrastructure feature.
+# nsta:pipelineNumber
+#   label: pipeline number
+#   comment: NSTA pipeline number (PL...). One pipeline number covers several segment records.
+# nsta:pipelineSystem
+#   label: pipeline system
+#   comment: Name of the pipeline system the pipeline segment or surface installation belongs to.
+# nsta:removed
+#   label: physically removed
+# nsta:reporterIsHolder
+#   label: reporting group is holder
+#   comment: "Y" if the reporting corporate group holds the works authorisation.
+# nsta:reporterIsOperator
+#   label: reporting group is operator
+#   comment: "Y" if the reporting corporate group operates the asset.
+# nsta:reporterIsOwner
+#   label: reporting group is owner
+#   comment: "Y" if the reporting corporate group owns the asset.
+# nsta:sourceCrsCode
+#   label: source CRS code
+#   comment: EPSG code of the coordinate reference system in which the feature was reported (0 = unknown).
+# nsta:sourceCrsName
+#   label: source CRS name
+#   comment: Name of the coordinate reference system in which the feature was reported.
+# nsta:startDate
+#   label: start date
+#   comment: Date from which the infrastructure feature is in place.
+# nsta:trenchStatus
+#   label: trench status
+#   comment: U untrenched or T trenched.
+# nsta:updateDate
+#   label: update date
+#   comment: Date of the last update of the record.
+# nsta:wallThicknessMm
+#   label: wall thickness (mm)
+#   comment: Wall thickness in millimetres.
+# nsta:reportingGroup
+#   label: reporting corporate group
+#   comment: Corporate group that reports the production record or the infrastructure feature.

@@ -1,0 +1,91 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix elix: <http://data.europa.eu/eli/ontology-ext#> .
+@prefix frbroo: <http://iflastandards.info/ns/fr/frbr/frbroo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Referenced legal resource
+# comment: A resource of the Cellar repository that is the other end of a typed legal relation of a legal resource in this dataset and is described only by its IRI, its CELEX number (eli:id_local) and its English title. It carries no document type, date or in-force status here.
+elix:ReferencedLegalResource a owl:Class ;
+    eli:id_local xsd:string ;
+    eli:amended_by frbroo:F1_Work ;
+    eli:amends frbroo:F1_Work ;
+    eli:basis_for frbroo:F1_Work ;
+    eli:changed_by frbroo:F1_Work ;
+    eli:changes frbroo:F1_Work ;
+    eli:is_realized_by frbroo:F22_Self-Contained_Expression ;
+    eli:repealed_by frbroo:F1_Work ;
+    eli:repeals frbroo:F1_Work ;
+    elix:adopts frbroo:F1_Work ;
+    elix:contains_cor_opinion_on frbroo:F1_Work ;
+    elix:contains_eesc_opinion_on frbroo:F1_Work ;
+    elix:contains_ep_opinion_on frbroo:F1_Work ;
+    elix:derogates frbroo:F1_Work ;
+    elix:does_deletion_of frbroo:F1_Work ;
+    elix:does_insertion_of frbroo:F1_Work ;
+    elix:does_replacement_of frbroo:F1_Work ;
+    elix:implicitly_repeals frbroo:F1_Work ;
+    elix:influences frbroo:F1_Work ;
+    elix:proposes_to_amend frbroo:F1_Work ;
+    frbroo:R3_is_realised_in frbroo:F22_Self-Contained_Expression .
+
+# eli:id_local
+#   label: local id
+#   comment: The unique identifier used in a local reference system to maintain backwards compatibility. For examples the CELEX at EU level, or the NOR in France.
+# eli:amended_by
+#   label: amended by
+#   comment: Inverse of "amends". Indicates a work that introduced legal changes in this resource. For modifications that don’t have a legal impact, use eli:corrected_by.
+# eli:amends
+#   label: amends
+#   comment: Indicates that this work introduces legal changes in another resource. For modifications that don’t have a legal impact, use eli:corrects.
+# eli:basis_for
+#   label: basis for
+#   comment: Indicates that this work or expression empowers another . Typically primary legislation is the basis for secondary legislation.
+# eli:changed_by
+#   label: changed by
+#   comment: Inverse of « changes ». Indicates that this work or expression is being legally changed by another. This encompasses the notions of amendment, replacement, repeal, or other types of change.
+# eli:changes
+#   label: changes
+#   comment: Indicates that this work or expression legally changes another. This encompasses the notions of amendment, replacement, repeal, or other types of change. This may be a direct change (textual or non-textual amendment) or a consequential or indirect change. Note, the property is to be used to express the existence of a change relationship between two acts rather than the existence of a consolidated version of the text that shows the result of the change. For consolidation relationships, use the "consolidates" and "consolidated_by" properties.
+# eli:is_realized_by
+#   label: is realized by
+#   comment: Relates a work to an expression of this work in the form of a "sequence of signs" (typically alpha-numeric characters in a legal context). Inverse of "realizes".
+# eli:repealed_by
+#   label: repealed by
+#   comment: Inverse of "repeals". Indicates that this legal resource or legal expression is being completely canceled, abrogated or replaced by another legal resource. If a resource is partially repealed by another, this link can be used at the corresponding subdivision level being completely repealed.
+# eli:repeals
+#   label: repeals
+#   comment: Indicates that this legal resource or legal expression completely cancels, abrogates or replaces another. If a resource partially repeals another, this link can be used at the corresponding subdivision level being completely repealed.
+# elix:adopts
+#   label: adopts
+#   comment: The resource adopts the proposal or draft given as object (cdm:resource_legal_adopts_resource_legal).
+# elix:contains_cor_opinion_on
+#   label: contains Committee of the Regions opinion on
+#   comment: The resource contains the opinion of the European Committee of the Regions on the proposal given as object (cdm:resource_legal_contains_cor_opinion_on_resource_legal).
+# elix:contains_eesc_opinion_on
+#   label: contains Economic and Social Committee opinion on
+#   comment: The resource contains the opinion of the European Economic and Social Committee on the proposal given as object (cdm:resource_legal_contains_eesc_opinion_on_resource_legal).
+# elix:contains_ep_opinion_on
+#   label: contains European Parliament opinion on
+#   comment: The resource contains the opinion of the European Parliament on the proposal given as object (cdm:resource_legal_contains_ep_opinion_on_resource_legal).
+# elix:derogates
+#   label: derogates
+#   comment: The resource lays down a derogation from provisions of another resource (cdm:resource_legal_derogates_resource_legal).
+# elix:does_deletion_of
+#   label: does deletion of
+#   comment: The resource deletes text from another resource, as recorded for consolidation (cdm:resource_legal_does_deletion_of_resource_legal).
+# elix:does_insertion_of
+#   label: does insertion of
+#   comment: The resource inserts text into another resource, as recorded for consolidation (cdm:resource_legal_does_insertion_of_resource_legal).
+# elix:does_replacement_of
+#   label: does replacement of
+#   comment: The resource replaces text of another resource, as recorded for consolidation (cdm:resource_legal_does_replacement_of_resource_legal).
+# elix:implicitly_repeals
+#   label: implicitly repeals
+#   comment: Repeal established by interpretation rather than by an explicit repealing clause (cdm:resource_legal_implicitly_repeals_resource_legal). Subproperty of eli:repeals: every implicit repeal is a repeal.
+# elix:influences
+#   label: influences
+#   comment: The resource is a preparatory document that influences the proposal given as object (cdm:resource_legal_influences_resource_legal).
+# elix:proposes_to_amend
+#   label: proposes to amend
+#   comment: The resource proposes to amend provisions of another resource (cdm:resource_legal_proposes_to_amend_resource_legal).

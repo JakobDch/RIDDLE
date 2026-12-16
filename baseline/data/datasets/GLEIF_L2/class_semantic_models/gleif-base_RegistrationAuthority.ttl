@@ -1,0 +1,27 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: registration authority
+# comment: An organization that is responsible for maintaining a registry and provides registration services.
+# every gleif-base:RegistrationAuthority is also a: gleif-base:Entity
+gleif-base:RegistrationAuthority a owl:Class ;
+    gleif-base:hasName rdf:langString ;
+    gleif-base:hasNameLegal rdf:langString ;
+    gleif-base:hasNameLegalLocal rdf:langString ;
+    gleif-base:hasNameLocal rdf:langString ;
+    skos:prefLabel rdf:langString .
+
+# gleif-base:hasName
+#   label: has name
+#   comment: Associates a name, reference name, or appellation with an individual resource.
+# gleif-base:hasNameLegal
+#   label: has name legal
+#   comment: The name used to refer to an person or organization in legal communications.
+# gleif-base:hasNameLegalLocal
+#   label: has name legal local
+#   comment: The name used to refer to an person or organization in legal communications in local alphabet, which may be English.
+# gleif-base:hasNameLocal
+#   label: has name local
+#   comment: A name in a language local to the entity identified; may be English.

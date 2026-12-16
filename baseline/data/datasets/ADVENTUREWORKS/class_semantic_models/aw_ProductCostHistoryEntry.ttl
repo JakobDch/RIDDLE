@@ -1,0 +1,25 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Product cost history entry
+aw:ProductCostHistoryEntry a owl:Class ;
+    aw:hasEndDate xsd:dateTime ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasStandardCost xsd:decimal ;
+    aw:hasStartDate xsd:dateTime ;
+    aw:hasProduct aw:Product .
+
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasStandardCost
+#   label: has standard cost
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.

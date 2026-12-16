@@ -1,0 +1,119 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: OCS borehole
+# comment: A borehole on the US outer continental shelf. Its key API_WELL_NUMBER is hierarchically encoded (state or region, county or OCS area, sequential number).
+# every bsee:Borehole is also a: npdv:Wellbore
+bsee:Borehole a owl:Class ;
+    bsee:apiWellNumber xsd:string ;
+    bsee:areaCode xsd:string ;
+    bsee:blockNumber xsd:string ;
+    bsee:boreholeStatus xsd:string ;
+    bsee:boreholeStatusDate xsd:date ;
+    bsee:bottomHoleLatitude xsd:double ;
+    bsee:bottomHoleLongitude xsd:double ;
+    bsee:casingCutCode xsd:string ;
+    bsee:fieldNameCode xsd:string ;
+    bsee:kellyBushingElevation xsd:double ;
+    bsee:kickoffMeasuredDepth xsd:double ;
+    bsee:operatorName xsd:string ;
+    bsee:regionCode xsd:string ;
+    bsee:spudDate xsd:date ;
+    bsee:subseaTrueVerticalDepth xsd:double ;
+    bsee:surfaceAreaCode xsd:string ;
+    bsee:surfaceBlockNumber xsd:string ;
+    bsee:surfaceLatitude xsd:double ;
+    bsee:surfaceLongitude xsd:double ;
+    bsee:totalDepthDate xsd:date ;
+    bsee:totalMeasuredDepth xsd:double ;
+    bsee:trueVerticalDepth xsd:double ;
+    bsee:underwaterCompletionStubCode xsd:string ;
+    bsee:waterDepth xsd:double ;
+    bsee:wellNameSuffix xsd:string ;
+    bsee:wellTypeCode xsd:string ;
+    rdfs:label xsd:string ;
+    bsee:onLease bsee:Lease ;
+    bsee:surfaceLease bsee:Lease .
+
+# bsee:apiWellNumber
+#   label: API well number
+#   comment: Hierarchically encoded.
+# bsee:areaCode
+#   label: OCS area code
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:boreholeStatus
+#   label: borehole status code
+#   comment: PA=Plugged&Abandoned, ST=Sidetrack, COM=Completed, TA, CNL ...
+# bsee:boreholeStatusDate
+#   label: borehole status date
+#   comment: Date from which the current borehole status applies.
+# bsee:bottomHoleLatitude
+#   label: bottom-hole latitude
+#   comment: Latitude of the bottom-hole location in decimal degrees.
+# bsee:bottomHoleLongitude
+#   label: bottom-hole longitude
+#   comment: Longitude of the bottom-hole location in decimal degrees.
+# bsee:casingCutCode
+#   label: casing cut method code
+#   comment: Code for the method used to cut the well casing.
+# bsee:fieldNameCode
+#   label: field name code
+#   comment: Code of the oil or gas field in which a structure stands or in which the bottom hole of a borehole lies.
+# bsee:kellyBushingElevation
+#   label: kelly bushing elevation (ft)
+#   comment: Height of the rig kelly bushing above mean sea level, in feet.
+# bsee:kickoffMeasuredDepth
+#   label: kickoff measured depth (ft)
+#   comment: Measured depth at which a sidetrack or bypass borehole leaves (or is planned to leave) the original borehole, in feet. Occurs on boreholes and drilling permit submissions.
+# bsee:operatorName
+#   label: operator name
+#   comment: Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name.
+# bsee:regionCode
+#   label: OCS region code
+# bsee:spudDate
+#   label: spud date
+# bsee:subseaTrueVerticalDepth
+#   label: subsea true vertical depth (ft)
+#   comment: True vertical depth of the deepest point of the borehole below mean sea level, in feet.
+# bsee:surfaceAreaCode
+#   label: surface OCS area code
+#   comment: OCS area code of the surface location of a well.
+# bsee:surfaceBlockNumber
+#   label: surface OCS block number
+#   comment: OCS block number of the surface location of a well.
+# bsee:surfaceLatitude
+#   label: surface latitude
+#   comment: Latitude of the surface location of the well in decimal degrees. Occurs on boreholes and drilling permit records.
+# bsee:surfaceLongitude
+#   label: surface longitude
+#   comment: Longitude of the surface location of the well in decimal degrees. Occurs on boreholes and drilling permit records.
+# bsee:totalDepthDate
+#   label: total depth date
+#   comment: Date on which drilling reached the final total depth.
+# bsee:totalMeasuredDepth
+#   label: total measured depth (ft)
+#   comment: Total measured depth, given in feet only.
+# bsee:trueVerticalDepth
+#   label: true vertical depth (ft)
+#   comment: Vertical distance from the rig kelly bushing to the deepest point of the well, in feet.
+# bsee:underwaterCompletionStubCode
+#   label: underwater completion stub code
+#   comment: Code for the type of equipment installed on the underwater completion stub.
+# bsee:waterDepth
+#   label: water depth (ft)
+# bsee:wellNameSuffix
+#   label: well name suffix
+#   comment: Extension of the well name that counts the sidetracks (ST) and bypasses (BP) drilled from the original wellbore. Occurs on boreholes and drilling permit records.
+# bsee:wellTypeCode
+#   label: well type code
+#   comment: D=Development, E=Exploration, C, R, S, N, O.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.
+# bsee:surfaceLease
+#   label: surface lease
+#   comment: Lease on which the surface location of a well lies. bsee:onLease on boreholes and well cost records refers to the lease of the bottom-hole location.

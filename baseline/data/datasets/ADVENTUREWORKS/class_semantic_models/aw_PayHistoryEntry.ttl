@@ -1,0 +1,21 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Pay history entry
+# comment: A pay rate valid from a given date.
+aw:PayHistoryEntry a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasPayFrequency xsd:integer ;
+    aw:hasPayRate xsd:decimal ;
+    aw:hasEmployee aw:BusinessEntity .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasPayFrequency
+#   label: has pay frequency
+#   comment: 1 = salary received monthly, 2 = salary received biweekly.
+# aw:hasPayRate
+#   label: has pay rate
+# aw:hasEmployee
+#   label: has employee

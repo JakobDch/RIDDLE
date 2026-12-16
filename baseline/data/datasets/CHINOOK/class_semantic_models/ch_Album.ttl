@@ -1,0 +1,14 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Album
+# comment: A released collection of tracks by one artist.
+ch:Album a owl:Class ;
+    ch:hasTitle xsd:string ;
+    ch:hasArtist ch:Artist .
+
+# ch:hasTitle
+#   label: has title
+# ch:hasArtist
+#   label: has artist

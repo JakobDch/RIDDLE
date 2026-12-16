@@ -1,0 +1,43 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Special offer
+aw:SpecialOffer a owl:Class ;
+    aw:hasDescription xsd:string ;
+    aw:hasDiscountPct xsd:decimal ;
+    aw:hasEndDate xsd:dateTime ;
+    aw:hasMaxQty xsd:integer ;
+    aw:hasMinQty xsd:integer ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOfferCategory xsd:string ;
+    aw:hasOfferType xsd:string ;
+    aw:hasStartDate xsd:dateTime ;
+    aw:hasProduct aw:Product .
+
+# aw:hasDescription
+#   label: has description
+# aw:hasDiscountPct
+#   label: has discount percentage
+# aw:hasEndDate
+#   label: has end date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasMaxQty
+#   label: has maximum quantity
+#   comment: Maximum order quantity for the discount to apply.
+# aw:hasMinQty
+#   label: has minimum quantity
+#   comment: Minimum order quantity for the discount to apply.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOfferCategory
+#   label: has offer category
+#   comment: The group the offer is aimed at (customer, reseller).
+# aw:hasOfferType
+#   label: has offer type
+# aw:hasStartDate
+#   label: has start date
+#   comment: xsd:date or xsd:dateTime, depending on source granularity.
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.

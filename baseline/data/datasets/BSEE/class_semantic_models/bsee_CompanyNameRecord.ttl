@@ -1,0 +1,27 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: company name record
+# comment: One name under which a company was registered, with the period in which the name was valid. A renamed company has one record per name.
+bsee:CompanyNameRecord a owl:Class ;
+    bsee:nameEndCode xsd:string ;
+    bsee:nameValidFrom xsd:date ;
+    bsee:nameValidUntil xsd:date ;
+    bsee:recordedName xsd:string ;
+    bsee:nameRecordOf npdv:Company .
+
+# bsee:nameEndCode
+#   label: name end code
+#   comment: Source code recorded when the name stopped being valid (C marks a change of name).
+# bsee:nameValidFrom
+#   label: name valid from
+# bsee:nameValidUntil
+#   label: name valid until
+#   comment: Date on which the name stopped being valid; absent for the current name.
+# bsee:recordedName
+#   label: recorded name
+#   comment: The company name valid in this record's period.
+# bsee:nameRecordOf
+#   label: name record of

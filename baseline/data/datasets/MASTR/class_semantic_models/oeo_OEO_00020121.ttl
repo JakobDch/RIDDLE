@@ -1,0 +1,7 @@
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: resolution
+# every oeo:OEO_00020121 is also a: obo:BFO_0000001, obo:BFO_0000002, obo:BFO_0000019, obo:BFO_0000020
+oeo:OEO_00020121 a owl:Class .

@@ -1,0 +1,39 @@
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fts: <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: beneficiary share
+# comment: The share of one beneficiary in a legal commitment: one row of the FTS dataset.
+fts:BeneficiaryShare a owl:Class ;
+    fts:amountSource xsd:string ;
+    fts:budgetReference xsd:string ;
+    fts:isCoordinator xsd:boolean ;
+    fts:reportingYear xsd:gYear ;
+    fts:beneficiary foaf:Agent ;
+    fts:hasAmountItem fibo-fnd-acc-cur:MonetaryAmount ;
+    fts:ofCommitment fts:LegalCommitment ;
+    fts:shareSite org:Site .
+
+# fts:amountSource
+#   label: source of the detailed amounts
+#   comment: Explanation published with the beneficiary share of how its amounts were obtained: an estimated repartition per beneficiary, the full amount shown with the coordinator, the total divided by the number of beneficiaries, actual payments so far, or an amount kept undisclosed under Article 38(3)(d) of the Financial Regulation.
+# fts:budgetReference
+#   label: budget reference
+# fts:isCoordinator
+#   label: is coordinator
+#   comment: Whether this beneficiary coordinates the action.
+# fts:reportingYear
+#   label: reporting year
+#   comment: Year of the FTS annual file in which the beneficiary share is published.
+# fts:beneficiary
+#   label: beneficiary
+# fts:hasAmountItem
+#   label: has amount item
+# fts:ofCommitment
+#   label: of commitment
+# fts:shareSite
+#   label: site of the beneficiary
+#   comment: The site of the beneficiary as published with this beneficiary share: address, city, postal code, country and region.

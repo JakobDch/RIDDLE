@@ -1,0 +1,22 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Flow object
+# comment: This class includes the labels of entities that are produced or consumed by an activity or added to or removed from a stock accumulation. (Ghose et al. 2021)
+# every oriont:FlowObject is also a: skos:ConceptScheme
+oriont:FlowObject a owl:Class ;
+    ext:hasFlowObjectName xsd:string ;
+    lciaext:hasFlowUuid xsd:string ;
+    rdfs:label xsd:string .
+
+# ext:hasFlowObjectName
+#   label: has flow object name
+#   comment: Name of the flow object. Extension property.
+# lciaext:hasFlowUuid
+#   label: has flow UUID
+#   comment: The Federal Elementary Flow List (FEDEFL) UUID of a flow.

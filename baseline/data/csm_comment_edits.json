@@ -1,0 +1,162 @@
+[
+ {
+  "term": "https://catenax.example.org/ontology/ext#Batch",
+  "kind": "comment",
+  "new": "A production batch, not individually serialised."
+ },
+ {
+  "term": "https://catenax.example.org/ontology/ext#BusinessPartner",
+  "kind": "comment",
+  "new": "A participant, identified by its BPNL."
+ },
+ {
+  "term": "https://catenax.example.org/ontology/ext#SerialPart",
+  "kind": "comment",
+  "new": "Individually serialised item."
+ },
+ {
+  "term": "https://chinook.example.org/ontology#Album",
+  "kind": "comment",
+  "new": "A released collection of tracks by one artist."
+ },
+ {
+  "term": "https://chinook.example.org/ontology#Artist",
+  "kind": "comment",
+  "new": "A performing artist or band."
+ },
+ {
+  "term": "https://chinook.example.org/ontology#Employee",
+  "kind": "comment",
+  "new": "A member of staff."
+ },
+ {
+  "term": "https://chinook.example.org/ontology#MediaType",
+  "kind": "comment",
+  "new": "Encoding/format of a track (MPEG, AAC, …)."
+ },
+ {
+  "term": "https://chinook.example.org/ontology#Playlist",
+  "kind": "comment",
+  "new": "A curated list of tracks."
+ },
+ {
+  "term": "https://chinook.example.org/ontology#Track",
+  "kind": "comment",
+  "new": "A sellable recording with duration, size and unit price."
+ },
+ {
+  "term": "https://data.uspto.gov/ontology/patentsview#Assignee",
+  "kind": "comment",
+  "new": "An organisation recorded as assignee on at least one granted US patent, as identified by the PatentsView disambiguation algorithm."
+ },
+ {
+  "term": "https://register-of-charities.charitycommission.gov.uk/ontology#gleifRegistryId",
+  "kind": "comment",
+  "new": "The charity's identifier in a business registry: the registration authority and the entity's number there."
+ },
+ {
+  "term": "https://synthetichealth.github.io/synthea/ontology#hasDescription",
+  "kind": "comment",
+  "new": "Human-readable term for the code."
+ },
+ {
+  "term": "https://w3id.org/benchmark/dvf#Departement",
+  "kind": "comment",
+  "new": "French department; corresponds to a NUTS 3 region."
+ },
+ {
+  "term": "https://w3id.org/benchmark/real-estate-alignment#PropertyTransaction",
+  "kind": "comment",
+  "new": "A transfer of real property recorded by a public register. In France one notarial transaction (mutation), which may bundle several parcels or premises; in England and Wales one transaction covers exactly one property."
+ },
+ {
+  "term": "https://w3id.org/benchmark/real-estate-alignment#TransactionCategory",
+  "kind": "comment",
+  "new": "The kind of transfer, as classified by the source register. France: nature of the mutation (Vente, VEFA, Echange, Adjudication, Expropriation, Vente terrain a batir). England and Wales: category A (standard sale to a private individual at market value) or B (repossessions, buy-to-let, transfers to non-private individuals, property type \"Other\"; only from October 2013)."
+ },
+ {
+  "term": "https://w3id.org/benchmark/real-estate-alignment#nutsRegion",
+  "kind": "comment",
+  "new": "The NUTS region as a concept IRI of the EU Vocabularies (http://data.europa.eu/nuts/code/...). For France derived from the departement, which corresponds 1:1 to a NUTS 3 region; NUTS 3 and NUTS 1 both carry this property. For England and Wales derived from the postcode district through local authority district and ITL 1 to NUTS 1 on a best-fit basis, since postcode districts do not follow administrative boundaries (ukpp:ladShare quantifies the fit); the finer level is given by ukpp:nuts3BestEffort. UK NUTS codes are marked as deprecated in the EU vocabulary, but the IRIs still exist and carry labels."
+ },
+ {
+  "term": "https://w3id.org/benchmark/real-estate-alignment#registerJurisdiction",
+  "kind": "comment",
+  "new": "'FR' or 'EW' (England and Wales): the jurisdiction of the register the record comes from."
+ },
+ {
+  "term": "https://w3id.org/benchmark/uk-price-paid#PostcodeDistrict",
+  "kind": "comment",
+  "new": "The outward part of a UK postcode, e.g. 'PL6', averaging around 1,180 postcodes per district. The full postcode unit is not stored, and since postcode districts do not respect administrative boundaries, the mapping to LAD/ITL/NUTS is a best fit whose quality is given by ukpp:ladShare."
+ },
+ {
+  "term": "https://w3id.org/benchmark/uk-price-paid#Tenure",
+  "kind": "comment",
+  "new": "F=Freehold, L=Leasehold."
+ },
+ {
+  "term": "https://w3id.org/benchmark/uk-price-paid#pricePaid",
+  "kind": "comment",
+  "new": "'The amount stated on the transfer deed', i.e. the purchase price per the transfer deed, given in GBP as an integer, excluding stamp duty and legal/agency costs."
+ },
+ {
+  "term": "https://w3id.org/ecfo-ext#GlobalWarmingPotential",
+  "kind": "comment",
+  "new": "The 100-year GWP of a greenhouse gas as published by a registry. Needed to convert gas-specific factors into CO2 equivalents."
+ },
+ {
+  "term": "https://world.openfoodfacts.org/oriont-off-ext#hasAgribalyseCode",
+  "kind": "comment",
+  "new": "The Agribalyse 'Code AGB' as a literal."
+ },
+ {
+  "term": "https://www-genesis.destatis.de/ontology/cube#energyCarrier",
+  "kind": "comment",
+  "new": "Energy carrier of an observation. destatis dimension ENRG07 of EVAS 43312."
+ },
+ {
+  "term": "https://www-genesis.destatis.de/ontology/cube#refYear",
+  "kind": "comment",
+  "new": "Reporting year of an observation as a plain integer; sdmx-dimension:timePeriod gives the period as a year and month ('2024-05')."
+ },
+ {
+  "term": "https://www.data.bsee.gov/ontology/ocs#apiWellNumber",
+  "kind": "comment",
+  "new": "Hierarchically encoded."
+ },
+ {
+  "term": "https://www.eea.europa.eu/ontology/industrial#parentCompanyName",
+  "kind": "comment",
+  "new": "The parent company name as a string; no LEI and no national register number is given."
+ },
+ {
+  "term": "https://www.eia.gov/ontology/eia-stats#fuelType",
+  "kind": "comment",
+  "new": "Fuel type of the EIA-923 route (45 codes), the finest fuel breakdown in the dataset; includes the code DPV (estimated small-scale photovoltaic)."
+ },
+ {
+  "term": "https://www.eia.gov/ontology/eia860#plannedRetirementYear",
+  "kind": "comment",
+  "new": "Decommissioning planning."
+ },
+ {
+  "term": "https://www.eia.gov/ontology/eia860#turbineHubHeightFt",
+  "kind": "comment",
+  "new": "In feet."
+ },
+ {
+  "term": "https://www.epa.gov/tri/ontology#OffsiteTransfer",
+  "kind": "comment",
+  "new": "A transfer of the form's chemical to an off-site location (section 6): to a POTW (publicly owned treatment works) or to another facility under a management M-code. The source records only the M-code and the amount per form, no receiver address. Only non-zero amounts are materialised."
+ },
+ {
+  "term": "https://www.irs.gov/charities-non-profits/ontology#ein",
+  "kind": "comment",
+  "new": "The IRS Employer Identification Number, nine digits, zero padded. It identifies the organisation in the Form 990 filings and in the register of exempt organisations."
+ },
+ {
+  "term": "https://www.nstauthority.co.uk/ontology/ukcs#companiesHouseNumber",
+  "kind": "comment",
+  "new": "The Companies House registration number (UK company register)."
+ }
+]

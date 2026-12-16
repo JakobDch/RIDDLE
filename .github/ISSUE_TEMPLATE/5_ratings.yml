@@ -1,0 +1,20 @@
+name: Ratings
+description: Contribute ratings of how likely each reading of an aspect is.
+title: "[ratings] "
+labels: ["ratings"]
+body:
+  - type: markdown
+    attributes:
+      value: For each aspect and each cell in which it is not resolved, distribute 100 points over its readings in answer to "How likely would you choose this reading if you only read this formulation?".
+  - type: textarea
+    id: ratings
+    attributes:
+      label: Ratings
+      description: Block id, cell, aspect and the points per reading, one line each, or an attached JSON or CSV file.
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Background
+      description: Your field (e.g., KGQA, linguistics, the domain of the blocks). Ratings are published anonymized.

@@ -1,0 +1,7 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Impact category name
+# comment: Name of the impact category. (ORIENTING)
+# every oriont:ImpactCategoryName is also a: oriont:SocialTopicName
+oriont:ImpactCategoryName a owl:Class .

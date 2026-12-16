@@ -1,0 +1,36 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:FSUFacility is also a: n11:Entity, npdv:Facility, snap:Continuant
+npdv:FSUFacility a owl:Class ;
+    npdv:codeEW xsd:string ;
+    npdv:codeNS xsd:string ;
+    npdv:dateProductionStart xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:degreesEW xsd:integer ;
+    npdv:degreesNS xsd:integer ;
+    npdv:designLifetime xsd:integer ;
+    npdv:facilityFunction xsd:string ;
+    npdv:facilityType xsd:string ;
+    npdv:geodeticDatum xsd:string ;
+    npdv:idNPD xsd:integer ;
+    npdv:isSurfaceFacility xsd:string ;
+    npdv:minutesEW xsd:integer ;
+    npdv:minutesNS xsd:integer ;
+    npdv:name xsd:string ;
+    npdv:secondsEW xsd:decimal ;
+    npdv:secondsNS xsd:decimal ;
+    npdv:status xsd:string ;
+    npdv:waterDepth xsd:decimal ;
+    geo:hasGeometry n11:Entity ;
+    npdv:factMapURL rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource .
+
+# geo:hasGeometry
+#   label: hasGeometry
+#   comment: A spatial representation for a given feature.

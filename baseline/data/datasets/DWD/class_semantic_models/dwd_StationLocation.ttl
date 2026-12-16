@@ -1,0 +1,23 @@
+@prefix dwd: <https://opendata.dwd.de/ontology/cdc#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: station location period
+# comment: A period during which a station had a given position and altitude; stations get relocated, so the coordinates of a station are recorded per validity period.
+dwd:StationLocation a owl:Class ;
+    dwd:stationAltitude xsd:decimal ;
+    dwd:stationName xsd:string ;
+    geo1:lat xsd:decimal ;
+    geo1:long xsd:decimal ;
+    dwd:operationalPeriod time:TemporalEntity .
+
+# dwd:stationAltitude
+#   label: station altitude
+#   comment: Height of the station above sea level in metres (unit:M).
+# dwd:stationName
+#   label: station name
+# dwd:operationalPeriod
+#   label: operational period
+#   comment: The time:Interval during which a device was installed or a station, location or operator record was valid.

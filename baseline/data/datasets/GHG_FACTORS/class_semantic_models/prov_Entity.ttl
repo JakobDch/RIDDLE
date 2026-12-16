@@ -1,0 +1,65 @@
+@prefix ecfo: <https://w3id.org/ecfo#> .
+@prefix ecfox: <https://w3id.org/ecfo-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Entity
+# comment: An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary.
+prov:Entity a owl:Class ;
+    ecfox:hasCategoryLevel1 xsd:string ;
+    ecfox:hasCategoryLevel2 xsd:string ;
+    ecfox:hasCategoryLevel3 xsd:string ;
+    ecfox:hasCategoryLevel4 xsd:string ;
+    ecfox:hasColumnText xsd:string ;
+    ecfox:hasSourceReference xsd:string ;
+    rdf:value xsd:double ;
+    rdfs:label xsd:string ;
+    ecfo:hasEmissionSource rdfs:Resource ;
+    ecfo:hasEmissionTarget ecfo:ChemicalCompound ;
+    ecfo:hasScope ecfo:Scope ;
+    ecfo:hasSourceUnit qudt:Unit ;
+    ecfo:hasTargetUnit qudt:Unit ;
+    ecfox:publishedIn ecfox:Registry .
+
+# ecfox:hasCategoryLevel1
+#   label: has category level 1
+#   comment: DEFRA 'Level 1'; EPA table title.
+# ecfox:hasCategoryLevel2
+#   label: has category level 2
+#   comment: DEFRA 'Level 2'; for EPA the fuel group (Table 1), the vehicle type (Tables 3-5) or the emission factor set, total output or non-baseload (Table 6).
+# ecfox:hasCategoryLevel3
+#   label: has category level 3
+#   comment: DEFRA 'Level 3'; for EPA the row label: fuel, material, vehicle type, eGRID subregion, or the model year (Table 3).
+# ecfox:hasCategoryLevel4
+#   label: has category level 4
+#   comment: DEFRA 'Level 4'; for EPA the column heading (e.g. CO2 Factor, or the waste treatment method in Table 9).
+# ecfox:hasColumnText
+#   label: has column text
+#   comment: Further qualifier: DEFRA 'Column Text' (e.g. a vehicle size class); for EPA the model year range (Table 4) or the eGRID subregion name (Table 6).
+# ecfox:hasSourceReference
+#   label: has source reference
+#   comment: Original identifier in the registry, e.g. DEFRA '1_100_1000_15_1'.
+# rdf:value
+#   label: value
+#   comment: Idiomatic property used for structured values
+# ecfo:hasEmissionSource
+#   label: has emission source
+#   comment: Source of the emission in a conversion factor (e.g., butane, refrigerator, herd of animals, etc.).
+# ecfo:hasEmissionTarget
+#   label: has emission target
+#   comment: Target chemical compound of a conversion factor (e.g., CO2e). The target compund is associated with the target unit
+# ecfo:hasScope
+#   label: has scope
+#   comment: A property linking conversion factor to the description of the emission scope.
+# ecfo:hasSourceUnit
+#   label: has source unit
+#   comment: The unit corresponding to the source data that is multiplied by the ecfo:ConversionFactor
+# ecfo:hasTargetUnit
+#   label: has target unit
+#   comment: The unit corresponding to the result of multiplying input data by the ecfo:ConversionFactor
+# ecfox:publishedIn
+#   label: published in

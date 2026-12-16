@@ -1,0 +1,8 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Footwear Fastening Type Code
+# every gs1:FootwearFasteningTypeCode is also a: gs1:TypeCode, voc2:FootwearFasteningTypeCode, voc2:TypeCode, voc:FootwearFasteningTypeCode, voc:TypeCode
+gs1:FootwearFasteningTypeCode a owl:Class .

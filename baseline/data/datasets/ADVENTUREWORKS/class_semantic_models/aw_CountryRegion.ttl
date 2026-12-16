@@ -1,0 +1,17 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Country or region
+aw:CountryRegion a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasCurrency aw:Currency .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasCurrency
+#   label: has currency
+#   comment: On a currency rate: the currency converted from. On a country or region: a currency used there.

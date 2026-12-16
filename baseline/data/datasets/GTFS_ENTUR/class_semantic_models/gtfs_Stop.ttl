@@ -1,0 +1,43 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Stop
+# comment: A stop is a physical location where a vehicle stops or leaves. Multiple routes may use the same stop.
+# every gtfs:Stop is also a: gtfs:Location
+gtfs:Stop a owl:Class ;
+    dct:description xsd:string ;
+    dct:identifier xsd:string ;
+    foaf:name xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    gtfs:platformCode xsd:string ;
+    gtfsx:vehicleType xsd:integer ;
+    gtfs:locationType rdfs:Resource ;
+    gtfs:parentStation gtfs:Location ;
+    gtfs:wheelchairAccessible rdfs:Resource ;
+    gtfsx:vehicleRouteType rdfs:Resource .
+
+# gtfs:platformCode
+#   label: Platform Code
+#   comment: Platform identifier for a platform stop (a stop belonging to a station). This should be just the platform identifier (eg. G or 3). Words like platform or track (or the feed’s language-specific equivalent) should not be included. This allows feed consumers to more easily internationalize and localize the platform identifier into other languages.
+# gtfsx:vehicleType
+#   label: vehicle type at stop
+#   comment: Type of vehicle serving a stop, recorded on the stop as a route type code (same code list as the route type of a route).
+# gtfs:locationType
+#   label: LocationType
+#   comment: Location type. 0 (or empty) - Stop. 1 - Station. 2 - Entrance/Exit. 3 - Generic Node. 4 - Boarding Area.
+# gtfs:parentStation
+#   label: Parent Station
+#   comment: gtfs:parentStation defines hierarchy between the different locations
+# gtfs:wheelchairAccessible
+#   label: wheelchair boarding
+#   comment: Wheelchair boardings are possible from the specified stop or station. If this stop is part of a station, there is also a wheelchair accessible path from outside the station towards the stop.
+# gtfsx:vehicleRouteType
+#   label: vehicle type at stop (route type)
+#   comment: Type of vehicle serving a stop, as the route type concept that carries the readable name of the code given by gtfsx:vehicleType.

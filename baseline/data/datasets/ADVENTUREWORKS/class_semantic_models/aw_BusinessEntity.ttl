@@ -1,0 +1,127 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Business entity
+# comment: Anything that can have addresses and contacts: a person, a vendor or a store. The shared identity root of the schema.
+aw:BusinessEntity a owl:Class ;
+    aw:hasAccountNumber xsd:string ;
+    aw:hasBirthDate xsd:date ;
+    aw:hasBonus xsd:decimal ;
+    aw:hasCommissionPct xsd:decimal ;
+    aw:hasCreditRating xsd:integer ;
+    aw:hasEmailAddress xsd:string ;
+    aw:hasEmailPromotion xsd:integer ;
+    aw:hasFirstName xsd:string ;
+    aw:hasGender xsd:string ;
+    aw:hasHireDate xsd:date ;
+    aw:hasJobTitle xsd:string ;
+    aw:hasLastName xsd:string ;
+    aw:hasLoginId xsd:string ;
+    aw:hasMaritalStatus xsd:string ;
+    aw:hasMiddleName xsd:string ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasNumber xsd:string ;
+    aw:hasOrganizationNode xsd:string ;
+    aw:hasPersonType xsd:string ;
+    aw:hasPhoneNumber xsd:string ;
+    aw:hasSalesLastYear xsd:decimal ;
+    aw:hasSalesQuota xsd:decimal ;
+    aw:hasSalesYTD xsd:decimal ;
+    aw:hasSickLeaveHours xsd:integer ;
+    aw:hasSuffix xsd:string ;
+    aw:hasTitle xsd:string ;
+    aw:hasVacationHours xsd:integer ;
+    aw:hasWebServiceUrl xsd:string ;
+    aw:isActiveVendor xsd:boolean ;
+    aw:isPreferredVendor xsd:boolean ;
+    aw:isSalaried xsd:boolean ;
+    aw:hasCreditCard aw:CreditCard ;
+    aw:hasPhoneNumberType aw:PhoneNumberType ;
+    aw:hasSalesPerson aw:BusinessEntity ;
+    aw:hasTerritory aw:SalesTerritory ;
+    org:reportsTo aw:BusinessEntity .
+
+# aw:hasAccountNumber
+#   label: has account number
+# aw:hasBirthDate
+#   label: has birth date
+# aw:hasBonus
+#   label: has bonus
+# aw:hasCommissionPct
+#   label: has commission percentage
+# aw:hasCreditRating
+#   label: has credit rating
+# aw:hasEmailAddress
+#   label: has email address
+# aw:hasEmailPromotion
+#   label: has e-mail promotion preference
+#   comment: 0 = no e-mail promotions, 1 = promotions from AdventureWorks, 2 = promotions from AdventureWorks and selected partners.
+# aw:hasFirstName
+#   label: has first name
+# aw:hasGender
+#   label: has gender
+#   comment: M = male, F = female.
+# aw:hasHireDate
+#   label: has hire date
+# aw:hasJobTitle
+#   label: has job title
+# aw:hasLastName
+#   label: has last name
+# aw:hasLoginId
+#   label: has login ID
+# aw:hasMaritalStatus
+#   label: has marital status
+#   comment: M = married, S = single.
+# aw:hasMiddleName
+#   label: has middle name
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasNumber
+#   label: has number
+# aw:hasOrganizationNode
+#   label: has organization node
+#   comment: Position in the organisation chart as a path, e.g. /1/1/2/; the manager holds the parent path (see org:reportsTo).
+# aw:hasPersonType
+#   label: has person type
+#   comment: SC = store contact, IN = individual (retail) customer, SP = sales person, EM = employee (non-sales), VC = vendor contact, GC = general contact.
+# aw:hasPhoneNumber
+#   label: has phone number
+# aw:hasSalesLastYear
+#   label: has sales last year
+# aw:hasSalesQuota
+#   label: has sales quota
+# aw:hasSalesYTD
+#   label: has sales year-to-date
+# aw:hasSickLeaveHours
+#   label: has sick leave hours
+# aw:hasSuffix
+#   label: has name suffix
+# aw:hasTitle
+#   label: has title
+#   comment: Courtesy title such as Mr. or Ms.
+# aw:hasVacationHours
+#   label: has vacation hours
+# aw:hasWebServiceUrl
+#   label: has purchasing web service URL
+# aw:isActiveVendor
+#   label: is active vendor
+# aw:isPreferredVendor
+#   label: is preferred vendor
+# aw:isSalaried
+#   label: is salaried
+# aw:hasCreditCard
+#   label: has credit card
+# aw:hasPhoneNumberType
+#   label: has phone number type
+# aw:hasSalesPerson
+#   label: has sales person
+# aw:hasTerritory
+#   label: has territory
+# org:reportsTo
+#   label: reports to
+#   comment: Indicates a reporting relationship as might be depicted on an organizational chart. The precise semantics of the reporting relationship will vary by organization but is intended to encompass both direct supervisory relationships (e.g. carrying objective and salary setting authority) and more general reporting or accountability relationships (e.g. so called _dotted line_ reporting).

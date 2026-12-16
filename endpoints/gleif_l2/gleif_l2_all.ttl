@@ -1,0 +1,1064 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-L2: <https://www.gleif.org/ontology/L2/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-l2ext: <https://www.gleif.org/ontology/L2-ext/> .
+@prefix lcc-cr: <https://www.omg.org/spec/LCC/Countries/CountryRepresentation/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gleif-base:LegalPerson a owl:Class ;
+    rdfs:label "legal person" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf gleif-base:Entity ;
+    skos:definition "Any entity which can incur legal obligation and can be sued at law." .
+
+gleif-base:RegistryIdentifier a owl:Class ;
+    rdfs:label "registry identifier" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty gleif-base:isRegisteredIn ;
+            owl:someValuesFrom gleif-base:Registry ],
+        gleif-base:Identifier ;
+    skos:definition "An identifier associated with an entry in a registry, i.e., one that provides an index to the registry for the recorded item." .
+
+gleif-base:hasAbbreviationLocal a owl:DatatypeProperty ;
+    rdfs:label "has abbreviation local" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAbbreviation ;
+    skos:definition "An abbreviation using a language local to the entity identified; may be English." .
+
+gleif-base:hasAbbreviationTransliterated a owl:DatatypeProperty ;
+    rdfs:label "has abbreviation transliterated" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAbbreviation ;
+    skos:definition "An abbreviation transliterated into a Western alphabet." .
+
+gleif-base:hasAddressHeadquarters a owl:ObjectProperty ;
+    rdfs:label "has address headquarters" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAddress ;
+    skos:definition "An address of the headquarters of the Entity." .
+
+gleif-base:hasAddressLegal a owl:ObjectProperty ;
+    rdfs:label "has address legal" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAddress ;
+    skos:definition "An address of the entity as recorded in the registration of the entity in its legal jurisdiction." .
+
+gleif-base:hasAddressTransliterated a owl:ObjectProperty ;
+    rdfs:label "has address transliterated" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:PhysicalAddressASCII ;
+    rdfs:subPropertyOf gleif-base:hasAddress ;
+    skos:definition "An address which has been converted from original to western text." .
+
+gleif-base:hasCoverageArea a owl:ObjectProperty ;
+    rdfs:label "has coverage area" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range lcc-cr:GeographicRegion ;
+    skos:definition "Indicates a geographic region in which some service is provided, or to which some policy applies, or in which something is available." .
+
+gleif-base:hasFirstAddressLine a owl:DatatypeProperty ;
+    rdfs:label "has first address line" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    owl:equivalentProperty gleif-base:hasAddressLine1 ;
+    skos:definition "The mandatory first address line element." .
+
+gleif-base:hasNameASCIIAutomatic a owl:DatatypeProperty ;
+    rdfs:label "has name ASCII automatic" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasNameASCII,
+        gleif-base:hasNameLegal ;
+    skos:altLabel "has auto ASCII transliterated legal name" ;
+    skos:definition "Legal name of the entity transliterated to ASCII characters, auto-transliterated by the managing LOU." ;
+    skos:prefLabel "has name ASCII automatic" .
+
+gleif-base:hasNameASCIIPreferred a owl:DatatypeProperty ;
+    rdfs:label "has name ASCII preferred" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasNameASCII,
+        gleif-base:hasNameLegal ;
+    skos:altLabel "has preferred transliterated legal name" ;
+    skos:definition "Legal name of the entity transliterated to ASCII characters, provided by the entity for this purpose." ;
+    skos:prefLabel "has name ASCII preferred" .
+
+gleif-base:hasNameAdditionalLocal a owl:DatatypeProperty ;
+    rdfs:label "has name additional local" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasNameAdditional,
+        gleif-base:hasNameLocal ;
+    skos:definition "Registered name of the entity in an alternative language in the legal jurisdiction in which the entity is registered." .
+
+gleif-base:hasNamePreviousLegal a owl:DatatypeProperty ;
+    rdfs:label "has name previous legal" ;
+    rdfs:isDefinedBy <https://www.gleif.org/ontology/base/> ;
+    rdfs:subPropertyOf gleif-base:hasNameAdditional ;
+    skos:definition "A primary legal name previously used by this entity." .
+
+gleif-base:hasNameTradingOrOperating a owl:DatatypeProperty ;
+    rdfs:label "has name trading or operating" ;
+    rdfs:isDefinedBy <https://www.gleif.org/ontology/base/> ;
+    rdfs:subPropertyOf gleif-base:hasNameAdditional ;
+    skos:altLabel "brand name",
+        "doing business as",
+        "has trading or operating name",
+        "operating under",
+        "trading as" ;
+    skos:definition "A 'trading as', 'brand name' or 'operating under' name currently used by this entity in addition to, but not replacing, the (primary) legal, official registered name" ;
+    skos:prefLabel "has name trading or operating" .
+
+gleif-base:hasNameTranslatedEnglish a owl:DatatypeProperty ;
+    rdfs:label "has name translated English" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasNameASCII ;
+    skos:altLabel "has English name",
+        "has international name" ;
+    skos:definition "The name used to refer to a person or organization, translated into English. Transliterated to ASCII by definition." ;
+    skos:prefLabel "has name translated English" .
+
+gleif-base:hasSuccessorName a owl:DatatypeProperty ;
+    rdfs:label "has successor name" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The name of the successor entity." .
+
+gleif-base:hasWebsite a owl:DatatypeProperty ;
+    rdfs:label "has website" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:anyURI ;
+    skos:definition "A website associated with something, including but not limited to an organization." .
+
+gleif-base:isQuantifiedBy a owl:DatatypeProperty ;
+    rdfs:label "is quantified by" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Any additional quantitative properties that help to categorize the relationship." .
+
+gleif-l2ext: a owl:Ontology ;
+    rdfs:label "GLEIF L2 Operational Extension (Reporting Exceptions)"@en ;
+    rdfs:comment "Extends the official GLEIF L2 ontology with Reporting Exceptions (RepEx): documented cases of a missing parent relationship."@en .
+
+gleif-l2ext:exceptionOf a owl:ObjectProperty ;
+    rdfs:label "exception of"@en ;
+    rdfs:domain gleif-l2ext:ReportingException ;
+    rdfs:range gleif-base:Entity ;
+    owl:inverseOf gleif-l2ext:hasReportingException .
+
+gleif-l2ext:hasExceptionCategory a owl:DatatypeProperty ;
+    rdfs:label "has exception category"@en ;
+    rdfs:comment "The relationship category the exception applies to: DIRECT_ACCOUNTING_CONSOLIDATION_PARENT or ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT."@en ;
+    rdfs:domain gleif-l2ext:ReportingException ;
+    rdfs:range xsd:string .
+
+gleif-l2ext:hasExceptionReason a owl:ObjectProperty ;
+    rdfs:label "has exception reason"@en ;
+    rdfs:domain gleif-l2ext:ReportingException ;
+    rdfs:range gleif-l2ext:ExceptionReason .
+
+gleif-l2ext:hasMeasurementMethod a owl:DatatypeProperty ;
+    rdfs:label "has measurement method"@en ;
+    rdfs:comment "Measurement method of the ownership interest, so far ACCOUNTING_CONSOLIDATION."@en ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:range xsd:string .
+
+gleif-l2ext:hasPeriodType a owl:DatatypeProperty ;
+    rdfs:label "has period type"@en ;
+    rdfs:comment "RELATIONSHIP_PERIOD, ACCOUNTING_PERIOD, or DOCUMENT_FILING_PERIOD; the assignment is also expressed via the corresponding object property (hasRelationshipPeriod / hasAccountingPeriod / hasDocumentFilingPeriod), and this raw value serves schema-level queries."@en ;
+    rdfs:domain gleif-base:Period ;
+    rdfs:range xsd:string .
+
+gleif-l2ext:hasQuantifierUnits a owl:DatatypeProperty ;
+    rdfs:label "has quantifier units"@en ;
+    rdfs:comment "Unit of the ownership figure, so far exclusively PERCENTAGE; the ontology has isQuantifiedBy (xsd:decimal) but no separate unit property."@en ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:range xsd:string .
+
+gleif-l2ext:hasReasonCode a owl:DatatypeProperty ;
+    rdfs:label "has reason code"@en ;
+    rdfs:comment "The reason given for a reporting exception, for example NON_CONSOLIDATING (the parent does not consolidate), NATURAL_PERSONS (the owners are natural persons), NO_KNOWN_PERSON, NO_LEI (the parent has no LEI), NON_PUBLIC, LEGAL_OBSTACLES, CONSENT_NOT_OBTAINED, BINDING_LEGAL_COMMITMENTS, DETRIMENT_NOT_EXCLUDED, or DISCLOSURE_DETRIMENTAL."@en ;
+    rdfs:domain gleif-l2ext:ExceptionReason ;
+    rdfs:range xsd:string .
+
+gleif-l2ext:hasReasonReference a owl:DatatypeProperty ;
+    rdfs:label "has reason reference"@en ;
+    rdfs:comment "A reference to supporting evidence for the reason given, often a URL."@en ;
+    rdfs:domain gleif-l2ext:ExceptionReason ;
+    rdfs:range xsd:string .
+
+gleif-l2ext:hasRelationshipTypeCode a owl:DatatypeProperty ;
+    rdfs:label "has relationship type code"@en ;
+    rdfs:comment "The raw CDF relationship type code: IS_DIRECTLY_CONSOLIDATED_BY, IS_ULTIMATELY_CONSOLIDATED_BY, IS_INTERNATIONAL_BRANCH_OF, IS_FUND-MANAGED_BY, IS_SUBFUND_OF, or IS_FEEDER_TO; complements the class-based modelling."@en ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:range xsd:string .
+
+gleif-L2:DirectConsolidation a owl:Class ;
+    rdfs:label "direct consolidation" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:subClassOf gleif-L2:AccountingConsolidation ;
+    skos:altLabel "is directly consolidated by" ;
+    skos:definition "The 'child' entity has its accounts fully consolidated by the 'parent' entity, in the sense given by the accounting standard(s) specified; the parent entity is the closest fully consolidating parent to the child entity in any applicable hierarchical ownership structure." ;
+    skos:prefLabel "direct consolidation" .
+
+gleif-L2:InternationalBranchRelationship a owl:Class ;
+    rdfs:label "international branch relationship" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:subClassOf gleif-base:LegalEntityRelationship ;
+    skos:altLabel "is international branch of" ;
+    skos:definition "Child is a lead international branch or international branch network outside of the head office’s jurisdiction. The Parent is the Head Office and MUST have an LEI." ;
+    skos:note "A non-incorporated establishment of a head office legal entity, when this establishment is located in a separate jurisdiction from the jurisdiction in which the head office legal entity is located, i.e., in a host jurisdiction outside of its home jurisdiction. Under this definition, an establishment may consist of a single office or other business premises, or of several offices (i.e., a branch network) in different locations of the same host jurisdiction: even in the latter case, only one LEI would be issued per host jurisdiction, essentially amounting to, “one country-one LEI.” Unlike foreign subsidiaries of a parent entity, which are separately incorporated or organised under the laws of the host jurisdictions, an international branch, as defined here, is legally dependent on the head office legal entity and cannot exist without its head office legal entity " ;
+    skos:prefLabel "international branch relationship" .
+
+gleif-L2:UltimateConsolidation a owl:Class ;
+    rdfs:label "ultimate consolidation" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:subClassOf gleif-L2:AccountingConsolidation ;
+    skos:altLabel "is ultimately consolidated by" ;
+    skos:definition "The 'child' entity has its accounts fully consolidated by the 'parent' entity, in the sense given by the accounting standard(s) specified; the child entity is the most distant fully consolidating parent from the child entity in any applicable hierarchical ownership structure." ;
+    skos:prefLabel "ultimate consolidation" .
+
+gleif-L2:hasAccountingPeriod a owl:ObjectProperty ;
+    rdfs:label "has accounting period" ;
+    rdfs:domain gleif-L2:LegalEntityRelationshipRecord ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-base:Period ;
+    skos:definition "The dates in this Period indicate the accounting period covered by the most recent validation documents for this relationship." .
+
+gleif-L2:hasChild a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has child" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-base:Entity ;
+    rdfs:subPropertyOf gleif-base:hasSource ;
+    skos:definition "The entity that plays the child role." .
+
+gleif-L2:hasDocumentFilingPeriod a owl:ObjectProperty ;
+    rdfs:label "has document filing period" ;
+    rdfs:domain gleif-L2:LegalEntityRelationshipRecord ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-base:Period ;
+    skos:definition "The dates in this instance of Period indicate the validity period of a regulatory filing, accounting document, or other document demonstrating the relationship's validity" .
+
+gleif-L2:hasParent a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has parent" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-base:Entity ;
+    rdfs:subPropertyOf gleif-base:hasTarget ;
+    skos:definition "The entity that plays the parent role." .
+
+gleif-base:Identifier a owl:Class ;
+    rdfs:label "identifier" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty gleif-base:identifies ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:string ;
+            owl:onProperty gleif-base:hasTag ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:definition "Sequence of characters, capable of uniquely identifying that with which it is associated, within a specified context." .
+
+gleif-base:PhysicalAddressASCII a owl:Class ;
+    rdfs:label "physical address ASCII" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf gleif-base:PhysicalAddress ;
+    skos:definition "An address transliterated to ASCII characters." .
+
+gleif-base:RegistrationAuthority a owl:Class ;
+    rdfs:label "registration authority" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf gleif-base:Entity ;
+    skos:altLabel "RA" ;
+    skos:definition "An organization that is responsible for maintaining a registry and provides registration services." ;
+    skos:prefLabel "registration authority" .
+
+gleif-base:hasAddressLine2 a owl:DatatypeProperty ;
+    rdfs:label "has address line 2" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAdditionalAddressLine ;
+    skos:definition "The second line of the one to three optional additional address line elements." .
+
+gleif-base:hasAddressLine3 a owl:DatatypeProperty ;
+    rdfs:label "has address line 3" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAdditionalAddressLine ;
+    skos:definition "The third line of the one to three optional additional address line elements." ;
+    skos:note "This element SHALL be omitted if address line 2 is omitted." .
+
+gleif-base:hasAddressLine4 a owl:DatatypeProperty ;
+    rdfs:label "has address line 4" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasAdditionalAddressLine ;
+    skos:definition "The fourth line of the one to three optional additional address line elements." ;
+    skos:note "This element SHALL be omitted if address line 3 is omitted." .
+
+gleif-base:hasAddressNumber a owl:DatatypeProperty ;
+    rdfs:label "has address number" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "Optional, additional structured version of an external house number, or range of numbers, contained in one of the address line elements." .
+
+gleif-base:hasAddressNumberWithinBuilding a owl:DatatypeProperty ;
+    rdfs:label "has address number within building" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "Optional, additional structured version of an internal location number, or range of numbers, contained in one of the address line elements." .
+
+gleif-base:hasCity a owl:DatatypeProperty ;
+    rdfs:label "has city" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The mandatory name of the city." .
+
+gleif-base:hasCountry a owl:ObjectProperty ;
+    rdfs:label "has country" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range lcc-cr:Country ;
+    rdfs:subPropertyOf gleif-base:hasGeographicRegion ;
+    skos:definition "The country, based on the 2-character ISO 3166-1 country code." .
+
+gleif-base:hasEnd a owl:DatatypeProperty ;
+    rdfs:label "has end"@en ;
+    rdfs:domain gleif-base:Period ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The end time of a period." .
+
+gleif-base:hasEntityExpirationDate a owl:DatatypeProperty ;
+    rdfs:label "has entity expiration date" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date that the entity ceased to operate, whether due to dissolution, merger or acquisition." .
+
+gleif-base:hasEntityExpirationReason a owl:ObjectProperty ;
+    rdfs:label "has entity expiration reason" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:EntityExpirationReason ;
+    skos:definition "The reason that an entity ceased to exist and/or operate." .
+
+gleif-base:hasEntityStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has entity status" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:EntityStatus ;
+    skos:definition "Indicates the status of the entity (i.e., active, inactive)." .
+
+gleif-base:hasInitialRegistrationDate a owl:DatatypeProperty ;
+    rdfs:label "has initial registration date" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:created ;
+    skos:definition "The date on which an identifier or other registered item was first registered." .
+
+gleif-base:hasLastUpdateDate a owl:DatatypeProperty ;
+    rdfs:label "has last modification date" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf dct:modified ;
+    skos:definition "The date that the detail of a specific registration in the registry was last revised." .
+
+gleif-base:hasLegalJurisdiction a owl:ObjectProperty ;
+    rdfs:label "has legal jurisdiction" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range lcc-cr:GeographicRegion ;
+    skos:definition "The jurisdiction of legal formation and registration of the entity (and upon which the LegalForm data element is also dependent). " .
+
+gleif-base:hasMailRouting a owl:DatatypeProperty ;
+    rdfs:label "mail routing" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "Optional free text address line to hold content from other address lines containing explicit routing information (this element's presence indicates that this address is a routing / 'care of' address)." .
+
+gleif-base:hasNameLegalLocal a owl:DatatypeProperty ;
+    rdfs:label "has name legal local" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf skos:prefLabel,
+        gleif-base:hasNameLegal,
+        gleif-base:hasNameLocal ;
+    skos:altLabel "has local legal name" ;
+    skos:definition "The name used to refer to an person or organization in legal communications in local alphabet, which may be English." ;
+    skos:prefLabel "has name legal local" .
+
+gleif-base:hasNameTransliterated a owl:DatatypeProperty ;
+    rdfs:label "has name transliterated" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf skos:altLabel,
+        gleif-base:hasName ;
+    skos:altLabel "has transliterated name",
+        "has transliterated other names" ;
+    skos:definition "The name used to refer to a person or organization, converted from original to western text. Not generally the legal name." ;
+    skos:prefLabel "has name transliterated" .
+
+gleif-base:hasNextRenewalDate a owl:DatatypeProperty ;
+    rdfs:label "has next renewal date" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The date by which a specific registration in the registry must be renewed or updated." .
+
+gleif-base:hasPostalCode a owl:DatatypeProperty ;
+    rdfs:label "has postal code" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The (optional) postal code of this address as specified by the local postal service." .
+
+gleif-base:hasRegion a owl:ObjectProperty ;
+    rdfs:label "has region" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range lcc-cr:CountrySubdivision ;
+    rdfs:subPropertyOf gleif-base:hasGeographicRegion ;
+    skos:altLabel "has state",
+        "has subdivision" ;
+    skos:definition "The (optional) region or subdivision (state, province, region, etc.) based on the 4- to 6-character ISO 3166-2 region code" ;
+    skos:prefLabel "has region" .
+
+gleif-base:hasRegistrationStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has registration status" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:RegistrationStatus ;
+    skos:definition "indicates the status of a specific registration, such as for an identifier or license" .
+
+gleif-base:hasStart a owl:DatatypeProperty ;
+    rdfs:label "has start"@en ;
+    rdfs:domain gleif-base:Period ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The start time of a period." .
+
+gleif-base:hasSuccessor a owl:ObjectProperty ;
+    rdfs:label "has successor" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:Entity ;
+    skos:definition "The surviving/new entity which continues/replaces this registration." .
+
+gleif-base:hasTag a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has tag" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:notation ;
+    skos:definition "Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies." .
+
+gleif-base:identifies a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "identifies" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The relationship between an identifier and the thing it uniquely identifies." .
+
+gleif-base:isManagedBy a owl:ObjectProperty ;
+    rdfs:label "is managed by" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "Relates something to another thing that has some role in directing its affairs." .
+
+gleif-base:isQualifiedBy a owl:ObjectProperty ;
+    rdfs:label "is qualified by" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "Any additional qualitative properties that help to categorize the relationship." .
+
+gleif-base:isRegisteredIn a owl:ObjectProperty ;
+    rdfs:label "is registered in" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:Registry ;
+    skos:definition "indicates the registry that something is registered in" .
+
+gleif-base:records a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "records" ;
+    rdfs:domain gleif-base:RegistryEntry ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The thing which the registry entry is a record of." .
+
+gleif-l2ext:hasReportingException a owl:ObjectProperty ;
+    rdfs:label "hat Meldeausnahme"@de,
+        "has reporting exception"@en ;
+    rdfs:comment "Links a legal entity to one of its reporting exceptions."@en ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:range gleif-l2ext:ReportingException .
+
+gleif-L2:hasAccountingStandard a owl:ObjectProperty ;
+    rdfs:label "has accounting standard" ;
+    rdfs:domain gleif-L2:AccountingConsolidation ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-L2:AccountingStandard ;
+    rdfs:subPropertyOf gleif-base:isQualifiedBy ;
+    skos:definition "The accounting standard applied to determine the definition of e.g. ultimate or direct accounting consolidating parent for the relationship. The relevant accounting standard is that applicable to the 'parent' entity." .
+
+gleif-L2:hasRelationshipPeriod a owl:ObjectProperty ;
+    rdfs:label "has relationship period" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-base:Period ;
+    skos:definition "The dates in this instance of Period indicate the duration of validity of the relationship itself, as distinct from any administrative or reporting aspects." .
+
+gleif-L2:hasRelationshipStatus a owl:ObjectProperty ;
+    rdfs:label "has relationship status" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-L2:RelationshipStatus ;
+    skos:definition "Indicates the status of the relationship (i.e., active, inactive)." .
+
+gleif-L2:hasValidationDocuments a owl:ObjectProperty ;
+    rdfs:label "has validation documents" ;
+    rdfs:domain gleif-L2:LegalEntityRelationshipRecord ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-L2:RelationshipValidationDocumentsKind ;
+    skos:definition "Type of source document(s) used for validating the relationship." .
+
+gleif-L2:hasValidationReference a owl:DatatypeProperty ;
+    rdfs:label "has validation reference" ;
+    rdfs:domain gleif-L2:LegalEntityRelationshipRecord ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A reference to a specific document or other source used as the basis of relationship validation for this relationship record." .
+
+gleif-L2:hasValidationSources a owl:ObjectProperty ;
+    rdfs:label "has validation sources" ;
+    rdfs:domain gleif-L2:LegalEntityRelationshipRecord ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:range gleif-L1:ValidationSourceKind ;
+    skos:definition "Level of relationship validation." .
+
+gleif-base:EntityExpirationReasonCorporateAction a gleif-base:EntityExpirationReason ;
+    rdfs:label "corporate action" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The entity was acquired or merged with another entity." ;
+    gleif-base:hasTag "CORPORATE_ACTION" .
+
+gleif-base:EntityExpirationReasonDissolved a gleif-base:EntityExpirationReason ;
+    rdfs:label "dissolved" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The entity ceased to operate." ;
+    gleif-base:hasTag "DISSOLVED" .
+
+gleif-base:EntityExpirationReasonOther a gleif-base:EntityExpirationReason ;
+    rdfs:label "other" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The reason for expiry is neither of dissolved nor corporate action." ;
+    gleif-base:hasTag "OTHER" .
+
+gleif-base:EntityStatusActive a owl:NamedIndividual,
+        gleif-base:EntityStatus ;
+    rdfs:label "active" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "As of the last report or update, the entity reported that it was legally registered and operating." ;
+    gleif-base:hasTag "ACTIVE" .
+
+gleif-base:EntityStatusInactive a owl:NamedIndividual,
+        gleif-base:EntityStatus ;
+    rdfs:label "inactive" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "It has been determined that the entity that was assigned the LEI is no longer legally registered and/or operating, whether as a result of business closure, acquisition by or merger with another (or new) entity, or determination of illegitimacy." ;
+    gleif-base:hasTag "INACTIVE" .
+
+gleif-base:RegistrationStatus a owl:Class ;
+    rdfs:label "registration status" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "A lifecycle stage indicating the status of a given registration of something, such as a business or legal entity." .
+
+gleif-base:Registry a owl:Class ;
+    rdfs:label "registry" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass gleif-base:Entity ;
+            owl:onProperty gleif-base:isManagedBy ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:definition "A system, typically an information system, that records the registration of items." .
+
+gleif-base:RegistryEntry a owl:Class ;
+    rdfs:label "registry entry" ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "An entry in a registry that specifies something about the thing that is recorded." .
+
+gleif-base:hasAbbreviation a owl:DatatypeProperty ;
+    rdfs:label "has abbreviation" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf skos:altLabel ;
+    skos:definition "An abbreviation for the entity identified." .
+
+gleif-base:hasAddressLine1 a owl:DatatypeProperty ;
+    rdfs:label "has address line 1" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "The mandatory first address line element." .
+
+gleif-base:hasGeographicRegion a owl:ObjectProperty ;
+    rdfs:label "has geographic region" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range lcc-cr:GeographicRegion ;
+    skos:definition "The country or region where something is located." .
+
+gleif-base:hasNameLocal a owl:DatatypeProperty ;
+    rdfs:label "has name local" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasName ;
+    skos:altLabel "has local name" ;
+    skos:definition "A name in a language local to the entity identified; may be English." ;
+    skos:prefLabel "has name local" .
+
+gleif-base:hasSource a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has source" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:Entity ;
+    skos:definition "The entity that is the source of the directed relationship." .
+
+gleif-L2:AccountingStandardIFRS a owl:NamedIndividual,
+        gleif-L2:AccountingStandard ;
+    rdfs:label "IFRS" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "International Financial Reporting Standard (developed by the International Accounting Standards Board – IASB)" ;
+    gleif-base:hasTag "IFRS" .
+
+gleif-L2:AccountingStandardOtherAccountingStandard a owl:NamedIndividual,
+        gleif-L2:AccountingStandard ;
+    rdfs:label "other accounting standard" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A financial reporting (accounting) standard not otherwise listed in the latest version of the relationship data file format." ;
+    gleif-base:hasTag "OTHER_ACCOUNTING_STANDARD" .
+
+gleif-L2:AccountingStandardUSGAAP a owl:NamedIndividual,
+        gleif-L2:AccountingStandard ;
+    rdfs:label "US GAAP" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "United States-Generally Accepted Accounting Principles." ;
+    gleif-base:hasTag "US_GAAP" .
+
+gleif-L2:RegistrationStatusAnnulled a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "annulled" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A relationship data report that was marked as erroneous or invalid after it was published. The relationship report is kept in publication for historical audit trail purposes only (so that data recipients can correct their local data)." ;
+    gleif-base:hasTag "ANNULLED" .
+
+gleif-L2:RegistrationStatusDuplicate a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "duplicate" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A relationship data report that has been determined to be a  duplicate registration of the same relationship. In many cases this will mean more than one report with e.g. the same 2 entity IDs, the same relationship type, certain status values and the same relationship date(s), but this determination will depend on the relationship type in question." ;
+    gleif-base:hasTag "DUPLICATE" .
+
+gleif-L2:RegistrationStatusLapsed a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "lapsed" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A relationship data report that has not been renewed by the NextRenewalDate" ;
+    gleif-base:hasTag "LAPSED" .
+
+gleif-L2:RegistrationStatusPendingArchival a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "pending archival" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "An LEI registration is about to be transferred to a different LOU, after which its registration status will revert to a non-pending status." ;
+    gleif-base:hasTag "PENDING_ARCHIVAL" .
+
+gleif-L2:RegistrationStatusPendingTransfer a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "pending transfer" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "An LEI registration that has been requested to be transferred to another LOU. The request is being processed at the sending LOU." ;
+    gleif-base:hasTag "PENDING_TRANSFER" .
+
+gleif-L2:RegistrationStatusPublished a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "published" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A relationship data report that has been validated and published, and which is reported by an entity that was an operating legal entity as of the last update." ;
+    gleif-base:hasTag "PUBLISHED" .
+
+gleif-L2:RegistrationStatusRetired a owl:NamedIndividual,
+        gleif-L2:RegistrationStatus ;
+    rdfs:label "retired" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "status indicating that the registration is for an entity that has ceased operation, without having been merged into another entity" ;
+    gleif-base:hasTag "RETIRED" .
+
+gleif-L2:RelationshipStatusActive a owl:NamedIndividual,
+        gleif-L2:RelationshipStatus ;
+    rdfs:label "active" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "As of the last report or update, the reporting legal entity reported that it is legally registered and/or operating, AND that the relationship detailed in this RelationshipRecord is still valid." ;
+    gleif-base:hasTag "ACTIVE" .
+
+gleif-L2:RelationshipStatusInactive a owl:NamedIndividual,
+        gleif-L2:RelationshipStatus ;
+    rdfs:label "inactive" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "It has been determined that the relationship ended, e.g. because entity that reported this relationship is no longer legally registered and/or operating; or the relationship is no longer valid for other reasons" ;
+    gleif-base:hasTag "INACTIVE" .
+
+gleif-L2:RelationshipValidationDocumentsKindAccountsFiling a owl:NamedIndividual,
+        gleif-L2:RelationshipValidationDocumentsKind ;
+    rdfs:label "accounts filing" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "A consolidated financial (accounting) statement, prepared and submitted to the relevant authority." ;
+    gleif-base:hasTag "ACCOUNTS_FILING" .
+
+gleif-L2:RelationshipValidationDocumentsKindContracts a owl:NamedIndividual,
+        gleif-L2:RelationshipValidationDocumentsKind ;
+    rdfs:label "contracts" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "Other documents supporting the preparation of consolidated financial statements." ;
+    gleif-base:hasTag "CONTRACTS" .
+
+gleif-L2:RelationshipValidationDocumentsKindOtherOfficialDocuments a owl:NamedIndividual,
+        gleif-L2:RelationshipValidationDocumentsKind ;
+    rdfs:label "other official documents" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "Other official document(s) attesting to the validity of the relationship." ;
+    gleif-base:hasTag "OTHER_OFFICIAL_DOCUMENTS" .
+
+gleif-L2:RelationshipValidationDocumentsKindRegulatoryFiling a owl:NamedIndividual,
+        gleif-L2:RelationshipValidationDocumentsKind ;
+    rdfs:label "regulatory filing" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "An annual regulatory filing providing public information on parent relationships" ;
+    gleif-base:hasTag "REGULATORY_FILING" .
+
+gleif-L2:RelationshipValidationDocumentsKindSupportingDocuments a owl:NamedIndividual,
+        gleif-L2:RelationshipValidationDocumentsKind ;
+    rdfs:label "supporting documents" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    skos:definition "Other documents supporting the preparation of consolidated financial statements." ;
+    gleif-base:hasTag "SUPPORTING_DOCUMENTS" .
+
+gleif-base:hasAdditionalAddressLine a owl:DatatypeProperty ;
+    rdfs:label "has additional address line" ;
+    rdfs:domain gleif-base:PhysicalAddress ;
+    rdfs:isDefinedBy gleif-base: ;
+    skos:definition "Means to collect the one to three specifically-named optional additional address line elements." .
+
+gleif-base:hasAddress a owl:ObjectProperty ;
+    rdfs:label "has address" ;
+    rdfs:domain gleif-base:Entity ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:PhysicalAddress ;
+    skos:definition "Has a means by which the entity may be located or contacted or may receive correspondence." .
+
+gleif-base:hasNameASCII a owl:DatatypeProperty ;
+    rdfs:label "has name ASCII" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasNameTransliterated ;
+    skos:altLabel "has ASCII name" ;
+    skos:definition "The name used to refer to a person or organization in 7 bit ASCII text (ISO 646); also valid UNICODE (ISO 10646)." ;
+    skos:prefLabel "has name ASCII" .
+
+gleif-base:hasNameAdditional a owl:DatatypeProperty ;
+    rdfs:label "has name additional" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf skos:altLabel,
+        gleif-base:hasName ;
+    skos:altLabel "has other name" ;
+    skos:definition "The name used to refer to an person or organization informally." ;
+    skos:prefLabel "has name additional" .
+
+gleif-base:hasNameLegal a owl:DatatypeProperty ;
+    rdfs:label "has name legal" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf gleif-base:hasName ;
+    skos:altLabel "has legal name" ;
+    skos:definition "The name used to refer to an person or organization in legal communications." ;
+    skos:prefLabel "has name legal" .
+
+gleif-base:hasTarget a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has target" ;
+    rdfs:domain gleif-base:LegalEntityRelationship ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:range gleif-base:Entity ;
+    skos:definition "The entity that plays the target of the directed relationship." .
+
+gleif-l2ext:ExceptionReason a owl:Class ;
+    rdfs:label "Ausnahmegrund"@de,
+        "Exception Reason"@en ;
+    rdfs:comment "A single justification for a reporting exception, optionally with a supporting reference. A ReportingException can carry up to five reasons."@en .
+
+gleif-L2:AccountingConsolidation a owl:Class ;
+    rdfs:label "accounting consolidation" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass gleif-L2:AccountingStandard ;
+            owl:onProperty gleif-L2:hasAccountingStandard ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        gleif-base:LegalEntityRelationship ;
+    skos:definition "Accounting consolidation holds when '[in the] financial statements of a group [...] the assets, liabilities, equity, income, expenses and cash flows of the parent and its subsidiaries are presented as those of a single economic entity'." .
+
+gleif-base:EntityStatus a owl:Class ;
+    rdfs:label "entity status" ;
+    rdfs:isDefinedBy gleif-base: ;
+    owl:oneOf ( gleif-base:EntityStatusActive gleif-base:EntityStatusInactive ) ;
+    skos:definition "The operational and/or legal registration status of the entity (may be ACTIVE or INACTIVE)" .
+
+gleif-base:GLEIF a gleif-base:RegistrationAuthority ;
+    rdfs:isDefinedBy gleif-base: ;
+    gleif-base:hasLegalName "Global Legal Entity Identifier Foundation" ;
+    gleif-base:hasNameLegalLocal "Global Legal Entity Identifier Foundation"@en .
+
+gleif-base:hasName a owl:DatatypeProperty ;
+    rdfs:label "has name" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subPropertyOf rdfs:label ;
+    skos:definition "Associates a name, reference name, or appellation with an individual resource." .
+
+gleif-l2ext:ReportingException a owl:Class ;
+    rdfs:label "Meldeausnahme"@de,
+        "Reporting Exception"@en ;
+    rdfs:comment "A legal entity's statement of why no relationship was reported for a given relationship category (direct or ultimate accounting consolidating parent); the counterpart to gleif-base:LegalEntityRelationship."@en .
+
+gleif-L2:RelationshipStatus a owl:Class ;
+    rdfs:label "relationship status" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    owl:oneOf ( gleif-L2:RelationshipStatusActive gleif-L2:RelationshipStatusInactive ) ;
+    skos:definition "The status of the legal entities' relationship itself: active or inactive." .
+
+gleif-base:EntityExpirationReason a owl:Class ;
+    rdfs:label "entity expiration reason" ;
+    rdfs:isDefinedBy gleif-base: ;
+    owl:oneOf ( gleif-base:EntityExpirationReasonCorporateAction gleif-base:EntityExpirationReasonDissolved gleif-base:EntityExpirationReasonOther ) ;
+    skos:definition "The reason that an entity ceased to exist and/or operate." .
+
+gleif-L2:AccountingStandard a owl:Class ;
+    rdfs:label "accounting standard" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    owl:oneOf ( gleif-L2:AccountingStandardIFRS gleif-L2:AccountingStandardOtherAccountingStandard gleif-L2:AccountingStandardUSGAAP ) ;
+    skos:definition "the type of accounting standard used to source consolidation information, which is based on reported accounting roll-ups" .
+
+gleif-L2:LegalEntityRelationshipRecord a owl:Class ;
+    rdfs:label "legal entity relationship record" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange xsd:dateTime ;
+            owl:onProperty gleif-base:hasNextRenewalDate ],
+        [ a owl:Restriction ;
+            owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty gleif-L2:hasValidationReference ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass gleif-L2:RelationshipValidationDocumentsKind ;
+            owl:onProperty gleif-L2:hasValidationDocuments ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass [ a owl:Class ;
+                    owl:oneOf ( gleif-L1:ValidationSourceKindEntitySuppliedOnly gleif-L1:ValidationSourceKindFullyCorroborated gleif-L1:ValidationSourceKindPartiallyCorroborated ) ] ;
+            owl:onProperty gleif-L2:hasValidationSources ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-base:LegalEntityRelationship ;
+            owl:onProperty gleif-base:records ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-L1:LocalOperatingUnit ;
+            owl:onProperty gleif-L1:hasManagingLOU ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass [ a owl:Class ;
+                    owl:oneOf ( gleif-L2:RegistrationStatusAnnulled gleif-L2:RegistrationStatusDuplicate gleif-L2:RegistrationStatusLapsed gleif-L2:RegistrationStatusPendingArchival gleif-L2:RegistrationStatusPendingTransfer gleif-L2:RegistrationStatusPublished gleif-L2:RegistrationStatusRetired ) ] ;
+            owl:onProperty gleif-base:hasRegistrationStatus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:dateTime ;
+            owl:onProperty gleif-base:hasInitialRegistrationDate ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:dateTime ;
+            owl:onProperty gleif-base:hasLastUpdateDate ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        gleif-base:RegistryEntry ;
+    skos:definition "The Registration container element contains information specifying the LOU's administration of the relationship record." .
+
+gleif-base:Period a owl:Class ;
+    rdfs:label "period"@en ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1" ;
+            owl:onDataRange xsd:dateTime ;
+            owl:onProperty gleif-base:hasEnd ],
+        [ a owl:Restriction ;
+            owl:onDataRange xsd:dateTime ;
+            owl:onProperty gleif-base:hasStart ;
+            owl:qualifiedCardinality "1" ] ;
+    skos:definition "A period of time, with at least a start time, and possibly an end." .
+
+gleif-L2:RegistrationStatus a owl:Class ;
+    rdfs:label "relationship registration status" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    rdfs:subClassOf gleif-base:RegistrationStatus ;
+    skos:definition "The status of the legal entity's relationship record registration with the Managing LOU." .
+
+gleif-L2:RelationshipValidationDocumentsKind a owl:Class ;
+    rdfs:label "relationship validation documents kind" ;
+    rdfs:isDefinedBy gleif-L2: ;
+    owl:oneOf ( gleif-L2:RelationshipValidationDocumentsKindAccountsFiling gleif-L2:RelationshipValidationDocumentsKindContracts gleif-L2:RelationshipValidationDocumentsKindOtherOfficialDocuments gleif-L2:RelationshipValidationDocumentsKindRegulatoryFiling gleif-L2:RelationshipValidationDocumentsKindSupportingDocuments ) ;
+    skos:definition "Type of source document(s) used for validating the relationship." .
+
+gleif-base:LegalEntityRelationship a owl:Class ;
+    rdfs:label "legal entity relationship" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass gleif-base:Entity ;
+            owl:onProperty gleif-base:hasTarget ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass gleif-base:Period ;
+            owl:onProperty gleif-L2:hasRelationshipPeriod ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-base:Entity ;
+            owl:onProperty gleif-base:hasTarget ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-L1:RegisteredEntity ;
+            owl:onProperty gleif-L2:hasSource ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-L2:RelationshipStatus ;
+            owl:onProperty gleif-L2:hasRelationshipStatus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-base:Entity ;
+            owl:onProperty gleif-base:hasSource ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:definition "abstract superclass to represent a reified directed relationship" .
+
+gleif-base:PhysicalAddress a owl:Class ;
+    rdfs:label "physical address"@en ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty gleif-base:hasAddressLine1 ],
+        [ a owl:Restriction ;
+            owl:cardinality "1" ;
+            owl:onProperty gleif-base:hasCity ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasAddressLine2 ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasAddressLine3 ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasAddressLine4 ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasAddressNumber ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasAddressNumberWithinBuilding ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasMailRouting ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1" ;
+            owl:onProperty gleif-base:hasPostalCode ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1" ;
+            owl:onClass lcc-cr:Region ;
+            owl:onProperty gleif-base:hasRegion ],
+        [ a owl:Restriction ;
+            owl:onClass lcc-cr:Country ;
+            owl:onProperty gleif-base:hasCountry ;
+            owl:qualifiedCardinality "1" ] ;
+    skos:definition "a physical address where communications can be addressed, papers served or representatives located for any kind of organization or person" ;
+    skos:note "An address is a collection of information, presented in a mostly fixed format, used for describing the location of a building, apartment, or other structure or a plot of land, generally using political boundaries and street names as references, along with other identifiers such as house or apartment numbers.  Some addresses also contain special codes to aid routing of mail and packages, such as a ZIP code or post code. (Wikipedia)" .
+
+gleif-base:Entity a owl:Class ;
+    rdfs:label "entity" ;
+    rdfs:isDefinedBy gleif-base: ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty gleif-base:hasNameLegalLocal ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass gleif-base:EntityExpirationReason ;
+            owl:onProperty gleif-base:hasEntityExpirationReason ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange xsd:dateTime ;
+            owl:onProperty gleif-base:hasEntityExpirationDate ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass gleif-base:Entity ;
+            owl:onProperty gleif-base:hasSuccessor ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass lcc-cr:GeographicRegion ;
+            owl:onProperty gleif-base:hasLegalJurisdiction ],
+        [ a owl:Restriction ;
+            owl:onClass gleif-base:EntityStatus ;
+            owl:onProperty gleif-base:hasEntityStatus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    skos:definition "A partnership, corporation, or other organization having the capacity to negotiate contracts, assume financial obligations, and pay off debts, organized under the laws of some jurisdiction." .
+
+gleif-L2: a voaf:Vocabulary,
+        owl:Ontology ;
+    rdfs:label "GLEIF L2 Ontology" ;
+    dct:abstract "Ontology for legal entity parent relationships. It was designed for Global Legal Entity Identifier Foundation (GLEIF) Level 2 data corresponding to the Relationship Record format, version 1.1. Legal entities that have or acquire an LEI report their ‘direct accounting consolidating parent’ as well as their ‘ultimate accounting consolidating parent’, or for International Branches ‘is an International Branch of'. Otherwise they must provide a Reporting Exception."@en ;
+    dct:contributor <http://purl.org/bryon>,
+        <http://www.workingontologist.com>,
+        <https://www.linkedin.com/in/peterivett/> ;
+    dct:creator gleif-base:GLEIF ;
+    dct:issued "2019-02-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:license "https://www.gleif.org/en/meta/lei-data-terms-of-use/"^^xsd:anyURI ;
+    dct:rights "Copyright (c) 2019 Global Legal Entity Identifier Foundation (GLEIF)" ;
+    dct:rightsHolder gleif-base:GLEIF ;
+    dct:source "https://www.gleif.org/en/about-lei/common-data-file-format/relationship-record-cdf-format"^^xsd:anyURI ;
+    dct:title "Global Legal Entity Identifier Foundation Level 2 Ontology - Who Owns Whom"@en ;
+    vann:preferredNamespacePrefix "gleif-L2" ;
+    vann:preferredNamespaceUri "https://www.gleif.org/ontology/L2/" ;
+    owl:versionIRI <https://www.gleif.org/ontology/L2-v1.0/L2/> .
+
+gleif-base: a voaf:Vocabulary,
+        owl:Ontology ;
+    rdfs:label "GLEIF Base Ontology"@en ;
+    dct:abstract "Ontology defining generic concepts for reuse by other Global Legal Entity Identifier Foundation (GLEIF) ontologies. It defines generic classes for (legal) Entities and their relationships and statuses; and generic properties for different types of name and address. It makes use of the OMG Languages Countries and Codes (LCC) ontology (based on the ISO 3166 standard) for country and region information."@en ;
+    dct:contributor <http://purl.org/bryon>,
+        <http://www.workingontologist.com>,
+        <https://www.linkedin.com/in/peterivett/> ;
+    dct:creator gleif-base:GLEIF ;
+    dct:issued "2019-02-01T00:00:00+00:00"^^xsd:dateTime ;
+    dct:license "https://www.gleif.org/en/meta/lei-data-terms-of-use/"^^xsd:anyURI ;
+    dct:rights "Copyright (c) 2019 Global Legal Entity Identifier Foundation (GLEIF)" ;
+    dct:rightsHolder gleif-base:GLEIF ;
+    dct:source "https://www.gleif.org/en/about-lei/common-data-file-format/lei-cdf-format/lei-cdf-format-version-2-1"^^xsd:anyURI ;
+    dct:title "Global Legal Entity Identifier Foundation Base Ontology"@en ;
+    vann:preferredNamespacePrefix "gleif-base" ;
+    vann:preferredNamespaceUri "https://www.gleif.org/ontology/Base/" ;
+    owl:versionIRI <https://www.gleif.org/ontology/Base-v1.0/Base/> .
+
+[] a owl:AllDifferent ;
+    owl:members ( gleif-base:EntityExpirationReasonCorporateAction gleif-base:EntityExpirationReasonDissolved gleif-base:EntityExpirationReasonOther ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( gleif-base:EntityStatusActive gleif-base:EntityStatusInactive ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( gleif-L2:AccountingStandardIFRS gleif-L2:AccountingStandardOtherAccountingStandard gleif-L2:AccountingStandardUSGAAP ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( gleif-L2:RegistrationStatusAnnulled gleif-L2:RegistrationStatusDuplicate gleif-L2:RegistrationStatusLapsed gleif-L2:RegistrationStatusPendingArchival gleif-L2:RegistrationStatusPendingTransfer gleif-L2:RegistrationStatusPublished gleif-L2:RegistrationStatusRetired ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( gleif-L2:RelationshipStatusActive gleif-L2:RelationshipStatusInactive ) .
+
+[] a owl:AllDifferent ;
+    owl:members ( gleif-L2:RelationshipValidationDocumentsKindAccountsFiling gleif-L2:RelationshipValidationDocumentsKindContracts gleif-L2:RelationshipValidationDocumentsKindOtherOfficialDocuments gleif-L2:RelationshipValidationDocumentsKindRegulatoryFiling gleif-L2:RelationshipValidationDocumentsKindSupportingDocuments ) .
+

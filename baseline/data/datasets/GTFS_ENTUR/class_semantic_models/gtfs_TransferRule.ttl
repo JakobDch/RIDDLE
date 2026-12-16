@@ -1,0 +1,26 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Transfer Rule
+# comment: Define additional rules for making connections between routes.
+gtfs:TransferRule a owl:Class ;
+    gtfs:destinationStop gtfs:Location ;
+    gtfs:originStop gtfs:Location ;
+    gtfs:transferType gtfs:TransferType ;
+    gtfsx:destinationTrip gtfs:Trip ;
+    gtfsx:originTrip gtfs:Trip .
+
+# gtfs:destinationStop
+#   label: Destination Stop
+#   comment: Link to gtfs:Stop to go to
+# gtfs:originStop
+#   label: Origin Stop
+#   comment: Link to gtfs:Stop to start from
+# gtfs:transferType
+#   label: Transfer Type
+#   comment: Indicates the type of connection between the specified gtfs:originStop and gtfs:destinationStop pair.
+# gtfsx:destinationTrip
+#   label: destination trip of a transfer
+# gtfsx:originTrip
+#   label: origin trip of a transfer

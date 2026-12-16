@@ -1,0 +1,118 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+npdv:Pipeline a owl:Class ;
+    bsee:abandonmentApprovalDate xsd:date ;
+    bsee:abandonmentDate xsd:date ;
+    bsee:approvalDate xsd:date ;
+    bsee:bidirectional xsd:boolean ;
+    bsee:destinationAreaCode xsd:string ;
+    bsee:destinationBlockNumber xsd:string ;
+    bsee:destinationFacilityName xsd:string ;
+    bsee:flushAndFillDate xsd:date ;
+    bsee:initialHydrostaticTestDate xsd:date ;
+    bsee:maximumAllowableOperatingPressure xsd:double ;
+    bsee:operatorName xsd:string ;
+    bsee:originAreaCode xsd:string ;
+    bsee:originBlockNumber xsd:string ;
+    bsee:originFacilityName xsd:string ;
+    bsee:outOfServiceDate xsd:date ;
+    bsee:pipelineMaximumWaterDepth xsd:double ;
+    bsee:pipelineSizeCode xsd:string ;
+    bsee:pipelineStatus xsd:string ;
+    bsee:productCode xsd:string ;
+    bsee:regulatoryAuthority xsd:string ;
+    bsee:rightOfWayNumber xsd:string ;
+    bsee:rightOfWayStatus xsd:string ;
+    bsee:segmentLength xsd:double ;
+    bsee:segmentNumber xsd:string ;
+    bsee:temporaryCessationDate xsd:date ;
+    bsee:transportedProduct xsd:string ;
+    npdv:currentStatus xsd:string ;
+    rdfs:label xsd:string ;
+    bsee:destinationLease bsee:Lease ;
+    bsee:operatedBy npdv:Company ;
+    bsee:originLease bsee:Lease .
+
+# bsee:abandonmentApprovalDate
+#   label: abandonment approval date
+#   comment: Date on which the abandonment of the pipeline was approved.
+# bsee:abandonmentDate
+#   label: abandonment date
+#   comment: Date on which the operator completed the abandonment of the pipeline.
+# bsee:approvalDate
+#   label: approval date
+#   comment: Date on which the regulator approved the application, assignment or permit.
+# bsee:bidirectional
+#   label: bidirectional
+#   comment: Whether the product can flow through the pipeline in either direction.
+# bsee:destinationAreaCode
+#   label: destination OCS area code
+# bsee:destinationBlockNumber
+#   label: destination OCS block number
+# bsee:destinationFacilityName
+#   label: destination facility name
+#   comment: Name of the facility the pipeline segment ends at or connects to.
+# bsee:flushAndFillDate
+#   label: flush and fill date
+#   comment: Date on which the pipeline was flushed and filled with water.
+# bsee:initialHydrostaticTestDate
+#   label: initial hydrostatic test date
+#   comment: Date of the first hydrostatic pressure test of the pipeline.
+# bsee:maximumAllowableOperatingPressure
+#   label: maximum allowable operating pressure
+#   comment: Highest operating pressure allowed at any point of the pipeline during normal flow or static conditions, in pounds per square inch.
+# bsee:operatorName
+#   label: operator name
+#   comment: Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name.
+# bsee:originAreaCode
+#   label: origin OCS area code
+# bsee:originBlockNumber
+#   label: origin OCS block number
+# bsee:originFacilityName
+#   label: origin facility name
+#   comment: Name of the facility where the pipeline segment starts.
+# bsee:outOfServiceDate
+#   label: out-of-service date
+#   comment: Date from which the pipeline is out of service.
+# bsee:pipelineMaximumWaterDepth
+#   label: pipeline maximum water depth (ft)
+#   comment: Greatest water depth along the pipeline segment, in feet.
+# bsee:pipelineSizeCode
+#   label: pipeline size code
+#   comment: Outside diameter of the pipeline in inches as a two-digit code; a segment that changes diameter is written as a range (e.g. "08-10").
+# bsee:pipelineStatus
+#   label: pipeline status
+#   comment: Current status of the pipeline segment in words, e.g. "active", "out of service", "abandoned", "proposed". Given only for status codes with a published meaning; the code itself is npdv:currentStatus.
+# bsee:productCode
+#   label: transported product code
+#   comment: Code for the product transported through the pipeline, e.g. OIL, GAS, BLKO (bulk oil), BLKG (bulk gas).
+# bsee:regulatoryAuthority
+#   label: regulatory authority code
+#   comment: Authority under which the pipeline operates: DOI (Department of the Interior) or DOT (Department of Transportation).
+# bsee:rightOfWayNumber
+#   label: right-of-way number
+#   comment: Number of the right-of-way grant under which the pipeline is approved.
+# bsee:rightOfWayStatus
+#   label: right-of-way status
+#   comment: Status of the right-of-way grant of the pipeline as written in the source (e.g. RELQ, ACTIVE, PENDING, EXPIRED).
+# bsee:segmentLength
+#   label: segment length (ft)
+#   comment: Length of the federal portion of the pipeline segment, in feet.
+# bsee:segmentNumber
+#   label: pipeline segment number
+# bsee:temporaryCessationDate
+#   label: temporary cessation date
+#   comment: Date of the temporary cessation of operation of the pipeline.
+# bsee:transportedProduct
+#   label: transported product
+#   comment: Product carried by the pipeline segment in words, e.g. "gas", "oil", "bulk oil", "gas lift". Given only for product codes with a published meaning; the code itself is bsee:productCode.
+# bsee:destinationLease
+#   label: destination lease
+# bsee:operatedBy
+#   label: operated by
+# bsee:originLease
+#   label: origin lease

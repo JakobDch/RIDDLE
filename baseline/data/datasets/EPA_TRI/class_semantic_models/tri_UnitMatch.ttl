@@ -1,0 +1,72 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix tri: <https://www.epa.gov/tri/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: CAMD-EIA unit match
+# comment: One row of the EPA CAMD-EIA power sector crosswalk: a CAMD unit/generator and the EIA generator/boiler it was matched to, with the match method.
+tri:UnitMatch a owl:Class ;
+    tri:boilerMatchType xsd:string ;
+    tri:camdFuelType xsd:string ;
+    tri:camdGeneratorId xsd:string ;
+    tri:camdNameplateCapacityMW xsd:double ;
+    tri:camdRetireYear xsd:integer ;
+    tri:camdStatus xsd:string ;
+    tri:camdStatusDate xsd:date ;
+    tri:camdUnitId xsd:string ;
+    tri:eiaBoilerId xsd:string ;
+    tri:eiaFuelType xsd:string ;
+    tri:eiaGeneratorId xsd:string ;
+    tri:eiaNameplateCapacityMW xsd:double ;
+    tri:eiaRetireYear xsd:integer ;
+    tri:eiaUnitType xsd:string ;
+    tri:generatorMatchType xsd:string ;
+    tri:plantIdChanged xsd:boolean ;
+    tri:sequenceNumber xsd:integer ;
+    tri:unitCamdPlantId xsd:integer ;
+    tri:unitEiaPlantId xsd:integer ;
+    tri:inPowerPlantLink tri:PowerPlantLink .
+
+# tri:boilerMatchType
+#   label: boiler match type
+#   comment: Method by which the CAMD unit was matched to the EIA boiler.
+# tri:camdFuelType
+#   label: CAMD fuel type
+# tri:camdGeneratorId
+#   label: CAMD generator id
+# tri:camdNameplateCapacityMW
+#   label: CAMD nameplate capacity (MW)
+# tri:camdRetireYear
+#   label: CAMD retirement year
+# tri:camdStatus
+#   label: CAMD unit status
+#   comment: OPR (operating), RET (retired), LTCS (long-term cold storage).
+# tri:camdStatusDate
+#   label: CAMD status date
+# tri:camdUnitId
+#   label: CAMD unit id
+# tri:eiaBoilerId
+#   label: EIA boiler id
+# tri:eiaFuelType
+#   label: EIA fuel type
+# tri:eiaGeneratorId
+#   label: EIA generator id
+# tri:eiaNameplateCapacityMW
+#   label: EIA nameplate capacity (MW)
+# tri:eiaRetireYear
+#   label: EIA retirement year
+# tri:eiaUnitType
+#   label: EIA unit (prime mover) type
+# tri:generatorMatchType
+#   label: generator match type
+#   comment: Method by which the CAMD generator was matched to the EIA generator (exact, modified ids, manual, unmatched, excluded).
+# tri:plantIdChanged
+#   label: plant id changed
+#   comment: True where the EIA plant id of the match differs from the CAMD plant id.
+# tri:sequenceNumber
+#   label: crosswalk sequence number
+# tri:unitCamdPlantId
+#   label: CAMD/ORIS plant id of the unit
+# tri:unitEiaPlantId
+#   label: EIA plant code of the matched generator
+# tri:inPowerPlantLink
+#   label: in power plant link

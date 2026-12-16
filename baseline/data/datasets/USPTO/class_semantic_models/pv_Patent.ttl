@@ -1,0 +1,66 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pv: <https://data.uspto.gov/ontology/patentsview#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: granted patent
+# comment: A patent granted by the United States Patent and Trademark Office. Identified by its patent number (patent_id in PatentsView).
+# every pv:Patent is also a: dct:BibliographicResource
+pv:Patent a owl:Class ;
+    dct:identifier xsd:string ;
+    dct:issued xsd:date ;
+    dct:title rdf:langString ;
+    pv:assigneeSequence xsd:integer ;
+    pv:grantDate xsd:date ;
+    pv:numClaims xsd:integer ;
+    pv:patentNumber xsd:string ;
+    pv:wipoKind xsd:string ;
+    pv:withdrawn xsd:boolean ;
+    rdfs:label rdf:langString ;
+    dct:references dct:BibliographicResource ;
+    dct:rightsHolder foaf:Agent, foaf:Person ;
+    dct:subject skos:Concept ;
+    dct:type skos:Concept ;
+    pv:assignee foaf:Agent, foaf:Person ;
+    pv:citedBy dct:BibliographicResource ;
+    pv:cites dct:BibliographicResource ;
+    pv:cpc skos:Concept ;
+    pv:hasCPCAssignment pv:CPCAssignment ;
+    pv:hasCitation pv:Citation ;
+    pv:patentType skos:Concept .
+
+# pv:assigneeSequence
+#   label: assignee sequence
+# pv:grantDate
+#   label: grant date
+#   comment: The date the patent was granted (g_patent.patent_date).
+# pv:numClaims
+#   label: number of claims
+# pv:patentNumber
+#   label: patent number
+# pv:wipoKind
+#   label: WIPO kind code
+#   comment: WIPO ST.16 document kind code, e.g. B2 for a granted utility patent with pre-grant publication.
+# pv:withdrawn
+#   label: withdrawn
+#   comment: True if the grant was withdrawn after issue.
+# pv:assignee
+#   label: assignee
+#   comment: Links a granted patent to the party it is assigned to.
+# pv:citedBy
+#   label: cited by
+# pv:cites
+#   label: cites
+#   comment: Prior-art citation from a granted patent to an earlier granted US patent. The relation is time-directed (the cited patent's grant date always precedes the citing patent's) and its transitive closure is the citation chain. NOT declared owl:TransitiveProperty: citation is a direct relation, and 'reachable through citations' must stay a query-level construct rather than an inferred triple.
+# pv:cpc
+#   label: CPC classification
+# pv:hasCPCAssignment
+#   label: has CPC assignment
+# pv:hasCitation
+#   label: has citation
+# pv:patentType
+#   label: patent type

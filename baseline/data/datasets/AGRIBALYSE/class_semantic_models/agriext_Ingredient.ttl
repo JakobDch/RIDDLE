@@ -1,0 +1,17 @@
+@prefix agriext: <https://orienting.eu/oriont-agri-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Ingredient
+# comment: One component of a composite food product, with its own impact profile.
+agriext:Ingredient a owl:Class ;
+    agriext:hasIngredientName xsd:string ;
+    agriext:hasLciName xsd:string ;
+    rdfs:label xsd:string .
+
+# agriext:hasIngredientName
+#   label: has ingredient name
+# agriext:hasLciName
+#   label: has LCI name
+#   comment: Name of the underlying life cycle inventory process, given in English in the Agribalyse source.

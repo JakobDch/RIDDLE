@@ -1,0 +1,7 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Formally defined as the set of skos:Concept in concept scheme eli:WorkTypeTable
+# every eli:WorkType is also a: skos:Concept
+eli:WorkType a owl:Class .

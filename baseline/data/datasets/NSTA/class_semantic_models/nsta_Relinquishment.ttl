@@ -1,0 +1,91 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: licence block relinquishment
+# comment: The return of a licence block to the authority.
+nsta:Relinquishment a owl:Class ;
+    nsta:administratorName xsd:string ;
+    nsta:blockNumber xsd:integer ;
+    nsta:blockReference xsd:string ;
+    nsta:blockStartDate xsd:date ;
+    nsta:blockSuffix xsd:string ;
+    nsta:licenceNumber xsd:integer ;
+    nsta:licenceType xsd:string ;
+    nsta:licenseeGroupNames xsd:string ;
+    nsta:licenseeNames xsd:string ;
+    nsta:licensingRoundNumber xsd:string ;
+    nsta:licensingRoundType xsd:string ;
+    nsta:onshoreOffshore xsd:string ;
+    nsta:originalDatum xsd:string ;
+    nsta:quadrantNumber xsd:string ;
+    nsta:relinquishmentDate xsd:date ;
+    nsta:relinquishmentExtent xsd:string ;
+    nsta:relinquishmentReportUrl xsd:anyURI ;
+    nsta:subareaOperatorName xsd:string ;
+    rdfs:label xsd:string ;
+    nsta:administratorGroup nsta:OrganisationGroup ;
+    nsta:relinquishedFrom npdv:ProductionLicence ;
+    nsta:subareaOperatorGroup nsta:OrganisationGroup .
+
+# nsta:administratorName
+#   label: licence administrator
+#   comment: Name of the licence administrator (the company that administers the licence on behalf of the licensees); in the block table followed by its company number in brackets.
+# nsta:blockNumber
+#   label: block number
+#   comment: Number of the block within its quadrant.
+# nsta:blockReference
+#   label: block reference
+#   comment: Quadrant/block, e.g. '21/25a'. UK-specific.
+# nsta:blockStartDate
+#   label: block start date
+#   comment: Date from which the block is (or was) part of the licence.
+# nsta:blockSuffix
+#   label: block suffix
+#   comment: Letter suffix of a part block.
+# nsta:licenceNumber
+#   label: licence number
+#   comment: Number part of the licence reference (without the prefix).
+# nsta:licenceType
+#   label: licence type
+# nsta:licenseeGroupNames
+#   label: licensee groups
+#   comment: Corporate groups of the licensees as published with the licence or the relinquishment (comma-separated, each group listed once; the order does not correspond to the order of the licensees).
+# nsta:licenseeNames
+#   label: licensees
+#   comment: Licensees of the licence at the time of the relinquishment (comma-separated).
+# nsta:licensingRoundNumber
+#   label: licensing round number
+#   comment: Number of the licensing round in which the licence was awarded.
+# nsta:licensingRoundType
+#   label: licensing round type
+#   comment: Type of the licensing round in which the licence was awarded (spelled out in the licence and block tables, a one-letter code in the relinquishment table).
+# nsta:onshoreOffshore
+#   label: onshore or offshore
+#   comment: Onshore or Offshore.
+# nsta:originalDatum
+#   label: original datum
+#   comment: Geodetic datum in which the block geometry was originally defined.
+# nsta:quadrantNumber
+#   label: quadrant number
+# nsta:relinquishmentDate
+#   label: relinquishment date
+# nsta:relinquishmentExtent
+#   label: relinquishment extent
+#   comment: Full or Partial relinquishment of the block.
+# nsta:relinquishmentReportUrl
+#   label: relinquishment report
+#   comment: Link to the relinquishment report.
+# nsta:subareaOperatorName
+#   label: subarea operator
+#   comment: Operator of the relinquished block or part block ("NO OPERATOR" if none).
+# nsta:administratorGroup
+#   label: corporate group of the administrator
+#   comment: Corporate group of the licence administrator.
+# nsta:relinquishedFrom
+#   label: relinquished from licence
+# nsta:subareaOperatorGroup
+#   label: corporate group of the subarea operator
+#   comment: Corporate group of the operator of the relinquished block or part block.

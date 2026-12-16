@@ -1,0 +1,73 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-ra: <https://www.gleif.org/ontology/RegistrationAuthority/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: registry entry
+# comment: An entry in a registry that specifies something about the thing that is recorded.
+gleif-base:RegistryEntry a owl:Class ;
+    dcterms:created xsd:dateTime ;
+    dcterms:modified xsd:dateTime ;
+    gleif-L1:LEI xsd:string ;
+    gleif-base:hasInitialRegistrationDate xsd:dateTime ;
+    gleif-base:hasLastUpdateDate xsd:dateTime ;
+    gleif-base:hasNextRenewalDate xsd:dateTime ;
+    gleif-base:hasTag xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    gleif-L1:hasManagingLOU gleif-base:Entity ;
+    gleif-L1:hasOtherValidationIdentifier gleif-base:Identifier, gleif-ra:BusinessRegistryIdentifier ;
+    gleif-L1:hasValidationIdentifier gleif-base:Identifier, gleif-ra:BusinessRegistryIdentifier ;
+    gleif-L1:hasValidationSources gleif-base:RegistrationStatus ;
+    gleif-L1:identifiesAndRecords gleif-base:Entity ;
+    gleif-base:hasRegistrationStatus gleif-base:RegistrationStatus ;
+    gleif-base:identifies gleif-base:Entity ;
+    gleif-base:isManagedBy gleif-base:Entity ;
+    gleif-base:records gleif-base:Entity .
+
+# gleif-L1:LEI
+#   label: LEI
+#   comment: The ISO 17442 compatible identifier for the legal entity recorded.
+# gleif-base:hasInitialRegistrationDate
+#   label: has initial registration date
+#   comment: The date on which an identifier or other registered item was first registered.
+# gleif-base:hasLastUpdateDate
+#   label: has last modification date
+#   comment: The date that the detail of a specific registration in the registry was last revised.
+# gleif-base:hasNextRenewalDate
+#   label: has next renewal date
+#   comment: The date by which a specific registration in the registry must be renewed or updated.
+# gleif-base:hasTag
+#   label: has tag
+#   comment: Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies.
+# gleif-L1:hasManagingLOU
+#   label: has managing LOU
+#   comment: The LOU that is responsible for administering this LEI registration.
+# gleif-L1:hasOtherValidationIdentifier
+#   label: has other validation identifier
+#   comment: An optional list of additional registrations used by the LEI Issuer to validate the entity data.
+# gleif-L1:hasValidationIdentifier
+#   label: has validation identifier
+#   comment: The (primary) registration used by the LOU to validate the entity data.
+# gleif-L1:hasValidationSources
+#   label: has validation sources
+#   comment: The level of validation of the reference data provided by the registrant.
+# gleif-L1:identifiesAndRecords
+#   label: identifies and records
+#   comment: The legal entity that is recorded by this registry entry and identified by the LEI.
+# gleif-base:hasRegistrationStatus
+#   label: has registration status
+#   comment: indicates the status of a specific registration, such as for an identifier or license
+# gleif-base:identifies
+#   label: identifies
+#   comment: The relationship between an identifier and the thing it uniquely identifies.
+# gleif-base:isManagedBy
+#   label: is managed by
+#   comment: Relates something to another thing that has some role in directing its affairs.
+# gleif-base:records
+#   label: records
+#   comment: The thing which the registry entry is a record of.

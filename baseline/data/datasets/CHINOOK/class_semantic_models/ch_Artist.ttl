@@ -1,0 +1,11 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Artist
+# comment: A performing artist or band.
+ch:Artist a owl:Class ;
+    ch:hasName xsd:string .
+
+# ch:hasName
+#   label: has name

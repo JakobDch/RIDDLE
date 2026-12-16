@@ -1,0 +1,12 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gbp: <https://www.globalbattery.org/ontology/battery-passport#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: organisation
+# comment: A company named in the passports as battery producer, cell producer, vehicle manufacturer, assurance provider or pilot partner. Identified by its brand name as printed in the pilot; no register identifier is available.
+# every gbp:Organisation is also a: foaf:Agent, foaf:Organization, org:Organization
+gbp:Organisation a owl:Class ;
+    rdfs:label xsd:string .

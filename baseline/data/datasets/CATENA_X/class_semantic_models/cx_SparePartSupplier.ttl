@@ -1,0 +1,28 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Spare part supplier
+# comment: Details of the spare parts and suppliers of replacement parts / spare parts.
+cx:SparePartSupplier a owl:Class ;
+    cx:sparePartName xsd:string ;
+    cx:supplierContactEmail xsd:string ;
+    cx:supplierContactFaxNumber xsd:string ;
+    cx:supplierContactPhoneNumber xsd:string ;
+    cx:supplierContactWebsite xsd:string ;
+    cx:supplierId xsd:string .
+
+# cx:sparePartName
+#   label: name
+#   comment: The name of the product type.
+# cx:supplierContactEmail
+#   label: supplier contact email
+# cx:supplierContactFaxNumber
+#   label: supplier contact fax number
+# cx:supplierContactPhoneNumber
+#   label: supplier contact phone number
+# cx:supplierContactWebsite
+#   label: supplier contact website
+# cx:supplierId
+#   label: Supplier ID
+#   comment: BPNL of the supplier.

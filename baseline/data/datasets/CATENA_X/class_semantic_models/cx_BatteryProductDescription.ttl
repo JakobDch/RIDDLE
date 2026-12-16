@@ -1,0 +1,36 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Battery Product Description
+# comment: Aspect to describe battery specific information such as the state of health and the capacity
+cx:BatteryProductDescription a owl:Class ;
+    cx:electrictiyCapacityMax xsd:double ;
+    cx:electrictiyCapacityMin xsd:double ;
+    cx:minimalStateOfHealthPhase xsd:string ;
+    cx:minimalStateOfHealthValue xsd:double ;
+    cx:productType xsd:string ;
+    cx:specificatorId xsd:string ;
+    cx:hasCurrentStateOfHealth cx:StateOfHealthRecord .
+
+# cx:electrictiyCapacityMax
+#   label: electric capacity max
+#   comment: The maximal electric capacity
+# cx:electrictiyCapacityMin
+#   label: electric capacity min
+#   comment: The minimal electric capacity
+# cx:minimalStateOfHealthPhase
+#   label: minimal State Of Health Phase
+#   comment: minimal State Of Health Phase for the battery
+# cx:minimalStateOfHealthValue
+#   label: minimalStateOfHealthValue
+#   comment: Value of the minimal state of health as percentage
+# cx:productType
+#   label: type
+#   comment: type of the battery
+# cx:specificatorId
+#   label: specificator Id
+#   comment: specificator of the minimal state of health defined by an identifier
+# cx:hasCurrentStateOfHealth
+#   label: has current state of health
+#   comment: the current state of health of the battery. The state of health is defined as the ratio of the maximum battery charge to its rated capacity

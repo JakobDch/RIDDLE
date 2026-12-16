@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: code list for Confidentiality Status (CONF_STATUS) - codelist class
+# comment: this code list provides coded information about the sensitivity and confidentiality status of the data.
+# every sdmx-code:ConfStatus is also a: skos:Concept
+sdmx-code:ConfStatus a owl:Class .

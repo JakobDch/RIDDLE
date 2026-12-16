@@ -1,0 +1,34 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Return Request
+# comment: Aspect to indicate if there is a return request for a product.
+cx:ReturnRequest a owl:Class ;
+    cx:desiredPriceCost xsd:double ;
+    cx:desiredPriceCurrency xsd:string ;
+    cx:latestReturnDate xsd:date ;
+    cx:needsReturn xsd:boolean ;
+    cx:productConditions xsd:string ;
+    cx:requestDate xsd:date ;
+    cx:returnConditions xsd:string .
+
+# cx:desiredPriceCost
+#   label: desired price cost
+# cx:desiredPriceCurrency
+#   label: desired price currency
+# cx:latestReturnDate
+#   label: latest return date
+#   comment: Describes until when the return request is valid in GMT timezone.
+# cx:needsReturn
+#   label: needs return
+#   comment: Describes the fact whether a vehicle, assembly or part needs to be returned to requestor.
+# cx:productConditions
+#   label: product conditions
+#   comment: textual description of the product conditions
+# cx:requestDate
+#   label: request date
+#   comment: Describes date when the return request was placed in GMT timezone.
+# cx:returnConditions
+#   label: return conditions
+#   comment: Describes WHY a vehicle, assembly or part needs to be returned to the requestor and under which conditions.

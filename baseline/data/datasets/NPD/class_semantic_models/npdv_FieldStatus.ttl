@@ -1,0 +1,14 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:FieldStatus is also a: n11:Entity, snap:Continuant, snap:DependentContinuant, snap:Quality, snap:SpecificallyDependentContinuant
+npdv:FieldStatus a owl:Class ;
+    npdv:dateStatusFrom xsd:date ;
+    npdv:dateStatusTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:status xsd:string ;
+    npdv:statusForField n11:Entity .

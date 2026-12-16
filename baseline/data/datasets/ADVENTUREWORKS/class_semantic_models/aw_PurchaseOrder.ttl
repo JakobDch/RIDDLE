@@ -1,0 +1,50 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Purchase order
+# comment: An order placed with a vendor. Compare IOF SCRO `PurchaseOrder` (MIT) — cited as design influence, not imported.
+aw:PurchaseOrder a owl:Class ;
+    aw:hasFreight xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasOrderDate xsd:dateTime ;
+    aw:hasRevisionNumber xsd:integer ;
+    aw:hasShipDate xsd:dateTime ;
+    aw:hasStatus xsd:integer ;
+    aw:hasStatusLabel xsd:string ;
+    aw:hasSubTotal xsd:decimal ;
+    aw:hasTaxAmount xsd:decimal ;
+    aw:hasTotalDue xsd:decimal ;
+    aw:hasEmployee aw:BusinessEntity ;
+    aw:hasShipMethod aw:ShipMethod ;
+    aw:hasVendor aw:BusinessEntity .
+
+# aw:hasFreight
+#   label: has freight
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasOrderDate
+#   label: has order date
+# aw:hasRevisionNumber
+#   label: has revision number
+#   comment: Incremental number tracking changes to an order over time.
+# aw:hasShipDate
+#   label: has ship date
+# aw:hasStatus
+#   label: has status
+#   comment: Order status code; aw:hasStatusLabel gives its meaning.
+# aw:hasStatusLabel
+#   label: has status label
+#   comment: Readable order status. Sales orders: In process, Approved, Backordered, Rejected, Shipped, Cancelled. Purchase orders: Pending, Approved, Rejected, Complete.
+# aw:hasSubTotal
+#   label: has subtotal
+# aw:hasTaxAmount
+#   label: has tax amount
+# aw:hasTotalDue
+#   label: has total due
+# aw:hasEmployee
+#   label: has employee
+# aw:hasShipMethod
+#   label: has ship method
+# aw:hasVendor
+#   label: has vendor

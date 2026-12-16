@@ -1,0 +1,24 @@
+@prefix cwdx: <https://cwd.example.org/ontology#> .
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Underwriting Assessment
+in:UnderwritingAssessment a owl:Class ;
+    cwdx:assessmentResult xsd:string ;
+    in:underwritingBeginDate xsd:date ;
+    in:underwritingEndDate xsd:date ;
+    in:hasUnderwriter in:Underwriter ;
+    in:underwritesPolicy in:Policy .
+
+# cwdx:assessmentResult
+#   label: assessment result
+#   comment: Outcome code of the underwriting assessment.
+# in:underwritingBeginDate
+#   label: Underwriting Begin Date
+# in:underwritingEndDate
+#   label: Underwriting End Date
+# in:hasUnderwriter
+#   label: has underwriter
+# in:underwritesPolicy
+#   label: underwrites policy

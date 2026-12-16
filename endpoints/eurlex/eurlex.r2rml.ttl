@@ -1,0 +1,393 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix eli:  <http://data.europa.eu/eli/ontology#> .
+@prefix elix: <http://data.europa.eu/eli/ontology-ext#> .
+
+# R2RML: eurlex (EUR-Lex/Cellar snapshot)  ->  ELI ontology (+ extension)
+# IRI strategy
+# no own namespace for works: the subjects are the real IRIs of the
+# source (column work_iri = ELI IRI such as http://data.europa.eu/eli/dir/2014/24/oj,
+# otherwise Cellar IRI; expressions = real Cellar expression IRIs). Hence
+# rr:column + rr:termType rr:IRI instead of rr:template.
+#
+# Object IRIs from EU code lists (Named Authority Tables) as rr:template:
+#   resource-type  http://publications.europa.eu/resource/authority/resource-type/{code}
+#   EuroVoc        column eurovoc_iri (real IRIs, link to ../eu_vocabularies)
+#   InForce        ELI's own individuals InForce-inForce / InForce-notInForce
+#
+# rr:datatype is explicit on all literals; language tag via
+# rr:language (rr:languageColumn would be RML).
+
+
+# 1. Legal act — legislation + other non-decision works
+<#LegalActMap>
+    rr:logicalTable [ rr:tableName "legal_act" ] ;
+    rr:subjectMap [
+        rr:column "work_iri" ; rr:termType rr:IRI ;
+        rr:class eli:LegalResource
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:id_local ;
+        rr:objectMap [ rr:column "celex" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:date_document ;
+        rr:objectMap [ rr:column "date_document" ; rr:datatype xsd:date ]
+    ] .
+
+# Cellar work IRI of acts identified by an ELI IRI. For all
+# other works the subject IRI is the Cellar IRI itself. legal_act.eli_iri
+# (equal to work_iri where present) and is_seed (selection flag of the
+# snapshot: one of the six TED legal bases) are deliberately unmapped, as is
+# case_law.cellar_iri (equal to work_iri).
+<#LegalActCellarMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT work_iri, cellar_iri FROM legal_act WHERE cellar_iri <> work_iri
+    """ ] ;
+    rr:subjectMap [ rr:column "work_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:cellarIri ;
+        rr:objectMap [ rr:column "cellar_iri" ; rr:datatype xsd:anyURI ]
+    ] .
+
+# type_document against the official resource-type authority table
+<#LegalActTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT work_iri, resource_type FROM legal_act
+        WHERE resource_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:column "work_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:type_document ;
+        rr:objectMap [
+            rr:template "http://publications.europa.eu/resource/authority/resource-type/{resource_type}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# in_force onto the ELI individuals InForce-inForce / InForce-notInForce
+<#LegalActInForceMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT work_iri,
+               CASE WHEN in_force THEN 'InForce-inForce'
+                    ELSE 'InForce-notInForce' END AS inforce_ind
+        FROM legal_act WHERE in_force IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:column "work_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:in_force ;
+        rr:objectMap [
+            rr:template "http://data.europa.eu/eli/ontology#{inforce_ind}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 2. Case law — CJEU decisions (ECLI), class from the extension
+<#CaseLawMap>
+    rr:logicalTable [ rr:tableName "case_law" ] ;
+    rr:subjectMap [
+        rr:column "work_iri" ; rr:termType rr:IRI ;
+        rr:class elix:CaseLaw
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:ecli ;
+        rr:objectMap [ rr:column "ecli" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:id_local ;
+        rr:objectMap [ rr:column "celex" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:date_document ;
+        rr:objectMap [ rr:column "date_document" ; rr:datatype xsd:date ]
+    ] .
+
+<#CaseLawTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT work_iri, resource_type FROM case_law
+        WHERE resource_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:column "work_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:type_document ;
+        rr:objectMap [
+            rr:template "http://publications.europa.eu/resource/authority/resource-type/{resource_type}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 3. Expression — English FRBR expression, carries the title
+<#ExpressionMap>
+    rr:logicalTable [ rr:tableName "expression" ] ;
+    rr:subjectMap [
+        rr:column "expr_iri" ; rr:termType rr:IRI ;
+        rr:class eli:LegalExpression
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:title ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:language ;
+        rr:objectMap [
+            rr:constant <http://publications.europa.eu/resource/authority/language/ENG>
+        ]
+    ] .
+
+<#WorkRealizedByMap>
+    rr:logicalTable [ rr:tableName "expression" ] ;
+    rr:subjectMap [ rr:column "work_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:is_realized_by ;
+        rr:objectMap [ rr:column "expr_iri" ; rr:termType rr:IRI ]
+    ] .
+
+
+# 4. Citation network
+<#ActCitesActMap>
+    rr:logicalTable [ rr:tableName "work_cites_work" ] ;
+    rr:subjectMap [ rr:column "citing_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:cites ;
+        rr:objectMap [ rr:column "cited_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#CaseCitesActMap>
+    rr:logicalTable [ rr:tableName "case_cites_act" ] ;
+    rr:subjectMap [ rr:column "case_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:cites ;
+        rr:objectMap [ rr:column "act_iri" ; rr:termType rr:IRI ]
+    ] .
+
+
+# 5. Typed legal relations — one TMap per ELI property
+<#ActAmendsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'amends'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:amends ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActRepealsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'repeals'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:repeals ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActImplicitlyRepealsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'implicitly_repeals'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:implicitly_repeals ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActBasedOnMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'based_on'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:based_on ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+# Further Cellar relation types. Kinds of change are
+# subproperties of eli:changes in the extension; the procedural relations
+# (adopts, proposes_to_amend, opinions, influences) have no ELI superproperty.
+<#ActReplacesMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'replaces'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:replaces ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActDerogatesMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'derogates'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:derogates ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActDoesDeletionOfMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'does_deletion_of'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:does_deletion_of ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActDoesInsertionOfMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'does_insertion_of'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:does_insertion_of ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActDoesReplacementOfMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'does_replacement_of'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:does_replacement_of ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActDoesRepealOfMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'does_repeal_of'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:does_repeal_of ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActAdoptsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'adopts'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:adopts ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActProposesToAmendMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'proposes_to_amend'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:proposes_to_amend ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActContainsEpOpinionOnMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'contains_ep_opinion_on'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:contains_ep_opinion_on ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActContainsCorOpinionOnMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'contains_cor_opinion_on'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:contains_cor_opinion_on ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActContainsEescOpinionOnMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'contains_eesc_opinion_on'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:contains_eesc_opinion_on ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#ActInfluencesMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT source_iri, target_iri FROM act_relation
+        WHERE rel_type = 'influences'
+    """ ] ;
+    rr:subjectMap [ rr:column "source_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate elix:influences ;
+        rr:objectMap [ rr:column "target_iri" ; rr:termType rr:IRI ]
+    ] .
+
+
+# 5b. Outside works — the other end of a typed relation, outside the extract
+# Identifier, CELEX and English title only. Deliberately not typed
+# eli:LegalResource and without eli:type_document (whose ELI domain is
+# eli:LegalResource), date or in-force status: class, type and date counts
+# stay counts over the 1,887 works of the extract. Their expressions are not
+# typed eli:LegalExpression for the same reason. outside_work.resource_type and
+# cellar_iri stay unmapped (elix:cellarIri has the domain eli:LegalResource).
+<#OutsideWorkMap>
+    rr:logicalTable [ rr:tableName "outside_work" ] ;
+    rr:subjectMap [
+        rr:column "work_iri" ; rr:termType rr:IRI ;
+        rr:class elix:ReferencedLegalResource
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:id_local ;
+        rr:objectMap [ rr:column "celex" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:is_realized_by ;
+        rr:objectMap [ rr:column "expr_iri" ; rr:termType rr:IRI ]
+    ] .
+
+<#OutsideExpressionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT expr_iri, title FROM outside_work WHERE expr_iri IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:column "expr_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:title ;
+        rr:objectMap [ rr:column "title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:language ;
+        rr:objectMap [
+            rr:constant <http://publications.europa.eu/resource/authority/language/ENG>
+        ]
+    ] .
+
+
+# 6. EUROVOC — links to ../eu_vocabularies
+<#ActEurovocMap>
+    rr:logicalTable [ rr:tableName "act_eurovoc" ] ;
+    rr:subjectMap [ rr:column "work_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate eli:is_about ;
+        rr:objectMap [ rr:column "eurovoc_iri" ; rr:termType rr:IRI ]
+    ] .

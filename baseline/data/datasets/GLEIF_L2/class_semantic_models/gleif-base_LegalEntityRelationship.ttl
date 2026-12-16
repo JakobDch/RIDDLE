@@ -1,0 +1,60 @@
+@prefix gleif-L2: <https://www.gleif.org/ontology/L2/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-l2ext: <https://www.gleif.org/ontology/L2-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: legal entity relationship
+# comment: abstract superclass to represent a reified directed relationship
+gleif-base:LegalEntityRelationship a owl:Class ;
+    gleif-base:isQuantifiedBy xsd:decimal ;
+    gleif-l2ext:hasMeasurementMethod xsd:string ;
+    gleif-l2ext:hasQuantifierUnits xsd:string ;
+    gleif-l2ext:hasRelationshipTypeCode xsd:string ;
+    rdfs:label xsd:string ;
+    gleif-L2:hasAccountingStandard gleif-L2:AccountingStandard ;
+    gleif-L2:hasChild gleif-base:Entity ;
+    gleif-L2:hasParent gleif-base:Entity ;
+    gleif-L2:hasRelationshipPeriod gleif-base:Period ;
+    gleif-L2:hasRelationshipStatus gleif-L2:RelationshipStatus ;
+    gleif-base:hasSource gleif-base:Entity ;
+    gleif-base:hasTarget gleif-base:Entity ;
+    gleif-base:isQualifiedBy gleif-L2:AccountingStandard .
+
+# gleif-base:isQuantifiedBy
+#   label: is quantified by
+#   comment: Any additional quantitative properties that help to categorize the relationship.
+# gleif-l2ext:hasMeasurementMethod
+#   label: has measurement method
+#   comment: Measurement method of the ownership interest, so far ACCOUNTING_CONSOLIDATION.
+# gleif-l2ext:hasQuantifierUnits
+#   label: has quantifier units
+#   comment: Unit of the ownership figure, so far exclusively PERCENTAGE; the ontology has isQuantifiedBy (xsd:decimal) but no separate unit property.
+# gleif-l2ext:hasRelationshipTypeCode
+#   label: has relationship type code
+#   comment: The raw CDF relationship type code: IS_DIRECTLY_CONSOLIDATED_BY, IS_ULTIMATELY_CONSOLIDATED_BY, IS_INTERNATIONAL_BRANCH_OF, IS_FUND-MANAGED_BY, IS_SUBFUND_OF, or IS_FEEDER_TO; complements the class-based modelling.
+# gleif-L2:hasAccountingStandard
+#   label: has accounting standard
+#   comment: The accounting standard applied to determine the definition of e.g. ultimate or direct accounting consolidating parent for the relationship. The relevant accounting standard is that applicable to the 'parent' entity.
+# gleif-L2:hasChild
+#   label: has child
+#   comment: The entity that plays the child role.
+# gleif-L2:hasParent
+#   label: has parent
+#   comment: The entity that plays the parent role.
+# gleif-L2:hasRelationshipPeriod
+#   label: has relationship period
+#   comment: The dates in this instance of Period indicate the duration of validity of the relationship itself, as distinct from any administrative or reporting aspects.
+# gleif-L2:hasRelationshipStatus
+#   label: has relationship status
+#   comment: Indicates the status of the relationship (i.e., active, inactive).
+# gleif-base:hasSource
+#   label: has source
+#   comment: The entity that is the source of the directed relationship.
+# gleif-base:hasTarget
+#   label: has target
+#   comment: The entity that plays the target of the directed relationship.
+# gleif-base:isQualifiedBy
+#   label: is qualified by
+#   comment: Any additional qualitative properties that help to categorize the relationship.

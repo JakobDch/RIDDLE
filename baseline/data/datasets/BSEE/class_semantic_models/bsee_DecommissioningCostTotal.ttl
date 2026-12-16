@@ -1,0 +1,43 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: decommissioning cost total
+# comment: Total decommissioning cost of one kind of item (wells, platforms, platform site clearance or pipelines, installed or proposed) under one authorization, with the number of items it covers.
+bsee:DecommissioningCostTotal a owl:Class ;
+    bsee:authorizationNumber xsd:string ;
+    bsee:authorizationType xsd:string ;
+    bsee:costItemType xsd:string ;
+    bsee:itemCount xsd:integer ;
+    bsee:totalCostDeterministic xsd:double ;
+    bsee:totalCostP50 xsd:double ;
+    bsee:totalCostP70 xsd:double ;
+    bsee:totalCostP90 xsd:double ;
+    bsee:onLease bsee:Lease .
+
+# bsee:authorizationNumber
+#   label: authorization number
+#   comment: Number of the lease, right-of-use and easement, or right-of-way under which the decommissioning obligation is held.
+# bsee:authorizationType
+#   label: authorization type
+#   comment: Kind of authorization under which the decommissioning obligation is held: "lease", "right-of-use and easement" or "right-of-way".
+# bsee:costItemType
+#   label: cost item type
+#   comment: Kind of item the total covers, as written in the source, e.g. "Wells Decom Cost", "Platforms Site Clear Cost", "Pipelines (Proposed) Decom Cost".
+# bsee:itemCount
+#   label: number of items
+# bsee:totalCostDeterministic
+#   label: total cost (deterministic)
+#   comment: Sum of the deterministic decommissioning cost estimates of the items, in US dollars.
+# bsee:totalCostP50
+#   label: total cost (P50)
+#   comment: Sum of the P50 decommissioning costs of the items, in US dollars.
+# bsee:totalCostP70
+#   label: total cost (P70)
+#   comment: Sum of the P70 decommissioning costs of the items, in US dollars.
+# bsee:totalCostP90
+#   label: total cost (P90)
+#   comment: Sum of the P90 decommissioning costs of the items, in US dollars.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

@@ -1,0 +1,21 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Invoice line
+# comment: One track on an invoice, with unit price and quantity.
+ch:InvoiceLine a owl:Class ;
+    ch:hasQuantity xsd:integer ;
+    ch:hasUnitPrice xsd:decimal ;
+    ch:belongsToInvoice ch:Invoice ;
+    ch:hasTrack ch:Track .
+
+# ch:hasQuantity
+#   label: has quantity
+# ch:hasUnitPrice
+#   label: has unit price
+# ch:belongsToInvoice
+#   label: belongs to invoice
+# ch:hasTrack
+#   label: has track
+#   comment: Declared without an rdfs:domain because both InvoiceLine and Playlist reference tracks.

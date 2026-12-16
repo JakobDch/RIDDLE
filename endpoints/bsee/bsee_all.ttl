@@ -1,0 +1,1078 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# BSEE / US OCS — ontology for the US offshore domain data
+# modelling approach: npd-v2 is reused only where the terms are semantically
+# equivalent (Wellbore, Pipeline, Company). For everything else a custom term
+# is used deliberately — because the US model is legally structured differently:
+#
+#   Lease != Licence. A licence (npd/nsta) permits exploration and
+#   production in an area; a lease is a lease contract with
+#   a royalty obligation and ownership shares. Modelling both as npdv:ProductionLicence
+#   would be a false equation — and would define away the
+#   alignment task that the dataset provides.
+#
+# The dataset is deliberately not linked to npd/nsta by identifier
+# (different region, no shared key). Matching works via
+# corporate brands; measured 13 % against npd, 32 % against nsta.
+# Non-linkable sources of the same domain force semantic alignment instead of
+# key joins.
+
+<https://www.data.bsee.gov/ontology/ocs>
+    a owl:Ontology ;
+    dct:title "US OCS Offshore Petroleum Ontology (BSEE)"@en ;
+    dct:description """Vocabulary for the raw data of the Bureau of Safety and
+        Environmental Enforcement. Models lease instead of licence, API numbers
+        instead of opaque IDs, production at lease and platform level, and
+        decommissioning costs as a percentile distribution."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <http://sws.ifi.uio.no/vocab/npd-v2> ;
+    owl:versionInfo "1.0 (2026-07-28)" .
+
+# 1. Classes
+
+bsee:Borehole a owl:Class ;
+    rdfs:subClassOf npdv:Wellbore ;
+    rdfs:label "OCS borehole"@en ;
+    rdfs:comment """A borehole on the US outer continental shelf. Its key API_WELL_NUMBER is hierarchically encoded (state or region, county or OCS area, sequential number)."""@en .
+
+bsee:Lease a owl:Class ;
+    rdfs:label "OCS lease"@en ;
+    rdfs:comment """A lease contract over an OCS block, a private-law contract with a royalty obligation and tradeable ownership shares."""@en .
+
+bsee:LeaseBlock a owl:Class ;
+    rdfs:label "lease area block"@en ;
+    rdfs:comment "Area/block grid (AREA_CODE + BLOCK_NUM)."@en .
+
+bsee:LeaseOwnership a owl:Class ;
+    rdfs:label "lease ownership interest"@en ;
+    rdfs:comment """An ownership interest in a lease, normalised with a percentage and a validity period."""@en .
+
+bsee:Assignment a owl:Class ;
+    rdfs:label "lease assignment"@en ;
+    rdfs:comment "Transfer of a lease (assignor -> assignee)."@en .
+
+bsee:LeaseProductionRecord a owl:Class ;
+    rdfs:label "monthly lease production record"@en ;
+    rdfs:comment """Production recorded at LEASE level."""@en .
+
+bsee:PlatformProductionRecord a owl:Class ;
+    rdfs:label "platform production record"@en ;
+    rdfs:comment """Production recorded per platform and day, a third aggregation level."""@en .
+
+bsee:Platform a owl:Class ;
+    rdfs:subClassOf npdv:Facility ;
+    rdfs:label "offshore platform structure"@en .
+
+bsee:PipelineSegment a owl:Class ;
+    rdfs:subClassOf npdv:Pipeline ;
+    rdfs:label "pipeline segment"@en .
+
+bsee:Company a owl:Class ;
+    rdfs:subClassOf npdv:Company ;
+    rdfs:label "OCS operator company"@en ;
+    rdfs:comment """A company. The source carries a genuine key (MMS_COMPANY_NUM) and in some cases a DUNS number. Its label is the current name; earlier names are bsee:CompanyNameRecord entries."""@en .
+
+bsee:CompanyNameRecord a owl:Class ;
+    rdfs:label "company name record"@en ;
+    rdfs:comment """One name under which a company was registered, with the period in which the name was valid. A renamed company has one record per name."""@en .
+
+bsee:Incident a owl:Class ;
+    rdfs:label "incident investigation"@en ;
+    rdfs:comment """A safety incident."""@en .
+
+# Decommissioning: the aspect npd lacks entirely
+
+bsee:DecommissioningCostEstimate a owl:Class ;
+    rdfs:label "decommissioning cost estimate"@en ;
+    rdfs:comment """Decommissioning cost estimate. Costs are given as P50/P70/P90 percentiles of a cost distribution and, for some items, as a deterministic value, rather than as a single value."""@en .
+
+bsee:WellDecommissioningCost a owl:Class ;
+    rdfs:subClassOf bsee:DecommissioningCostEstimate ;
+    rdfs:label "well decommissioning cost"@en ;
+    rdfs:comment """Estimated cost of permanently plugging and abandoning one drilled or proposed well."""@en .
+
+bsee:PlatformDecommissioningCost a owl:Class ;
+    rdfs:subClassOf bsee:DecommissioningCostEstimate ;
+    rdfs:label "platform decommissioning cost"@en ;
+    rdfs:comment """Estimated cost of decommissioning one installed or proposed platform structure under one authorization (lease, right-of-use and easement, or right-of-way), split into platform removal and site clearance. A structure covered by more than one authorization has one record per authorization, each carrying the same estimate."""@en .
+
+bsee:DecommissioningSummary a owl:Class ;
+    rdfs:subClassOf bsee:DecommissioningCostEstimate ;
+    rdfs:label "decommissioning summary"@en ;
+    rdfs:comment """Overview of the decommissioning estimate for one authorization (a lease, a pipeline right-of-way, or a right-of-use and easement): counts of installed and proposed wells, platforms, site clearances and pipelines that carry a decommissioning obligation under it."""@en .
+
+bsee:LeaseDecommissioningSummary a owl:Class ;
+    rdfs:subClassOf bsee:DecommissioningSummary ;
+    rdfs:label "lease decommissioning summary"@en ;
+    rdfs:comment """Decommissioning summary for a lease."""@en .
+
+# -----------------------------------------------------------------------------
+# 2. OBJECT PROPERTIES
+# -----------------------------------------------------------------------------
+# Properties that occur on several classes DELIBERATELY get NO
+# rdfs:domain (multiple domains are read as a conjunction).
+
+bsee:onLease a owl:ObjectProperty ;
+    rdfs:range bsee:Lease ;
+    rdfs:label "on lease"@en ;
+    rdfs:comment """Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies."""@en .
+
+bsee:operatedBy a owl:ObjectProperty ;
+    rdfs:range bsee:Company ;
+    rdfs:label "operated by"@en .
+
+bsee:hasOwnership a owl:ObjectProperty ;
+    rdfs:range bsee:LeaseOwnership ;
+    rdfs:label "has ownership interest"@en .
+
+bsee:ownershipHolder a owl:ObjectProperty ;
+    rdfs:domain bsee:LeaseOwnership ;
+    rdfs:range bsee:Company ;
+    rdfs:label "ownership holder"@en .
+
+# Assignor/assignee exist in the source only as plain-text names (no FK
+# to bsee_company). Hence DatatypeProperty instead of ObjectProperty — otherwise
+# the ontology would not be compatible with the mapping
+# (MappingOntologyMismatch). The name binding is a property of the source.
+bsee:assignor a owl:DatatypeProperty ;
+    rdfs:domain bsee:Assignment ; rdfs:range xsd:string ;
+    rdfs:label "assignor name"@en ; skos:notation "ASSIGNOR_NAME" .
+bsee:assignee a owl:DatatypeProperty ;
+    rdfs:domain bsee:Assignment ; rdfs:range xsd:string ;
+    rdfs:label "assignee name"@en ; skos:notation "ASSIGNEE_NAME" .
+
+bsee:decommissioningCostOf a owl:ObjectProperty ;
+    rdfs:label "decommissioning cost of"@en ;
+    rdfs:comment """Links a cost record to the borehole or platform whose decommissioning it estimates."""@en .
+
+bsee:surfaceLease a owl:ObjectProperty ;
+    rdfs:range bsee:Lease ;
+    rdfs:label "surface lease"@en ;
+    rdfs:comment """Lease on which the surface location of a well lies. bsee:onLease on boreholes and well cost records refers to the lease of the bottom-hole location."""@en ;
+    skos:notation "SURF_LEASE_NUM" .
+
+bsee:atPlatform a owl:ObjectProperty ;
+    rdfs:range bsee:Platform ; rdfs:label "at platform"@en .
+
+# 3. Datatype properties
+
+bsee:apiWellNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "API well number"@en ;
+    rdfs:comment "Hierarchically encoded — unlike npd's opaque NPDID."@en ;
+    skos:notation "API_WELL_NUMBER" .
+
+bsee:leaseNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "lease number"@en ; skos:notation "LEASE_NUMBER" .
+bsee:leaseStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "lease status"@en ; skos:notation "LEASE_STATUS_CD" .
+bsee:areaCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "OCS area code"@en ; skos:notation "AREA_CODE" .
+bsee:blockNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "OCS block number"@en ; skos:notation "BLOCK_NUM" .
+bsee:regionCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "OCS region code"@en ; skos:notation "REGION_CODE" .
+bsee:wellTypeCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "well type code"@en ;
+    rdfs:comment "D=Development, E=Exploration, C, R, S, N, O."@en ;
+    skos:notation "WELL_TYPE_CODE" .
+bsee:boreholeStatus a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "borehole status code"@en ;
+    rdfs:comment "PA=Plugged&Abandoned, ST=Sidetrack, COM=Completed, TA, CNL ..."@en ;
+    skos:notation "BOREHOLE_STAT_CD" .
+bsee:mmsCompanyNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "MMS company number"@en ;
+    skos:notation "MMS_COMPANY_NUM" .
+bsee:dunsNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "DUNS number"@en ;
+    rdfs:comment """DUNS number, a candidate bridge to company registers."""@en ;
+    skos:notation "DUNS_NUMBER" .
+bsee:assignmentPercentage a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseOwnership ; rdfs:range xsd:double ;
+    rdfs:label "assignment percentage"@en ; skos:notation "ASSIGNMENT_PCT" .
+bsee:isActive a owl:DatatypeProperty ;
+    rdfs:range xsd:boolean ; rdfs:label "is active company"@en .
+
+# Production volumes (lease level, monthly)
+bsee:leaseOilProduction a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "lease oil production"@en ;
+    skos:notation "LEASE_OIL_PROD" .
+bsee:leaseGasWellGasProduction a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "lease gas-well gas production"@en ;
+    skos:notation "LEASE_GWG_PROD" .
+bsee:leaseWaterProduction a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "lease water production"@en ;
+    skos:notation "LEASE_WTR_PROD" .
+bsee:productionYear a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "production year"@en ; skos:notation "PROD_YEAR" .
+bsee:productionMonth a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "production month"@en ; skos:notation "PROD_MONTH" .
+
+# Production rates (platform level, daily — different reference quantity!)
+bsee:barrelsOilPerDay a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "barrels of oil per day"@en ;
+    rdfs:comment """A rate (barrels of oil per day), not a quantity, and therefore not directly comparable to monthly volumes."""@en ;
+    skos:notation "BOPD" .
+bsee:mcfGasPerDay a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "Mcf gas per day"@en ; skos:notation "MCFPD" .
+bsee:barrelsOilEquivalentPerDay a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; rdfs:label "barrels of oil equivalent per day"@en ;
+    skos:notation "BOEPD" .
+bsee:producingWells a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "number of producing wells"@en ;
+    skos:notation "PRODUCING_WELLS" .
+
+# Decommissioning costs
+# Costs are estimated in US dollars either probabilistically (P50/P70/P90:
+# the actual cost stays below the value with 50/70/90 % probability) or
+# deterministically. The total estimate of an item is its deterministic value
+# plus the chosen percentile value.
+bsee:decommissioningCost a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "decommissioning cost"@en ;
+    rdfs:comment """The generic decommissioning cost in US dollars; values are recorded only via its percentile and deterministic subproperties for wells and platforms."""@en .
+
+# Wells: permanent plugging and abandonment
+bsee:decommissioningCostP50 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:WellDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "well decommissioning cost (P50)"@en ;
+    rdfs:comment """Well plugging and abandonment cost in US dollars that the actual cost stays below with 50 % probability."""@en ;
+    skos:notation "WELL_INST_DCOM_P50" .
+bsee:decommissioningCostP70 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:WellDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "well decommissioning cost (P70)"@en ;
+    rdfs:comment """Well plugging and abandonment cost in US dollars that the actual cost stays below with 70 % probability."""@en ;
+    skos:notation "WELL_INST_DCOM_P70" .
+bsee:decommissioningCostP90 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:WellDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "well decommissioning cost (P90)"@en ;
+    rdfs:comment """Well plugging and abandonment cost in US dollars that the actual cost stays below with 90 % probability."""@en ;
+    skos:notation "WELL_INST_DCOM_P90" .
+bsee:decommissioningCostDeterministic a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:WellDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "well decommissioning cost (deterministic)"@en ;
+    rdfs:comment """Deterministic well plugging and abandonment cost estimate in US dollars, given in addition to or instead of the percentile values."""@en ;
+    skos:notation "WELL_INST_DCOM_INDTR" .
+
+# Platforms: removal of the structure
+bsee:removalCostP50 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "platform removal cost (P50)"@en ;
+    rdfs:comment """Platform removal cost in US dollars that the actual cost stays below with 50 % probability."""@en ;
+    skos:notation "PLT_REMOVAL_DCOM_P50" .
+bsee:removalCostP70 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "platform removal cost (P70)"@en ;
+    rdfs:comment """Platform removal cost in US dollars that the actual cost stays below with 70 % probability."""@en ;
+    skos:notation "PLT_REMOVAL_DCOM_P70" .
+bsee:removalCostP90 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "platform removal cost (P90)"@en ;
+    rdfs:comment """Platform removal cost in US dollars that the actual cost stays below with 90 % probability."""@en ;
+    skos:notation "PLT_REMOVAL_DCOM_P90" .
+bsee:removalCostDeterministic a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "platform removal cost (deterministic)"@en ;
+    rdfs:comment """Deterministic platform removal cost estimate in US dollars, given in addition to or instead of the percentile values."""@en ;
+    skos:notation "PLT_REMOVAL_DCOM_INDTR" .
+
+# Platforms: clearance of the site after removal
+bsee:siteClearanceCostP50 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "site clearance cost (P50)"@en ;
+    rdfs:comment """Cost in US dollars of clearing the seabed site of a platform that the actual cost stays below with 50 % probability."""@en ;
+    skos:notation "PLT_SITE_CLRNC_DCOM_P50" .
+bsee:siteClearanceCostP70 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "site clearance cost (P70)"@en ;
+    rdfs:comment """Cost in US dollars of clearing the seabed site of a platform that the actual cost stays below with 70 % probability."""@en ;
+    skos:notation "PLT_SITE_CLRNC_DCOM_P70" .
+bsee:siteClearanceCostP90 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "site clearance cost (P90)"@en ;
+    rdfs:comment """Cost in US dollars of clearing the seabed site of a platform that the actual cost stays below with 90 % probability."""@en ;
+    skos:notation "PLT_SITE_CLRNC_DCOM_P90" .
+bsee:siteClearanceCostDeterministic a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PlatformDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "site clearance cost (deterministic)"@en ;
+    rdfs:comment """Deterministic site clearance cost estimate in US dollars, given in addition to or instead of the percentile values."""@en ;
+    skos:notation "PLT_SITE_CLRNC_DCOM_INDTR" .
+
+# Descriptive attributes of decommissioning records
+bsee:estimateBasis a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "estimate basis"@en ;
+    rdfs:comment """Whether the estimated item already exists ("installed": a drilled well or an installed platform) or is only planned ("proposed")."""@en .
+bsee:authorizationType a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "authorization type"@en ;
+    rdfs:comment """Kind of authorization under which the decommissioning obligation is held: "lease", "right-of-use and easement" or "right-of-way"."""@en ;
+    skos:notation "AUTH_TYPE_CODE" .
+bsee:authorizationNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "authorization number"@en ;
+    rdfs:comment """Number of the lease, right-of-use and easement, or right-of-way under which the decommissioning obligation is held."""@en ;
+    skos:notation "AUTH_NUMBER" .
+bsee:effectiveDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "effective date"@en ;
+    rdfs:comment """Date from which a record takes effect, such as a cost estimate or a lease ownership interest."""@en ;
+    skos:notation "EFFECTIVE_DATE" .
+bsee:updatedDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:date ;
+    rdfs:label "estimate update date"@en ;
+    rdfs:comment """Date on which the decommissioning estimate of the authorization was last updated."""@en ;
+    skos:notation "UPDATED_DATE" .
+bsee:costsAdjusted a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:boolean ;
+    rdfs:label "costs adjusted by technical assessment"@en ;
+    rdfs:comment """Whether the site clearance, platform removal and well plugging costs under the authorization were modified by the regulator's technical assessment."""@en ;
+    skos:notation "PA_ADJUSTMENT_FL" .
+bsee:blockMaximumWaterDepth a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    qudt:hasUnit unit:M ;
+    rdfs:label "block maximum water depth (m)"@en ;
+    rdfs:comment """Greatest vertical distance from mean sea level to the sea floor within the lease block, in metres."""@en ;
+    skos:notation "BLK_MAX_WTR_DPTH" .
+
+# Lease-level counts of items with a decommissioning obligation
+bsee:installedWellCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of drilled wells to decommission"@en ;
+    skos:notation "WELL_INST_DCOM_COUNT" .
+bsee:proposedWellCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of proposed wells to decommission"@en ;
+    skos:notation "WELL_PRP_DCOM_COUNT" .
+bsee:installedPlatformCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of installed platforms to remove"@en ;
+    skos:notation "PTFRM_INST_DCOM_COUNT" .
+bsee:proposedPlatformCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of proposed platforms to remove"@en ;
+    skos:notation "PTFRM_PRP_DCOM_COUNT" .
+bsee:installedSiteClearanceCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of site clearances for installed platforms"@en ;
+    skos:notation "PTFRM_INST_SITE_CLRNCE_COUNT" .
+bsee:proposedSiteClearanceCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of site clearances for proposed platforms"@en ;
+    skos:notation "PTFRM_PRP_SITE_CLRNCE_COUNT" .
+bsee:installedPipelineCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of installed pipelines to decommission"@en ;
+    skos:notation "PPL_INST_DCOM_COUNT" .
+bsee:proposedPipelineCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningSummary ; rdfs:range xsd:integer ;
+    rdfs:label "number of proposed pipelines to decommission"@en ;
+    skos:notation "PPL_PRP_DCOM_COUNT" .
+
+# Depths / dates
+bsee:totalMeasuredDepth a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "total measured depth (ft)"@en ;
+    rdfs:comment """Total measured depth, given in feet only."""@en ;
+    skos:notation "BH_TOTAL_MD" .
+bsee:waterDepth a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "water depth (ft)"@en ; skos:notation "WATER_DEPTH" .
+bsee:spudDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ; rdfs:label "spud date"@en ; skos:notation "WELL_SPUD_DATE" .
+bsee:installDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ; rdfs:label "installation date"@en ; skos:notation "INSTALL_DATE" .
+bsee:removalDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ; rdfs:label "removal date"@en ;
+    rdfs:comment """Date the structure was removed; the decommissioning anchor date."""@en ;
+    skos:notation "REMOVAL_DATE" .
+bsee:accidentType a owl:DatatypeProperty ;
+    rdfs:domain bsee:Incident ; rdfs:range xsd:string ;
+    rdfs:label "accident type"@en ; skos:notation "ACCIDENT_TYPE" .
+bsee:dateOccurred a owl:DatatypeProperty ;
+    rdfs:domain bsee:Incident ; rdfs:range xsd:date ;
+    rdfs:label "date occurred"@en ; skos:notation "DATE_OCCURRED" .
+
+# 4. Further attributes by record type
+
+# Shared attributes
+bsee:operatorName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "operator name"@en ;
+    rdfs:comment """Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name."""@en .
+bsee:approvalDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "approval date"@en ;
+    rdfs:comment """Date on which the regulator approved the application, assignment or permit."""@en ;
+    skos:notation "APPROVED_DATE" .
+bsee:latitude a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "latitude"@en ;
+    rdfs:comment """Latitude in decimal degrees."""@en ;
+    skos:notation "LATITUDE" .
+bsee:longitude a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "longitude"@en ;
+    rdfs:comment """Longitude in decimal degrees."""@en ;
+    skos:notation "LONGITUDE" .
+
+# Companies
+bsee:qualificationDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:date ;
+    rdfs:label "qualification date"@en ;
+    rdfs:comment """Date from which the company is qualified to do business with the regulator on the OCS (the start of its earliest name record)."""@en ;
+    skos:notation "MMS_START_DATE" .
+bsee:qualificationEndDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:date ;
+    rdfs:label "qualification end date"@en ;
+    rdfs:comment """Date on which the qualification of the company ended."""@en ;
+    skos:notation "MMS_TERM_DATE" .
+bsee:terminationCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "termination code"@en ;
+    rdfs:comment """Code for the reason the company ended its qualification."""@en ;
+    skos:notation "TERMINATION_CODE" .
+bsee:terminationEffectiveDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:date ;
+    rdfs:label "termination action effective date"@en ;
+    skos:notation "TERM_ACTN_EFF_DT" .
+bsee:nameRecordOf a owl:ObjectProperty ;
+    rdfs:domain bsee:CompanyNameRecord ; rdfs:range bsee:Company ;
+    rdfs:label "name record of"@en .
+bsee:recordedName a owl:DatatypeProperty ;
+    rdfs:domain bsee:CompanyNameRecord ; rdfs:range xsd:string ;
+    rdfs:label "recorded name"@en ;
+    rdfs:comment """The company name valid in this record's period."""@en ;
+    skos:notation "BUS_ASC_NAME" .
+bsee:nameValidFrom a owl:DatatypeProperty ;
+    rdfs:domain bsee:CompanyNameRecord ; rdfs:range xsd:date ;
+    rdfs:label "name valid from"@en ;
+    skos:notation "MMS_START_DATE" .
+bsee:nameValidUntil a owl:DatatypeProperty ;
+    rdfs:domain bsee:CompanyNameRecord ; rdfs:range xsd:date ;
+    rdfs:label "name valid until"@en ;
+    rdfs:comment """Date on which the name stopped being valid; absent for the current name."""@en ;
+    skos:notation "MMS_TERM_DATE" .
+bsee:nameEndCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:CompanyNameRecord ; rdfs:range xsd:string ;
+    rdfs:label "name end code"@en ;
+    rdfs:comment """Source code recorded when the name stopped being valid (C marks a change of name)."""@en ;
+    skos:notation "TERMINATION_CODE" .
+bsee:qualifiedInRegion a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "qualified in OCS region"@en ;
+    rdfs:comment """Code of an OCS region in which the company is qualified, using the same codes as bsee:regionCode (G = Gulf, P = Pacific, Y = Alaska, A = Atlantic)."""@en .
+bsee:streetAddress a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "street address"@en ; skos:notation "LINE_1_ADDRESS" .
+bsee:streetAddressLine2 a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "street address, second line"@en ; skos:notation "LINE_2_ADDRESS" .
+bsee:city a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "city"@en ; skos:notation "CITY_NAME" .
+bsee:stateCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "state code"@en ;
+    rdfs:comment """Postal abbreviation of the US state of the company address."""@en ;
+    skos:notation "POSTAL_ST_CODE" .
+bsee:postalCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "postal code"@en ; skos:notation "ZIP_CODE" .
+bsee:country a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "country"@en ; skos:notation "COUNTRY_NAME" .
+
+# Boreholes
+bsee:wellNameSuffix a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "well name suffix"@en ;
+    rdfs:comment """Extension of the well name that counts the sidetracks (ST) and bypasses (BP) drilled from the original wellbore. Occurs on boreholes and drilling permit records."""@en ;
+    skos:notation "WELL_NAME_SUFFIX" .
+bsee:totalDepthDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:date ;
+    rdfs:label "total depth date"@en ;
+    rdfs:comment """Date on which drilling reached the final total depth."""@en ;
+    skos:notation "TOTAL_DEPTH_DATE" .
+bsee:boreholeStatusDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:date ;
+    rdfs:label "borehole status date"@en ;
+    rdfs:comment """Date from which the current borehole status applies."""@en ;
+    skos:notation "BOREHOLE_STAT_DT" .
+bsee:casingCutCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:string ;
+    rdfs:label "casing cut method code"@en ;
+    rdfs:comment """Code for the method used to cut the well casing."""@en ;
+    skos:notation "CASING_CUT_CODE" .
+bsee:underwaterCompletionStubCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:string ;
+    rdfs:label "underwater completion stub code"@en ;
+    rdfs:comment """Code for the type of equipment installed on the underwater completion stub."""@en ;
+    skos:notation "UNDWTR_COMP_STUB" .
+bsee:trueVerticalDepth a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "true vertical depth (ft)"@en ;
+    rdfs:comment """Vertical distance from the rig kelly bushing to the deepest point of the well, in feet."""@en ;
+    skos:notation "WELL_BORE_TVD" .
+bsee:subseaTrueVerticalDepth a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "subsea true vertical depth (ft)"@en ;
+    rdfs:comment """True vertical depth of the deepest point of the borehole below mean sea level, in feet."""@en ;
+    skos:notation "WELL_TD_SS" .
+bsee:kellyBushingElevation a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "kelly bushing elevation (ft)"@en ;
+    rdfs:comment """Height of the rig kelly bushing above mean sea level, in feet."""@en ;
+    skos:notation "RKB_ELEVATION" .
+bsee:kickoffMeasuredDepth a owl:DatatypeProperty ;
+    rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "kickoff measured depth (ft)"@en ;
+    rdfs:comment """Measured depth at which a sidetrack or bypass borehole leaves (or is planned to leave) the original borehole, in feet. Occurs on boreholes and drilling permit submissions."""@en ;
+    skos:notation "WELL_BP_ST_KICKOFF_MD" .
+bsee:surfaceLatitude a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "surface latitude"@en ;
+    rdfs:comment """Latitude of the surface location of the well in decimal degrees. Occurs on boreholes and drilling permit records."""@en ;
+    skos:notation "SURF_LATITUDE" .
+bsee:surfaceLongitude a owl:DatatypeProperty ;
+    rdfs:range xsd:double ;
+    rdfs:label "surface longitude"@en ;
+    rdfs:comment """Longitude of the surface location of the well in decimal degrees. Occurs on boreholes and drilling permit records."""@en ;
+    skos:notation "SURF_LONGITUDE" .
+bsee:bottomHoleLatitude a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:double ;
+    rdfs:label "bottom-hole latitude"@en ;
+    rdfs:comment """Latitude of the bottom-hole location in decimal degrees."""@en ;
+    skos:notation "BOTM_LATITUDE" .
+bsee:bottomHoleLongitude a owl:DatatypeProperty ;
+    rdfs:domain bsee:Borehole ; rdfs:range xsd:double ;
+    rdfs:label "bottom-hole longitude"@en ;
+    rdfs:comment """Longitude of the bottom-hole location in decimal degrees."""@en ;
+    skos:notation "BOTM_LONGITUDE" .
+
+# Lease blocks
+bsee:leaseEffectiveDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseBlock ; rdfs:range xsd:date ;
+    rdfs:label "lease effective date"@en ; skos:notation "LEASE_EFF_DATE" .
+bsee:leaseExpirationDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseBlock ; rdfs:range xsd:date ;
+    rdfs:label "lease expiration date"@en ; skos:notation "LEASE_EXPIR_DATE" .
+
+# Lease ownership and assignments
+bsee:assignmentStatusCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseOwnership ; rdfs:range xsd:string ;
+    rdfs:label "assignment status code"@en ;
+    rdfs:comment """Code for the stage of the underlying assignment in the approval process."""@en ;
+    skos:notation "ASGN_STATUS_CODE" .
+bsee:aliquotCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseOwnership ; rdfs:range xsd:string ;
+    rdfs:label "aliquot code"@en ;
+    rdfs:comment """Code that distinguishes separately owned parts of a lease created by partial assignments."""@en ;
+    skos:notation "OWNER_ALIQUOT_CD" .
+bsee:assignmentType a owl:DatatypeProperty ;
+    rdfs:domain bsee:Assignment ; rdfs:range xsd:string ;
+    rdfs:label "assignment type"@en ;
+    rdfs:comment """Code for the kind of interest transferred, e.g. RT = record title, OR = operating rights."""@en ;
+    skos:notation "ASSIGNMENT_TYPE" .
+bsee:receivedDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Assignment ; rdfs:range xsd:date ;
+    rdfs:label "date received"@en ;
+    rdfs:comment """Date on which the regulator received the assignment application."""@en ;
+    skos:notation "DATE_RECEIVED" .
+bsee:returnedDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Assignment ; rdfs:range xsd:date ;
+    rdfs:label "date returned"@en ;
+    rdfs:comment """Date on which the assignment application was returned to the applicant."""@en ;
+    skos:notation "DATE_RETURNED" .
+bsee:returnRemark a owl:DatatypeProperty ;
+    rdfs:domain bsee:Assignment ; rdfs:range xsd:string ;
+    rdfs:label "return remark"@en ;
+    rdfs:comment """Explanation given when the assignment application was returned."""@en ;
+    skos:notation "RETURNED_REMARK" .
+
+# Lease production (monthly)
+bsee:leaseCondensateProduction a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseProductionRecord ; rdfs:range xsd:double ;
+    rdfs:label "lease condensate production"@en ;
+    rdfs:comment """Monthly quantity of condensate produced from the lease, in barrels."""@en ;
+    skos:notation "LEASE_CONDN_PROD" .
+bsee:leaseOilWellGasProduction a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseProductionRecord ; rdfs:range xsd:double ;
+    rdfs:label "lease oil-well gas production"@en ;
+    rdfs:comment """Monthly volume of gas produced from oil wells on the lease (associated gas), in thousand cubic feet (Mcf)."""@en ;
+    skos:notation "LEASE_OWG_PROD" .
+bsee:producingCompletions a owl:DatatypeProperty ;
+    rdfs:domain bsee:LeaseProductionRecord ; rdfs:range xsd:integer ;
+    rdfs:label "number of producing completions"@en ;
+    rdfs:comment """Number of well completions on the lease that produced in the month."""@en ;
+    skos:notation "LEASE_PROD_COMP" .
+
+# Platform production (daily rates, monthly records)
+bsee:productionDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PlatformProductionRecord ; rdfs:range xsd:date ;
+    rdfs:label "production month"@en ;
+    rdfs:comment """Month of the production record, given as the last day of that month."""@en ;
+    skos:notation "PRODUCTION_DATE" .
+bsee:barrelsWaterPerDay a owl:DatatypeProperty ;
+    rdfs:domain bsee:PlatformProductionRecord ; rdfs:range xsd:double ;
+    rdfs:label "barrels of water per day"@en ;
+    skos:notation "BWPD" .
+
+# Platforms
+bsee:complexIdNumber a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:string ;
+    rdfs:label "complex ID number"@en ;
+    rdfs:comment """Identifier of a single structure or of a group of structures connected by walkways."""@en ;
+    skos:notation "COMPLEX_ID_NUM" .
+bsee:structureNumber a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:string ;
+    rdfs:label "structure number"@en ;
+    rdfs:comment """Number of the structure within its complex."""@en ;
+    skos:notation "STRUCTURE_NUMBER" .
+bsee:structureType a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:string ;
+    rdfs:label "structure type code"@en ;
+    rdfs:comment """Code for the type of structure, e.g. FIXED, CAIS (caisson), WP (well protector), SPAR, TLP (tension leg platform), FPSO."""@en ;
+    skos:notation "STRUC_TYPE_CODE" .
+bsee:fieldNameCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "field name code"@en ;
+    rdfs:comment """Code of the oil or gas field in which a structure stands or in which the bottom hole of a borehole lies."""@en ;
+    skos:notation "FIELD_NAME_CODE" .
+bsee:districtCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "district code"@en ;
+    rdfs:comment """Code of the regional district office responsible for permitting and inspecting operations at a structure or well."""@en ;
+    skos:notation "DISTRICT_CODE" .
+bsee:majorStructure a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:boolean ;
+    rdfs:label "major structure"@en ;
+    rdfs:comment """Whether the platform has at least six completions or more than two pieces of production equipment."""@en ;
+    skos:notation "MAJ_STRUC_FLAG" .
+bsee:hasHeliport a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:boolean ;
+    rdfs:label "has heliport"@en ; skos:notation "HELIPORT_FLAG" .
+bsee:attendedEightHours a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:boolean ;
+    rdfs:label "attended 8 hours per day"@en ;
+    rdfs:comment """Whether the location is staffed 8 hours per day."""@en ;
+    skos:notation "ATTENDED_8_HR_FL" .
+bsee:mannedTwentyFourHours a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:boolean ;
+    rdfs:label "manned 24 hours per day"@en ;
+    rdfs:comment """Whether personnel are on board 24 hours per day."""@en ;
+    skos:notation "MANNED_24_HR_FL" .
+
+# Pipeline segments
+bsee:segmentNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "pipeline segment number"@en ; skos:notation "SEGMENT_NUM" .
+bsee:originFacilityName a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "origin facility name"@en ;
+    rdfs:comment """Name of the facility where the pipeline segment starts."""@en ;
+    skos:notation "ORIG_ID_NAME" .
+bsee:destinationFacilityName a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "destination facility name"@en ;
+    rdfs:comment """Name of the facility the pipeline segment ends at or connects to."""@en ;
+    skos:notation "DEST_ID_NAME" .
+bsee:originAreaCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "origin OCS area code"@en ; skos:notation "ORIG_AR_CODE" .
+bsee:originBlockNumber a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "origin OCS block number"@en ; skos:notation "ORIG_BLK_NUM" .
+bsee:destinationAreaCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "destination OCS area code"@en ; skos:notation "DEST_AR_CODE" .
+bsee:destinationBlockNumber a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "destination OCS block number"@en ; skos:notation "DEST_BLK_NUM" .
+bsee:originLease a owl:ObjectProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range bsee:Lease ;
+    rdfs:label "origin lease"@en ; skos:notation "ORIG_LSE_NUM" .
+bsee:destinationLease a owl:ObjectProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range bsee:Lease ;
+    rdfs:label "destination lease"@en ; skos:notation "DEST_LSE_NUM" .
+bsee:pipelineSizeCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "pipeline size code"@en ;
+    rdfs:comment """Outside diameter of the pipeline in inches as a two-digit code; a segment that changes diameter is written as a range (e.g. "08-10")."""@en ;
+    skos:notation "PPL_SIZE_CODE" .
+bsee:productCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "transported product code"@en ;
+    rdfs:comment """Code for the product transported through the pipeline, e.g. OIL, GAS, BLKO (bulk oil), BLKG (bulk gas)."""@en ;
+    skos:notation "PROD_CODE" .
+bsee:rightOfWayNumber a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "right-of-way number"@en ;
+    rdfs:comment """Number of the right-of-way grant under which the pipeline is approved."""@en ;
+    skos:notation "ROW_NUMBER" .
+
+# Incidents
+bsee:timeOccurred a owl:DatatypeProperty ;
+    rdfs:domain bsee:Incident ; rdfs:range xsd:string ;
+    rdfs:label "time occurred"@en ;
+    rdfs:comment """Time of day of the incident in 24-hour notation (H:MM)."""@en ;
+    skos:notation "MILITARY_TIME" .
+bsee:areaBlock a owl:DatatypeProperty ;
+    rdfs:domain bsee:Incident ; rdfs:range xsd:string ;
+    rdfs:label "area and block"@en ;
+    rdfs:comment """OCS area code and block number of the incident location, written as one text."""@en ;
+    skos:notation "AREA_BLOCK" .
+bsee:investigationLevel a owl:DatatypeProperty ;
+    rdfs:domain bsee:Incident ; rdfs:range xsd:string ;
+    rdfs:label "investigation level"@en ;
+    rdfs:comment """Whether the incident was investigated by a district office or by an investigation panel."""@en ;
+    skos:notation "PANEL_DISTRICT" .
+bsee:investigationStatus a owl:DatatypeProperty ;
+    rdfs:domain bsee:Incident ; rdfs:range xsd:string ;
+    rdfs:label "investigation status"@en ; skos:notation "STATUS" .
+
+# Additional company, platform and pipeline attributes
+bsee:terminationRemark a owl:DatatypeProperty ;
+    rdfs:domain bsee:Company ; rdfs:range xsd:string ;
+    rdfs:label "termination remark"@en ;
+    rdfs:comment """Free-text note on the end of the qualification of the company or on a change of its name."""@en ;
+    skos:notation "TERM_REMARK" .
+bsee:siteClearanceDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:date ;
+    rdfs:label "site clearance date"@en ;
+    rdfs:comment """Date on which the seabed site of the structure was cleared after removal."""@en ;
+    skos:notation "STE_CLRNCE_DATE" .
+bsee:pipelineStatus a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "pipeline status"@en ;
+    rdfs:comment """Current status of the pipeline segment in words, e.g. "active", "out of service", "abandoned", "proposed". Given only for status codes with a published meaning; the code itself is npdv:currentStatus."""@en .
+bsee:transportedProduct a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "transported product"@en ;
+    rdfs:comment """Product carried by the pipeline segment in words, e.g. "gas", "oil", "bulk oil", "gas lift". Given only for product codes with a published meaning; the code itself is bsee:productCode."""@en .
+bsee:segmentLength a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "segment length (ft)"@en ;
+    rdfs:comment """Length of the federal portion of the pipeline segment, in feet."""@en ;
+    skos:notation "SEG_LENGTH" .
+bsee:pipelineMaximumWaterDepth a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "pipeline maximum water depth (ft)"@en ;
+    rdfs:comment """Greatest water depth along the pipeline segment, in feet."""@en ;
+    skos:notation "MAX_WTR_DPTH" .
+bsee:maximumAllowableOperatingPressure a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:double ;
+    rdfs:label "maximum allowable operating pressure"@en ;
+    rdfs:comment """Highest operating pressure allowed at any point of the pipeline during normal flow or static conditions, in pounds per square inch."""@en ;
+    skos:notation "MAOP_PRSS" .
+bsee:rightOfWayStatus a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "right-of-way status"@en ;
+    rdfs:comment """Status of the right-of-way grant of the pipeline as written in the source (e.g. RELQ, ACTIVE, PENDING, EXPIRED)."""@en ;
+    skos:notation "ROW_STATUS_CODE" .
+bsee:regulatoryAuthority a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:string ;
+    rdfs:label "regulatory authority code"@en ;
+    rdfs:comment """Authority under which the pipeline operates: DOI (Department of the Interior) or DOT (Department of Transportation)."""@en ;
+    skos:notation "AUTHCODE" .
+bsee:bidirectional a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:boolean ;
+    rdfs:label "bidirectional"@en ;
+    rdfs:comment """Whether the product can flow through the pipeline in either direction."""@en ;
+    skos:notation "BIDIR_FLAG" .
+bsee:initialHydrostaticTestDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:date ;
+    rdfs:label "initial hydrostatic test date"@en ;
+    rdfs:comment """Date of the first hydrostatic pressure test of the pipeline."""@en ;
+    skos:notation "INIT_HS_DT" .
+bsee:abandonmentApprovalDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:date ;
+    rdfs:label "abandonment approval date"@en ;
+    rdfs:comment """Date on which the abandonment of the pipeline was approved."""@en ;
+    skos:notation "ABAN_APROV_DT" .
+bsee:abandonmentDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:date ;
+    rdfs:label "abandonment date"@en ;
+    rdfs:comment """Date on which the operator completed the abandonment of the pipeline."""@en ;
+    skos:notation "ABAN_DATE" .
+bsee:outOfServiceDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:date ;
+    rdfs:label "out-of-service date"@en ;
+    rdfs:comment """Date from which the pipeline is out of service."""@en ;
+    skos:notation "OUT_OF_SERVICE_DATE" .
+bsee:temporaryCessationDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:date ;
+    rdfs:label "temporary cessation date"@en ;
+    rdfs:comment """Date of the temporary cessation of operation of the pipeline."""@en ;
+    skos:notation "TEMP_CESS_DATE" .
+bsee:flushAndFillDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:PipelineSegment ; rdfs:range xsd:date ;
+    rdfs:label "flush and fill date"@en ;
+    rdfs:comment """Date on which the pipeline was flushed and filled with water."""@en ;
+    skos:notation "FLUSH_AND_FILL_DATE" .
+
+# 5. Completions, drilling permits, platform INCs, pipeline decommissioning
+
+bsee:Completion a owl:Class ;
+    rdfs:label "well completion"@en ;
+    rdfs:comment """A completion of a borehole in one producing interval, with the date of the completion and the completion status reported for it."""@en .
+
+bsee:DrillingPermit a owl:Class ;
+    rdfs:label "application for permit to drill"@en ;
+    rdfs:comment """An application for a permit to drill a well (APD), with the date on which the regulator received it, the approval date, the rig and the planned well location."""@en .
+
+bsee:DrillingPermitSubmission a owl:Class ;
+    rdfs:label "electronic drilling permit submission"@en ;
+    rdfs:comment """One electronically filed application for a permit to drill a new well, sidetrack or bypass, or a revision of such an application, with the requested spud date and the rig to be used."""@en .
+
+bsee:IncidentOfNonCompliance a owl:Class ;
+    rdfs:label "incident of non-compliance (INC)"@en ;
+    rdfs:comment """A notice issued to an operator when an inspection of a platform finds a violation of a regulation, with the enforcement action taken."""@en .
+
+bsee:PipelineDecommissioningCost a owl:Class ;
+    rdfs:subClassOf bsee:DecommissioningCostEstimate ;
+    rdfs:label "pipeline decommissioning cost"@en ;
+    rdfs:comment """Estimated cost of decommissioning one installed or proposed pipeline segment under one authorization (lease or right-of-way)."""@en .
+
+bsee:DecommissioningCostTotal a owl:Class ;
+    rdfs:label "decommissioning cost total"@en ;
+    rdfs:comment """Total decommissioning cost of one kind of item (wells, platforms, platform site clearance or pipelines, installed or proposed) under one authorization, with the number of items it covers."""@en .
+
+# Shared
+bsee:forBorehole a owl:ObjectProperty ;
+    rdfs:range bsee:Borehole ;
+    rdfs:label "for borehole"@en ;
+    rdfs:comment """Borehole (API well number) to which a completion, drilling permit or drilling permit submission refers."""@en .
+bsee:surfaceAreaCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "surface OCS area code"@en ;
+    rdfs:comment """OCS area code of the surface location of a well."""@en ;
+    skos:notation "SURF_AREA_CODE" .
+bsee:surfaceBlockNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "surface OCS block number"@en ;
+    rdfs:comment """OCS block number of the surface location of a well."""@en ;
+    skos:notation "SURF_BLOCK_NUMBER" .
+bsee:rigName a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "rig name"@en ;
+    rdfs:comment """Name of the drilling rig named in a drilling permit application."""@en ;
+    skos:notation "RIG_NAME" .
+bsee:rigIdNumber a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "rig ID number"@en ;
+    skos:notation "RIG_ID_NUM" .
+
+# Completions
+bsee:completionDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Completion ; rdfs:range xsd:date ;
+    rdfs:label "completion date"@en ; skos:notation "COMPLETION_DATE" .
+bsee:productionIntervalCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Completion ; rdfs:range xsd:string ;
+    rdfs:label "production interval code"@en ;
+    rdfs:comment """Code of the completed producing interval of the borehole, e.g. S01, D02."""@en ;
+    skos:notation "PROD_INTERVAL_CD" .
+bsee:completionStatus a owl:DatatypeProperty ;
+    rdfs:domain bsee:Completion ; rdfs:range xsd:string ;
+    rdfs:label "completion status code"@en ;
+    rdfs:comment """Status code reported for the completion, e.g. POW, PGW, GLO, OSI, GSI, WIW."""@en ;
+    skos:notation "COMP_STATUS_CD" .
+bsee:squeezedDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:Completion ; rdfs:range xsd:date ;
+    rdfs:label "squeezed date"@en ;
+    rdfs:comment """Date on which the completed interval was squeezed (sealed off)."""@en ;
+    skos:notation "SQUEEZED_DATE" .
+bsee:unitCompletionCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:Completion ; rdfs:range xsd:string ;
+    rdfs:label "unit completion code"@en ;
+    rdfs:comment """Code stating whether the completion belongs to a unit (Y, N, T, P)."""@en ;
+    skos:notation "COMP_UNIT_CODE" .
+bsee:unitNumber a owl:DatatypeProperty ;
+    rdfs:domain bsee:Completion ; rdfs:range xsd:string ;
+    rdfs:label "unit number"@en ; skos:notation "UNIT_NUMBER" .
+
+# Drilling permits
+bsee:permitReceivedDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermit ; rdfs:range xsd:date ;
+    rdfs:label "application received date"@en ;
+    rdfs:comment """Date on which the regulator received the application for permit to drill."""@en ;
+    skos:notation "APD_RECEIVED_DT" .
+bsee:permitType a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:string ;
+    rdfs:label "permit type"@en ;
+    rdfs:comment """Kind of application as written in the source: New Well, Sidetrack, Bypass, or a revision of one of them."""@en ;
+    skos:notation "PERMIT_TYPE" .
+bsee:submissionDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:date ;
+    rdfs:label "submission date"@en ;
+    rdfs:comment """Date on which the application was submitted."""@en ;
+    skos:notation "APD_SUB_STATUS_DT" .
+bsee:statusDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:date ;
+    rdfs:label "status date"@en ;
+    rdfs:comment """Date of the current processing status of the application."""@en ;
+    skos:notation "APD_STATUS_DT" .
+bsee:requestedSpudDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:date ;
+    rdfs:label "requested spud date"@en ;
+    rdfs:comment """Date on which the operator plans to begin drilling."""@en ;
+    skos:notation "REQ_SPUD_DATE" .
+bsee:mineralCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:string ;
+    rdfs:label "mineral code"@en ;
+    rdfs:comment """Code of the mineral sought (H, M, S)."""@en ;
+    skos:notation "MINERAL_CODE" .
+bsee:subseaBlowoutPreventer a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:boolean ;
+    rdfs:label "subsea blowout preventer"@en ;
+    rdfs:comment """Whether the well is to be drilled with a subsea blowout preventer."""@en ;
+    skos:notation "SUBSEA_BOP_FLAG" .
+bsee:proposedKellyBushingElevation a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "proposed kelly bushing elevation (ft)"@en ;
+    skos:notation "PRP_RKB_ELEV" .
+bsee:driveDepth a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "drive pipe depth (ft)"@en ;
+    skos:notation "DRIVE_DEPTH" .
+bsee:driveSize a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:double ;
+    rdfs:label "drive pipe size (in)"@en ;
+    skos:notation "DRIVE_SIZE" .
+bsee:rigType a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:string ;
+    rdfs:label "rig type"@en ;
+    rdfs:comment """Type of the drilling rig, e.g. DRILLSHIP, JACKUP, PLATFORM, SEMISUBMERSIBLE."""@en ;
+    skos:notation "RIG_TYPE_CODE" .
+bsee:rigFunctionCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:string ;
+    rdfs:label "rig function code"@en ; skos:notation "RIG_FUNC_CODE" .
+bsee:rigAnchorCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:string ;
+    rdfs:label "rig anchor code"@en ;
+    rdfs:comment """Code stating whether the rig is anchored (Y, N)."""@en ;
+    skos:notation "RIG_ANCHOR_FLAG" .
+bsee:rigConstructionYear a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:integer ;
+    rdfs:label "rig construction year"@en ; skos:notation "CONSTRUCTION_YR" .
+bsee:rigRefurbishedYear a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:integer ;
+    rdfs:label "rig refurbishment year"@en ; skos:notation "REFURBISHED_YR" .
+bsee:rigShipyard a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:string ;
+    rdfs:label "rig shipyard"@en ; skos:notation "SHIPYARD_NAME" .
+bsee:rigRatedWaterDepth a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "rig rated water depth (ft)"@en ; skos:notation "RATED_WTR_DEPTH" .
+bsee:rigRatedDrillingDepth a owl:DatatypeProperty ;
+    rdfs:domain bsee:DrillingPermitSubmission ; rdfs:range xsd:double ; qudt:hasUnit unit:FT ;
+    rdfs:label "rig rated drilling depth (ft)"@en ; skos:notation "RATE_DRIL_DEPTH" .
+
+# Incidents of non-compliance
+bsee:incCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:IncidentOfNonCompliance ; rdfs:range xsd:string ;
+    rdfs:label "INC code"@en ;
+    rdfs:comment """Code of the violated requirement, e.g. G110."""@en ;
+    skos:notation "INC_NUMBER" .
+bsee:enforcementCode a owl:DatatypeProperty ;
+    rdfs:domain bsee:IncidentOfNonCompliance ; rdfs:range xsd:string ;
+    rdfs:label "enforcement action code"@en ;
+    rdfs:comment """Code of the enforcement action: W, C or S."""@en ;
+    skos:notation "INC_ENFRC_CODE" .
+bsee:enforcementAction a owl:DatatypeProperty ;
+    rdfs:domain bsee:IncidentOfNonCompliance ; rdfs:range xsd:string ;
+    rdfs:label "enforcement action"@en ;
+    rdfs:comment """Enforcement action in words: "warning", "component shut-in" or "facility shut-in"."""@en .
+bsee:issueDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:IncidentOfNonCompliance ; rdfs:range xsd:date ;
+    rdfs:label "issue date"@en ; skos:notation "INC_ISSUE_DATE" .
+bsee:inspectionDate a owl:DatatypeProperty ;
+    rdfs:domain bsee:IncidentOfNonCompliance ; rdfs:range xsd:date ;
+    rdfs:label "inspection date"@en ; skos:notation "INSP_DATE" .
+bsee:issuedTo a owl:ObjectProperty ;
+    rdfs:domain bsee:IncidentOfNonCompliance ; rdfs:range bsee:Company ;
+    rdfs:label "issued to"@en ;
+    rdfs:comment """Company to which the notice was issued."""@en .
+
+# Platform removal
+bsee:removalDisposition a owl:DatatypeProperty ;
+    rdfs:domain bsee:Platform ; rdfs:range xsd:string ;
+    rdfs:label "removal disposition"@en ;
+    rdfs:comment """What became of a removed structure, as written in the source: "To Shore", "Rigs-to-Reef" or "Reuse"."""@en ;
+    skos:notation "REMOVAL_DISPOSITION" .
+
+# Pipeline decommissioning costs
+bsee:pipelineDecommissioningCostP50 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PipelineDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "pipeline decommissioning cost (P50)"@en ;
+    rdfs:comment """Pipeline segment decommissioning cost in US dollars that the actual cost stays below with 50 % probability."""@en ;
+    skos:notation "SEGMENT_DCOM_P50" .
+bsee:pipelineDecommissioningCostP70 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PipelineDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "pipeline decommissioning cost (P70)"@en ;
+    rdfs:comment """Pipeline segment decommissioning cost in US dollars that the actual cost stays below with 70 % probability."""@en ;
+    skos:notation "SEGMENT_DCOM_P70" .
+bsee:pipelineDecommissioningCostP90 a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PipelineDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "pipeline decommissioning cost (P90)"@en ;
+    rdfs:comment """Pipeline segment decommissioning cost in US dollars that the actual cost stays below with 90 % probability."""@en ;
+    skos:notation "SEGMENT_DCOM_P90" .
+bsee:pipelineDecommissioningCostDeterministic a owl:DatatypeProperty ;
+    rdfs:subPropertyOf bsee:decommissioningCost ;
+    rdfs:domain bsee:PipelineDecommissioningCost ; rdfs:range xsd:double ;
+    rdfs:label "pipeline decommissioning cost (deterministic)"@en ;
+    rdfs:comment """Deterministic pipeline segment decommissioning cost estimate in US dollars, given in addition to or instead of the percentile values."""@en ;
+    skos:notation "SEGMENT_DCOM_INDTR" .
+
+# Decommissioning cost totals
+bsee:costItemType a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningCostTotal ; rdfs:range xsd:string ;
+    rdfs:label "cost item type"@en ;
+    rdfs:comment """Kind of item the total covers, as written in the source, e.g. "Wells Decom Cost", "Platforms Site Clear Cost", "Pipelines (Proposed) Decom Cost"."""@en ;
+    skos:notation "TYPE" .
+bsee:itemCount a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningCostTotal ; rdfs:range xsd:integer ;
+    rdfs:label "number of items"@en ; skos:notation "CNT" .
+bsee:totalCostP50 a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningCostTotal ; rdfs:range xsd:double ;
+    rdfs:label "total cost (P50)"@en ;
+    rdfs:comment """Sum of the P50 decommissioning costs of the items, in US dollars."""@en ;
+    skos:notation "P50_COST" .
+bsee:totalCostP70 a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningCostTotal ; rdfs:range xsd:double ;
+    rdfs:label "total cost (P70)"@en ;
+    rdfs:comment """Sum of the P70 decommissioning costs of the items, in US dollars."""@en ;
+    skos:notation "P70_COST" .
+bsee:totalCostP90 a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningCostTotal ; rdfs:range xsd:double ;
+    rdfs:label "total cost (P90)"@en ;
+    rdfs:comment """Sum of the P90 decommissioning costs of the items, in US dollars."""@en ;
+    skos:notation "P90_COST" .
+bsee:totalCostDeterministic a owl:DatatypeProperty ;
+    rdfs:domain bsee:DecommissioningCostTotal ; rdfs:range xsd:double ;
+    rdfs:label "total cost (deterministic)"@en ;
+    rdfs:comment """Sum of the deterministic decommissioning cost estimates of the items, in US dollars."""@en ;
+    skos:notation "DTR_COST" .

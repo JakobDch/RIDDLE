@@ -1,0 +1,31 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix om2: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Allocation factor
+# comment: The share of the inputs and outputs of a multi-output activity attributed to one of its products under a given allocation method.
+agrilci:AllocationFactor a owl:Class ;
+    agrilci:hasAllocationFactorValue xsd:double ;
+    agrilci:hasAllocationFormula xsd:string ;
+    agrilci:hasAllocationType xsd:string ;
+    agrilci:allocatedExchange lciext:Exchange ;
+    agrilci:allocatedProduct om2:Measure, skos:ConceptScheme .
+
+# agrilci:hasAllocationFactorValue
+#   label: has allocation factor value
+#   comment: The share attributed to the product, as a fraction.
+# agrilci:hasAllocationFormula
+#   label: has allocation formula
+#   comment: Formula from which the share is calculated.
+# agrilci:hasAllocationType
+#   label: has allocation type
+#   comment: Allocation method: PHYSICAL, ECONOMIC or CAUSAL.
+# agrilci:allocatedExchange
+#   label: allocated exchange
+#   comment: The single exchange to which a causal allocation factor applies.
+# agrilci:allocatedProduct
+#   label: allocated product
+#   comment: The product of the activity to which the share is attributed.

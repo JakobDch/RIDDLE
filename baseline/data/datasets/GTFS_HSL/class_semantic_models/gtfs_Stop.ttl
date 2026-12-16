@@ -1,0 +1,66 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Stop
+# comment: A stop is a physical location where a vehicle stops or leaves. Multiple routes may use the same stop.
+# every gtfs:Stop is also a: gtfs:Location
+gtfs:Stop a owl:Class ;
+    dct:description xsd:string ;
+    dct:identifier xsd:string ;
+    foaf:name xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    gtfs:code xsd:string ;
+    gtfs:platformCode xsd:string ;
+    gtfs:zone xsd:string ;
+    gtfsx:digistopId xsd:string ;
+    gtfsx:municipality xsd:string ;
+    gtfsx:vehicleType xsd:integer ;
+    rdfs:label rdf:langString ;
+    foaf:page rdfs:Resource ;
+    gtfs:locationType rdfs:Resource ;
+    gtfs:parentStation gtfs:Location ;
+    gtfs:wheelchairAccessible rdfs:Resource ;
+    gtfsx:inArea gtfsx:Area ;
+    gtfsx:vehicleRouteType rdfs:Resource .
+
+# gtfs:code
+#   label: Location Code
+#   comment: Short text or a number that identifies the location for riders. These codes are often used in phone-based transit information systems or printed on signage to make it easier for riders to get information for a particular location. This field should be left empty for locations without a code presented to riders.
+# gtfs:platformCode
+#   label: Platform Code
+#   comment: Platform identifier for a platform stop (a stop belonging to a station). This should be just the platform identifier (eg. G or 3). Words like platform or track (or the feed’s language-specific equivalent) should not be included. This allows feed consumers to more easily internationalize and localize the platform identifier into other languages.
+# gtfs:zone
+#   label: Zone
+#   comment: A gtfs:Stop defines the fare zone. Zones are required if you want to provide fare information using gtfs:FareClass.
+# gtfsx:digistopId
+#   label: digital stop display identifier
+#   comment: Identifier of the electronic passenger information display at a stop, assigned by the operator.
+# gtfsx:municipality
+#   label: municipality
+#   comment: The municipality the operator assigns the stop to, by its name in the operator's first language. HSL states it with the letters in front of the digits of the stop code.
+# gtfsx:vehicleType
+#   label: vehicle type at stop
+#   comment: Type of vehicle serving a stop, recorded on the stop as a route type code (same code list as the route type of a route).
+# gtfs:locationType
+#   label: LocationType
+#   comment: Location type. 0 (or empty) - Stop. 1 - Station. 2 - Entrance/Exit. 3 - Generic Node. 4 - Boarding Area.
+# gtfs:parentStation
+#   label: Parent Station
+#   comment: gtfs:parentStation defines hierarchy between the different locations
+# gtfs:wheelchairAccessible
+#   label: wheelchair boarding
+#   comment: Wheelchair boardings are possible from the specified stop or station. If this stop is part of a station, there is also a wheelchair accessible path from outside the station towards the stop.
+# gtfsx:inArea
+#   label: in area
+#   comment: Assigns a stop to an area (GTFS stop_areas.txt).
+# gtfsx:vehicleRouteType
+#   label: vehicle type at stop (route type)
+#   comment: Type of vehicle serving a stop, as the route type concept that carries the readable name of the code given by gtfsx:vehicleType.

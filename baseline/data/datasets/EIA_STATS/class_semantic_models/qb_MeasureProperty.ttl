@@ -1,0 +1,30 @@
+@prefix eiastat: <https://www.eia.gov/ontology/eia-stats#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Measure property
+# comment: The class of components which represent the measured value of the phenomenon being observed
+# every qb:MeasureProperty is also a: qb:ComponentProperty, rdf:Property
+qb:MeasureProperty a owl:Class ;
+    eiastat:isAggregate xsd:boolean ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string ;
+    skos:inScheme skos:ConceptScheme .
+
+# eiastat:isAggregate
+#   label: is aggregate code
+#   comment: True when the code is a sum over other codes of the same scheme (US, TOT, ALL, 99, ...).
+# skos:notation
+#   label: notation
+#   comment: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme.
+# skos:prefLabel
+#   label: preferred label
+#   comment: A resource has no more than one value of skos:prefLabel per language tag, and no more than one value of skos:prefLabel without language tag.
+# skos:inScheme
+#   label: is in scheme
+#   comment: Relates a resource (for example a concept) to a concept scheme in which it is included.

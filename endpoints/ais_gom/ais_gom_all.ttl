@@ -1,0 +1,2817 @@
+@prefix ais: <https://marinecadastre.gov/ontology/ais#> .
+@prefix catalog: <https://www.opengis.net/def/catalog/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix ns1127: <https://defs.opengis.net/org/> .
+@prefix ns1130: <mailto:john.herring@> .
+@prefix ns1131: <mailto:joseph.abhayaratna@> .
+@prefix ns1135: <http://www.opengis.net/ont/geosparql/> .
+@prefix ns349: <http://www.opengis.net/ont/> .
+@prefix ogc-cat: <urn:ogc:defs/catalogs/> .
+@prefix orc: <https://orcid.org/> .
+@prefix orcidorg: <ttps://orcid.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prez: <https://prez.dev/> .
+@prefix profile: <https://prez.dev/profile/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix sdo: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix vt: <https://marinecadastre.gov/codelist/vesseltype/> .
+@prefix vtg: <https://marinecadastre.gov/codelist/vesseltypegroup/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sosa:ActuatableProperty a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Actuatable Property"@en ;
+    rdfs:comment "An actuatable quality (property, characteristic) of a FeatureOfInterest."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "An actuatable quality (property, characteristic) of a FeatureOfInterest."@en ;
+    skos:example "A window actuator acts by changing the state between a frame and a window. The ability of the window to be opened and closed is its ActuatableProperty."@en .
+
+sosa:Actuation a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Actuation"@en ;
+    rdfs:comment "An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator."@en ;
+    skos:example "The activity of automatically closing a window if the temperature in a room drops below 20 degree Celsius. The activity is the Actuation and the device that closes the window is the Actuator. The Procedure is the rule, plan, or specification that defines the conditions that triggers the Actuation, here a drop in temperature. "@en .
+
+sosa:Actuator a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Actuator"@en ;
+    rdfs:comment "A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world."@en ;
+    skos:example "A window actuator for automatic window control, i.e., opening or closing the window."@en .
+
+sosa:FeatureOfInterest a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Feature Of Interest"@en ;
+    rdfs:comment "The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling."@en ;
+    skos:example "When measuring the height of a tree, the height is the observed ObservableProperty, 20m may be the Result of the Observation, and the tree is the FeatureOfInterest. A window is a FeatureOfInterest for an automatic window control Actuator."@en .
+
+sosa:ObservableProperty a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Observable Property"@en ;
+    rdfs:comment "An observable quality (property, characteristic) of a FeatureOfInterest."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "An observable quality (property, characteristic) of a FeatureOfInterest."@en ;
+    skos:example "The height of a tree, the depth of a water body, or the temperature of a surface are examples of observable properties, while the value of a classic car is not (directly) observable but asserted."@en .
+
+sosa:Observation a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:comment "Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with."@en ;
+    skos:example "The activity of estimating the intensity of an Earthquake using the Mercalli intensity scale is an Observation as is measuring the moment magnitude, i.e., the energy released by said earthquake."@en .
+
+sosa:Platform a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Platform"@en ;
+    rdfs:comment "A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms."@en ;
+    skos:example "A post, buoy, vehicle, ship, aircraft, satellite, cell-phone, human or animal may act as platforms for (technical or biological) sensors or actuators."@en .
+
+sosa:Procedure a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Procedure"@en ;
+    rdfs:comment "A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results."@en ;
+    skos:example "The measured wind speed differs depending on the height of the sensor above the surface, e.g., due to friction. Consequently, procedures for measuring wind speed define a standard height for anemometers above ground, typically 10m for meteorological measures and 2m in Agrometeorology. This definition of height, sensor placement, and so forth are defined by the Procedure."@en ;
+    skos:note "Many observations may be created via the same Procedure, the same way as many tables are assembled using the same instructions (as information objects, not their concrete realization)."@en .
+
+sosa:Result a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Result"@en ;
+    rdfs:comment "The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property."@en ;
+    skos:example "The value 20 as the height of a certain tree together with the unit, e.g., Meter."@en .
+
+sosa:Sample a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Sample"@en ;
+    rdfs:comment "A Sample is the result from an act of Sampling."@en,
+        "Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made."@en,
+        "Physical samples are sometimes known as 'specimens'."@en,
+        """Samples are artifacts of an observational strategy, and have no significant function outside of their role in the observation process. The characteristics of the samples themselves are of little interest, except perhaps to the manager of a sampling campaign.
+
+A Sample is intended to sample some FatureOfInterest, so there is an expectation of at least one isSampleOf property. However, in some cases the identity, and even the exact type, of the sampled feature may not be known when observations are made using the sampling features."""@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made."@en ;
+    skos:example "A 'station' is essentially an identifiable locality where a sensor system or Procedure may be deployed and an observation made. In the context of the observation model, it connotes the 'world in the vicinity of the station', so the observed properties relate to the physical medium at the station, and not to any physical artifact such as a mooring, buoy, benchmark, monument, well, etc."@en,
+        "A statistical sample is often designed to be characteristic of an entire population, so that observations can be made regarding the sample that provide a good estimate of the properties of the population."@en ;
+    skos:note "A transient sample, such as a ships-track or flight-line, might be identified and described, but is unlikely to be revisited exactly."@en .
+
+sosa:Sampler a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Sampler"@en ;
+    rdfs:comment "A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples."@en ;
+    skos:example "A ball mill, diamond drill, hammer, hypodermic syringe and needle, image Sensor or a soil auger can all act as sampling devices (i.e., be Samplers). However, sometimes the distinction between the Sampler and the Sensor is not evident, as they are packaged as a unit. A Sampler need not be a physical device."@en .
+
+sosa:Sampling a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Sampling"@en ;
+    rdfs:comment "An act of Sampling carries out a sampling Procedure to create or transform one or more samples."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "An act of Sampling carries out a sampling Procedure to create or transform one or more samples."@en ;
+    skos:example "Crushing a rock sample in a ball mill."@en,
+        "Digging a pit through a soil sequence."@en,
+        "Dividing a field site into quadrants."@en,
+        "Drawing blood from a patient."@en,
+        "Drilling an observation well."@en,
+        "Establishing a station for environmental monitoring."@en,
+        "Registering an image of the landscape."@en,
+        "Selecting a subset of a population."@en,
+        "Sieving a powder to separate the subset finer than 100-mesh."@en,
+        "Splitting a piece of drill-core to create two new samples."@en,
+        "Taking a diamond-drill core from a rock outcrop."@en .
+
+sosa:Sensor a rdfs:Class,
+        owl:Class ;
+    rdfs:label "Sensor"@en ;
+    rdfs:comment "Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms."@en ;
+    skos:example "Accelerometers, gyroscopes, barometers, magnetometers, and so forth are Sensors that are typically mounted on a modern smart phone (which acts as Platform). Other examples of sensors include the human eyes."@en .
+
+dct:created a owl:AnnotationProperty .
+
+dct:creator a owl:AnnotationProperty .
+
+dct:description a owl:AnnotationProperty .
+
+dct:license a owl:AnnotationProperty .
+
+dct:replaces prez:description "A related resource that is supplanted, displaced, or superseded by the described resource."@en,
+        "This property is intended to be used with non-literal values. This property is an inverse property of Is Replaced By."@en ;
+    prez:label "replaces",
+        "Replaces"@en .
+
+dct:rights a owl:AnnotationProperty .
+
+dct:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty ;
+    prez:description "The preferred namespace prefix to use when using terms from this vocabulary in an XML document."@en ;
+    prez:label "Preferred Namespace Prefix"@en .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty ;
+    prez:description "The preferred namespace URI to use when using terms from this vocabulary in an XML document."@en ;
+    prez:label "Preferred Namespace Uri"@en .
+
+schema1:domainIncludes a owl:AnnotationProperty .
+
+schema1:rangeIncludes a owl:AnnotationProperty .
+
+rdf:type prez:description "The subject is an instance of a class." ;
+    prez:label "type" .
+
+rdfs:member prez:description "A member of the subject resource." ;
+    prez:label "member" .
+
+xsd:anyURI prez:label "any URI",
+        "anyURI" .
+
+owl:versionIRI prez:description "The property that identifies the version IRI of an ontology." ;
+    prez:label "versionIRI" .
+
+owl:versionInfo prez:description "The annotation property that provides version information for an ontology or another OWL construct." ;
+    prez:label "versionInfo" .
+
+skos:definition a owl:AnnotationProperty .
+
+skos:example a owl:AnnotationProperty .
+
+skos:note a owl:AnnotationProperty .
+
+<http://www.w3.org/2006/time> a owl:Ontology ;
+    rdfs:label "OWL-Time"@en,
+        "Tiempo en OWL"@es ;
+    dct:contributor orc:0000-0001-8269-8171,
+        <mailto:chris.little@metoffice.gov.uk> ;
+    dct:created "2006-09-27"^^xsd:date ;
+    dct:creator <http://orcid.org/0000-0002-3884-3420>,
+        <https://en.wikipedia.org/wiki/Jerry_Hobbs>,
+        <mailto:panfeng66@gmail.com> ;
+    dct:isVersionOf <http://www.w3.org/TR/owl-time> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2017-04-06"^^xsd:date ;
+    dct:rights "Copyright © 2006-2017 W3C, OGC. W3C and OGC liability, trademark and document use rules apply."@en ;
+    rdfs:seeAlso <http://dx.doi.org/10.3233/SW-150187>,
+        <http://www.semantic-web-journal.net/content/time-ontology-extended-non-gregorian-calendar-applications>,
+        <http://www.w3.org/TR/owl-time> ;
+    owl:priorVersion time:2006 ;
+    owl:versionIRI time:2016 ;
+    skos:changeNote "2016-06-15 - initial update of OWL-Time - modified to support arbitrary temporal reference systems. ",
+        "2016-12-20 - adjust range of time:timeZone to time:TimeZone, moved up from the tzont ontology.  ",
+        "2016-12-20 - restore time:Year and time:January which were present in the 2006 version of the ontology, but now marked \"deprecated\". ",
+        "2017-02 - intervalIn, intervalDisjoint, monthOfYear added; TemporalUnit subclass of TemporalDuration",
+        "2017-04-06 - hasTime, hasXSDDuration added; Number removed; all duration elements changed to xsd:decimal" ;
+    skos:historyNote """Update of OWL-Time ontology, extended to support general temporal reference systems. 
+
+Ontology engineering by Simon J D Cox"""@en .
+
+time:Friday a time:DayOfWeek ;
+    rdfs:label "Friday"@en ;
+    skos:prefLabel "الجمعة"@ar,
+        "Freitag"@de,
+        "Friday"@en,
+        "Viernes"@es,
+        "Vendredi"@fr,
+        "Venerdì"@it,
+        "金曜日"@ja,
+        "Vrijdag"@nl,
+        "Piątek"@pl,
+        "Sexta-feira"@pt,
+        "Пятница"@ru,
+        "星期五"@zh .
+
+time:January a owl:Class,
+        owl:DeprecatedClass ;
+    rdfs:label "January" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue time:unitMonth ;
+            owl:onProperty time:unitType ],
+        [ a owl:Restriction ;
+            owl:hasValue "--01" ;
+            owl:onProperty time:month ],
+        time:DateTimeDescription ;
+    owl:deprecated true ;
+    skos:historyNote "This class was present in the 2006 version of OWL-Time. It was presented as an example of how DateTimeDescription could be specialized, but does not belong in the revised ontology. " .
+
+time:Monday a time:DayOfWeek ;
+    rdfs:label "Monday"@en ;
+    skos:prefLabel "الاثنين"@ar,
+        "Montag"@de,
+        "Monday"@en,
+        "Lunes"@es,
+        "Lundi"@fr,
+        "Lunedì"@it,
+        "月曜日"@ja,
+        "Maandag"@nl,
+        "Poniedziałek"@pl,
+        "Segunda-feira"@pt,
+        "Понедельник"@ru,
+        "星期一"@zh .
+
+time:Saturday a time:DayOfWeek ;
+    rdfs:label "Saturday"@en ;
+    skos:prefLabel "السبت"@ar,
+        "Samstag"@de,
+        "Saturday"@en,
+        "Sábado"@es,
+        "Samedi"@fr,
+        "Sabato"@it,
+        "土曜日"@ja,
+        "Zaterdag"@nl,
+        "Sobota"@pl,
+        "Sábado"@pt,
+        "Суббота"@ru,
+        "星期六"@zh .
+
+time:Sunday a time:DayOfWeek ;
+    rdfs:label "Sunday"@en ;
+    skos:prefLabel "الأحد (يوم)"@ar,
+        "Sonntag"@de,
+        "Sunday"@en,
+        "Domingo"@es,
+        "Dimanche"@fr,
+        "Domenica"@it,
+        "日曜日"@ja,
+        "Zondag"@nl,
+        "Niedziela"@pl,
+        "Domingo"@pt,
+        "Воскресенье"@ru,
+        "星期日"@zh .
+
+time:Thursday a time:DayOfWeek ;
+    rdfs:label "Thursday"@en ;
+    skos:prefLabel "الخميس"@ar,
+        "Donnerstag"@de,
+        "Thursday"@en,
+        "Jueves"@es,
+        "Jeudi"@fr,
+        "Giovedì"@it,
+        "木曜日"@ja,
+        "Donderdag"@nl,
+        "Czwartek"@pl,
+        "Quinta-feira"@pt,
+        "Четверг"@ru,
+        "星期四"@zh .
+
+time:Tuesday a time:DayOfWeek ;
+    rdfs:label "Tuesday"@en ;
+    skos:prefLabel "الثلاثاء"@ar,
+        "Dienstag"@de,
+        "Tuesday"@en,
+        "Martes"@es,
+        "Mardi"@fr,
+        "Martedì"@it,
+        "火曜日"@ja,
+        "Dinsdag"@nl,
+        "Wtorek"@pl,
+        "Terça-feira"@pt,
+        "Вторник"@ru,
+        "星期二"@zh .
+
+time:Wednesday a time:DayOfWeek ;
+    rdfs:label "Wednesday"@en ;
+    skos:prefLabel "الأربعاء"@ar,
+        "Mittwoch"@de,
+        "Wednesday"@en,
+        "Miércoles"@es,
+        "Mercredi"@fr,
+        "Mercoledì"@it,
+        "水曜日"@ja,
+        "Woensdag"@nl,
+        "Środa"@pl,
+        "Quarta-feira"@pt,
+        "Среда"@ru,
+        "星期三"@zh .
+
+time:Year a owl:Class,
+        owl:DeprecatedClass ;
+    rdfs:label "Year"@en ;
+    rdfs:comment "Year duration" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality 0 ;
+            owl:onProperty time:days ],
+        [ a owl:Restriction ;
+            owl:cardinality 0 ;
+            owl:onProperty time:hours ],
+        [ a owl:Restriction ;
+            owl:cardinality 0 ;
+            owl:onProperty time:minutes ],
+        [ a owl:Restriction ;
+            owl:cardinality 0 ;
+            owl:onProperty time:months ],
+        [ a owl:Restriction ;
+            owl:cardinality 0 ;
+            owl:onProperty time:seconds ],
+        [ a owl:Restriction ;
+            owl:cardinality 0 ;
+            owl:onProperty time:weeks ],
+        [ a owl:Restriction ;
+            owl:cardinality 1 ;
+            owl:onProperty time:years ],
+        time:DurationDescription ;
+    owl:deprecated true ;
+    skos:definition "Year duration" ;
+    skos:historyNote """Year was proposed in the 2006 version of OWL-Time as an example of how DurationDescription could be specialized to allow for a duration to be restricted to a number of years. 
+
+It is deprecated in this edition of OWL-Time. """ ;
+    skos:prefLabel "سنة"@ar,
+        "Jahr"@de,
+        "Year"@en,
+        "Año"@es,
+        "Année (calendrier)"@fr,
+        "Anno"@it,
+        "年"@ja,
+        "Jaar"@nl,
+        "Rok"@pl,
+        "Ano"@pt,
+        "Год"@ru,
+        "年"@zh .
+
+time:generalDay a rdfs:Datatype ;
+    rdfs:label "Generalized day"@en,
+        "Día generalizado"@es ;
+    rdfs:comment """Day of month - formulated as a text string with a pattern constraint to reproduce the same lexical form as gDay, except that values up to 99 are permitted, in order to support calendars with more than 31 days in a month. 
+Note that the value-space is not defined, so a generic OWL2 processor cannot compute ordering relationships of values of this type."""@en,
+        """Día del mes - formulado como una cadena de texto con una restricción patrón para reproducir la misma forma léxica que gDay, excepto que se permiten valores hasta el 99, con el propósito de proporcionar soporte a calendarios con meses con más de 31 días.
+            Nótese que el espacio de valores no está definido, por tanto, un procesador genérico de OWL2 no puede computar relaciones de orden de valores de este tipo."""@es ;
+    owl:onDatatype xsd:string ;
+    owl:withRestrictions ( [ xsd:pattern "---(0[1-9]|[1-9][0-9])(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?" ] ) ;
+    skos:definition """Day of month - formulated as a text string with a pattern constraint to reproduce the same lexical form as gDay, except that values up to 99 are permitted, in order to support calendars with more than 31 days in a month. 
+Note that the value-space is not defined, so a generic OWL2 processor cannot compute ordering relationships of values of this type."""@en,
+        """Día del mes - formulado como una cadena de texto con una restricción patrón para reproducir la misma forma léxica que gDay, excepto que se permiten valores hasta el 99, con el propósito de proporcionar soporte a calendarios con meses con más de 31 días.
+            Nótese que el espacio de valores no está definido, por tanto, un procesador genérico de OWL2 no puede computar relaciones de orden de valores de este tipo."""@es .
+
+time:generalMonth a rdfs:Datatype ;
+    rdfs:label "Generalized month"@en,
+        "Mes generalizado"@es ;
+    rdfs:comment """Month of year - formulated as a text string with a pattern constraint to reproduce the same lexical form as gMonth, except that values up to 20 are permitted, in order to support calendars with more than 12 months in the year. 
+Note that the value-space is not defined, so a generic OWL2 processor cannot compute ordering relationships of values of this type."""@en,
+        """Mes del año - formulado como una cadena de texto con una restricción patrón para reproducir la misma forma léxica que gMonth, excepto que se permiten valores hasta el 20, con el propósito de proporcionar soporte a calendarios con años con más de 12 meses.
+            Nótese que el espacio de valores no está definido, por tanto, un procesador genérico de OWL2 no puede computar relaciones de orden de valores de este tipo."""@es ;
+    owl:onDatatype xsd:string ;
+    owl:withRestrictions ( [ xsd:pattern "--(0[1-9]|1[0-9]|20)(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?" ] ) ;
+    skos:definition """Month of year - formulated as a text string with a pattern constraint to reproduce the same lexical form as gMonth, except that values up to 20 are permitted, in order to support calendars with more than 12 months in the year. 
+Note that the value-space is not defined, so a generic OWL2 processor cannot compute ordering relationships of values of this type."""@en,
+        """Mes del año - formulado como una cadena de texto con una restricción patrón para reproducir la misma forma léxica que gMonth, excepto que se permiten valores hasta el 20, con el propósito de proporcionar soporte a calendarios con años con más de 12 meses.
+            Nótese que el espacio de valores no está definido, por tanto, un procesador genérico de OWL2 no puede computar relaciones de orden de valores de este tipo."""@es .
+
+time:generalYear a rdfs:Datatype ;
+    rdfs:label "Generalized year"@en,
+        "Año generalizado"@es ;
+    rdfs:comment """Year number - formulated as a text string with a pattern constraint to reproduce the same lexical form as gYear, but not restricted to values from the Gregorian calendar. 
+Note that the value-space is not defined, so a generic OWL2 processor cannot compute ordering relationships of values of this type."""@en,
+        """Número de año - formulado como una cadena de texto con una restricción patrón para reproducir la misma forma léxica que gYear, aunque no está restringido a valores del calendario gregoriano.
+            Nótese que el espacio de valores no está definido, por tanto, un procesador genérico de OWL2 no puede computar relaciones de orden de valores de este tipo."""@es ;
+    owl:onDatatype xsd:string ;
+    owl:withRestrictions ( [ xsd:pattern "-?([1-9][0-9]{3,}|0[0-9]{3})(Z|(\\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?" ] ) ;
+    skos:definition """Year number - formulated as a text string with a pattern constraint to reproduce the same lexical form as gYear, but not restricted to values from the Gregorian calendar. 
+Note that the value-space is not defined, so a generic OWL2 processor cannot compute ordering relationships of values of this type."""@en,
+        """Número de año - formulado como una cadena de texto con una restricción patrón para reproducir la misma forma léxica que gYear, aunque no está restringido a valores del calendario gregoriano.
+            Nótese que el espacio de valores no está definido, por tanto, un procesador genérico de OWL2 no puede computar relaciones de orden de valores de este tipo."""@es .
+
+time:hasBeginning a owl:ObjectProperty ;
+    rdfs:label "has beginning"@en,
+        "tiene principio"@es ;
+    rdfs:comment "Beginning of a temporal entity"@en,
+        "Comienzo de una entidad temporal."@es ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:Instant ;
+    rdfs:subPropertyOf time:hasTime ;
+    skos:definition "Beginning of a temporal entity."@en,
+        "Comienzo de una entidad temporal."@es .
+
+time:hasDateTimeDescription a owl:ObjectProperty ;
+    rdfs:label "has Date-Time description"@en,
+        "tiene descripción fecha-hora"@es ;
+    rdfs:comment "Value of DateTimeInterval expressed as a structured value. The beginning and end of the interval coincide with the limits of the shortest element in the description."@en,
+        "Valor de intervalo de fecha-hora expresado como un valor estructurado. El principio y el final del intervalo coincide con los límites del elemento más corto en la descripción."@es ;
+    rdfs:domain time:DateTimeInterval ;
+    rdfs:range time:GeneralDateTimeDescription ;
+    skos:definition "Value of DateTimeInterval expressed as a structured value. The beginning and end of the interval coincide with the limits of the shortest element in the description."@en,
+        "Valor de intervalo de fecha-hora expresado como un valor estructurado. El principio y el final del intervalo coincide con los límites del elemento más corto en la descripción."@es .
+
+time:hasDuration a owl:ObjectProperty ;
+    rdfs:label "has duration"@en,
+        "tiene duración"@es ;
+    rdfs:comment "Duration of a temporal entity, expressed as a scaled value or nominal value"@en,
+        "Duración de una entidad temporal, expresada como un valor escalado o un valor nominal."@es ;
+    rdfs:range time:Duration ;
+    rdfs:subPropertyOf time:hasTemporalDuration ;
+    skos:definition "Duration of a temporal entity, event or activity, or thing, expressed as a scaled value"@en,
+        "Duración de una entidad temporal, evento o actividad, o cosa, expresada como un valor escalado."@es .
+
+time:hasDurationDescription a owl:ObjectProperty ;
+    rdfs:label "has duration description"@en,
+        "tiene descripción de duración"@es ;
+    rdfs:comment "Duration of a temporal entity, expressed using a structured description"@en,
+        "Duración de una entidad temporal, expresada utilizando una descripción estructurada."@es ;
+    rdfs:range time:GeneralDurationDescription ;
+    rdfs:subPropertyOf time:hasTemporalDuration ;
+    skos:definition "Duration of a temporal entity, expressed using a structured description"@en,
+        "Duración de una entidad temporal, expresada utilizando una descripción estructurada."@es .
+
+time:hasEnd a owl:ObjectProperty ;
+    rdfs:label "has end"@en,
+        "tiene fin"@es ;
+    rdfs:comment "End of a temporal entity."@en,
+        "Final de una entidad temporal."@es ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:Instant ;
+    rdfs:subPropertyOf time:hasTime ;
+    skos:definition "End of a temporal entity."@en,
+        "Final de una entidad temporal."@es .
+
+time:hasXSDDuration a owl:DatatypeProperty ;
+    rdfs:label "has XSD duration"@en,
+        "tiene duración XSD"@es ;
+    rdfs:comment "Extent of a temporal entity, expressed using xsd:duration"@en,
+        "Extensión de una entidad temporal, expresada utilizando xsd:duration."@es ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range xsd:duration ;
+    skos:definition "Extent of a temporal entity, expressed using xsd:duration"@en,
+        "Extensión de una entidad temporal, expresada utilizando xsd:duration."@es ;
+    skos:editorialNote "Feature at risk - added in 2017 revision, and not yet widely used. "@en,
+        "Característica arriesgada - añadida en la revisión de 2017, y todavía no ampliamente utilizada."@es .
+
+time:inDateTime a owl:ObjectProperty ;
+    rdfs:label "in date-time description"@en,
+        "en descripción de fecha-hora"@es ;
+    rdfs:comment "Position of an instant, expressed using a structured description"@en,
+        "Posición de un instante, expresada utilizando una descripción estructurada."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range time:GeneralDateTimeDescription ;
+    rdfs:subPropertyOf time:inTemporalPosition ;
+    skos:definition "Position of an instant, expressed using a structured description"@en,
+        "Posición de un instante, expresada utilizando una descripción estructurada."@es .
+
+time:inTimePosition a owl:ObjectProperty ;
+    rdfs:label "Time position"@en,
+        "posición de tiempo"@es ;
+    rdfs:comment "Position of an instant, expressed as a temporal coordinate or nominal value"@en,
+        "Posición de un instante, expresada como una coordenada temporal o un valor nominal."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range time:TimePosition ;
+    rdfs:subPropertyOf time:inTemporalPosition ;
+    skos:definition "Position of a time instant expressed as a TimePosition"@en,
+        "Posición de un instante, expresada como una coordenada temporal o un valor nominal."@es .
+
+time:inXSDDate a owl:DatatypeProperty ;
+    rdfs:label "in XSD date"@en,
+        "en fecha XSD"@es ;
+    rdfs:comment "Position of an instant, expressed using xsd:date"@en,
+        "Posición de un instante, expresado utilizando xsd:date."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:date ;
+    skos:definition "Position of an instant, expressed using xsd:date"@en,
+        "Posición de un instante, expresado utilizando xsd:date."@es .
+
+time:inXSDDateTime a owl:DatatypeProperty,
+        owl:DeprecatedProperty ;
+    rdfs:label "in XSD Date-Time"@en,
+        "en fecha-tiempo XSD"@es ;
+    rdfs:comment "Position of an instant, expressed using xsd:dateTime"@en,
+        "Posición de un instante, expresado utilizando xsd:dateTime."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:dateTime ;
+    owl:deprecated true ;
+    skos:definition "Position of an instant, expressed using xsd:dateTime"@en,
+        "Posición de un instante, expresado utilizando xsd:dateTime."@es ;
+    skos:note "The property :inXSDDateTime is replaced by :inXSDDateTimeStamp which makes the time-zone field mandatory."@en,
+        "La propiedad 'en fecha-hora XSD' ha sido reemplazada por 'en fecha-sello de tiempo XSD' que hace obligatorio el campo 'huso horario'."@es .
+
+time:inXSDDateTimeStamp a owl:DatatypeProperty ;
+    rdfs:label "in XSD Date-Time-Stamp"@en,
+        "en fecha-sello de tiempo XSD"@es ;
+    rdfs:comment "Position of an instant, expressed using xsd:dateTimeStamp"@en,
+        "Posición de un instante, expresado utilizando xsd:dateTimeStamp."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:dateTimeStamp ;
+    skos:definition "Position of an instant, expressed using xsd:dateTimeStamp"@en,
+        "Posición de un instante, expresado utilizando xsd:dateTimeStamp."@es .
+
+time:inXSDgYear a owl:DatatypeProperty ;
+    rdfs:label "in XSD g-Year"@en,
+        "en año gregoriano XSD"@es ;
+    rdfs:comment "Position of an instant, expressed using xsd:gYear"@en,
+        "Posición de un instante, expresado utilizando xsd:gYear."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:gYear ;
+    skos:definition "Position of an instant, expressed using xsd:gYear"@en,
+        "Posición de un instante, expresado utilizando xsd:gYear."@es .
+
+time:inXSDgYearMonth a owl:DatatypeProperty ;
+    rdfs:label "in XSD g-YearMonth"@en,
+        "en año-mes gregoriano XSD"@es ;
+    rdfs:comment "Position of an instant, expressed using xsd:gYearMonth"@en,
+        "Posición de un instante, expresado utilizando xsd:gYearMonth."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:gYearMonth ;
+    skos:definition "Position of an instant, expressed using xsd:gYearMonth"@en,
+        "Posición de un instante, expresado utilizando xsd:gYearMonth."@es .
+
+time:inside a owl:ObjectProperty ;
+    rdfs:label "has time instant inside"@en,
+        "tiene instante de tiempo dentro"@es ;
+    rdfs:comment "An instant that falls inside the interval. It is not intended to include beginnings and ends of intervals."@en,
+        "Un instante que cae dentro del intervalo. Se asume que no es ni el principio ni el final de ningún intervalo."@es ;
+    rdfs:domain time:Interval ;
+    rdfs:range time:Instant ;
+    skos:definition "An instant that falls inside the interval. It is not intended to include beginnings and ends of intervals."@en,
+        "Un instante que cae dentro del intervalo. Se asume que no es ni el principio ni el final de ningún intervalo."@es .
+
+time:unitDay a time:TemporalUnit ;
+    rdfs:label "Day (unit of temporal duration)"@en ;
+    skos:prefLabel "يوماً ما"@ar,
+        "Tag"@de,
+        "day"@en,
+        "día"@es,
+        "jour"@fr,
+        "giorno"@it,
+        "ある日"@jp,
+        "언젠가"@kr,
+        "dag"@nl,
+        "doba"@pl,
+        "dia"@pt,
+        "一天"@zh ;
+    time:days 1.0 ;
+    time:hours 0.0 ;
+    time:minutes 0.0 ;
+    time:months 0.0 ;
+    time:seconds 0.0 ;
+    time:weeks 0.0 ;
+    time:years 0.0 .
+
+time:unitHour a time:TemporalUnit ;
+    rdfs:label "Hour (unit of temporal duration)"@en ;
+    skos:prefLabel "один час\"@ru",
+        "ساعة واحدة"@ar,
+        "Stunde"@de,
+        "hour"@en,
+        "hora"@es,
+        "heure"@fr,
+        "ora"@it,
+        "一時間"@jp,
+        "한 시간"@kr,
+        "uur"@nl,
+        "godzina"@pl,
+        "hora"@pt,
+        "一小時"@zh ;
+    time:days 0.0 ;
+    time:hours 1.0 ;
+    time:minutes 0.0 ;
+    time:months 0.0 ;
+    time:seconds 0.0 ;
+    time:weeks 0.0 ;
+    time:years 0.0 .
+
+time:unitMinute a time:TemporalUnit ;
+    rdfs:label "Minute (unit of temporal duration)"@en ;
+    skos:prefLabel "دقيقة واحدة"@ar,
+        "Minute"@de,
+        "minute"@en,
+        "minuto"@es,
+        "minute"@fr,
+        "minuto"@it,
+        "一分"@jp,
+        "분"@kr,
+        "minuut"@nl,
+        "minuta"@pl,
+        "minuto"@pt,
+        "одна минута"@ru,
+        "等一下"@zh ;
+    time:days 0.0 ;
+    time:hours 0.0 ;
+    time:minutes 1.0 ;
+    time:months 0.0 ;
+    time:seconds 0.0 ;
+    time:weeks 0.0 ;
+    time:years 0.0 .
+
+time:unitSecond a time:TemporalUnit ;
+    rdfs:label "Second (unit of temporal duration)"@en ;
+    skos:prefLabel "ثانية واحدة"@ar,
+        "Sekunde"@de,
+        "second"@en,
+        "segundo"@es,
+        "seconde"@fr,
+        "secondo"@it,
+        "一秒"@jp,
+        "일초"@kr,
+        "seconde"@nl,
+        "Sekundę"@pl,
+        "segundo"@pt,
+        "一秒"@zh ;
+    time:days 0.0 ;
+    time:hours 0.0 ;
+    time:minutes 0.0 ;
+    time:months 0.0 ;
+    time:seconds 1.0 ;
+    time:weeks 0.0 ;
+    time:years 0.0 .
+
+time:unitWeek a time:TemporalUnit ;
+    rdfs:label "Week (unit of temporal duration)"@en ;
+    skos:prefLabel "سبوع واحد"@ar,
+        "Woche"@de,
+        "week"@en,
+        "semana"@es,
+        "semaine"@fr,
+        "settimana"@it,
+        "一週間"@jp,
+        "일주일"@kr,
+        "week"@nl,
+        "tydzień"@pl,
+        "semana"@pt,
+        "одна неделя"@ru,
+        "一周"@zh ;
+    time:days 0.0 ;
+    time:hours 0.0 ;
+    time:minutes 0.0 ;
+    time:months 0.0 ;
+    time:seconds 0.0 ;
+    time:weeks 1.0 ;
+    time:years 0.0 .
+
+time:unitYear a time:TemporalUnit ;
+    rdfs:label "Year (unit of temporal duration)"@en ;
+    skos:prefLabel "سنة واحدة"@ar,
+        "Jahr"@de,
+        "year"@en,
+        "un año"@es,
+        "an"@fr,
+        "anno"@it,
+        "1年"@jp,
+        "1 년"@kr,
+        "jaar"@nl,
+        "rok"@pl,
+        "ano"@pt,
+        "один год"@ru,
+        "一年"@zh ;
+    time:days 0.0 ;
+    time:hours 0.0 ;
+    time:minutes 0.0 ;
+    time:months 0.0 ;
+    time:seconds 0.0 ;
+    time:weeks 0.0 ;
+    time:years 1.0 .
+
+time:xsdDateTime a owl:DatatypeProperty,
+        owl:DeprecatedProperty ;
+    rdfs:label "has XSD date-time"@en,
+        "tiene fecha-hora XSD"@es ;
+    rdfs:comment "Value of DateTimeInterval expressed as a compact value."@en,
+        "Valor de 'intervalo de fecha-hora' expresado como un valor compacto."@es ;
+    rdfs:domain time:DateTimeInterval ;
+    rdfs:range xsd:dateTime ;
+    owl:deprecated true ;
+    skos:note "Utilizando xsd:dateTime en este lugar significa que la duración del intervalo está implícita: se corresponde con la longitud del elemento más pequeño distinto de cero del literal fecha-hora. Sin embargo, esta regla no se puede utilizar para intervalos cuya duración es mayor que un rango más pequeño que el tiempo de comienzo - p.ej. el primer minuto o segundo del día, la primera hora del mes, o el primer día del año. En estos casos el intervalo deseado no se puede distinguir del intervalo correspondiente al próximo rango más alto. Debido a esta ambigüedad esencial, no se recomienda el uso de esta propiedad y está desaprobada.",
+        "Using xsd:dateTime in this place means that the duration of the interval is implicit: it corresponds to the length of the smallest non-zero element of the date-time literal. However, this rule cannot be used for intervals whose duration is more than one rank smaller than the starting time - e.g. the first minute or second of a day, the first hour of a month, or the first day of a year. In these cases the desired interval cannot be distinguished from the interval corresponding to the next rank up. Because of this essential ambiguity, use of this property is not recommended and it is deprecated."@en .
+
+sosa:hasSimpleResult a owl:DatatypeProperty ;
+    rdfs:label "has simple result"@en ;
+    schema1:domainIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    rdfs:comment "The simple value of an Observation or Actuation or act of Sampling."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "The simple value of an Observation or Actuation or act of Sampling."@en ;
+    skos:example "For instance, the values 23 or true."@en .
+
+sosa:observedProperty a owl:ObjectProperty ;
+    rdfs:label "observed property"@en ;
+    schema1:domainIncludes sosa:Observation ;
+    schema1:rangeIncludes sosa:ObservableProperty ;
+    rdfs:comment "Relation linking an Observation to the property that was observed. The ObservableProperty should be a property of the FeatureOfInterest (linked by hasFeatureOfInterest) of this Observation."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "Relation linking an Observation to the property that was observed. The ObservableProperty should be a property of the FeatureOfInterest (linked by hasFeatureOfInterest) of this Observation."@en .
+
+sosa:phenomenonTime a owl:ObjectProperty ;
+    rdfs:label "phenomenon time"@en ;
+    schema1:domainIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    schema1:rangeIncludes time:TemporalEntity ;
+    rdfs:comment "The time that the Result of an Observation, Actuation or Sampling applies to the FeatureOfInterest. Not necessarily the same as the resultTime. May be an Interval or an Instant, or some other compound TemporalEntity."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "The time that the Result of an Observation, Actuation or Sampling applies to the FeatureOfInterest. Not necessarily the same as the resultTime. May be an Interval or an Instant, or some other compound TemporalEntity."@en .
+
+sosa:usedProcedure a owl:ObjectProperty ;
+    rdfs:label "used procedure"@en ;
+    schema1:domainIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    schema1:rangeIncludes sosa:Procedure ;
+    rdfs:comment "A relation to link to a re-usable Procedure used in making an Observation, an Actuation, or a Sample, typically through a Sensor, Actuator or Sampler."@en ;
+    rdfs:isDefinedBy sosa: ;
+    skos:definition "A relation to link to a re-usable Procedure used in making an Observation, an Actuation, or a Sample, typically through a Sensor, Actuator or Sampler."@en .
+
+foaf:name a owl:AnnotationProperty .
+
+vt:30 a ais:VesselTypeCode ;
+    skos:broader vtg:Fishing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "30" ;
+    skos:prefLabel "Fishing"@en ;
+    ais:typeCode 30 .
+
+vt:31 a ais:VesselTypeCode ;
+    skos:broader vtg:TugTowing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "31" ;
+    skos:prefLabel "Towing"@en ;
+    ais:typeCode 31 .
+
+vt:32 a ais:VesselTypeCode ;
+    skos:broader vtg:TugTowing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "32" ;
+    skos:prefLabel "Towing, length > 200 m or breadth > 25 m"@en ;
+    ais:typeCode 32 .
+
+vt:33 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "33" ;
+    skos:prefLabel "Dredging or underwater operations"@en ;
+    ais:typeCode 33 .
+
+vt:34 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "34" ;
+    skos:prefLabel "Diving operations"@en ;
+    ais:typeCode 34 .
+
+vt:35 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "35" ;
+    skos:prefLabel "Military operations"@en ;
+    ais:typeCode 35 .
+
+vt:50 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "50" ;
+    skos:prefLabel "Pilot vessel"@en ;
+    ais:typeCode 50 .
+
+vt:51 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "51" ;
+    skos:prefLabel "Search and rescue vessel"@en ;
+    ais:typeCode 51 .
+
+vt:52 a ais:VesselTypeCode ;
+    skos:broader vtg:TugTowing ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "52" ;
+    skos:prefLabel "Tug"@en ;
+    ais:typeCode 52 .
+
+vt:53 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "53" ;
+    skos:prefLabel "Port tender"@en ;
+    ais:typeCode 53 .
+
+vt:55 a ais:VesselTypeCode ;
+    skos:broader vtg:SpecialOperations ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "55" ;
+    skos:prefLabel "Law enforcement vessel"@en ;
+    ais:typeCode 55 .
+
+vt:60 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "60" ;
+    skos:prefLabel "Passenger, all ships of this type"@en ;
+    ais:typeCode 60 .
+
+vt:61 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "61" ;
+    skos:prefLabel "Passenger, hazardous category A"@en ;
+    ais:typeCode 61 .
+
+vt:62 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "62" ;
+    skos:prefLabel "Passenger, hazardous category B"@en ;
+    ais:typeCode 62 .
+
+vt:63 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "63" ;
+    skos:prefLabel "Passenger, hazardous category C"@en ;
+    ais:typeCode 63 .
+
+vt:64 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "64" ;
+    skos:prefLabel "Passenger, hazardous category D"@en ;
+    ais:typeCode 64 .
+
+vt:65 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "65" ;
+    skos:prefLabel "Passenger, reserved"@en ;
+    ais:typeCode 65 .
+
+vt:66 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "66" ;
+    skos:prefLabel "Passenger, reserved"@en ;
+    ais:typeCode 66 .
+
+vt:67 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "67" ;
+    skos:prefLabel "Passenger, reserved"@en ;
+    ais:typeCode 67 .
+
+vt:68 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "68" ;
+    skos:prefLabel "Passenger, reserved"@en ;
+    ais:typeCode 68 .
+
+vt:69 a ais:VesselTypeCode ;
+    skos:broader vtg:Passenger ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "69" ;
+    skos:prefLabel "Passenger, no additional information"@en ;
+    ais:typeCode 69 .
+
+vt:70 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "70" ;
+    skos:prefLabel "Cargo, all ships of this type"@en ;
+    ais:typeCode 70 .
+
+vt:71 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "71" ;
+    skos:prefLabel "Cargo, hazardous category A"@en ;
+    ais:typeCode 71 .
+
+vt:72 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "72" ;
+    skos:prefLabel "Cargo, hazardous category B"@en ;
+    ais:typeCode 72 .
+
+vt:73 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "73" ;
+    skos:prefLabel "Cargo, hazardous category C"@en ;
+    ais:typeCode 73 .
+
+vt:74 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "74" ;
+    skos:prefLabel "Cargo, hazardous category D"@en ;
+    ais:typeCode 74 .
+
+vt:75 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "75" ;
+    skos:prefLabel "Cargo, reserved"@en ;
+    ais:typeCode 75 .
+
+vt:76 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "76" ;
+    skos:prefLabel "Cargo, reserved"@en ;
+    ais:typeCode 76 .
+
+vt:77 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "77" ;
+    skos:prefLabel "Cargo, reserved"@en ;
+    ais:typeCode 77 .
+
+vt:78 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "78" ;
+    skos:prefLabel "Cargo, reserved"@en ;
+    ais:typeCode 78 .
+
+vt:79 a ais:VesselTypeCode ;
+    skos:broader vtg:Cargo ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "79" ;
+    skos:prefLabel "Cargo, no additional information"@en ;
+    ais:typeCode 79 .
+
+vt:80 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "80" ;
+    skos:prefLabel "Tanker, all ships of this type"@en ;
+    ais:typeCode 80 .
+
+vt:81 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "81" ;
+    skos:prefLabel "Tanker, hazardous category A"@en ;
+    ais:typeCode 81 .
+
+vt:82 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "82" ;
+    skos:prefLabel "Tanker, hazardous category B"@en ;
+    ais:typeCode 82 .
+
+vt:83 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "83" ;
+    skos:prefLabel "Tanker, hazardous category C"@en ;
+    ais:typeCode 83 .
+
+vt:84 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "84" ;
+    skos:prefLabel "Tanker, hazardous category D"@en ;
+    ais:typeCode 84 .
+
+vt:85 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "85" ;
+    skos:prefLabel "Tanker, reserved"@en ;
+    ais:typeCode 85 .
+
+vt:86 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "86" ;
+    skos:prefLabel "Tanker, reserved"@en ;
+    ais:typeCode 86 .
+
+vt:87 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "87" ;
+    skos:prefLabel "Tanker, reserved"@en ;
+    ais:typeCode 87 .
+
+vt:88 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "88" ;
+    skos:prefLabel "Tanker, reserved"@en ;
+    ais:typeCode 88 .
+
+vt:89 a ais:VesselTypeCode ;
+    skos:broader vtg:Tanker ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:notation "89" ;
+    skos:prefLabel "Tanker, no additional information"@en ;
+    ais:typeCode 89 .
+
+<https://marinecadastre.gov/ontology/ais> a owl:Ontology ;
+    dct:description """Lean trajectory ontology for AIS position
+        reports. A position report is both a sosa:Observation and a
+        geo:Feature; vessels carry MMSI/IMO/call sign; vessel types come
+        from the ITU-R M.1371 code list as a SKOS scheme. Trajectory aggregates
+        conceptually follow the datAcron ontology without importing it."""@en ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:source <https://github.com/ocm-marinecadastre/ais-vessel-traffic> ;
+    dct:title "AIS Vessel Movement Ontology (Gulf of Mexico)"@en ;
+    rdfs:seeAlso <http://ai-group.ds.unipi.gr/datacron_ontology/>,
+        ns349:geosparql,
+        sosa: ;
+    owl:versionInfo "1.0 (2026-08-08)" .
+
+ais:avgSpeed a owl:DatatypeProperty ;
+    rdfs:label "mean speed over ground"@en ;
+    qudt:unit unit:KN ;
+    rdfs:comment "Average speed computed across the reports (not across time); special values (102.3) are excluded."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:baseDateTime a owl:DatatypeProperty ;
+    rdfs:label "report timestamp (UTC)"@en ;
+    rdfs:comment "BaseDateTime of the source record, in UTC."@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:dateTime ;
+    rdfs:subPropertyOf sosa:resultTime .
+
+ais:callSign a owl:DatatypeProperty ;
+    rdfs:label "call sign"@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string .
+
+ais:cargoCode a owl:DatatypeProperty ;
+    rdfs:label "cargo code"@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string .
+
+ais:courseOverGround a owl:DatatypeProperty ;
+    rdfs:label "course over ground"@en ;
+    qudt:unit unit:DEG ;
+    rdfs:comment "Course over ground in degrees, 0-359.9. The special value 360 means 'not available'. COG is the track made good over ground, while heading is the orientation of the hull; the two diverge under the influence of current and wind."@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double .
+
+ais:draft a owl:DatatypeProperty ;
+    rdfs:label "draught"@en ;
+    qudt:unit unit:M ;
+    rdfs:comment "Draft of the vessel. Reported statically in the AIS message; the reported value is a snapshot that changes with loading condition, not a fixed master-data value."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:double .
+
+ais:endTime a owl:DatatypeProperty ;
+    rdfs:label "last report time"@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:dateTime .
+
+ais:firstSeen a owl:DatatypeProperty ;
+    rdfs:label "first report in the extract"@en ;
+    rdfs:comment "Time of the earliest position report of the vessel within the extract."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:dateTime .
+
+ais:flagState a owl:DatatypeProperty ;
+    rdfs:label "flag state"@en ;
+    rdfs:comment "The state whose flag the vessel flies, by its English name. It is the country or area to which the first three digits of the MMSI (the Maritime Identification Digits) are allocated in the ITU table; where that table names a part of a state (Alaska; the Azores and Madeira), the state is given (United States; Portugal). A vessel whose digits are allocated to no one has no flag state."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string .
+
+ais:hasPositionReport a owl:ObjectProperty ;
+    rdfs:label "has position report"@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range ais:PositionReport .
+
+ais:hasTemporalExtent a owl:ObjectProperty ;
+    rdfs:label "temporal extent"@en ;
+    rdfs:comment "OWL-Time interval spanning from the first to the last report."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range time:Interval ;
+    rdfs:subPropertyOf time:hasTime .
+
+ais:heading a owl:DatatypeProperty ;
+    rdfs:label "true heading"@en ;
+    qudt:unit unit:DEG ;
+    rdfs:comment "Heading in degrees, 0-359; the value 511 means 'not available'."@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double .
+
+ais:imoNumber a owl:DatatypeProperty ;
+    rdfs:label "IMO number"@en ;
+    rdfs:comment "Globally unique vessel number that stays stable over the vessel's lifetime. In AIS it is often empty or transmitted as 'IMO0000000'."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string .
+
+ais:lastSeen a owl:DatatypeProperty ;
+    rdfs:label "last report in the extract"@en ;
+    rdfs:comment "Time of the latest position report of the vessel within the extract."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:dateTime .
+
+ais:latitude a owl:DatatypeProperty ;
+    rdfs:label "latitude (WGS84)"@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double .
+
+ais:length a owl:DatatypeProperty ;
+    rdfs:label "length overall"@en ;
+    qudt:unit unit:M ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:double .
+
+ais:longitude a owl:DatatypeProperty ;
+    rdfs:label "longitude (WGS84)"@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double .
+
+ais:maxLatitude a owl:DatatypeProperty ;
+    rdfs:label "northern bound of the trajectory"@en ;
+    rdfs:comment "Largest latitude (WGS84, decimal degrees) of the position reports of the daily trajectory."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:maxLongitude a owl:DatatypeProperty ;
+    rdfs:label "eastern bound of the trajectory"@en ;
+    rdfs:comment "Largest longitude (WGS84, decimal degrees) of the position reports of the daily trajectory."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:maxSpeed a owl:DatatypeProperty ;
+    rdfs:label "maximum speed over ground"@en ;
+    qudt:unit unit:KN ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:minLatitude a owl:DatatypeProperty ;
+    rdfs:label "southern bound of the trajectory"@en ;
+    rdfs:comment "Smallest latitude (WGS84, decimal degrees) of the position reports of the daily trajectory."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:minLongitude a owl:DatatypeProperty ;
+    rdfs:label "western bound of the trajectory"@en ;
+    rdfs:comment "Smallest longitude (WGS84, decimal degrees) of the position reports of the daily trajectory."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:mmsi a owl:DatatypeProperty ;
+    rdfs:label "MMSI"@en ;
+    rdfs:comment "Maritime Mobile Service Identity, nine digits. The first three digits are the MID (country code of the flag state)."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string .
+
+ais:navigationalStatus a owl:DatatypeProperty ;
+    rdfs:label "navigational status code"@en ;
+    rdfs:comment "Navigational status per the ITU code list: 0 under way using engine, 1 at anchor, 2 not under command, 5 moored, 7 engaged in fishing, 15 undefined. The value is self-reported by the vessel."@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:string .
+
+ais:observationCount a owl:DatatypeProperty ;
+    rdfs:label "number of position reports"@en ;
+    rdfs:comment "Number of position reports for this vessel within the extract. This is a measure of presence in the data, not of activity, since a vessel lying idle for a long time continues to transmit."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:integer .
+
+ais:reportCount a owl:DatatypeProperty ;
+    rdfs:label "number of reports in trajectory"@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:integer .
+
+ais:reportOf a owl:ObjectProperty ;
+    rdfs:label "position report of vessel"@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range ais:Vessel ;
+    rdfs:subPropertyOf sosa:hasFeatureOfInterest .
+
+ais:speedOverGround a owl:DatatypeProperty ;
+    rdfs:label "speed over ground"@en ;
+    qudt:unit unit:KN ;
+    rdfs:comment "Speed over ground in knots. The special value 102.3 means 'not available' in AIS and is not a real speed value; it must be filtered out of averages."@en ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double .
+
+ais:startTime a owl:DatatypeProperty ;
+    rdfs:label "first report time"@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:dateTime .
+
+ais:stationaryShare a owl:DatatypeProperty ;
+    rdfs:label "share of reports below 0.5 kn"@en ;
+    rdfs:comment "Share of reports with SOG below 0.5 kn."@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double .
+
+ais:trajectoryDate a owl:DatatypeProperty ;
+    rdfs:label "trajectory date (UTC)"@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:date .
+
+ais:trajectoryOf a owl:ObjectProperty ;
+    rdfs:label "trajectory of vessel"@en ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range ais:Vessel .
+
+ais:transceiverClass a owl:DatatypeProperty ;
+    rdfs:label "transceiver class"@en ;
+    rdfs:comment "AIS transceiver class, A or B. Class B devices are predominantly fitted on small and recreational craft, which are largely excluded from this extract by the applied type filter (see README)."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string .
+
+ais:typeCode a owl:DatatypeProperty ;
+    rdfs:label "numeric type code"@en ;
+    rdfs:domain ais:VesselTypeCode ;
+    rdfs:range xsd:integer .
+
+ais:vesselName a owl:DatatypeProperty ;
+    rdfs:label "vessel name"@en ;
+    rdfs:comment "Vessel name as self-reported in the AIS static message."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf rdfs:label .
+
+ais:vesselType a owl:ObjectProperty ;
+    rdfs:label "vessel type"@en ;
+    rdfs:comment "References the ITU-R M.1371 code list for vessel type. The code is self-assigned by the vessel."@en ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range ais:VesselTypeCode .
+
+ais:width a owl:DatatypeProperty ;
+    rdfs:label "beam"@en ;
+    qudt:unit unit:M ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:double .
+
+prez:link prez:label "link" .
+
+prez:members prez:label "members" .
+
+sdo:citation prez:description "A citation or reference to another creative work, such as another publication, web page, scholarly article, etc",
+        "A citation or reference to another creative work, such as another publication, web page, scholarly article, etc." ;
+    prez:label "citation" .
+
+sdo:contributor prez:description "A secondary contributor to the CreativeWork or Event",
+        "A secondary contributor to the CreativeWork or Event." ;
+    prez:label "contributor" .
+
+sdo:copyrightNotice prez:description "Text of a notice appropriate for describing the copyright aspects of this Creative Work, ideally indicating the owner of the copyright for the Work",
+        "Text of a notice appropriate for describing the copyright aspects of this Creative Work, ideally indicating the owner of the copyright for the Work." ;
+    prez:label "copyright notice" .
+
+sdo:creator prez:description "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork",
+        "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork." ;
+    prez:label "creator" .
+
+sdo:dateCreated prez:description "The date on which the CreativeWork was created or the item was added to a DataFeed",
+        "The date on which the CreativeWork was created or the item was added to a DataFeed." ;
+    prez:label "date created" .
+
+sdo:dateIssued prez:description "The date the ticket was issued",
+        "The date the ticket was issued." ;
+    prez:label "date issued" .
+
+sdo:dateModified prez:description "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed",
+        "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed." ;
+    prez:label "date modified" .
+
+sdo:description prez:description "A description of the item",
+        "A description of the item." ;
+    prez:label "description" .
+
+sdo:license prez:description "A license document that applies to this content, typically indicated by URL",
+        "A license document that applies to this content, typically indicated by URL." ;
+    prez:label "license" .
+
+sdo:name prez:description "The name of the item",
+        "The name of the item." ;
+    prez:label "name" .
+
+sdo:publisher prez:description "The publisher of the creative work",
+        "The publisher of the creative work." ;
+    prez:label "publisher" .
+
+catalog:geosparql prez:description "The Open Geospatial Consortium's Geosemantics DWG's Semantic Web resources" ;
+    prez:identifier "catalog:geosparql" ;
+    prez:label "Geosemantics DWG Catalogue" .
+
+ogc-cat:datamodels prez:identifier "ogc-cat:datamodels" ;
+    prez:label "OGC Data models" .
+
+voaf:Vocabulary a owl:Class .
+
+ns349:geosparql a owl:Ontology ;
+    dct:replaces ns1135:1.0 ;
+    vann:preferredNamespacePrefix "geo" ;
+    vann:preferredNamespaceUri "http://www.opengis.net/ont/geosparql#"^^xsd:anyURI ;
+    rdfs:member geo:Feature,
+        geo:FeatureCollection,
+        geo:Geometry,
+        geo:GeometryCollection,
+        geo:SpatialObject,
+        geo:SpatialObjectCollection,
+        geo:asDGGS,
+        geo:asGML,
+        geo:asGeoJSON,
+        geo:asKML,
+        geo:asWKT,
+        geo:coordinateDimension,
+        geo:defaultGeometry,
+        geo:dggsLiteral,
+        geo:dimension,
+        geo:ehContains,
+        geo:ehCoveredBy,
+        geo:ehCovers,
+        geo:ehDisjoint,
+        geo:ehEquals,
+        geo:ehInside,
+        geo:ehMeet,
+        geo:ehOverlap,
+        geo:geoJSONLiteral,
+        geo:gmlLiteral,
+        geo:hasArea,
+        geo:hasBoundingBox,
+        geo:hasCentroid,
+        geo:hasDefaultGeometry,
+        geo:hasGeometry,
+        geo:hasLength,
+        geo:hasMetricArea,
+        geo:hasMetricLength,
+        geo:hasMetricPerimeterLength,
+        geo:hasMetricSize,
+        geo:hasMetricSpatialAccuracy,
+        geo:hasMetricSpatialResolution,
+        geo:hasMetricVolume,
+        geo:hasPerimeterLength,
+        geo:hasSerialization,
+        geo:hasSize,
+        geo:hasSpatialAccuracy,
+        geo:hasSpatialResolution,
+        geo:hasVolume,
+        geo:isEmpty,
+        geo:isSimple,
+        geo:kmlLiteral,
+        geo:rcc8dc,
+        geo:rcc8ec,
+        geo:rcc8eq,
+        geo:rcc8ntpp,
+        geo:rcc8ntppi,
+        geo:rcc8po,
+        geo:rcc8tpp,
+        geo:rcc8tppi,
+        geo:sfContains,
+        geo:sfCrosses,
+        geo:sfDisjoint,
+        geo:sfEquals,
+        geo:sfIntersects,
+        geo:sfOverlaps,
+        geo:sfTouches,
+        geo:sfWithin,
+        geo:spatialDimension,
+        geo:wktLiteral ;
+    owl:versionIRI geo:1.1 ;
+    owl:versionInfo """1.1.1 - 2026-02 - minor metadata changes to ensure Rainbow display
+
+1.1 - version as originally published with GeoSPARQL 1.1
+""" ;
+    prez:description "An RDF/OWL vocabulary for representing spatial information"@en ;
+    prez:identifier "ns349:geosparql" ;
+    prez:label "GeoSPARQL Ontology" ;
+    prez:link "/catalogs/ogc-cat:datamodels/col/catalog:geosparql/it1/ns349:geosparql" ;
+    prez:members "/catalogs/ogc-cat:datamodels/col/catalog:geosparql/it1/ns349:geosparql/it2" ;
+    prez:type prez:FocusNode ;
+    sdo:citation "http://www.opengis.net/doc/IS/geosparql/1.1"^^xsd:anyURI ;
+    sdo:contributor orc:0000-0002-3313-924X,
+        orc:0000-0002-8742-7730,
+        orc:0000-0002-9499-5840,
+        orc:0000-0003-1988-462X,
+        orc:0000-0003-3789-2260,
+        ns1130:oracle.com,
+        ns1131:geoscape.com.au,
+        orcidorg:0000-0002-3884-3420 ;
+    sdo:copyrightNotice "(c) 2021 Open Geospatial Consortium" ;
+    sdo:creator ns1127:geosparql-swg ;
+    sdo:dateCreated "2020-09-09"^^xsd:date ;
+    sdo:dateIssued "2025-11-19"^^xsd:date ;
+    sdo:dateModified "2021-10-27"^^xsd:date ;
+    sdo:description "An RDF/OWL vocabulary for representing spatial information"@en ;
+    sdo:license "https://www.ogc.org/license"^^xsd:anyURI ;
+    sdo:name "GeoSPARQL Ontology" ;
+    sdo:publisher ns1127:ogc .
+
+geo:1.1 prez:label "1.1" .
+
+geo:FeatureCollection prez:description "The class Feature Collection represents any collection of individual Features."@en ;
+    prez:label "Feature Collection"@en .
+
+geo:Geometry prez:description "A coherent set of direct positions in Euclidian space. A direct position holds the coordinates for a position within a Coordinate Reference System (CRS)."@en,
+        "A coherent set of direct positions in space. The positions are held within a Spatial Reference System (SRS)."@en ;
+    prez:label "Geometry"@en .
+
+geo:GeometryCollection prez:description "A collection of individual Geometries."@en,
+        "The class Geometry Collection represents any collection of individual Geometries."@en ;
+    prez:label "Geometry Collection"@en .
+
+geo:SpatialObject prez:description "Anything spatial (being or having a shape, position or an extent)."@en,
+        "Anything spatial (having or being a shape, position or an extent)."@en ;
+    prez:label "Spatial Object"@en .
+
+geo:SpatialObjectCollection prez:description "A collection of individual Spatial Objects."@en,
+        "The class Spatial Object Collection represents any collection of individual Spatial Objects. It is superclass of Feature Collection and Geometry Collection."@en ;
+    prez:label "Spatial Object Collection"@en .
+
+geo:asDGGS prez:description "The Discrete Global Grid System (DGGS) serialization of a Geometry"@en ;
+    prez:label "as DGGS"@en .
+
+geo:asGML prez:description "The GML serialization of a Geometry"@en ;
+    prez:label "as GML"@en .
+
+geo:asGeoJSON prez:description "The GeoJSON serialization of a Geometry"@en ;
+    prez:label "as GeoJSON"@en .
+
+geo:asKML prez:description "The KML serialization of a Geometry"@en ;
+    prez:label "as KML"@en .
+
+geo:asWKT prez:description "The WKT serialization of a Geometry"@en ;
+    prez:label "as WKT"@en .
+
+geo:coordinateDimension prez:description "The number of measurements or axes needed to describe the position of this Geometry in a coordinate system."@en ;
+    prez:label "coordinate dimension"@en .
+
+geo:defaultGeometry prez:description "The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry."@en ;
+    prez:label "default geometry"@en .
+
+geo:dggsLiteral prez:description "A textual serialization of a Discrete Global Grid (DGGS) Geometry object."@en ;
+    prez:label "DGGS Literal"@en .
+
+geo:dimension prez:description "The topological dimension of this geometric object, which must be less than or equal to the coordinate dimension. In non-homogeneous collections, this will return the largest topological dimension of the contained objects."@en ;
+    prez:label "dimension"@en .
+
+geo:ehContains prez:description "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*TFF*FF*"@en ;
+    prez:label "contains"@en .
+
+geo:ehCoveredBy prez:description "States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFF*TFT**"@en ;
+    prez:label "covered by"@en .
+
+geo:ehCovers prez:description "States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: T*TFT*FF*"@en ;
+    prez:label "covers"@en .
+
+geo:ehDisjoint prez:description "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FF*FF****"@en ;
+    prez:label "disjoint"@en .
+
+geo:ehEquals prez:description "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"@en ;
+    prez:label "equals"@en .
+
+geo:ehInside prez:description "States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFF*FFT**"@en ;
+    prez:label "inside"@en .
+
+geo:ehMeet prez:description "States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****"@en ;
+    prez:label "meet"@en .
+
+geo:ehOverlap prez:description "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**"@en ;
+    prez:label "overlap"@en .
+
+geo:geoJSONLiteral prez:description "A GeoJSON serialization of a Geometry object."@en ;
+    prez:label "GeoJSON Literal"@en .
+
+geo:gmlLiteral prez:description "A GML serialization of a Geometry object."@en ;
+    prez:label "GML Literal"@en .
+
+geo:hasArea prez:description "The area of a Spatial Object."@en ;
+    prez:label "has area"@en .
+
+geo:hasBoundingBox prez:description "The minimum or smallest bounding or enclosing box of a given Feature."@en ;
+    prez:label "has bounding box"@en .
+
+geo:hasCentroid prez:description "The arithmetic mean position of all the Geometry points of a given Feature."@en ;
+    prez:label "has centroid"@en .
+
+geo:hasDefaultGeometry prez:description "The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry."@en ;
+    prez:label "has default geometry"@en .
+
+geo:hasGeometry prez:description "A spatial representation for a given Feature."@en ;
+    prez:label "has geometry"@en .
+
+geo:hasLength prez:description "The length of a Spatial Object."@en ;
+    prez:label "has length"@en .
+
+geo:hasMetricArea prez:description "The area of a Spatial Object in square meters."@en ;
+    prez:label "has area in square meters"@en .
+
+geo:hasMetricLength prez:description "The length of a Spatial Object in meters."@en ;
+    prez:label "has length in meters"@en .
+
+geo:hasMetricPerimeterLength prez:description "The length of the perimeter of a Spatial Object in meters."@en ;
+    prez:label "has perimeter length in meters"@en .
+
+geo:hasMetricSize prez:description "Subproperties of this property are used to indicate the size of a Spatial Object, as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence. Units are always metric (meter, square meter or cubic meter)."@en ;
+    prez:label "has metric size"@en .
+
+geo:hasMetricSpatialAccuracy prez:description "The positional accuracy of the coordinates of a Geometry in meters."@en ;
+    prez:label "has spatial accuracy in meters"@en .
+
+geo:hasMetricSpatialResolution prez:description "The spatial resolution of a Geometry in meters."@en ;
+    prez:label "has spatial resolution in meters"@en .
+
+geo:hasMetricVolume prez:description "The volume of a Spatial Object in cubic meters."@en ;
+    prez:label "has volume in cubic meters"@en .
+
+geo:hasPerimeterLength prez:description "The length of the perimeter of a Spatial Object."@en ;
+    prez:label "has perimeter length"@en .
+
+geo:hasSerialization prez:description "Connects a Geometry object with its text-based serialization."@en ;
+    prez:label "has serialization"@en .
+
+geo:hasSize prez:description "Subproperties of this property are used to indicate the size of a Spatial Object as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence."@en ;
+    prez:label "has size"@en .
+
+geo:hasSpatialAccuracy prez:description "The positional accuracy of the coordinates of a Geometry."@en ;
+    prez:label "has spatial accuracy"@en .
+
+geo:hasSpatialResolution prez:description "The spatial resolution of a Geometry."@en ;
+    prez:label "has spatial resolution"@en .
+
+geo:hasVolume prez:description "The volume of a three-dimensional Spatial Object."@en ;
+    prez:label "has volume"@en .
+
+geo:isEmpty prez:description "(true) if this geometric object is the empty Geometry. If true, then this geometric object represents the empty point set for the coordinate space."@en ;
+    prez:label "is empty"@en .
+
+geo:isSimple prez:description "(true) if this geometric object has no anomalous geometric points, such as self intersection or self tangency."@en ;
+    prez:label "is simple"@en .
+
+geo:kmlLiteral prez:description "A KML serialization of a Geometry object."@en ;
+    prez:label "KML Literal"@en .
+
+geo:rcc8dc prez:description "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FFTFFTTTT"@en ;
+    prez:label "disconnected"@en .
+
+geo:rcc8ec prez:description "States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FFTFTTTTT"@en ;
+    prez:label "externally connected"@en .
+
+geo:rcc8eq prez:description "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"@en ;
+    prez:label "equals"@en .
+
+geo:rcc8ntpp prez:description "States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFFTFFTTT"@en ;
+    prez:label "non-tangential proper part"@en .
+
+geo:rcc8ntppi prez:description "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: TTTFFTFFT"@en ;
+    prez:label "non-tangential proper part inverse"@en .
+
+geo:rcc8po prez:description "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: TTTTTTTTT"@en ;
+    prez:label "partially overlapping"@en .
+
+geo:rcc8tpp prez:description "States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFFTTFTTT"@en ;
+    prez:label "tangential proper part"@en .
+
+geo:rcc8tppi prez:description "States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: TTTFTTFFT"@en ;
+    prez:label "tangential proper part inverse"@en .
+
+geo:sfContains prez:description "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*****FF*"@en ;
+    prez:label "contains"@en .
+
+geo:sfCrosses prez:description "States that the subject SpatialObject spatially crosses the object SpatialObject. DE-9IM: T*T******"@en ;
+    prez:label "crosses"@en .
+
+geo:sfDisjoint prez:description "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FF*FF****"@en ;
+    prez:label "disjoint"@en .
+
+geo:sfEquals prez:description "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT"@en ;
+    prez:label "equals"@en .
+
+geo:sfIntersects prez:description "States that the subject SpatialObject is not spatially disjoint from the object SpatialObject. DE-9IM: T******** ^ *T******* ^ ***T***** ^ ****T****"@en ;
+    prez:label "intersects"@en .
+
+geo:sfOverlaps prez:description "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**"@en ;
+    prez:label "overlaps"@en .
+
+geo:sfTouches prez:description "States that the subject SpatialObject spatially touches the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****"@en ;
+    prez:label "touches"@en .
+
+geo:sfWithin prez:description "States that the subject SpatialObject is spatially within the object SpatialObject. DE-9IM: T*F**F***"@en ;
+    prez:label "within"@en .
+
+geo:spatialDimension prez:description "The number of measurements or axes needed to describe the spatial position of this Geometry in a coordinate system."@en ;
+    prez:label "spatial dimension"@en .
+
+geo:wktLiteral prez:description "A Well-known Text serialization of a Geometry object."@en ;
+    prez:label "Well-known Text Literal"@en .
+
+xsd:dateTimeStamp rdfs:label "sello de tiempo"@es .
+
+time:DurationDescription a owl:Class ;
+    rdfs:label "Duration description"@en,
+        "descripción de duración"@es ;
+    rdfs:comment "Description of temporal extent structured with separate values for the various elements of a calendar-clock system. The temporal reference system is fixed to Gregorian Calendar, and the range of each of the numeric properties is restricted to xsd:decimal"@en,
+        "Descripción de extensión temporal estructurada con valores separados para los distintos elementos de un sistema de horario-calendario. El sistema de referencia temporal se fija al calendario gregoriano, y el intervalo de cada una de las propiedades numéricas se restringe a xsd:decimal."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:hours ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:minutes ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:months ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:seconds ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:weeks ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:years ],
+        [ a owl:Restriction ;
+            owl:hasValue <http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> ;
+            owl:onProperty time:hasTRS ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:decimal ;
+            owl:onProperty time:days ],
+        time:GeneralDurationDescription ;
+    skos:definition "Description of temporal extent structured with separate values for the various elements of a calendar-clock system. The temporal reference system is fixed to Gregorian Calendar, and the range of each of the numeric properties is restricted to xsd:decimal"@en,
+        "Descripción de extensión temporal estructurada con valores separados para los distintos elementos de un sistema de horario-calendario. El sistema de referencia temporal se fija al calendario gregoriano, y el intervalo de cada una de las propiedades numéricas se restringe a xsd:decimal."@es ;
+    skos:note "In the Gregorian calendar the length of the month is not fixed. Therefore, a value like \"2.5 months\" cannot be exactly compared with a similar duration expressed in terms of weeks or days."@en,
+        "En el calendario gregoriano la longitud de los meses no es fija. Por lo tanto, un valor como \"2,5 meses\" no se puede comparar exactamente con una duración similar expresada en términos de semanas o días."@es .
+
+time:MonthOfYear a owl:Class ;
+    rdfs:label "Month of year"@en,
+        "mes del año"@es ;
+    rdfs:comment "The month of the year"@en,
+        "El mes del año."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:day ],
+        [ a owl:Restriction ;
+            owl:cardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:hour ],
+        [ a owl:Restriction ;
+            owl:cardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:minute ],
+        [ a owl:Restriction ;
+            owl:cardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:second ],
+        [ a owl:Restriction ;
+            owl:cardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:week ],
+        [ a owl:Restriction ;
+            owl:cardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:year ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:month ],
+        [ a owl:Restriction ;
+            owl:hasValue time:unitMonth ;
+            owl:onProperty time:unitType ],
+        time:DateTimeDescription ;
+    skos:definition "The month of the year"@en,
+        "El mes del año."@es ;
+    skos:editorialNote "Feature at risk - added in 2017 revision, and not yet widely used. "@en,
+        "Característica en riesgo - añadida en la revisión de 2017, y no utilizada todavía de forma amplia."@es ;
+    skos:note "Membership of the class :MonthOfYear is open, to allow for alternative annual calendars and different month names."@en,
+        "La pertenencia a la clase 'mes del año' está abierta, a permitir calendarios anuales alternativos y diferentes nombres de meses."@es .
+
+time:TRS a owl:Class ;
+    rdfs:label "Temporal Reference System"@en,
+        "sistema de referencia temporal"@es ;
+    rdfs:comment """A temporal reference system, such as a temporal coordinate system (with an origin, direction, and scale), a calendar-clock combination, or a (possibly hierarchical) ordinal system. 
+
+This is a stub class, representing the set of all temporal reference systems."""@en,
+        """Un sistema de referencia temporal, tal como un sistema de coordenadas temporales (con un origen, una dirección y una escala), una combinación calendario-reloj, o un sistema ordinal (posiblemente jerárquico).
+        Esta clase comodín representa el conjunto de todos los sistemas de referencia temporal."""@es ;
+    skos:definition """A temporal reference system, such as a temporal coordinate system (with an origin, direction, and scale), a calendar-clock combination, or a (possibly hierarchical) ordinal system. 
+
+This is a stub class, representing the set of all temporal reference systems."""@en,
+        """Un sistema de referencia temporal, tal como un sistema de coordenadas temporales (con un origen, una dirección y una escala), una combinación calendario-reloj, o un sistema ordinal (posiblemente jerárquico).
+    Esta clase comodín representa el conjunto de todos los sistemas de referencia temporal."""@es ;
+    skos:note "A taxonomy of temporal reference systems is provided in ISO 19108:2002 [ISO19108], including (a) calendar + clock systems; (b) temporal coordinate systems (i.e. numeric offset from an epoch); (c) temporal ordinal reference systems (i.e. ordered sequence of named intervals, not necessarily of equal duration)."@en,
+        "En el ISO 19108:2002 [ISO19108] se proporciona una taxonomía de sistemas de referencia temporal, incluyendo (a) sistemas de calendario + reloj; (b) sistemas de coordenadas temporales (es decir, desplazamiento numérico a partir de una época); (c) sistemas de referencia ordinales temporales (es decir, secuencia ordenada de intervalos nombrados, no necesariamente de igual duración)."@es .
+
+time:TimeZone a owl:Class ;
+    rdfs:label "Time Zone"@en,
+        "huso horario"@es ;
+    rdfs:comment """A Time Zone specifies the amount by which the local time is offset from UTC. 
+	A time zone is usually denoted geographically (e.g. Australian Eastern Daylight Time), with a constant value in a given region. 
+The region where it applies and the offset from UTC are specified by a locally recognised governing authority."""@en,
+        """Un huso horario especifica la cantidad en que la hora local está desplazada con respecto a UTC.
+        Un huso horario normalmente se denota geográficamente (p.ej. el horario de verano del este de Australia), con un valor constante en una región dada.
+        La región donde aplica y el desplazamiento desde UTC las especifica una autoridad gubernamental localmente reconocida."""@es ;
+    skos:definition """A Time Zone specifies the amount by which the local time is offset from UTC. 
+	A time zone is usually denoted geographically (e.g. Australian Eastern Daylight Time), with a constant value in a given region. 
+The region where it applies and the offset from UTC are specified by a locally recognised governing authority."""@en,
+        """Un huso horario especifica la cantidad en que la hora local está desplazada con respecto a UTC.
+    Un huso horario normalmente se denota geográficamente (p.ej. el horario de verano del este de Australia), con un valor constante en una región dada.
+    La región donde aplica y el desplazamiento desde UTC las especifica una autoridad gubernamental localmente reconocida."""@es ;
+    skos:historyNote """In the original 2006 version of OWL-Time, the TimeZone class, with several properties corresponding to a specific model of time-zones, was defined in a separate namespace "http://www.w3.org/2006/timezone#". 
+
+In the current version a class with same local name is put into the main OWL-Time namespace, removing the dependency on the external namespace. 
+
+An alignment axiom 
+	tzont:TimeZone rdfs:subClassOf time:TimeZone . 
+allows data encoded according to the previous version to be consistent with the updated ontology. """,
+        """En la versión original de OWL-Time de 2006, se definió, en un espacio de nombres diferente "http://www.w3.org/2006/timezone#", la clase 'huso horario', con varias propiedades específicas correspondientes a un modelo específico de huso horario.
+    En la versión actual hay una clase con el mismo nombre local en el espacio de nombres de OWL-Time, eliminando la dependencia del espacio de nombres externo.
+    Un axioma de alineación permite que los datos codificados de acuerdo con la versión anterior sean consistentes con la ontología actualizada."""@es ;
+    skos:note """A designated timezone is associated with a geographic region. However, for a particular region the offset from UTC often varies seasonally, and the dates of the changes may vary from year to year. The timezone designation usually changes for the different seasons (e.g. Australian Eastern Standard Time vs. Australian Eastern Daylight Time). Furthermore, the offset for a timezone may change over longer timescales, though its designation might not.  
+
+Detailed guidance about working with time zones is given in http://www.w3.org/TR/timezone/ ."""@en,
+        "An ontology for time zone descriptions was described in [owl-time-20060927] and provided as RDF in a separate namespace tzont:. However, that ontology was incomplete in scope, and the example datasets were selective. Furthermore, since the use of a class from an external ontology as the range of an ObjectProperty in OWL-Time creates a dependency, reference to the time zone class has been replaced with the 'stub' class in the normative part of this version of OWL-Time."@en,
+        """Un huso horario designado está asociado con una región geográfica. Sin embargo, para una región particular el desplazamiento desde UTC a menudo varía según las estaciones, y las fechas de los cambios pueden variar de un año a otro. La designación de huso horario  normalmente cambia de una estación a otra (por ejemplo, el horario estándar frente al horario de verano ambos del este de Australia). Además, del desplazamiento para un huso horario puede cambiar sobre escalas de tiempo mayores, aunque su designación no lo haga.
+    Se puede encontrar una guía detallada sobre el funcionamiento de husos horarios en http://www.w3.org/TR/timezone/."@es , "En [owl-time-20060927] se describió una ontología para descripciones de husos horarios, y se proporcionó en un espacio de nombres separado tzont:. Sin embargo, dicha ontología estaba incompleta en su alcance, y el ejemplo de conjuntos de datos (datasets) era selectivo. Además, puesto que el uso de una clase de una ontología externa como el rango de una propiedad de objeto en OWL-Time crea una dependencia, la referencia a la clase huso horario se ha reemplazado por una clase que viene a ser un "cajón de sastre" en la en la parte normativa de esta versión de OWL-Time."""@es ;
+    skos:scopeNote "In this implementation TimeZone has no properties defined. It should be thought of as an 'abstract' superclass of all specific timezone implementations.",
+        "En esta implementación 'huso horario' no tiene definidas propiedades. Se debería pensar como una superclase \"abstracta\" de todas las implementaciones de huso horario específicas."@es .
+
+time:dayOfWeek a owl:ObjectProperty ;
+    rdfs:label "day of week"@en,
+        "día de la semana"@es ;
+    rdfs:comment "El día de la semana, cuyo valor es un miembro de la clase 'día de la semana'.",
+        "The day of week, whose value is a member of the class time:DayOfWeek"@en ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range time:DayOfWeek ;
+    skos:definition "The day of week, whose value is a member of the class time:DayOfWeek"@en,
+        "El día de la semana, cuyo valor es un miembro de la clase 'día de la semana'."@es .
+
+time:dayOfYear a owl:DatatypeProperty ;
+    rdfs:label "day of year"@en,
+        "día del año"@es ;
+    rdfs:comment "The number of the day within the year"@en,
+        "El número de día en el año."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:definition "The number of the day within the year"@en,
+        "El número de día en el año."@es .
+
+time:intervalAfter a owl:ObjectProperty ;
+    rdfs:label "interval after"@en,
+        "intervalo posterior"@es ;
+    rdfs:comment "Si un intervalo propio T1 es posterior a otro intervalo propio T2, entonces el principio de T1 está después que el final de T2.",
+        "If a proper interval T1 is intervalAfter another proper interval T2, then the beginning of T1 is after the end of T2."@en ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    rdfs:subPropertyOf time:after,
+        time:intervalDisjoint ;
+    owl:inverseOf time:intervalBefore ;
+    skos:definition "If a proper interval T1 is intervalAfter another proper interval T2, then the beginning of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 es posterior a otro intervalo propio T2, entonces el principio de T1 está después que el final de T2."@es .
+
+time:intervalBefore a owl:ObjectProperty ;
+    rdfs:label "interval before"@en,
+        "intervalo anterior"@es ;
+    rdfs:comment "If a proper interval T1 is intervalBefore another proper interval T2, then the end of T1 is before the beginning of T2."@en,
+        "Si un intervalo propio T1 está antes que otro intervalo propio T2, entonces el final de T1 está antes que el principio de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    rdfs:subPropertyOf time:before,
+        time:intervalDisjoint ;
+    owl:inverseOf time:intervalAfter ;
+    skos:definition "If a proper interval T1 is intervalBefore another proper interval T2, then the end of T1 is before the beginning of T2."@en,
+        "Si un intervalo propio T1 está antes que otro intervalo propio T2, entonces el final de T1 está antes que el principio de T2."@es .
+
+time:intervalContains a owl:ObjectProperty ;
+    rdfs:label "interval contains"@en,
+        "intervalo contiene"@es ;
+    rdfs:comment "If a proper interval T1 is intervalContains another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 contiene otro intervalo propio T2, entonces el principio de T1 está antes que el principio de T2, y el final de T1 está después del final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalDuring ;
+    skos:definition "If a proper interval T1 is intervalContains another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 contiene otro intervalo propio T2, entonces el principio de T1 está antes que el principio de T2, y el final de T1 está después del final de T2."@es .
+
+time:intervalDuring a owl:ObjectProperty ;
+    rdfs:label "interval during"@en,
+        "intervalo durante"@es ;
+    rdfs:comment "If a proper interval T1 is intervalDuring another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is before the end of T2."@en,
+        "Si un intervalo propio T1 está durante otro intervalo propio T2, entonces del principio de T1 está después del principio de T2, y el final de T1 está antes que el final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    rdfs:subPropertyOf time:intervalIn ;
+    owl:inverseOf time:intervalContains ;
+    skos:definition "If a proper interval T1 is intervalDuring another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is before the end of T2."@en,
+        "Si un intervalo propio T1 está durante otro intervalo propio T2, entonces del principio de T1 está después del principio de T2, y el final de T1 está antes que el final de T2."@es .
+
+time:intervalEquals a owl:ObjectProperty ;
+    rdfs:label "interval equals"@en,
+        "intervalo igual"@es ;
+    rdfs:comment "If a proper interval T1 is intervalEquals another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 es igual a otro intervalo propio T2, entonces el principio de T1 coincide con el principio de T2, y el final de T1 coincide con el final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:propertyDisjointWith time:intervalIn ;
+    skos:definition "If a proper interval T1 is intervalEquals another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 es igual a otro intervalo propio T2, entonces el principio de T1 coincide con el principio de T2, y el final de T1 coincide con el final de T2."@es .
+
+time:intervalFinishedBy a owl:ObjectProperty ;
+    rdfs:label "interval finished by"@en,
+        "intervalo terminado por"@es ;
+    rdfs:comment "If a proper interval T1 is intervalFinishedBy another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 está terminado por otro intervalo propio T2, entonces el principio de T1 está antes que el principio de T2, y el final de T1 coincide con el final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalFinishes ;
+    skos:definition "If a proper interval T1 is intervalFinishedBy another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 está terminado por otro intervalo propio T2, entonces el principio de T1 está antes que el principio de T2, y el final de T1 coincide con el final de T2."@es .
+
+time:intervalFinishes a owl:ObjectProperty ;
+    rdfs:label "interval finishes"@en,
+        "intervalo termina"@es ;
+    rdfs:comment "If a proper interval T1 is intervalFinishes another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 termina otro intervalo propio T2, entonces del principio de T1 está después del principio de T2, y el final de T1 coincide con el final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    rdfs:subPropertyOf time:intervalIn ;
+    owl:inverseOf time:intervalFinishedBy ;
+    skos:definition "If a proper interval T1 is intervalFinishes another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 termina otro intervalo propio T2, entonces del principio de T1 está después del principio de T2, y el final de T1 coincide con el final de T2."@es .
+
+time:intervalMeets a owl:ObjectProperty ;
+    rdfs:label "interval meets"@en,
+        "intervalo se encuentra"@es ;
+    rdfs:comment "If a proper interval T1 is intervalMeets another proper interval T2, then the end of T1 is coincident with the beginning of T2."@en,
+        "Si un intervalo propio T1 se encuentra con otro intervalo propio T2, entonces el final de T1 coincide con el principio de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalMetBy ;
+    skos:definition "If a proper interval T1 is intervalMeets another proper interval T2, then the end of T1 is coincident with the beginning of T2."@en,
+        "Si un intervalo propio T1 se encuentra con otro intervalo propio T2, entonces el final de T1 coincide con el principio de T2."@es .
+
+time:intervalMetBy a owl:ObjectProperty ;
+    rdfs:label "interval met by"@en,
+        "intervalo encontrado por"@es ;
+    rdfs:comment "If a proper interval T1 is intervalMetBy another proper interval T2, then the beginning of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 es 'intervalo encontrado por' otro intervalo propio T2, entonces el principio de T1 coincide con el final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalMeets ;
+    skos:definition "If a proper interval T1 is intervalMetBy another proper interval T2, then the beginning of T1 is coincident with the end of T2."@en,
+        "Si un intervalo propio T1 es 'intervalo encontrado por' otro intervalo propio T2, entonces el principio de T1 coincide con el final de T2."@es .
+
+time:intervalOverlappedBy a owl:ObjectProperty ;
+    rdfs:label "interval overlapped by"@en,
+        "intervalo solapado por"@es ;
+    rdfs:comment "If a proper interval T1 is intervalOverlappedBy another proper interval T2, then the beginning of T1 is after the beginning of T2, the beginning of T1 is before the end of T2, and the end of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 es 'intervalo solapado por' otro intervalo propio T2, entonces el principio de T1 es posterior al principio de T2, y el principio de T1 es anterior al final de T2, y el final de T1 es posterior al final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalOverlaps ;
+    skos:definition "If a proper interval T1 is intervalOverlappedBy another proper interval T2, then the beginning of T1 is after the beginning of T2, the beginning of T1 is before the end of T2, and the end of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 es 'intervalo solapado por' otro intervalo propio T2, entonces el principio de T1 es posterior al principio de T2, y el principio de T1 es anterior al final de T2, y el final de T1 es posterior al final de T2."@es .
+
+time:intervalOverlaps a owl:ObjectProperty ;
+    rdfs:label "interval overlaps"@en,
+        "intervalo se solapa"@es ;
+    rdfs:comment "If a proper interval T1 is intervalOverlaps another proper interval T2, then the beginning of T1 is before the beginning of T2, the end of T1 is after the beginning of T2, and the end of T1 is before the end of T2."@en,
+        "Asume una dirección en el tiempo. Si una entidad temporal T1 está después de otra entidad temporal T2, entonces el principio de T1 está después del final de T2."@es,
+        "Si un intervalo propio T1 se solapa con otro intervalo propio T2, entonces el principio de T1 es anterior al principio de T2, el final de T1 es posterior al principio de T2, y el final de T1 es anterior al final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalOverlappedBy ;
+    skos:definition "If a proper interval T1 is intervalOverlaps another proper interval T2, then the beginning of T1 is before the beginning of T2, the end of T1 is after the beginning of T2, and the end of T1 is before the end of T2."@en,
+        "Si un intervalo propio T1 se solapa con otro intervalo propio T2, entonces el principio de T1 es anterior al principio de T2, el final de T1 es posterior al principio de T2, y el final de T1 es anterior al final de T2."@es .
+
+time:intervalStartedBy a owl:ObjectProperty ;
+    rdfs:label "interval started by"@en ;
+    rdfs:comment "If a proper interval T1 is intervalStarted another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 es empezado por otro intervalo propio T2, entonces el principio de T1 coincide con el principio de T2, y el final de T1 es posterior al final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:inverseOf time:intervalStarts ;
+    skos:definition "If a proper interval T1 is intervalStarted another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is after the end of T2."@en,
+        "Si un intervalo propio T1 es empezado por otro intervalo propio T2, entonces el principio de T1 coincide con el principio de T2, y el final de T1 es posterior al final de T2."@es .
+
+time:intervalStarts a owl:ObjectProperty ;
+    rdfs:label "interval starts"@en,
+        "intervalo empieza"@es ;
+    rdfs:comment "If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2."@en,
+        "Si un intervalo propio T1 empieza otro intervalo propio T2, entonces del principio de T1 con el principio de T2, y el final de T1 es anterior al final de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    rdfs:subPropertyOf time:intervalIn ;
+    owl:inverseOf time:intervalStartedBy ;
+    skos:definition "If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2."@en,
+        "Si un intervalo propio T1 empieza otro intervalo propio T2, entonces del principio de T1 con el final de T2, y el final de T1 es anterior al final de T2."@es .
+
+time:monthOfYear a owl:ObjectProperty ;
+    rdfs:label "month of year"@en,
+        "mes del año"@es ;
+    rdfs:comment "The month of the year, whose value is a member of the class time:MonthOfYear"@en,
+        "El mes del año, cuyo valor es un miembro de la clase 'mes del año'."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range time:MonthOfYear ;
+    skos:definition "The month of the year, whose value is a member of the class time:MonthOfYear"@en,
+        "El mes del año, cuyo valor es un miembro de la clase 'mes del año'."@es ;
+    skos:editorialNote "Feature at risk - added in 2017 revision, and not yet widely used. "@en,
+        "Característica arriesgada - añadida en la revisión de 2017, y todavía no ampliamente utilizada."@es .
+
+time:nominalPosition a owl:DatatypeProperty ;
+    rdfs:label "Name of temporal position"@en,
+        "nombre de posición temporal"@es ;
+    rdfs:comment "The (nominal) value indicating temporal position in an ordinal reference system "@en,
+        "El valor (nominal) que indica posición temporal en un sistema de referencia ordinal."@es ;
+    rdfs:domain time:TimePosition ;
+    rdfs:range xsd:string ;
+    skos:definition "The (nominal) value indicating temporal position in an ordinal reference system "@en,
+        "El valor (nominal) que indica posición temporal en un sistema de referencia ordinal."@es .
+
+time:numericDuration a owl:DatatypeProperty ;
+    rdfs:label "Numeric value of temporal duration"@en,
+        "valor numérico de duración temporal"@es ;
+    rdfs:comment "Value of a temporal extent expressed as a decimal number scaled by a temporal unit"@en,
+        "Valor de una extensión temporal expresada como un número decimal escalado por una unidad de tiempo."@es ;
+    rdfs:domain time:Duration ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Value of a temporal extent expressed as a decimal number scaled by a temporal unit"@en,
+        "Valor de una extensión temporal expresada como un número decimal escalado por una unidad de tiempo."@es .
+
+time:numericPosition a owl:DatatypeProperty ;
+    rdfs:label "Numeric value of temporal position"@en,
+        "valor numérico de posición temporal"@es ;
+    rdfs:comment "The (numeric) value indicating position within a temporal coordinate system "@en,
+        "El valor (numérico) que indica posición temporal en un sistema de referencia ordinal."@es ;
+    rdfs:domain time:TimePosition ;
+    rdfs:range xsd:decimal ;
+    skos:definition "The (numeric) value indicating position within a temporal coordinate system "@en,
+        "El valor (numérico) que indica posición temporal en un sistema de referencia ordinal."@es .
+
+time:timeZone a owl:ObjectProperty ;
+    rdfs:label "in time zone"@en,
+        "en huso horario"@es ;
+    rdfs:comment "The time zone for clock elements in the temporal position"@en ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range time:TimeZone ;
+    skos:historyNote """In the original 2006 version of OWL-Time, the range of time:timeZone was a TimeZone class in a separate namespace "http://www.w3.org/2006/timezone#". 
+An alignment axiom 
+	tzont:TimeZone rdfs:subClassOf time:TimeZone . 
+allows data encoded according to the previous version to be consistent with the updated ontology. """,
+        """En la versión original de OWL-Time de 2006, el rango de 'en huso horario' se definió en un espacio de nombres diferente "http://www.w3.org/2006/timezone#".
+            Un axioma de alineación permite que los datos codificados de acuerdo con la versión anterior sean consistentes con la ontología actualizada."""@es ;
+    skos:note """IANA maintains a database of timezones. These are well maintained and generally considered authoritative, but individual items are not available at individual URIs, so cannot be used directly in data expressed using OWL-Time.
+
+DBPedia provides a set of resources corresponding to the IANA timezones, with a URI for each (e.g. http://dbpedia.org/resource/Australia/Eucla). The World Clock service also provides a list of time zones with the description of each available as an individual webpage with a convenient individual URI (e.g. https://www.timeanddate.com/time/zones/acwst). These or other, similar, resources might be used as a value of the time:timeZone property.""",
+        """IANA mantiene una base de datos de husos horarios. Éstas están bien mantenidas y generalmente se consideran autorizadas, pero los ítems individuales no están disponibles en URIs individuales, por tanto, no se pueden utilizar directamente en datos expresados utilizando OWL-Time.
+            La BDPedia proporciona un conjunto de recursos correspondientes a los husos horarios de IANA, con una URI para cada uno (por ejemplo, http://dbpedia.org/resource/Australia/Eucla). El Servicio de Reloj Mundial también proporciona una lista de husos horarios con la descripción de cada uno de los disponibles como una página Web individual con una URI adecuada individual (por ejemplo, https://www.timeanddate.com/time/zones/acwst). Éstos, y otros recursos similares, se puden usar como un valor de la propiedad 'huso horario'."""@es .
+
+sosa:actsOnProperty a owl:ObjectProperty ;
+    rdfs:label "acts on property"@en ;
+    schema1:domainIncludes sosa:Actuation ;
+    schema1:rangeIncludes sosa:ActuatableProperty ;
+    rdfs:comment "Relation between an Actuation and the property of a FeatureOfInterest it is acting upon."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:isActedOnBy ;
+    skos:definition "Relation between an Actuation and the property of a FeatureOfInterest it is acting upon."@en ;
+    skos:example "In the activity (Actuation) of automatically closing a window if the temperature in a room drops below 20 degrees Celsius, the property on which the Actuator acts upon is the state of the window as it changes from being open to being closed. "@en .
+
+sosa:hasResult a owl:ObjectProperty ;
+    rdfs:label "has result"@en ;
+    schema1:domainIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    schema1:rangeIncludes sosa:Result,
+        sosa:Sample ;
+    rdfs:comment "Relation linking an Observation or Actuation or act of Sampling and a Result or Sample."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:isResultOf ;
+    skos:definition "Relation linking an Observation or Actuation or act of Sampling and a Result or Sample."@en .
+
+sosa:hasSample a owl:ObjectProperty ;
+    rdfs:label "has sample"@en ;
+    schema1:domainIncludes sosa:FeatureOfInterest ;
+    schema1:rangeIncludes sosa:Sample ;
+    rdfs:comment "Relation between a FeatureOfInterest and the Sample used to represent it."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:isSampleOf ;
+    skos:definition "Relation between a FeatureOfInterest and the Sample used to represent it."@en .
+
+sosa:hosts a owl:ObjectProperty ;
+    rdfs:label "hosts"@en ;
+    schema1:domainIncludes sosa:Platform ;
+    schema1:rangeIncludes sosa:Actuator,
+        sosa:Platform,
+        sosa:Sampler,
+        sosa:Sensor ;
+    rdfs:comment "Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:isHostedBy ;
+    skos:definition "Relation between a Platform and a Sensor, Actuator, Sampler, or Platform, hosted or mounted on it."@en .
+
+sosa:isActedOnBy a owl:ObjectProperty ;
+    rdfs:label "is acted on by"@en ;
+    schema1:domainIncludes sosa:ActuatableProperty ;
+    schema1:rangeIncludes sosa:Actuation ;
+    rdfs:comment "Relation between an ActuatableProperty of a FeatureOfInterest and an Actuation changing its state."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:actsOnProperty ;
+    skos:definition "Relation between an ActuatableProperty of a FeatureOfInterest and an Actuation changing its state."@en ;
+    skos:example "In the activity (Actuation) of automatically closing a window if the temperature in a room drops below 20 degrees Celsius, the property on which the Actuator acts upon is the state of the window as it changes from being open to being closed. "@en .
+
+sosa:isFeatureOfInterestOf a owl:ObjectProperty ;
+    rdfs:label "is feature of interest of"@en ;
+    schema1:domainIncludes sosa:FeatureOfInterest,
+        sosa:Sample ;
+    schema1:rangeIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    rdfs:comment "A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:hasFeatureOfInterest ;
+    skos:definition "A relation between a FeatureOfInterest and an Observation about it, an Actuation acting on it, or an act of Sampling that sampled it."@en .
+
+sosa:isHostedBy a owl:ObjectProperty ;
+    rdfs:label "is hosted by"@en ;
+    schema1:domainIncludes sosa:Actuator,
+        sosa:Platform,
+        sosa:Sampler,
+        sosa:Sensor ;
+    schema1:rangeIncludes sosa:Platform ;
+    rdfs:comment "Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:hosts ;
+    skos:definition "Relation between a Sensor, Actuator, Sampler, or Platform, and the Platform that it is mounted on or hosted by."@en .
+
+sosa:isObservedBy a owl:ObjectProperty ;
+    rdfs:label "is observed by"@en ;
+    schema1:domainIncludes sosa:ObservableProperty ;
+    schema1:rangeIncludes sosa:Sensor ;
+    rdfs:comment "Relation between an ObservableProperty and the Sensor able to observe it."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:observes ;
+    skos:definition "Relation between an ObservableProperty and the Sensor able to observe it."@en .
+
+sosa:isResultOf a owl:ObjectProperty ;
+    rdfs:label "is result of"@en ;
+    schema1:domainIncludes sosa:Result,
+        sosa:Sample ;
+    schema1:rangeIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    rdfs:comment "Relation linking a Result to the Observation or Actuation or act of Sampling that created or caused it."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:hasResult ;
+    skos:definition "Relation linking a Result to the Observation or Actuation or act of Sampling that created or caused it."@en .
+
+sosa:isSampleOf a owl:ObjectProperty ;
+    rdfs:label "is sample of"@en ;
+    schema1:domainIncludes sosa:Sample ;
+    schema1:rangeIncludes sosa:FeatureOfInterest ;
+    rdfs:comment "Relation from a Sample to the FeatureOfInterest that it is intended to be representative of."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:hasSample ;
+    skos:definition "Relation from a Sample to the FeatureOfInterest that it is intended to be representative of."@en .
+
+sosa:madeActuation a owl:ObjectProperty ;
+    rdfs:label "made actuation"@en ;
+    schema1:domainIncludes sosa:Actuator ;
+    schema1:rangeIncludes sosa:Actuation ;
+    rdfs:comment "Relation between an Actuator and the Actuation it has made."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:madeByActuator ;
+    skos:definition "Relation between an Actuator and the Actuation it has made."@en .
+
+sosa:madeByActuator a owl:ObjectProperty ;
+    rdfs:label "made by actuator"@en ;
+    schema1:domainIncludes sosa:Actuation ;
+    schema1:rangeIncludes sosa:Actuator ;
+    rdfs:comment "Relation linking an Actuation to the Actuator that made that Actuation."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:madeActuation ;
+    skos:definition "Relation linking an Actuation to the Actuator that made that Actuation."@en .
+
+sosa:madeBySampler a owl:ObjectProperty ;
+    rdfs:label "made by sampler"@en ;
+    schema1:domainIncludes sosa:Sampling ;
+    schema1:rangeIncludes sosa:Sampler ;
+    rdfs:comment "Relation linking an act of Sampling to the Sampler (sampling device or entity) that made it."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:madeSampling ;
+    skos:definition "Relation linking an act of Sampling to the Sampler (sampling device or entity) that made it."@en .
+
+sosa:madeBySensor a owl:ObjectProperty ;
+    rdfs:label "made by sensor"@en ;
+    schema1:domainIncludes sosa:Observation ;
+    schema1:rangeIncludes sosa:Sensor ;
+    rdfs:comment "Relation between an Observation and the Sensor which made the Observation."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:madeObservation ;
+    skos:definition "Relation between an Observation and the Sensor which made the Observation."@en .
+
+sosa:madeObservation a owl:ObjectProperty ;
+    rdfs:label "made observation"@en ;
+    schema1:domainIncludes sosa:Sensor ;
+    schema1:rangeIncludes sosa:Observation ;
+    rdfs:comment "Relation between a Sensor and an Observation made by the Sensor."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:madeBySensor ;
+    skos:definition "Relation between a Sensor and an Observation made by the Sensor."@en .
+
+sosa:madeSampling a owl:ObjectProperty ;
+    rdfs:label "made sampling"@en ;
+    schema1:domainIncludes sosa:Sampler ;
+    schema1:rangeIncludes sosa:Sampling ;
+    rdfs:comment "Relation between a Sampler (sampling device or entity) and the Sampling act it performed."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:madeBySampler ;
+    skos:definition "Relation between a Sampler (sampling device or entity) and the Sampling act it performed."@en .
+
+sosa:observes a owl:ObjectProperty ;
+    rdfs:label "observes"@en ;
+    schema1:domainIncludes sosa:Sensor ;
+    schema1:rangeIncludes sosa:ObservableProperty ;
+    rdfs:comment "Relation between a Sensor and an ObservableProperty that it is capable of sensing."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:isObservedBy ;
+    skos:definition "Relation between a Sensor and an ObservableProperty that it is capable of sensing."@en .
+
+sosa:resultTime a owl:DatatypeProperty ;
+    rdfs:label "result time"@en ;
+    schema1:domainIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    rdfs:comment "The result time is the instant of time when the Observation, Actuation or Sampling activity was completed."@en ;
+    rdfs:isDefinedBy sosa: ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "The result time is the instant of time when the Observation, Actuation or Sampling activity was completed."@en .
+
+foaf:Agent a owl:Class .
+
+ns1127:geosparql-swg prez:description "The Open Geospatial Consortium's GeoSPARQL Standards Working Group" ;
+    prez:label "GeoSPARQL DWG" .
+
+ns1127:ogc prez:label "Open Geospatial Consortium" .
+
+vtg:Fishing a ais:VesselTypeGroup ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:prefLabel "Fishing"@en .
+
+orc:0000-0002-3313-924X prez:label "Mathias Bonduel" .
+
+orc:0000-0002-8742-7730 prez:label "Nicholas J. Car" .
+
+orc:0000-0002-9499-5840 prez:label "Timo Homburg" .
+
+orc:0000-0003-1988-462X prez:label "Matthew Perry" .
+
+orc:0000-0003-3789-2260 prez:label "Frans Knibbe" .
+
+profile:open-object prez:description "An open profile for objects which will return all direct properties for a resource." ;
+    prez:label "Open profile" .
+
+ns1130:oracle.com prez:label "John Herring" .
+
+ns1131:geoscape.com.au prez:label "Joseph Abhayaratna" .
+
+orcidorg:0000-0002-3884-3420 prez:label "Simon J D Cox" .
+
+xsd:date prez:label "date" .
+
+time:DateTimeDescription a owl:Class ;
+    rdfs:label "Date-Time description"@en,
+        "descripción de fecha-tiempo"@es ;
+    rdfs:comment "Description of date and time structured with separate values for the various elements of a calendar-clock system. The temporal reference system is fixed to Gregorian Calendar, and the range of year, month, day properties restricted to corresponding XML Schema types xsd:gYear, xsd:gMonth and xsd:gDay, respectively."@en,
+        "Descripción de fecha y tiempo estructurada con valores separados para los diferentes elementos de un sistema calendario-reloj. El sistema de referencia temporal está fijado al calendario gregoriano, y el rango de las propiedades año, mes, día restringidas a los correspondientes tipos del XML Schema xsd:gYear, xsd:gMonth y xsd:gDay respectivamente."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom xsd:gDay ;
+            owl:onProperty time:day ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:gMonth ;
+            owl:onProperty time:month ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom xsd:gYear ;
+            owl:onProperty time:year ],
+        [ a owl:Restriction ;
+            owl:hasValue <http://www.opengis.net/def/uom/ISO-8601/0/Gregorian> ;
+            owl:onProperty time:hasTRS ],
+        time:GeneralDateTimeDescription ;
+    skos:definition "Description of date and time structured with separate values for the various elements of a calendar-clock system. The temporal reference system is fixed to Gregorian Calendar, and the range of year, month, day properties restricted to corresponding XML Schema types xsd:gYear, xsd:gMonth and xsd:gDay, respectively."@en,
+        "Descripción de fecha y tiempo estructurada con valores separados para los diferentes elementos de un sistema calendario-reloj. El sistema de referencia temporal está fijado al calendario gregoriano, y el rango de las propiedades año, mes, día restringidas a los correspondientes tipos del XML Schema xsd:gYear, xsd:gMonth y xsd:gDay respectivamente."@es .
+
+time:DateTimeInterval a owl:Class ;
+    rdfs:label "Date-time interval"@en,
+        "intervalo de fecha-hora"@es ;
+    rdfs:comment "DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription."@en,
+        "'intervalo de fecha-hora' es una subclase de 'intervalo propio', definida utilizando el multi-elemento 'descripción de fecha-hora'."@es ;
+    rdfs:subClassOf time:ProperInterval ;
+    skos:definition "DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription."@en,
+        "'intervalo de fecha-hora' es una subclase de 'intervalo propio', definida utilizando el multi-elemento 'descripción de fecha-hora'."@es ;
+    skos:note ":DateTimeInterval can only be used for an interval whose limits coincide with a date-time element aligned to the calendar and timezone indicated. For example, while both have a duration of one day, the 24-hour interval beginning at midnight at the beginning of 8 May in Central Europe can be expressed as a :DateTimeInterval, but the 24-hour interval starting at 1:30pm cannot."@en,
+        "'intervalo de fecha-hora' se puede utilizar sólo para un intervalo cuyos límites coinciden con un elemento de fecha-hora alineados con el calendario y la zona horaria indicados. Por ejemplo, aunque ambos tienen una duración de un día, el intervalo de 24 horas que empieza en la media noche del comienzo del 8 mayo en Europa Central se puede expresar como un 'intervalo de fecha-hora', el intervalo de 24 horas que empieza a las 1:30pm no."@es .
+
+time:after a owl:ObjectProperty ;
+    rdfs:label "after"@en,
+        "después"@es ;
+    rdfs:comment "Gives directionality to time. If a temporal entity T1 is after another temporal entity T2, then the beginning of T1 is after the end of T2."@en,
+        "Asume una dirección en el tiempo. Si una entidad temporal T1 está después de otra entidad temporal T2, entonces el principio de T1 está después del final de T2."@es ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    owl:inverseOf time:before ;
+    skos:definition "Gives directionality to time. If a temporal entity T1 is after another temporal entity T2, then the beginning of T1 is after the end of T2."@en,
+        "Asume una dirección en el tiempo. Si una entidad temporal T1 está después de otra entidad temporal T2, entonces el principio de T1 está después del final de T2."@es .
+
+time:before a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "before"@en,
+        "antes"@es ;
+    rdfs:comment "Gives directionality to time. If a temporal entity T1 is before another temporal entity T2, then the end of T1 is before the beginning of T2. Thus, \"before\" can be considered to be basic to instants and derived for intervals."@en,
+        "Asume una dirección en el tiempo. Si una entidad temporal T1 está antes que otra entidad temporal T2, entonces el final de T1 está antes que el principio de T2. Así, \"antes\" se puede considerar básica para instantes y derivada para intervalos."@es ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    owl:inverseOf time:after ;
+    skos:definition "Gives directionality to time. If a temporal entity T1 is before another temporal entity T2, then the end of T1 is before the beginning of T2. Thus, \"before\" can be considered to be basic to instants and derived for intervals."@en,
+        "Asume una dirección en el tiempo. Si una entidad temporal T1 está antes que otra entidad temporal T2, entonces el final de T1 está antes que el principio de T2. Así, \"antes\" se puede considerar básica para instantes y derivada para intervalos."@es .
+
+time:hasTemporalDuration a owl:ObjectProperty ;
+    rdfs:label "has temporal duration"@en,
+        "tiene duración temporal"@es ;
+    rdfs:comment "Duration of a temporal entity."@en,
+        "Duración de una entidad temporal."@es ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalDuration ;
+    skos:definition "Duration of a temporal entity."@en,
+        "Duración de una entidad temporal."@es .
+
+time:hour a owl:DatatypeProperty ;
+    rdfs:label "hour"@en,
+        "hora"@es ;
+    rdfs:comment "Hour position in a calendar-clock system."@en,
+        "Posición de hora en un sistema calendario-reloj."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:definition "Hour position in a calendar-clock system."@en,
+        "Posición de hora en un sistema calendario-reloj."@es .
+
+time:inTemporalPosition a owl:ObjectProperty ;
+    rdfs:label "Temporal position"@en,
+        "posición temporal"@es ;
+    rdfs:comment "Position of a time instant"@en,
+        "Posición de un instante de tiempo."@es ;
+    rdfs:domain time:Instant ;
+    rdfs:range time:TemporalPosition ;
+    skos:definition "Position of a time instant"@en,
+        "Posición de un instante de tiempo."@es .
+
+time:intervalDisjoint a owl:ObjectProperty ;
+    rdfs:label "interval disjoint"@en,
+        "intervalo disjunto"@es ;
+    rdfs:comment "If a proper interval T1 is intervalDisjoint another proper interval T2, then the beginning of T1 is after the end of T2, or the end of T1 is before the beginning of T2, i.e. the intervals do not overlap in any way, but their ordering relationship is not known."@en,
+        "Si un intervalo propio T1 es disjunto con otro intervalo propio T2, entonces el principio de T1 está después del final de T2, o el final de T1 está antes que el principio de T2, es decir, los intervalos no se solapan de ninguna forma, aunque su relación de orden no se conozca."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    skos:definition "If a proper interval T1 is intervalDisjoint another proper interval T2, then the beginning of T1 is after the end of T2, or the end of T1 is before the beginning of T2, i.e. the intervals do not overlap in any way, but their ordering relationship is not known."@en,
+        "Si un intervalo propio T1 es disjunto con otro intervalo propio T2, entonces el principio de T1 está después del final de T2, o el final de T1 está antes que el principio de T2, es decir, los intervalos no se solapan de ninguna forma, aunque su relación de orden no se conozca."@es ;
+    skos:note "This interval relation is not included in the 13 basic relationships defined in Allen (1984), but is defined in (T.3) as the union of :intervalBefore v :intervalAfter . However, that is outside OWL2 expressivity, so is implemented as an explicit property, with :intervalBefore , :intervalAfter as sub-properties"@en,
+        "Esta relación entre intervalos no estaba incluida en las 13 relaciones básicas definidas por Allen (1984), pero está definida en T.3 como la unión de 'intervalo anterior' con 'intervalo posterior'. Sin embargo, esto está fuera de la expresividad de OWL2, por tanto, está implementado como una propiedad explícita, con 'intervalo anterior' e 'intervalo posterior' como sub-propiedades."@es .
+
+time:minute a owl:DatatypeProperty ;
+    rdfs:label "minute"@en,
+        "minuto"@es ;
+    rdfs:comment "Minute position in a calendar-clock system."@en,
+        "Posición de minuto en un sistema calendario-reloj."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:definition "Minute position in a calendar-clock system."@en,
+        "Posición de minuto en un sistema calendario-reloj."@es .
+
+time:second a owl:DatatypeProperty ;
+    rdfs:label "second"@en,
+        "segundo"@es ;
+    rdfs:comment "Second position in a calendar-clock system."@en,
+        "Posición de segundo en un sistema calendario-reloj."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range xsd:decimal .
+
+time:unitMonth a time:TemporalUnit ;
+    rdfs:label "Month (unit of temporal duration)"@en ;
+    skos:prefLabel "شهر واحد"@ar,
+        "Monat"@de,
+        "month"@en,
+        "mes"@es,
+        "mois"@fr,
+        "mese"@it,
+        "一か月"@jp,
+        "한달"@kr,
+        "maand"@nl,
+        "miesiąc"@pl,
+        "один месяц"@ru,
+        "一個月"@zh ;
+    time:days 0.0 ;
+    time:hours 0.0 ;
+    time:minutes 0.0 ;
+    time:months 1.0 ;
+    time:seconds 0.0 ;
+    time:weeks 0.0 ;
+    time:years 0.0 .
+
+time:week a owl:DatatypeProperty ;
+    rdfs:label "week"@en,
+        "semana"@es ;
+    rdfs:comment "Week number within the year."@en,
+        "Número de semana en el año."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:note "Weeks are numbered differently depending on the calendar in use and the local language or cultural conventions (locale). ISO-8601 specifies that the first week of the year includes at least four days, and that Monday is the first day of the week. In that system, week 1 is the week that contains the first Thursday in the year."@en ;
+    skos:scopeNote "Las semanas están numeradas de forma diferente dependiendo del calendario en uso y de las convenciones lingüísticas y culturales locales (locale en inglés). El ISO-8601 especifica que la primera semana del año incluye al menos cuatro días, y que el lunes es el primer día de la semana. En ese sistema, la semana 1 es la semana que contiene el primer jueves del año."@es .
+
+sosa:hasFeatureOfInterest a owl:ObjectProperty ;
+    rdfs:label "has feature of interest"@en ;
+    schema1:domainIncludes sosa:Actuation,
+        sosa:Observation,
+        sosa:Sampling ;
+    schema1:rangeIncludes sosa:FeatureOfInterest,
+        sosa:Sample ;
+    rdfs:comment "A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled."@en ;
+    rdfs:isDefinedBy sosa: ;
+    owl:inverseOf sosa:isFeatureOfInterestOf ;
+    skos:definition "A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled."@en ;
+    skos:example "For example, in an Observation of the weight of a person, the FeatureOfInterest is the person and the property is its weight."@en .
+
+geo:Feature prez:description "A discrete spatial phenomenon in a universe of discourse."@en ;
+    prez:label "Feature"@en .
+
+time:Duration a owl:Class ;
+    rdfs:label "duración de tiempo",
+        "Time duration"@en ;
+    rdfs:comment "Duration of a temporal extent expressed as a number scaled by a temporal unit"@en,
+        "Duración de una extensión temporal expresada como un número escalado por una unidad temporal."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:numericDuration ],
+        [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:unitType ],
+        time:TemporalDuration ;
+    skos:definition "Duration of a temporal extent expressed as a number scaled by a temporal unit"@en,
+        "Duración de una extensión temporal expresada como un número escalado por una unidad temporal."@es ;
+    skos:note "Alternative to time:DurationDescription to support description of a temporal duration other than using a calendar/clock system."@en,
+        "Alternativa a 'descripción de tiempo' para proporcionar descripción soporte a una duración temporal diferente a utilizar un sistema de calendario/reloj."@es .
+
+time:TimePosition a owl:Class ;
+    rdfs:label "Time position"@en,
+        "posición de tiempo"@es ;
+    rdfs:comment "A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system. "@en,
+        "Una posición temporal descrita utilizando bien un valor (nominal) de un sistema de referencia ordinal, o un valor (numérico) en un sistema de coordenadas temporales."@es ;
+    rdfs:subClassOf [ a owl:Class ;
+            owl:unionOf ( [ a owl:Restriction ;
+                        owl:cardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onProperty time:numericPosition ] [ a owl:Restriction ;
+                        owl:cardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onProperty time:nominalPosition ] ) ],
+        time:TemporalPosition ;
+    skos:definition "A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system. "@en,
+        "Una posición temporal descrita utilizando bien un valor (nominal) de un sistema de referencia ordinal, o un valor (numérico) en un sistema de coordenadas temporales."@es .
+
+time:day a owl:DatatypeProperty ;
+    rdfs:label "day"@en,
+        "día"@es ;
+    rdfs:comment """Day position in a calendar-clock system.
+
+The range of this property is not specified, so can be replaced by any specific representation of a calendar day from any calendar. """@en,
+        "Posición de día en un sistema calendario-reloj."@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    skos:definition """Day position in a calendar-clock system.
+
+The range of this property is not specified, so can be replaced by any specific representation of a calendar day from any calendar. """@en,
+        """Posición de día en un sistema calendario-reloj.
+
+El rango de esta propiedad no está especificado, por tanto, se puede reemplazar por una representación específica de un día de calendario de cualquier calendario."""@es .
+
+time:days a owl:DatatypeProperty ;
+    rdfs:label "days duration"@en,
+        "duración en días"@es ;
+    rdfs:comment "length of, or element of the length of, a temporal extent expressed in days"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en días."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal ;
+    skos:definition "length of, or element of the length of, a temporal extent expressed in days"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en días."@es .
+
+time:hasTime a owl:ObjectProperty ;
+    rdfs:label "has time"@en,
+        "tiene tiempo"@es ;
+    rdfs:comment "Supports the association of a temporal entity (instant or interval) to any thing"@en,
+        "Proporciona soporte a la asociación de una entidad temporal (instante o intervalo) a cualquier cosa."@es ;
+    rdfs:range time:TemporalEntity ;
+    skos:definition "Supports the association of a temporal entity (instant or interval) to any thing"@en,
+        "Proporciona soporte a la asociación de una entidad temporal (instante o intervalo) a cualquier cosa."@es ;
+    skos:editorialNote "Feature at risk - added in 2017 revision, and not yet widely used. "@en,
+        "Característica arriesgada -añadida en la revisión del 2017 que no ha sido todavía utilizada de forma amplia."@es .
+
+time:hours a owl:DatatypeProperty ;
+    rdfs:label "hours duration"@en,
+        "duración en horas"@es ;
+    rdfs:comment "length of, or element of the length of, a temporal extent expressed in hours"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en horas."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal ;
+    skos:definition "length of, or element of the length of, a temporal extent expressed in hours"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en horas."@es .
+
+time:minutes a owl:DatatypeProperty ;
+    rdfs:label "minutes"@en,
+        "minutos"@es ;
+    rdfs:comment "length, or element of, a temporal extent expressed in minutes"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en minutos."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal ;
+    skos:definition "length, or element of, a temporal extent expressed in minutes"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en minutos."@es .
+
+time:months a owl:DatatypeProperty ;
+    rdfs:label "months duration"@en,
+        "duración en meses"@es ;
+    rdfs:comment "length of, or element of the length of, a temporal extent expressed in months"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en meses."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal ;
+    skos:definition "length of, or element of the length of, a temporal extent expressed in months"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en meses."@es .
+
+time:seconds a owl:DatatypeProperty ;
+    rdfs:label "seconds duration"@en,
+        "duración en segundos"@es ;
+    rdfs:comment "length of, or element of the length of, a temporal extent expressed in seconds"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en segundos."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal ;
+    rdfs:seeAlso <http://www.bipm.org/en/publications/si-brochure/second.html> .
+
+time:weeks a owl:DatatypeProperty ;
+    rdfs:label "weeks duration"@en,
+        "duración en semanas"@es ;
+    rdfs:comment "length of, or element of the length of, a temporal extent expressed in weeks"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en semanas."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal .
+
+time:year a owl:DatatypeProperty ;
+    rdfs:label "year"@en ;
+    rdfs:comment """Year position in a calendar-clock system.
+
+The range of this property is not specified, so can be replaced by any specific representation of a calendar year from any calendar. """@en,
+        """Posición de año en un sistema calendario-reloj.
+
+l rango de esta propiedad no está especificado, por tanto, se puede reemplazar por cualquier representación específica de un año de calendario de un calendario cualquiera."""@es ;
+    rdfs:domain time:GeneralDateTimeDescription .
+
+time:years a owl:DatatypeProperty ;
+    rdfs:label "years duration"@en,
+        "duración en años"@es ;
+    rdfs:comment "length of, or element of the length of, a temporal extent expressed in years"@en,
+        "Longitud de, o elemento de la longitud de, una extensión temporal expresada en años."@es ;
+    rdfs:domain time:GeneralDurationDescription ;
+    rdfs:range xsd:decimal .
+
+vtg:TugTowing a ais:VesselTypeGroup ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:prefLabel "Tug and towing"@en ;
+    skos:scopeNote """In the Gulf of Mexico the commercially most important
+        group: supply vessels and tugs of the offshore industry mostly report
+        as 31/32 (Towing) or 52 (Tug)."""@en .
+
+owl:Ontology prez:description "The class of ontologies." ;
+    prez:label "Ontology" .
+
+time:Interval a owl:Class ;
+    rdfs:label "Time interval"@en,
+        "intervalo de tiempo"@es ;
+    rdfs:comment "A temporal entity with an extent or duration"@en,
+        "Una entidad temporal con una extensión o duración."@es ;
+    rdfs:subClassOf time:TemporalEntity ;
+    skos:definition "A temporal entity with an extent or duration"@en,
+        "Una entidad temporal con una extensión o duración."@es .
+
+time:TemporalDuration a owl:Class ;
+    rdfs:label "Temporal duration"@en,
+        "duración temporal"@es ;
+    rdfs:comment "Time extent; duration of a time interval separate from its particular start position"@en,
+        "Extensión de tiempo; duración de un intervalo de tiempo independiente de su posición de inicio particular."@es ;
+    skos:definition "Time extent; duration of a time interval separate from its particular start position"@en,
+        "Extensión de tiempo; duración de un intervalo de tiempo independiente de su posición de inicio particular."@es .
+
+time:TemporalPosition a owl:Class ;
+    rdfs:label "Temporal position"@en,
+        "posición temporal"@es ;
+    rdfs:comment "A position on a time-line"@en,
+        "Una posición sobre una línea de tiempo."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:hasTRS ] ;
+    skos:definition "A position on a time-line"@en,
+        "Una posición sobre una línea de tiempo."@es .
+
+time:hasTRS a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "Temporal reference system used"@en,
+        "sistema de referencia temporal utilizado"@es ;
+    rdfs:comment "The temporal reference system used by a temporal position or extent description. "@en,
+        "El sistema de referencia temporal utilizado por una posición temporal o descripción de extensión."@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( time:TemporalPosition time:GeneralDurationDescription ) ] ;
+    rdfs:range time:TRS ;
+    skos:definition "The temporal reference system used by a temporal position or extent description. "@en,
+        "El sistema de referencia temporal utilizado por una posición temporal o descripción de extensión."@es .
+
+time:intervalIn a owl:ObjectProperty ;
+    rdfs:label "interval in"@en,
+        "intervalo interior"@es ;
+    rdfs:comment "If a proper interval T1 is intervalIn another proper interval T2, then the beginning of T1 is after the beginning of T2 or is coincident with the beginning of T2, and the end of T1 is before the end of T2, or is coincident with the end of T2, except that end of T1 may not be coincident with the end of T2 if the beginning of T1 is coincident with the beginning of T2."@en,
+        "Si un intervalo propio T1 es un intervalo interior a otro intervalo propio T2, entonces el principio de T1 está después del principio de T2 o coincide con el principio de T2, y el final de T1 está antes que el final de T2, o coincide con el final de T2, excepto que el final de T1 puede no coincidir con el final de T2 si el principio de T1 coincide con el principio de T2."@es ;
+    rdfs:domain time:ProperInterval ;
+    rdfs:range time:ProperInterval ;
+    owl:propertyDisjointWith time:intervalEquals ;
+    skos:definition "If a proper interval T1 is intervalIn another proper interval T2, then the beginning of T1 is after the beginning of T2 or is coincident with the beginning of T2, and the end of T1 is before the end of T2, or is coincident with the end of T2, except that end of T1 may not be coincident with the end of T2 if the beginning of T1 is coincident with the beginning of T2."@en,
+        "Si un intervalo propio T1 es un intervalo interior a otro intervalo propio T2, entonces el principio de T1 está después del principio de T2 o coincide con el principio de T2, y el final de T1 está antes que el final de T2, o coincide con el final de T2, excepto que el final de T1 puede no coincidir con el final de T2 si el principio de T1 coincide con el principio de T2."@es ;
+    skos:note "This interval relation is not included in the 13 basic relationships defined in Allen (1984), but is referred to as 'an important relationship' in Allen and Ferguson (1997). It is the disjoint union of :intervalStarts v :intervalDuring v :intervalFinishes . However, that is outside OWL2 expressivity, so is implemented as an explicit property, with :intervalStarts , :intervalDuring , :intervalFinishes as sub-properties"@en,
+        "Esta relación entre intervalos no estaba incluida en las 13 relaciones básicas definidas por Allen (1984), pero se hace referencia a ella como \"una relación importante\" en Allen y Ferguson (1997). Es la unión disjunta de 'intervalo empieza', 'intervalo durante' y con 'intervalo termina'. Sin embargo, esto está fuera de la expresividad de OWL2, por tanto, se implementa como una propiedad explícita, con 'intervalo empieza', 'intervalo durante' e 'intervalo termina' como sub-propiedades."@es .
+
+time:month a owl:DatatypeProperty ;
+    rdfs:label "month"@en,
+        "mes"@es ;
+    rdfs:comment """Month position in a calendar-clock system.
+
+The range of this property is not specified, so can be replaced by any specific representation of a calendar month from any calendar. """@en,
+        """Posición de mes en un sistema calendario-reloj.
+    El rango de esta propiedad no está especificado, por tanto, se puede reemplazar por cualquier representación específica de un mes de calendario de un calendario cualquiera."""@es ;
+    rdfs:domain time:GeneralDateTimeDescription ;
+    skos:definition """Month position in a calendar-clock system.
+
+The range of this property is not specified, so can be replaced by any specific representation of a calendar month from any calendar. """@en,
+        """Posición de mes en un sistema calendario-reloj.
+            El rango de esta propiedad no está especificado, por tanto, se puede reemplazar por cualquier representación específica de un mes de calendario de un calendario cualquiera."""@es .
+
+time:unitType a owl:ObjectProperty ;
+    rdfs:label "temporal unit type"@en,
+        "tipo de unidad temporal"@es ;
+    rdfs:comment "The temporal unit which provides the precision of a date-time value or scale of a temporal extent"@en,
+        "La unidad de tiempo que proporciona la precisión de un valor fecha-hora o la escala de una extensión temporal."@es ;
+    rdfs:domain [ a owl:Class ;
+            owl:unionOf ( time:GeneralDateTimeDescription time:Duration ) ] ;
+    rdfs:range time:TemporalUnit .
+
+ais:VesselTypeGroup a owl:Class ;
+    rdfs:label "AIS vessel type group"@en ;
+    rdfs:comment "Coarse vessel type group (Cargo, Tanker, Passenger, Tug & Towing, Fishing, Other). The tens digit of the AIS type code carries the group for codes 6x-8x, but not for other ranges, so the grouping is maintained explicitly rather than derived from the code."@en ;
+    rdfs:subClassOf skos:Concept .
+
+vtg:SpecialOperations a ais:VesselTypeGroup ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:prefLabel "Special operations"@en .
+
+time:DayOfWeek a owl:Class ;
+    rdfs:label "Day of week"@en,
+        "día de la semana"@es ;
+    rdfs:comment "The day of week"@en,
+        "El día de la semana"@es ;
+    rdfs:subClassOf owl:Thing ;
+    skos:changeNote """Remove enumeration from definition, in order to allow other days to be used when required in other calendars. 
+NOTE: existing days are still present as members of the class, but the class membership is now open. 
+
+In the original OWL-Time the following constraint appeared: 
+  owl:oneOf (
+      time:Monday
+      time:Tuesday
+      time:Wednesday
+      time:Thursday
+      time:Friday
+      time:Saturday
+      time:Sunday
+    ) ;"""@en ;
+    skos:definition "The day of week"@en,
+        "El día de la semana"@es ;
+    skos:note "Membership of the class :DayOfWeek is open, to allow for alternative week lengths and different day names."@en,
+        "La pertenencia a la clase 'día de la semana' está abierta, para permitir longitudes de semana alternativas y diferentes nombres de días."@es .
+
+time:TemporalUnit a owl:Class ;
+    rdfs:label "Temporal unit"@en,
+        "unidad de tiempo"@es ;
+    rdfs:comment "A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time position."@en,
+        "Una duración estándar, que proporciona un factor de escala para una extensión de tiempo, o la granularidad o precisión para una posición de tiempo."@es ;
+    rdfs:subClassOf time:TemporalDuration ;
+    skos:changeNote """Remove enumeration from definition, in order to allow other units to be used when required in other coordinate systems. 
+NOTE: existing units are still present as members of the class, but the class membership is now open. 
+
+In the original OWL-Time the following constraint appeared: 
+  owl:oneOf (
+      time:unitSecond
+      time:unitMinute
+      time:unitHour
+      time:unitDay
+      time:unitWeek
+      time:unitMonth
+      time:unitYear
+    ) ;"""@en ;
+    skos:definition "A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time position."@en,
+        "Una duración estándar, que proporciona un factor de escala para una extensión de tiempo, o la granularidad o precisión para una posición de tiempo."@es ;
+    skos:note "Membership of the class TemporalUnit is open, to allow for other temporal units used in some technical applications (e.g. millions of years, Baha'i month)."@en,
+        "La pertenencia de la clase 'unidad de tiempo' está abierta, para permitir otras unidades de tiempo utilizadas en algunas aplicaciones técnicas (por ejemplo, millones de años o el mes Baha'i)."@es .
+
+ais:PositionReport a owl:Class ;
+    rdfs:label "AIS position report"@en ;
+    rdfs:comment "A single AIS position report: the vessel's position (lon, lat), speed over ground (SOG) and course over ground (COG) at a given time. Modelled as a sosa:Observation and as a geo:Feature whose geometry is attached via geo:hasGeometry. The dataset is thinned to a 5-minute grid (see README), so gaps of several minutes occur between successive reports."@en ;
+    rdfs:subClassOf geo:Feature,
+        sosa:Observation .
+
+time:GeneralDurationDescription a owl:Class ;
+    rdfs:label "Generalized duration description"@en,
+        "descripción de duración generalizada"@es ;
+    rdfs:comment "Description of temporal extent structured with separate values for the various elements of a calendar-clock system."@en,
+        "Descripción de extensión temporal estructurada con valores separados para los distintos elementos de un sistema de horario-calendario."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:hasTRS ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:days ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:hours ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:minutes ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:months ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:seconds ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:weeks ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:years ],
+        time:TemporalDuration ;
+    skos:definition "Description of temporal extent structured with separate values for the various elements of a calendar-clock system."@en,
+        "Descripción de extensión temporal estructurada con valores separados para los distintos elementos de un sistema de horario-calendario."@es ;
+    skos:note "The extent of a time duration expressed as a GeneralDurationDescription depends on the Temporal Reference System. In some calendars the length of the week or month is not constant within the year. Therefore, a value like \"2.5 months\" may not necessarily be exactly compared with a similar duration expressed in terms of weeks or days. When non-earth-based calendars are considered even more care must be taken in comparing durations."@en,
+        "La extensión de una duración de tiempo expresada como una 'descripción de duración general' depende del Sistema de Referencia Temporal. En algunos calendarios la longitud de la semana o del mes no es constante a lo largo del año. Por tanto, un valor como \"25 meses\" puede no ser necesariamente ser comparado con un duración similar expresada en términos de semanas o días. Cuando se consideran calendarios que no están basados en el movimiento de la Tierra, se deben tomar incluso más precauciones en la comparación de duraciones."@es .
+
+vtg:Cargo a ais:VesselTypeGroup ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:prefLabel "Cargo"@en .
+
+vtg:Passenger a ais:VesselTypeGroup ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:prefLabel "Passenger"@en .
+
+vtg:Tanker a ais:VesselTypeGroup ;
+    skos:inScheme <https://marinecadastre.gov/codelist/vesseltype> ;
+    skos:prefLabel "Tanker"@en .
+
+time:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"@en,
+        "entidad temporal"@es ;
+    rdfs:comment "A temporal interval or instant."@en,
+        "Un intervalo temporal o un instante."@es ;
+    rdfs:subClassOf owl:Thing ;
+    owl:unionOf ( time:Instant time:Interval ) ;
+    skos:definition "A temporal interval or instant."@en,
+        "Un intervalo temporal o un instante."@es .
+
+time:Instant a owl:Class ;
+    rdfs:label "Time instant"@en,
+        "instante de tiempo."@es ;
+    rdfs:comment "A temporal entity with zero extent or duration"@en,
+        "Una entidad temporal con una extensión o duración cero."@es ;
+    rdfs:subClassOf time:TemporalEntity ;
+    skos:definition "A temporal entity with zero extent or duration"@en,
+        "Una entidad temporal con una extensión o duración cero."@es .
+
+ais:Trajectory a owl:Class ;
+    rdfs:label "vessel day trajectory"@en ;
+    rdfs:comment "The position reports of one vessel on one calendar day (UTC), as a temporally ordered sequence."@en ;
+    rdfs:subClassOf geo:Feature .
+
+time:GeneralDateTimeDescription a owl:Class ;
+    rdfs:label "Generalized date-time description"@en,
+        "descripción de fecha-hora generalizada"@es ;
+    rdfs:comment "Description of date and time structured with separate values for the various elements of a calendar-clock system"@en,
+        "Descripción de fecha y hora estructurada con valores separados para los distintos elementos de un sistema calendario-reloj."@es ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:unitType ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:day ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:dayOfWeek ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:dayOfYear ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:hour ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:minute ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:month ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:monthOfYear ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:second ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:timeZone ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:week ],
+        [ a owl:Restriction ;
+            owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onProperty time:year ],
+        time:TemporalPosition ;
+    skos:definition "Descripción de fecha y hora estructurada con valores separados para los distintos elementos de un sistema calendario-reloj.",
+        "Description of date and time structured with separate values for the various elements of a calendar-clock system"@en ;
+    skos:note "Some combinations of properties are redundant - for example, within a specified :year if :dayOfYear is provided then :day and :month can be computed, and vice versa. Individual values should be consistent with each other and the calendar, indicated through the value of the :hasTRS property.",
+        "Algunas combinaciones de propiedades son redundantes - por ejemplo, dentro de un 'año' especificado si se proporciona 'día del año' entonces 'día' y 'mes' se pueden computar, y viceversa. Los valores individuales deberían ser consistentes entre ellos y con el calendario, indicado a través del valor de la propiedad 'tiene TRS'."@es .
+
+ais:Vessel a owl:Class ;
+    rdfs:label "vessel"@en ;
+    rdfs:comment "A vessel identified by its MMSI. The MMSI is tied to the radio installation and flag state and is reassigned on reflagging, occasionally being reused; the more stable IMO number is transmitted by only a minority of vessels in this extract. Name, mass and type are derived from the AIS static messages, i.e. self-reported by the vessel rather than from a register, and may be missing or incorrect."@en .
+
+time:ProperInterval a owl:Class ;
+    rdfs:label "Proper interval"@en,
+        "intervalo propio"@es ;
+    rdfs:comment "A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different"@en,
+        "Una entidad temporal con extensión o duración distinta de cero, es decir, para la cual los valores de principio y fin del intervalo son diferentes."@es ;
+    rdfs:subClassOf time:Interval ;
+    owl:disjointWith time:Instant ;
+    skos:definition "A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different"@en,
+        "Una entidad temporal con extensión o duración distinta de cero, es decir, para la cual los valores de principio y fin del intervalo son diferentes."@es .
+
+sosa: a voaf:Vocabulary,
+        owl:Ontology ;
+    dct:created "2017-04-17"^^xsd:date ;
+    dct:creator [ a foaf:Agent ;
+            foaf:name "W3C/OGC Spatial Data on the Web Working Group"@en ] ;
+    dct:description "This ontology is based on the SSN Ontology by the W3C Semantic Sensor Networks Incubator Group (SSN-XG), together with considerations from the W3C/OGC Spatial Data on the Web Working Group."@en ;
+    dct:license <http://www.opengeospatial.org/ogc/Software>,
+        <http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document> ;
+    dct:rights "Copyright 2017 W3C/OGC." ;
+    dct:title "Sensor, Observation, Sample, and Actuator (SOSA) Ontology"@en ;
+    vann:preferredNamespacePrefix "sosa" ;
+    vann:preferredNamespaceUri "http://www.w3.org/ns/sosa/" .
+
+ais:VesselTypeCode a owl:Class ;
+    rdfs:label "AIS vessel type code"@en ;
+    rdfs:comment """A code of the ITU-R M.1371 list 'Ship and cargo type'.
+        The concepts are in vessel_type.ttl."""@en ;
+    rdfs:subClassOf skos:Concept .
+
+<https://marinecadastre.gov/codelist/vesseltype> a skos:ConceptScheme ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:source <https://www.itu.int/rec/R-REC-M.1371/en> ;
+    dct:title "AIS vessel type codes (ITU-R M.1371)"@en ;
+    skos:prefLabel "AIS vessel type codes"@en .
+
+[] prez:currentProfile profile:open-object .
+

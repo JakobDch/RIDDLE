@@ -1,0 +1,18 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ukpp: <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: ITL region
+# comment: A region of the UK International Territorial Levels (ITL) classification published by the ONS, at level 1 (e.g. TLI London), level 2 (e.g. TLH2 Bedfordshire and Hertfordshire) or level 3 (e.g. TLH27 South West Hertfordshire). Each local authority district lies in exactly one region per level.
+ukpp:ITLRegion a owl:Class ;
+    rdfs:label xsd:string ;
+    ukpp:itlCode xsd:string ;
+    ukpp:itlLevel xsd:integer .
+
+# ukpp:itlCode
+#   label: ITL code
+#   comment: The ONS code of an ITL region, e.g. TLI (level 1), TLH2 (level 2), TLH27 (level 3).
+# ukpp:itlLevel
+#   label: ITL level
+#   comment: The level of an ITL region: 1, 2 or 3.

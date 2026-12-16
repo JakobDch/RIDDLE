@@ -1,0 +1,718 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+syn: a owl:Ontology ;
+    rdfs:label "Synthea Healthcare Ontology"@en ;
+    rdfs:comment """Models synthetic patient records covering both clinical care
+and billing. Classes are aligned to FHIR resource types via rdfs:seeAlso;
+terminology codes (SNOMED CT, LOINC, RxNorm) are kept as coded literals with
+their system URI rather than imported, for licence reasons."""@en .
+
+syn:CarePlan a owl:Class ;
+    rdfs:label "Care plan"@en ;
+    rdfs:seeAlso fhir:CarePlan ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Condition a owl:Class ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "A diagnosis, coded in SNOMED CT."@en ;
+    rdfs:seeAlso fhir:Condition ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Immunization a owl:Class ;
+    rdfs:label "Immunization"@en ;
+    rdfs:comment "An administered vaccine, coded in CVX."@en ;
+    rdfs:seeAlso fhir:Immunization ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Procedure a owl:Class ;
+    rdfs:label "Procedure"@en ;
+    rdfs:comment "A performed procedure, coded in SNOMED CT, with a base cost."@en ;
+    rdfs:seeAlso fhir:Procedure ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Supply a owl:Class ;
+    rdfs:label "Supply"@en ;
+    rdfs:seeAlso fhir:SupplyDelivery ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:belongsToClaim a owl:ObjectProperty ;
+    rdfs:label "belongs to claim"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range syn:Claim .
+
+syn:hasAddress a owl:DatatypeProperty ;
+    rdfs:label "has address"@en ;
+    rdfs:range xsd:string .
+
+syn:hasAdjustments a owl:DatatypeProperty ;
+    rdfs:label "has adjustments"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasAllergyType a owl:DatatypeProperty ;
+    rdfs:label "has allergy type"@en ;
+    rdfs:comment "allergy or intolerance."@en ;
+    rdfs:domain syn:AllergyIntolerance ;
+    rdfs:range xsd:string .
+
+syn:hasAmount a owl:DatatypeProperty ;
+    rdfs:label "has amount"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasAmountCovered a owl:DatatypeProperty ;
+    rdfs:label "has amount covered"@en ;
+    rdfs:comment "Total amount paid by the payer for its members' care."@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:double .
+
+syn:hasAmountUncovered a owl:DatatypeProperty ;
+    rdfs:label "has amount uncovered"@en ;
+    rdfs:comment "Total amount of its members' care not paid by the payer."@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:double .
+
+syn:hasBaseCost a owl:DatatypeProperty ;
+    rdfs:label "has base cost"@en ;
+    rdfs:range xsd:double .
+
+syn:hasBirthDate a owl:DatatypeProperty ;
+    rdfs:label "has birth date"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:date .
+
+syn:hasBirthplace a owl:DatatypeProperty ;
+    rdfs:label "has birthplace"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasBodySite a owl:DatatypeProperty ;
+    rdfs:label "has body site"@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasBodySiteCode a owl:DatatypeProperty ;
+    rdfs:label "has body site code"@en ;
+    rdfs:comment "SNOMED CT code of the body site."@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasCategory a owl:DatatypeProperty ;
+    rdfs:label "has category"@en ;
+    rdfs:range xsd:string .
+
+syn:hasChargeId a owl:DatatypeProperty ;
+    rdfs:label "has charge id"@en ;
+    rdfs:comment "Number of the charge within the claim."@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasCity a owl:DatatypeProperty ;
+    rdfs:label "has city"@en ;
+    rdfs:range xsd:string .
+
+syn:hasClaimDiagnosis a owl:ObjectProperty ;
+    rdfs:label "has claim diagnosis"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range syn:ClaimDiagnosis .
+
+syn:hasClaimTypePrimary a owl:DatatypeProperty ;
+    rdfs:label "has claim type (primary insurer)"@en ;
+    rdfs:comment "1 = professional, 2 = institutional."@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:string .
+
+syn:hasClaimTypeSecondary a owl:DatatypeProperty ;
+    rdfs:label "has claim type (secondary insurer)"@en ;
+    rdfs:comment "1 = professional, 2 = institutional."@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:string .
+
+syn:hasCode a owl:DatatypeProperty ;
+    rdfs:label "has code"@en ;
+    rdfs:comment """Terminology code as a literal. The issuing system is given
+by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT
+requires an affiliate licence, LOINC restricts redistribution."""@en ;
+    rdfs:range xsd:string .
+
+syn:hasCodeSystem a owl:DatatypeProperty ;
+    rdfs:label "has code system"@en ;
+    rdfs:comment "e.g. http://snomed.info/sct, http://loinc.org"@en ;
+    rdfs:range xsd:string .
+
+syn:hasCounty a owl:DatatypeProperty ;
+    rdfs:label "has county"@en ;
+    rdfs:range xsd:string .
+
+syn:hasCountyFips a owl:DatatypeProperty ;
+    rdfs:label "has county FIPS code"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasCoveredEncounters a owl:DatatypeProperty ;
+    rdfs:label "has number of covered encounters"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasCoveredImmunizations a owl:DatatypeProperty ;
+    rdfs:label "has number of covered immunizations"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasCoveredMedications a owl:DatatypeProperty ;
+    rdfs:label "has number of covered medications"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasCoveredProcedures a owl:DatatypeProperty ;
+    rdfs:label "has number of covered procedures"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasCurrentIllnessDate a owl:DatatypeProperty ;
+    rdfs:label "has current illness date"@en ;
+    rdfs:comment "Date of onset of the current illness."@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:dateTime .
+
+syn:hasDate a owl:DatatypeProperty ;
+    rdfs:label "has date"@en ;
+    rdfs:comment "xsd:dateTime or xsd:date, depending on source granularity."@en .
+
+syn:hasDeathDate a owl:DatatypeProperty ;
+    rdfs:label "has death date"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:date .
+
+syn:hasDepartmentId a owl:DatatypeProperty ;
+    rdfs:label "has department id"@en ;
+    rdfs:range xsd:string .
+
+syn:hasDescription a owl:DatatypeProperty ;
+    rdfs:label "has description"@en ;
+    rdfs:comment "Human-readable term for the code — the anchor for NL generation."@en ;
+    rdfs:range xsd:string .
+
+syn:hasDiagnosisPosition a owl:DatatypeProperty ;
+    rdfs:label "has diagnosis position"@en ;
+    rdfs:domain syn:ClaimDiagnosis ;
+    rdfs:range xsd:integer .
+
+syn:hasDiagnosisReference a owl:DatatypeProperty ;
+    rdfs:label "has diagnosis reference"@en ;
+    rdfs:comment "Position (1-8) of a diagnosis of the claim that this line refers to."@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:integer .
+
+syn:hasDispenses a owl:DatatypeProperty ;
+    rdfs:label "has dispenses"@en ;
+    rdfs:domain syn:MedicationRequest ;
+    rdfs:range xsd:integer .
+
+syn:hasEncounter a owl:ObjectProperty ;
+    rdfs:label "has encounter"@en ;
+    rdfs:range syn:Encounter .
+
+syn:hasEncounterClass a owl:DatatypeProperty ;
+    rdfs:label "has encounter class"@en ;
+    rdfs:comment "ambulatory | emergency | inpatient | wellness | urgentcare"@en ;
+    rdfs:domain syn:Encounter ;
+    rdfs:range xsd:string .
+
+syn:hasEncounterCount a owl:DatatypeProperty ;
+    rdfs:label "has number of encounters"@en ;
+    rdfs:domain syn:Provider ;
+    rdfs:range xsd:integer .
+
+syn:hasEthnicity a owl:DatatypeProperty ;
+    rdfs:label "has ethnicity"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasFirstName a owl:DatatypeProperty ;
+    rdfs:label "has first name"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasGender a owl:DatatypeProperty ;
+    rdfs:label "has gender"@en ;
+    rdfs:range xsd:string .
+
+syn:hasHealthcareCoverage a owl:DatatypeProperty ;
+    rdfs:label "has healthcare coverage"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:double .
+
+syn:hasHealthcareExpenses a owl:DatatypeProperty ;
+    rdfs:label "has healthcare expenses"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:double .
+
+syn:hasIncome a owl:DatatypeProperty ;
+    rdfs:label "has income"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:double .
+
+syn:hasLastBilledDatePatient a owl:DatatypeProperty ;
+    rdfs:label "has last billing date (patient)"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:dateTime .
+
+syn:hasLastBilledDatePrimary a owl:DatatypeProperty ;
+    rdfs:label "has last billing date (primary insurer)"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:dateTime .
+
+syn:hasLastBilledDateSecondary a owl:DatatypeProperty ;
+    rdfs:label "has last billing date (secondary insurer)"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:dateTime .
+
+syn:hasLastName a owl:DatatypeProperty ;
+    rdfs:label "has last name"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasLatitude a owl:DatatypeProperty ;
+    rdfs:label "has latitude"@en ;
+    rdfs:range xsd:double .
+
+syn:hasLongitude a owl:DatatypeProperty ;
+    rdfs:label "has longitude"@en ;
+    rdfs:range xsd:double .
+
+syn:hasMaidenName a owl:DatatypeProperty ;
+    rdfs:label "has maiden name"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasMaritalStatus a owl:DatatypeProperty ;
+    rdfs:label "has marital status"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasMemberId a owl:DatatypeProperty ;
+    rdfs:label "has member id"@en ;
+    rdfs:domain syn:PayerTransition ;
+    rdfs:range xsd:string .
+
+syn:hasMemberMonths a owl:DatatypeProperty ;
+    rdfs:label "has member months"@en ;
+    rdfs:comment "Total number of months that members were enrolled with the payer."@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasMiddleName a owl:DatatypeProperty ;
+    rdfs:label "has middle name"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasModality a owl:DatatypeProperty ;
+    rdfs:label "has modality"@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasModalityCode a owl:DatatypeProperty ;
+    rdfs:label "has modality code"@en ;
+    rdfs:comment "DICOM modality code."@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasName a owl:DatatypeProperty ;
+    rdfs:label "has name"@en ;
+    rdfs:range xsd:string .
+
+syn:hasNamePrefix a owl:DatatypeProperty ;
+    rdfs:label "has name prefix"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasNameSuffix a owl:DatatypeProperty ;
+    rdfs:label "has name suffix"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasNotes a owl:DatatypeProperty ;
+    rdfs:label "has notes"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasOrganization a owl:ObjectProperty ;
+    rdfs:label "has organization"@en ;
+    rdfs:range syn:Organization .
+
+syn:hasOutstanding a owl:DatatypeProperty ;
+    rdfs:label "has outstanding amount"@en ;
+    rdfs:comment "On a claim transaction: the amount still outstanding on that line. On a claim: the amount outstanding with the primary insurer (OUTSTANDING1); see syn:hasOutstandingSecondary and syn:hasOutstandingPatient."@en ;
+    rdfs:range xsd:double .
+
+syn:hasOutstandingPatient a owl:DatatypeProperty ;
+    rdfs:label "has amount outstanding with the patient"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:double .
+
+syn:hasOutstandingSecondary a owl:DatatypeProperty ;
+    rdfs:label "has amount outstanding with the secondary insurer"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:double .
+
+syn:hasOwnership a owl:DatatypeProperty ;
+    rdfs:label "has ownership"@en ;
+    rdfs:comment "Ownership of the payer, e.g. GOVERNMENT or PRIVATE."@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:string .
+
+syn:hasPatient a owl:ObjectProperty ;
+    rdfs:label "has patient"@en ;
+    rdfs:comment "Links a record to the patient it concerns; used across many classes in the ontology."@en ;
+    rdfs:range syn:Patient .
+
+syn:hasPatientDepartmentId a owl:DatatypeProperty ;
+    rdfs:label "has patient department id"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:string .
+
+syn:hasPatientInsuranceId a owl:DatatypeProperty ;
+    rdfs:label "has patient insurance id"@en ;
+    rdfs:comment "Member id of the patient's insurance (see syn:hasMemberId)."@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasPatientStatus a owl:DatatypeProperty ;
+    rdfs:label "has patient billing status"@en ;
+    rdfs:comment "Billing status with the patient: BILLED or CLOSED."@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:string .
+
+syn:hasPayer a owl:ObjectProperty ;
+    rdfs:label "has payer"@en ;
+    rdfs:range syn:Payer .
+
+syn:hasPayerCoverage a owl:DatatypeProperty ;
+    rdfs:label "has payer coverage"@en ;
+    rdfs:comment "Share of the cost borne by the payer — the rest is out of pocket."@en ;
+    rdfs:range xsd:double .
+
+syn:hasPaymentMethod a owl:DatatypeProperty ;
+    rdfs:label "has payment method"@en ;
+    rdfs:comment "CASH, CHECK, ECHECK, CC (credit card) or COPAY."@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasPayments a owl:DatatypeProperty ;
+    rdfs:label "has payments"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasPhone a owl:DatatypeProperty ;
+    rdfs:label "has phone number"@en ;
+    rdfs:range xsd:string .
+
+syn:hasPlaceOfService a owl:DatatypeProperty ;
+    rdfs:label "has place of service"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasPlanOwnerName a owl:DatatypeProperty ;
+    rdfs:label "has plan owner name"@en ;
+    rdfs:comment "Name of the owner of the insurance plan (the policy holder)."@en ;
+    rdfs:domain syn:PayerTransition ;
+    rdfs:range xsd:string .
+
+syn:hasPlanOwnership a owl:DatatypeProperty ;
+    rdfs:label "has plan ownership"@en ;
+    rdfs:domain syn:PayerTransition ;
+    rdfs:range xsd:string .
+
+syn:hasPrimaryInsuranceStatus a owl:DatatypeProperty ;
+    rdfs:label "has primary insurance status"@en ;
+    rdfs:comment "Billing status with the primary insurer: BILLED or CLOSED."@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:string .
+
+syn:hasProcedureCode a owl:DatatypeProperty ;
+    rdfs:label "has procedure code"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasProcedureCount a owl:DatatypeProperty ;
+    rdfs:label "has number of procedures"@en ;
+    rdfs:domain syn:Provider ;
+    rdfs:range xsd:integer .
+
+syn:hasProvider a owl:ObjectProperty ;
+    rdfs:label "has provider"@en ;
+    rdfs:range syn:Provider .
+
+syn:hasQolsAverage a owl:DatatypeProperty ;
+    rdfs:label "has average quality of life score"@en ;
+    rdfs:comment "Average quality-of-life score (QOLS) of the payer's members."@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:double .
+
+syn:hasQuantity a owl:DatatypeProperty ;
+    rdfs:label "has quantity"@en ;
+    rdfs:range xsd:double .
+
+syn:hasRace a owl:DatatypeProperty ;
+    rdfs:label "has race"@en ;
+    rdfs:domain syn:Patient ;
+    rdfs:range xsd:string .
+
+syn:hasReaction a owl:ObjectProperty ;
+    rdfs:label "has reaction"@en ;
+    rdfs:domain syn:AllergyIntolerance ;
+    rdfs:range syn:AllergyReaction .
+
+syn:hasReactionSeverity a owl:DatatypeProperty ;
+    rdfs:label "has reaction severity"@en ;
+    rdfs:domain syn:AllergyReaction ;
+    rdfs:range xsd:string .
+
+syn:hasReasonCode a owl:DatatypeProperty ;
+    rdfs:label "has reason code"@en ;
+    rdfs:range xsd:string .
+
+syn:hasReasonDescription a owl:DatatypeProperty ;
+    rdfs:label "has reason description"@en ;
+    rdfs:range xsd:string .
+
+syn:hasReferringProvider a owl:ObjectProperty ;
+    rdfs:label "has referring provider"@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range syn:Provider .
+
+syn:hasRevenue a owl:DatatypeProperty ;
+    rdfs:label "has revenue"@en ;
+    rdfs:range xsd:double .
+
+syn:hasSecondaryInsuranceStatus a owl:DatatypeProperty ;
+    rdfs:label "has secondary insurance status"@en ;
+    rdfs:comment "Billing status with the secondary insurer: BILLED or CLOSED."@en ;
+    rdfs:domain syn:Claim ;
+    rdfs:range xsd:string .
+
+syn:hasSecondaryPayer a owl:ObjectProperty ;
+    rdfs:label "has secondary payer"@en ;
+    rdfs:range syn:Payer .
+
+syn:hasSeverity a owl:DatatypeProperty ;
+    rdfs:label "has severity"@en ;
+    rdfs:domain syn:AllergyIntolerance ;
+    rdfs:range xsd:string .
+
+syn:hasSopCode a owl:DatatypeProperty ;
+    rdfs:label "has SOP class code"@en ;
+    rdfs:comment "DICOM SOP class UID."@en ;
+    rdfs:domain syn:ImagingStudy ;
+    rdfs:range xsd:string .
+
+syn:hasSpeciality a owl:DatatypeProperty ;
+    rdfs:label "has speciality"@en ;
+    rdfs:domain syn:Provider ;
+    rdfs:range xsd:string .
+
+syn:hasStart a owl:DatatypeProperty ;
+    rdfs:label "has start"@en ;
+    rdfs:comment "xsd:dateTime or xsd:date, depending on source granularity."@en .
+
+syn:hasState a owl:DatatypeProperty ;
+    rdfs:label "has state"@en ;
+    rdfs:range xsd:string .
+
+syn:hasStop a owl:DatatypeProperty ;
+    rdfs:label "has stop"@en ;
+    rdfs:comment "xsd:dateTime or xsd:date, depending on source granularity."@en .
+
+syn:hasSupervisingProvider a owl:ObjectProperty ;
+    rdfs:label "has supervising provider"@en ;
+    rdfs:range syn:Provider .
+
+syn:hasTotalClaimCost a owl:DatatypeProperty ;
+    rdfs:label "has total claim cost"@en ;
+    rdfs:domain syn:Encounter ;
+    rdfs:range xsd:double .
+
+syn:hasTotalCost a owl:DatatypeProperty ;
+    rdfs:label "has total cost"@en ;
+    rdfs:range xsd:double .
+
+syn:hasTransactionType a owl:DatatypeProperty ;
+    rdfs:label "has transaction type"@en ;
+    rdfs:comment "CHARGE | PAYMENT | ADJUSTMENT | TRANSFERIN | TRANSFEROUT"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasTransferOutChargeId a owl:DatatypeProperty ;
+    rdfs:label "has transfer-out charge id"@en ;
+    rdfs:comment "Charge number of the matching transfer-out line within the claim."@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasTransferType a owl:DatatypeProperty ;
+    rdfs:label "has transfer type"@en ;
+    rdfs:comment "Party the balance is transferred to: 1 = primary insurer, 2 = secondary insurer, p = patient."@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:string .
+
+syn:hasTransfers a owl:DatatypeProperty ;
+    rdfs:label "has transferred amount"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasUdi a owl:DatatypeProperty ;
+    rdfs:label "has UDI"@en ;
+    rdfs:comment "Unique Device Identifier."@en ;
+    rdfs:domain syn:Device ;
+    rdfs:range xsd:string .
+
+syn:hasUncoveredEncounters a owl:DatatypeProperty ;
+    rdfs:label "has number of uncovered encounters"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasUncoveredImmunizations a owl:DatatypeProperty ;
+    rdfs:label "has number of uncovered immunizations"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasUncoveredMedications a owl:DatatypeProperty ;
+    rdfs:label "has number of uncovered medications"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasUncoveredProcedures a owl:DatatypeProperty ;
+    rdfs:label "has number of uncovered procedures"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasUniqueCustomers a owl:DatatypeProperty ;
+    rdfs:label "has number of unique customers"@en ;
+    rdfs:domain syn:Payer ;
+    rdfs:range xsd:integer .
+
+syn:hasUnitAmount a owl:DatatypeProperty ;
+    rdfs:label "has unit amount"@en ;
+    rdfs:domain syn:ClaimTransaction ;
+    rdfs:range xsd:double .
+
+syn:hasUnits a owl:DatatypeProperty ;
+    rdfs:label "has units"@en ;
+    rdfs:domain syn:Observation ;
+    rdfs:range xsd:string .
+
+syn:hasUtilization a owl:DatatypeProperty ;
+    rdfs:label "has utilization"@en ;
+    rdfs:comment "Number of encounters performed by the organization."@en ;
+    rdfs:domain syn:Organization ;
+    rdfs:range xsd:integer .
+
+syn:hasValue a owl:DatatypeProperty ;
+    rdfs:label "has value"@en ;
+    rdfs:comment "Kept as a string: observations mix numeric and textual results."@en ;
+    rdfs:domain syn:Observation ;
+    rdfs:range xsd:string .
+
+syn:hasValueType a owl:DatatypeProperty ;
+    rdfs:label "has value type"@en ;
+    rdfs:comment "numeric or text: the kind of result in syn:hasValue."@en ;
+    rdfs:domain syn:Observation ;
+    rdfs:range xsd:string .
+
+syn:hasZip a owl:DatatypeProperty ;
+    rdfs:label "has ZIP code"@en ;
+    rdfs:range xsd:string .
+
+syn:Device a owl:Class ;
+    rdfs:label "Device"@en ;
+    rdfs:seeAlso fhir:Device ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:MedicationRequest a owl:Class ;
+    rdfs:label "Medication"@en ;
+    rdfs:comment "A prescribed medication, coded in RxNorm."@en ;
+    rdfs:seeAlso fhir:MedicationRequest ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:AllergyReaction a owl:Class ;
+    rdfs:label "allergy reaction"@en ;
+    rdfs:comment "A reaction recorded for an allergy or intolerance, with its severity."@en ;
+    rdfs:seeAlso <http://hl7.org/fhir/allergyintolerance-definitions.html#AllergyIntolerance.reaction> .
+
+syn:ClaimDiagnosis a owl:Class ;
+    rdfs:label "claim diagnosis"@en ;
+    rdfs:comment "A diagnosis listed on a claim (DIAGNOSIS1..8), with its position in the claim's diagnosis list."@en ;
+    rdfs:seeAlso <http://hl7.org/fhir/claim-definitions.html#Claim.diagnosis> .
+
+syn:Organization a owl:Class ;
+    rdfs:label "Organization"@en ;
+    rdfs:comment "A healthcare provider organisation (hospital, practice)."@en ;
+    rdfs:seeAlso fhir:Organization .
+
+syn:AllergyIntolerance a owl:Class ;
+    rdfs:label "Allergy or intolerance"@en ;
+    rdfs:seeAlso fhir:AllergyIntolerance ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Encounter a owl:Class ;
+    rdfs:label "Encounter"@en ;
+    rdfs:comment """A contact between patient and provider. The hub of the model:
+conditions, procedures, medications and observations all reference an encounter."""@en ;
+    rdfs:seeAlso fhir:Encounter .
+
+syn:Observation a owl:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:comment "A measurement or finding, coded in LOINC, with value and unit."@en ;
+    rdfs:seeAlso fhir:Observation ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:PayerTransition a owl:Class ;
+    rdfs:label "Payer transition"@en ;
+    rdfs:comment "A period during which a patient was covered by a given payer."@en ;
+    rdfs:seeAlso fhir:Coverage .
+
+syn:ImagingStudy a owl:Class ;
+    rdfs:label "Imaging study"@en ;
+    rdfs:comment "A radiology study with DICOM modality and body site codes."@en ;
+    rdfs:seeAlso fhir:ImagingStudy ;
+    rdfs:subClassOf syn:ClinicalEvent .
+
+syn:Provider a owl:Class ;
+    rdfs:label "Provider"@en ;
+    rdfs:comment "An individual clinician working for an organisation."@en ;
+    rdfs:seeAlso fhir:Practitioner .
+
+syn:ClinicalEvent a owl:Class ;
+    rdfs:label "Clinical event"@en ;
+    rdfs:comment """Superclass of everything recorded during care. Carries the
+shared characteristics — patient, encounter, code, description, period — that
+all seven event types have in common."""@en .
+
+syn:Claim a owl:Class ;
+    rdfs:label "Claim"@en ;
+    rdfs:comment """A billing claim with up to eight diagnoses, referring and
+supervising providers, and per-insurance status and outstanding amounts."""@en ;
+    rdfs:seeAlso fhir:Claim .
+
+syn:ClaimTransaction a owl:Class ;
+    rdfs:label "Claim transaction"@en ;
+    rdfs:comment """A single line of a claim: charge, payment, adjustment or
+transfer. This is the level at which money actually moves."""@en ;
+    rdfs:seeAlso fhir:ClaimResponse .
+
+syn:Payer a owl:Class ;
+    rdfs:label "Payer"@en ;
+    rdfs:comment """An insurance company or payer. FHIR would model this as an
+Organization with a payer role; kept separate here because the data carries
+payer-specific aggregate figures (covered/uncovered encounters, revenue)."""@en ;
+    rdfs:seeAlso fhir:Organization .
+
+syn:Patient a owl:Class ;
+    rdfs:label "Patient"@en ;
+    rdfs:comment "A person receiving healthcare. Synthetic — no real individual."@en ;
+    rdfs:seeAlso fhir:Patient .
+

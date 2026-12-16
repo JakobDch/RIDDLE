@@ -1,0 +1,13 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Flow classification
+# comment: Optional statistical or other classification of the data set. Typically, also used for structuring LCA databases. (eILCD)
+oriont:FlowClassification a owl:Class ;
+    ext:hasCategoryPath xsd:string .
+
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.

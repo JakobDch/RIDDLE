@@ -1,0 +1,646 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix org:   <http://www.w3.org/ns/org#> .
+@prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+@prefix pv:    <https://data.uspto.gov/ontology/patentsview#> .
+@prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+# R2RML: uspto (PatentsView granted patents, CPC slice H01M + B60L)
+# Ontology reuse
+#   org:   assignee organisation, classification, identifier  (w3c-org.ttl)
+#   dct:   title, date, identifier, subject
+#   skos:  CPC as ConceptScheme with skos:broader — the same design as CPV
+#          in endpoints/eu_vocabularies (deliberately, see README "CPC vs CPV")
+#   foaf:  natural persons as assignees (typed only, no names - see 2b)
+#   geo:   W3C WGS84 lat/long of assignee locations (2e)
+#   pv:    own lean core, every class anchored via rdfs:subClassOf
+#
+# IRI strategy (everything derivable from the data, nothing guessed)
+#   Patent       https://data.uspto.gov/resource/patent/{patent_id}
+#   Assignee     https://data.uspto.gov/resource/assignee/{assignee_id}
+#   CPC concept  https://data.uspto.gov/resource/cpc/{cpc_code}
+#   CPC assignmt https://data.uspto.gov/resource/cpcassignment/{patent_id}_{seq}
+#   Patent type  https://data.uspto.gov/resource/patenttype/{...}
+#   Assignee type https://data.uspto.gov/resource/assigneetype/{...}
+#   Location     https://data.uspto.gov/resource/location/{location_id}
+#
+# No invented external IRIs:
+#   * The EPO publishes the CPC scheme as RDF ("Linked open EP data",
+#     CC BY 4.0, IRIs under data.epo.org; dump
+#     https://data.epo.org/linked-data/download/cpc/cpc.nt.gz). We keep our
+#     own code-based IRIs in our namespace and set no skos:exactMatch to the
+#     EPO IRIs; the official notation is skos:notation — this is exactly what
+#     the alignment case against CPV runs on. The scheme resource is the
+#     ontology's pv:CPCScheme (skos:inScheme / skos:topConceptOf).
+#   * Assignee -> GLEIF: the source contains no LEI. Therefore no
+#     owl:sameAs/GLEIF edge is set; only the name of an organisation is cleanly
+#     exposed as pv:assigneeName + skos:prefLabel (soft bridge).
+#
+# R2RML pitfalls (all handled here)
+# 1. rr:datatype on every literal (otherwise UnknownDatatypeException).
+# 2. rr:template with only one placeholder ("{column}") produces a
+#    relative IRI (percent-encoded under http://example.com/base/) — without
+#    any error message. Every template here therefore has an absolute prefix.
+#    Where a complete IRI comes from a column, rr:column +
+#    rr:termType rr:IRI is used, never a bare template.
+# 3. No rr:languageColumn (that would be RML). Language tags only via rr:language.
+# 4. PG folds identifiers to lower case -> all rr:column in lower case.
+# 5. CASE aliases are never in the same SELECT as a CROSS JOIN LATERAL.
+#    There are no CASE expressions here at all: the two derived values
+#    (assignee_label, is_individual) are persistent columns (load_uspto.py) —
+#    otherwise Ontop optimises ::text and CASE away.
+# 6. rdfs:domain on shared properties silently retypes: pv:assigneeName
+#    and pv:assigneeId therefore deliberately carry no rdfs:domain in the
+#    ontology (pv:assigneeId attaches to organisations and to persons;
+#    pv:assigneeName only to organisations).
+# 7. Reused vocabularies bring their own instances (org:, skos:) ->
+#    count queries in verify_sparql.py restrict to our IRI space.
+
+
+# 1. Patent
+<#PatentMap>
+    rr:logicalTable [ rr:tableName "patent" ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}" ;
+        rr:class pv:Patent
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:patentNumber ;
+        rr:objectMap [ rr:column "patent_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:identifier ;
+        rr:objectMap [ rr:column "patent_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:title ;
+        rr:objectMap [ rr:column "patent_title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "patent_title" ; rr:language "en" ]
+    ] ;
+    # The time anchor date of the citation graph (which can be added later).
+    rr:predicateObjectMap [
+        rr:predicate pv:grantDate ;
+        rr:objectMap [ rr:column "patent_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate dct:issued ;
+        rr:objectMap [ rr:column "patent_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:wipoKind ;
+        rr:objectMap [ rr:column "wipo_kind" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:numClaims ;
+        rr:objectMap [ rr:column "num_claims" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:withdrawn ;
+        rr:objectMap [ rr:column "withdrawn" ; rr:datatype xsd:boolean ]
+    ] .
+
+# Patent type as SKOS concept
+# The source provides plain text ("utility", "design", ...). For the IRI
+# it is lower-cased and spaces become '-' — in SQL, so that the IRI
+# is stable and contains no spaces.
+<#PatentTypeConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT patent_type,
+               replace(lower(patent_type), ' ', '-') AS type_slug
+        FROM patent
+        WHERE patent_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patenttype/{type_slug}" ;
+        rr:class pv:PatentType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "patent_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "patent_type" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "patent_type" ; rr:language "en" ]
+    ] .
+
+<#PatentTypeLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT patent_id,
+               replace(lower(patent_type), ' ', '-') AS type_slug
+        FROM patent
+        WHERE patent_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:patentType ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/patenttype/{type_slug}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+
+# 2. Assignee
+# A row in `assignee` is an assignment, not an organisation. The
+# organisation is formed via GROUP BY over assignee_id.
+#
+# MAX() is admissible here and is checked in verify_sparql.py: per
+# assignee_id only one label and one type occur in this slice
+# (the number of conflicts is measured, not asserted).
+
+# 2a. Organisation (assignee_type != 4,5 and organisation name set)
+<#AssigneeOrgMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT assignee_id,
+               MAX(assignee_label) AS assignee_label,
+               MAX(assignee_type)  AS assignee_type
+        FROM assignee
+        WHERE assignee_id IS NOT NULL
+          AND is_individual = false
+        GROUP BY assignee_id
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/assignee/{assignee_id}" ;
+        # pv:Assignee is rdfs:subClassOf org:Organization — org:FormalOrganization
+        # is set additionally because a company/authority is legally recognised
+        # (the same assignment as in endpoints/uk_charity and endpoints/irs990).
+        rr:class pv:Assignee , org:FormalOrganization
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:assigneeId ;
+        rr:objectMap [ rr:column "assignee_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate org:identifier ;
+        rr:objectMap [ rr:column "assignee_id" ; rr:datatype xsd:string ]
+    ] ;
+    # The name — the (soft) bridge towards gleif_l1. Deliberately as a plain
+    # literal, without any invented owl:sameAs edge.
+    rr:predicateObjectMap [
+        rr:predicate pv:assigneeName ;
+        rr:objectMap [ rr:column "assignee_label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "assignee_label" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "assignee_label" ; rr:language "en" ]
+    ] ;
+    # org:classification is intended exactly for this (organisation -> SKOS concept)
+    rr:predicateObjectMap [
+        rr:predicate org:classification ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/assigneetype/{assignee_type}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 2b. Natural person as assignee
+# personal data: the 504 individual assignees are natural
+# persons. Same line as the inventors (not loaded), the uk_charity trustees and
+# the mastr actor data: their names are not published. The map therefore emits
+# no pv:assigneeName / foaf:name / skos:prefLabel / rdfs:label and no neutral
+# substitute label either (no reading needs one; a made-up label would only
+# repeat the id). Kept: the type (pv:IndividualAssignee, foaf:Person), the
+# assignee id and the patent links (<#PatentAssigneeMap>). load_uspto.py also
+# stores name_first / name_last / assignee_label as NULL for these rows.
+<#AssigneeIndividualMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT assignee_id
+        FROM assignee
+        WHERE assignee_id IS NOT NULL
+          AND is_individual = true
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/assignee/{assignee_id}" ;
+        rr:class pv:IndividualAssignee , foaf:Person
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:assigneeId ;
+        rr:objectMap [ rr:column "assignee_id" ; rr:datatype xsd:string ]
+    ] .
+
+# 2c. Assignee type as SKOS concept
+# The meaning of the codes is given in the Data Dictionary; it is recorded here as
+# skos:prefLabel. Codes with a leading '1' denote partial rights
+# ("12" = US company with partial interest) — which is why the code is not treated
+# as a number and labels are only set for the nine base codes.
+<#AssigneeTypeConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT a.assignee_type, t.label
+        FROM assignee a
+        LEFT JOIN (VALUES
+            ('1','unassigned'),
+            ('2','US company or corporation'),
+            ('3','foreign company or corporation'),
+            ('4','US individual'),
+            ('5','foreign individual'),
+            ('6','US federal government'),
+            ('7','foreign government'),
+            ('8','US county government'),
+            ('9','US state government')
+        ) AS t(code, label) ON t.code = a.assignee_type
+        WHERE a.assignee_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/assigneetype/{assignee_type}" ;
+        rr:class pv:AssigneeType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "assignee_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] .
+
+# 2d. Patent -> assignee
+<#PatentAssigneeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT patent_id, assignee_id, assignee_sequence
+        FROM assignee
+        WHERE assignee_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:assignee ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/assignee/{assignee_id}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:assigneeSequence ;
+        rr:objectMap [ rr:column "assignee_sequence" ; rr:datatype xsd:integer ]
+    ] .
+
+
+# 2e. Assignee location (g_location_disambiguated)
+# Table `location` holds only the locations that occur on organisation
+# assignee rows (data/filter_locations.py: 4,212 of the 4,328 location ids used
+# by `assignee`). Personal data: natural-person assignees are never linked to a
+# location (the 116 locations used only by individuals are not loaded at all;
+# a location shared with an organisation is reachable only from the
+# organisation). Country stays a code literal (pv:countryCode, ISO-style
+# two-letter code as in the source) - no external country IRI is minted.
+# Empty source values are NULL in the DB, so Ontop emits no triple for them
+# (13 locations have no city, i.e. are country-level only).
+# Not mapped: state_fips / county_fips (numeric FIPS codes duplicating
+# state/county for US locations; kept in the DB).
+<#LocationMap>
+    rr:logicalTable [ rr:tableName "location" ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/location/{location_id}" ;
+        rr:class pv:Location
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:city ;
+        rr:objectMap [ rr:column "disambig_city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:stateCode ;
+        rr:objectMap [ rr:column "disambig_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:countryCode ;
+        rr:objectMap [ rr:column "disambig_country" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:county ;
+        rr:objectMap [ rr:column "county" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ]
+    ] .
+
+# An organisation can have several locations (one per patent record, 15,499
+# distinct organisation-location pairs). Only organisation rows.
+<#AssigneeLocationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT a.assignee_id, a.location_id
+        FROM assignee a
+        JOIN location l ON l.location_id = a.location_id
+        WHERE a.assignee_id IS NOT NULL
+          AND a.is_individual = false
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/assignee/{assignee_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:assigneeLocation ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/location/{location_id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 3. CPC — SKOS concept scheme (design identical to CPV in eu_vocabularies)
+
+# 3a. Concepts
+<#CPCConceptMap>
+    rr:logicalTable [ rr:tableName "cpc_concept" ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/cpc/{cpc_code}" ;
+        rr:class skos:Concept
+    ] ;
+    # The official CPC notation. This is the anchor of the alignment case
+    # against CPV (endpoints/eu_vocabularies): both trees carry their notation, but
+    # there is no official mapping between them — which is exactly why
+    # the case is interesting (see README).
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "cpc_code" ; rr:datatype xsd:string ]
+    ] ;
+    # Labels: see 3a' (official title) and 3a'' (code fallback) below.
+    rr:predicateObjectMap [
+        rr:predicate pv:cpcLevel ;
+        rr:objectMap [ rr:column "cpc_level" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [
+            rr:constant pv:CPCScheme ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 3a'. Official CPC title as label
+# Title from the CPC Title List 2026.08 (table cpc_title, loaded verbatim by
+# data/filter_cpc_titles.py): 53,034 of the 53,785 concepts. A subgroup title
+# continues the title of its next-higher group, exactly as in the scheme.
+<#CPCTitleMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT t.cpc_code, t.cpc_title
+        FROM cpc_title t
+        JOIN cpc_concept c ON c.cpc_code = t.cpc_code
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/cpc/{cpc_code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "cpc_title" ; rr:language "en" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "cpc_title" ; rr:language "en" ]
+    ] .
+
+# 3a''. Code as label where the title list has no entry
+# 751 concepts (codes in g_cpc_current that are not in the 2026.08 scheme)
+# keep the code as label (plain xsd:string, as before titles were loaded);
+# nothing is invented for them. Disjoint from 3a' by NOT EXISTS.
+<#CPCCodeLabelMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.cpc_code
+        FROM cpc_concept c
+        WHERE NOT EXISTS (SELECT 1 FROM cpc_title t WHERE t.cpc_code = c.cpc_code)
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/cpc/{cpc_code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "cpc_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "cpc_code" ; rr:datatype xsd:string ]
+    ] .
+
+# 3b. Hierarchy (skos:broader)
+<#CPCBroaderMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT cpc_code, broader_code
+        FROM cpc_concept
+        WHERE broader_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/cpc/{cpc_code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:broader ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/cpc/{broader_code}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 3c. Roots (skos:topConceptOf)
+<#CPCTopConceptMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT cpc_code
+        FROM cpc_concept
+        WHERE broader_code IS NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/cpc/{cpc_code}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:topConceptOf ;
+        rr:objectMap [
+            rr:constant pv:CPCScheme ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 3d. Patent -> CPC concept (direct shortcut via the group)
+# dct:subject subproperty: the finest assigned level (cpc_group).
+<#PatentCPCMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT patent_id, cpc_group
+        FROM patent_cpc
+        WHERE cpc_group IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cpc ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/cpc/{cpc_group}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# Additionally the subclass directly on the patent — this makes "all H01M patents"
+# answerable without hierarchy traversal (and cross-checkable with traversal;
+# which is exactly what verify_sparql.py does).
+<#PatentCPCSubclassMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT patent_id, cpc_subclass
+        FROM patent_cpc
+        WHERE cpc_subclass IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cpc ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/cpc/{cpc_subclass}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 3e. Reified CPC assignment
+# Carries inventional/additional + order — neither belongs to the
+# patent or to the concept alone.
+<#CPCAssignmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT patent_id, cpc_sequence, cpc_group, cpc_type
+        FROM patent_cpc
+        WHERE cpc_group IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/cpcassignment/{patent_id}_{cpc_sequence}" ;
+        rr:class pv:CPCAssignment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cpcAssignmentOf ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/patent/{patent_id}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cpcConcept ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/cpc/{cpc_group}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cpcType ;
+        rr:objectMap [ rr:column "cpc_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cpcSequence ;
+        rr:objectMap [ rr:column "cpc_sequence" ; rr:datatype xsd:integer ]
+    ] .
+
+<#PatentHasCPCAssignmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT patent_id, cpc_sequence
+        FROM patent_cpc
+        WHERE cpc_group IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:hasCPCAssignment ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/cpcassignment/{patent_id}_{cpc_sequence}" ;
+            rr:termType rr:IRI
+        ]
+    ] .
+
+# 4. Citation graph — in a separate, switchable file
+# The citation maps live in mapping/uspto_citation.r2rml.ttl and are appended
+# to this file at deploy time together with ontology/uspto_citation.ttl
+# (README "Citations"); the served endpoint carries the appendix.
+# Without the appendix this mapping references no citation term and the table
+# patent_citation is not read.
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix pv:    <https://data.uspto.gov/ontology/patentsview#> .
+
+# =============================================================================
+# R2RML appendix: uspto citation graph (g_us_patent_citation, slice-filtered)
+# =============================================================================
+# SWITCHABLE: appended to uspto.r2rml.ttl at deploy time, together with the
+# ontology module ontology/uspto_citation.ttl merged into uspto_all.ttl
+# (README "Citations"):
+#   cat mapping/uspto.r2rml.ttl mapping/uspto_citation.r2rml.ttl > <endpoint>/uspto.r2rml.ttl
+#   python sources/_shared/merge_ontology.py ontology/uspto_all.ttl ontology/uspto.ttl \
+#          ontology/uspto_citation.ttl ontology/w3c-org.ttl
+# Checked with verify_sparql.py (USPTO_CITATIONS=1).
+#
+# Rows: every citation whose CITING patent is in the slice
+# (data/filter_citations.py). Cited patents outside the slice are citation
+# targets only: same IRI template as a slice patent, no further triple, no type
+# (pv:cites / pv:citedPatent have no rdfs:range for exactly this reason).
+#
+# Inverses pv:citedBy / pv:hasCitation are NOT mapped: Ontop derives them from
+# owl:inverseOf (ontology/uspto_citation.ttl).
+# =============================================================================
+
+# Reified citation node (like pv:CPCAssignment)
+<#CitationMap>
+    rr:logicalTable [ rr:tableName "patent_citation" ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/citation/{patent_id}_{citation_sequence}" ;
+        rr:class pv:Citation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:citationOf ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/patent/{patent_id}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:citedPatent ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/patent/{citation_patent_id}" ;
+            rr:termType rr:IRI
+        ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:citationSequence ;
+        rr:objectMap [ rr:column "citation_sequence" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:citationDate ;
+        rr:objectMap [ rr:column "citation_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:citationCategory ;
+        rr:objectMap [ rr:column "citation_category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:citedWipoKind ;
+        rr:objectMap [ rr:column "wipo_kind" ; rr:datatype xsd:string ]
+    ] .
+
+# Direct shortcut patent -> cited patent
+# Table patent_cites = the DISTINCT (citing, cited) pairs of patent_citation,
+# materialised by load_uspto.py (a patent can list the same patent twice).
+# Not an rr:sqlQuery with DISTINCT: Ontop wraps that in a second DISTINCT with
+# CAST(... AS TEXT) and loses the indexes (measured locally: 1-hop 2.5 s vs
+# 0.02 s, "most cited" 10 s vs 1 s).
+<#PatentCitesMap>
+    rr:logicalTable [ rr:tableName "patent_cites" ] ;
+    rr:subjectMap [
+        rr:template "https://data.uspto.gov/resource/patent/{patent_id}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate pv:cites ;
+        rr:objectMap [
+            rr:template "https://data.uspto.gov/resource/patent/{citation_patent_id}" ;
+            rr:termType rr:IRI
+        ]
+    ] .

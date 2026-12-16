@@ -1,0 +1,25 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Substance of concern
+# comment: Details to the substance of concern.
+cx:SubstanceOfConcern a owl:Class ;
+    cx:concentration xsd:double ;
+    cx:substanceId xsd:string ;
+    cx:substanceLocation xsd:string ;
+    cx:substanceName xsd:string ;
+    cx:substanceUnit xsd:string .
+
+# cx:concentration
+#   label: concentration
+# cx:substanceId
+#   label: substance id
+# cx:substanceLocation
+#   label: Location
+#   comment: The location of the substances of concern within the product.
+# cx:substanceName
+#   label: name
+#   comment: The name of the product type.
+# cx:substanceUnit
+#   label: substance unit

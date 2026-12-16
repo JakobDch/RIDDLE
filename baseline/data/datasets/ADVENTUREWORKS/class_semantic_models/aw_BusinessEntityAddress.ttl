@@ -1,0 +1,22 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix ns: <http://www.w3.org/2006/vcard/ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Business entity address
+# comment: Links a person, store or vendor to one of its addresses, with the address type.
+aw:BusinessEntityAddress a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasAddress ns:Address ;
+    aw:hasAddressType aw:AddressType ;
+    aw:hasBusinessEntity aw:BusinessEntity .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasAddress
+#   label: has address
+# aw:hasAddressType
+#   label: has address type
+#   comment: The role of an address for a business entity (home, billing, shipping, main office, …).
+# aw:hasBusinessEntity
+#   label: has business entity

@@ -1,0 +1,27 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Physical Dimension
+cx:PhysicalDimension a owl:Class ;
+    cx:diameter xsd:double ;
+    cx:height xsd:double ;
+    cx:length xsd:double ;
+    cx:weight xsd:double ;
+    cx:width xsd:double .
+
+# cx:diameter
+#   label: diameter
+#   comment: Diameter of the item.
+# cx:height
+#   label: height
+#   comment: Height of the item is describing a business requirement.
+# cx:length
+#   label: length
+#   comment: Length of the item is describing a business requirement.
+# cx:weight
+#   label: weight
+#   comment: Weight of the item is describing a regulatory requirement.
+# cx:width
+#   label: width
+#   comment: Width of the item is describing a business requirement.

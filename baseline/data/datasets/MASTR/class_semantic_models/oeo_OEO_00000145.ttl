@@ -1,0 +1,11 @@
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oeo: <https://openenergyplatform.org/ontology/oeo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: electricity sector
+# every oeo:OEO_00000145 is also a: obo:BFO_0000001, obo:BFO_0000002, obo:BFO_0000031, oeo:OEO_00000158, oeo:OEO_00000367
+oeo:OEO_00000145 a owl:Class ;
+    oeo:OEO_00000504 obo:BFO_0000001 .
+
+# oeo:OEO_00000504
+#   label: is defined by

@@ -1,0 +1,19 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Battery pass document
+cx:BatteryPassDocument a owl:Class ;
+    cx:documentType xsd:string ;
+    cx:fileLocation xsd:string ;
+    cx:title xsd:string .
+
+# cx:documentType
+#   label: document type
+#   comment: Name of the SAMM document collection the entry belongs to (e.g. packagingInstructions, safetyMeasures).
+# cx:fileLocation
+#   label: file location
+#   comment: Location of the file
+# cx:title
+#   label: title
+#   comment: Title of the attached file

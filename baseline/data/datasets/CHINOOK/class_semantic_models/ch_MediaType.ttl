@@ -1,0 +1,11 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Media type
+# comment: Encoding/format of a track (MPEG, AAC, …).
+ch:MediaType a owl:Class ;
+    ch:hasName xsd:string .
+
+# ch:hasName
+#   label: has name

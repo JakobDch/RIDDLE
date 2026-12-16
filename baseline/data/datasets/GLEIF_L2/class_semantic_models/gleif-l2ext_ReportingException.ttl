@@ -1,0 +1,21 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-l2ext: <https://www.gleif.org/ontology/L2-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Reporting Exception
+# comment: A legal entity's statement of why no relationship was reported for a given relationship category (direct or ultimate accounting consolidating parent); the counterpart to gleif-base:LegalEntityRelationship.
+gleif-l2ext:ReportingException a owl:Class ;
+    gleif-l2ext:hasExceptionCategory xsd:string ;
+    rdfs:label xsd:string ;
+    gleif-l2ext:exceptionOf gleif-base:Entity ;
+    gleif-l2ext:hasExceptionReason gleif-l2ext:ExceptionReason .
+
+# gleif-l2ext:hasExceptionCategory
+#   label: has exception category
+#   comment: The relationship category the exception applies to: DIRECT_ACCOUNTING_CONSOLIDATION_PARENT or ULTIMATE_ACCOUNTING_CONSOLIDATION_PARENT.
+# gleif-l2ext:exceptionOf
+#   label: exception of
+# gleif-l2ext:hasExceptionReason
+#   label: has exception reason

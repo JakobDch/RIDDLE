@@ -1,0 +1,8 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Level Of Containment Code
+# every gs1:LevelOfContainmentCode is also a: gs1:TypeCode, voc2:LevelOfContainmentCode, voc2:TypeCode, voc:LevelOfContainmentCode, voc:TypeCode
+gs1:LevelOfContainmentCode a owl:Class .

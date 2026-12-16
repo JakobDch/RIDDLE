@@ -1,0 +1,26 @@
+@prefix obsx: <https://benchmark.example.org/ontology/observation-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Property
+# comment: A quality of an entity. An aspect of an entity that is intrinsic to and cannot exist without the entity.
+ssn:Property a owl:Class ;
+    obsx:unitOfMeasureCode xsd:string ;
+    rdfs:label rdf:langString ;
+    skos:notation xsd:string ;
+    qudt:hasQuantityKind rdfs:Resource ;
+    qudt:hasUnit rdfs:Resource ;
+    sosa:isObservedBy ssn:System .
+
+# obsx:unitOfMeasureCode
+#   label: unit of measure code
+#   comment: Raw unit string of the source ("ug.m-3", "mg.m-3"). The resolved QUDT IRI is attached via qudt:hasUnit in parallel.
+# sosa:isObservedBy
+#   label: is observed by
+#   comment: Relation between an ObservableProperty and the Sensor able to observe it.

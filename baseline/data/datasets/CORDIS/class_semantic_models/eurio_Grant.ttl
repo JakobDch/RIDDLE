@@ -1,0 +1,50 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Grant
+# comment: A disbursed fund paid to a recipient or beneficiary within the context of a funded research project. In the context of CORDIS, it represents a grant of a specific EU programme (e.g. an H2020 grant).
+eurio:Grant a owl:Class ;
+    eurio:doi xsd:anyURI ;
+    eurio:funds eurio:Project ;
+    eurio:hasBeneficiary eurio:Role ;
+    eurio:hasFundingAmount eurio:MonetaryAmount ;
+    eurio:hasFundingScheme eurio:FundingScheme ;
+    eurio:hasFundingSchemeCall eurio:FundingScheme ;
+    eurio:hasFundingSchemeProgramme eurio:FundingScheme ;
+    eurio:hasFundingSchemeTopic eurio:FundingScheme ;
+    eurio:hasFundingSchemeType eurio:FundingScheme ;
+    eurio:hasPayment eurio:GrantPayment ;
+    rdfs:seeAlso rdfs:Resource .
+
+# eurio:doi
+#   label: doi
+#   comment: The digital object identifier of a publication.
+# eurio:funds
+#   label: funds
+#   comment: Relates the grant with the project(s) that are completely or partially funded by it.
+# eurio:hasBeneficiary
+#   label: has beneficiary
+#   comment: Relates the grant to the organisation or person role(s) that are a beneficiary of the grant.
+# eurio:hasFundingAmount
+#   label: has funding amount
+#   comment: Relates the grant or funding scheme to the amount of money available for funding.
+# eurio:hasFundingScheme
+#   label: has funding scheme
+#   comment: Relates the grant to the funding scheme of which the grant forms a part.
+# eurio:hasFundingSchemeCall
+#   label: has funding scheme call
+#   comment: Indicates the Call under which a project has been funded.
+# eurio:hasFundingSchemeProgramme
+#   label: has funding scheme programme
+#   comment: Indicates the legal basis under which a project has been funded.
+# eurio:hasFundingSchemeTopic
+#   label: has funding scheme topic
+#   comment: Indicates the Topic under which a project has been funded.
+# eurio:hasFundingSchemeType
+#   label: has funding scheme type
+#   comment: Indicates the type of action under which a project has been funded.
+# eurio:hasPayment
+#   label: has payment
+#   comment: Relates the grant to its payment(s).

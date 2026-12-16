@@ -1,0 +1,104 @@
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: disposition (source row)
+# comment: One row of the source file: a (disposition x parcel x local) combination. It carries dvf:landValue repeated; the same amount appears on every row belonging to the same mutation.
+dvf:Disposition a owl:Class ;
+    dvf:builtArea xsd:decimal ;
+    dvf:dispositionNumber xsd:string ;
+    dvf:formerCadastralReference xsd:string ;
+    dvf:formerCommuneName xsd:string ;
+    dvf:formerInseeCode xsd:string ;
+    dvf:landArea xsd:decimal ;
+    dvf:landValue xsd:decimal ;
+    dvf:lotCount xsd:integer ;
+    dvf:mutationDate xsd:date ;
+    dvf:natureCulture xsd:string ;
+    dvf:natureCultureCode xsd:string ;
+    dvf:postalCode xsd:string ;
+    dvf:roomCount xsd:integer ;
+    dvf:specialNatureCulture xsd:string ;
+    dvf:specialNatureCultureCode xsd:string ;
+    dvf:streetCode xsd:string ;
+    dvf:streetName xsd:string ;
+    dvf:streetNumber xsd:string ;
+    dvf:streetNumberSuffix xsd:string ;
+    dvf:vintage xsd:gYear ;
+    dvf:volumeNumber xsd:string ;
+    locn:postCode xsd:string ;
+    dvf:concernsBuiltUnit geo:Feature ;
+    dvf:concernsLot dvf:Lot ;
+    dvf:concernsParcel geo:Feature ;
+    dvf:dispositionOf realign:PropertyTransaction ;
+    dvf:hasNature skos:Concept ;
+    dvf:hasTypeLocal skos:Concept .
+
+# dvf:builtArea
+#   label: real built area (m2)
+# dvf:dispositionNumber
+#   label: disposition number
+#   comment: Number of the disposition (part of the deed) within the mutation.
+# dvf:formerCadastralReference
+#   label: former cadastral reference
+#   comment: Cadastral key of the parcel before a renumbering.
+# dvf:formerCommuneName
+#   label: former commune name
+# dvf:formerInseeCode
+#   label: former commune INSEE code
+#   comment: INSEE code of the commune before a merger of communes, where it differs from the current one.
+# dvf:landArea
+#   label: land area (m2)
+#   comment: At the mutation level this is summed only over distinct parcels, to avoid summing the repeated rows.
+# dvf:landValue
+#   label: land value (valeur fonciere)
+#   comment: The price in EUR as recorded by DGFiP. Definition (DVF FAQ, verbatim): 'Il s'agit d'un prix "net vendeur", c'est-a-dire ne comprenant ni frais d'agence immobiliere, ni frais de notaire.' -- 'La TVA est incluse.' Furniture/movables are not included. The value is given once on dvf:Mutation, but repeated on dvf:Disposition; only the mutation is a valid summation level.
+# dvf:lotCount
+#   label: number of lots
+# dvf:mutationDate
+#   label: date of mutation
+# dvf:natureCulture
+#   label: land use category
+# dvf:natureCultureCode
+#   label: land use category code
+# dvf:postalCode
+#   label: postal code
+#   comment: Postal code, fully retained; the French source carries no restriction on address data and DVF contains no personal names.
+# dvf:roomCount
+#   label: number of main rooms
+# dvf:specialNatureCulture
+#   label: special land use category
+# dvf:specialNatureCultureCode
+#   label: special land use category code
+# dvf:streetCode
+#   label: street code
+#   comment: Code of the street within the commune (FANTOIR/RIVOLI).
+# dvf:streetName
+#   label: street name
+# dvf:streetNumber
+#   label: street number
+# dvf:streetNumberSuffix
+#   label: street number suffix
+#   comment: Suffix of the street number such as B (bis) or T (ter).
+# dvf:vintage
+#   label: source file vintage
+#   comment: Vintage year of the source file. DVF is a rolling 5-year window, so older vintages disappear from the download page; the loaded vintage is recorded with its snapshot date in DOWNLOAD.md.
+# dvf:volumeNumber
+#   label: volume number
+#   comment: Number of the volume where the property is divided into volumes (division en volumes).
+# dvf:concernsBuiltUnit
+#   label: concerns built unit
+# dvf:concernsLot
+#   label: concerns co-ownership lot
+# dvf:concernsParcel
+#   label: concerns cadastral parcel
+# dvf:dispositionOf
+#   label: disposition of mutation
+# dvf:hasNature
+#   label: has nature of mutation
+# dvf:hasTypeLocal
+#   label: has type of built unit

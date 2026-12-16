@@ -1,0 +1,884 @@
+{
+  "aspects": {
+    "Batch": {
+      "iri": "https://catenax.example.org/ontology/batch/3.0.0#Batch",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/batch/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/batch/3.0.0#localIdentifiers",
+          "name": "localIdentifiers",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/batch/3.0.0#KeyValueList",
+          "collection": true,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/batch/3.0.0#manufacturingInformation",
+          "name": "manufacturingInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/batch/3.0.0#ManufacturingEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/batch/3.0.0#partTypeInformation",
+          "name": "partTypeInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/batch/3.0.0#PartTypeInformationEntity",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "JustInSequencePart": {
+      "iri": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#JustInSequencePart",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#localIdentifiers",
+          "name": "localIdentifiers",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#KeyValueList",
+          "collection": true,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#manufacturingInformation",
+          "name": "manufacturingInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#ManufacturingEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#partTypeInformation",
+          "name": "partTypeInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/just_in_sequence_part/3.0.0#PartTypeInformationEntity",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "PartAsSpecified": {
+      "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#PartAsSpecified",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#partTypeInformation",
+          "name": "partTypeInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/part_as_specified/3.0.0#PartTypeInformationEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#validityPeriod",
+          "name": "validityPeriod",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/part_as_specified/3.0.0#ValidityPeriodEntity",
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "SerialPart": {
+      "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#SerialPart",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#localIdentifiers",
+          "name": "localIdentifiers",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/serial_part/3.0.0#KeyValueList",
+          "collection": true,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#manufacturingInformation",
+          "name": "manufacturingInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/serial_part/3.0.0#ManufacturingEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#partTypeInformation",
+          "name": "partTypeInformation",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/serial_part/3.0.0#PartTypeInformationEntity",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "BusinessPartnerNumber": {
+      "iri": "https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#BusinessPartnerNumber",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#bpnlProperty",
+          "name": "bpnlProperty",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#bpnsProperty",
+          "name": "bpnsProperty",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/business_partner_number/2.0.0#bpnaProperty",
+          "name": "bpnaProperty",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "PartClassification": {
+      "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#PartClassification",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#partClassification",
+          "name": "partClassification",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#ClassificationEntity",
+          "collection": true,
+          "optional": false
+        }
+      ]
+    },
+    "PartSiteInformationAsBuilt": {
+      "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#PartSiteInformationAsBuilt",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#sites",
+          "name": "sites",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#SitesEntity",
+          "collection": true,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "Quantity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#Quantity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#massProperty",
+          "name": "massProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#MassEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#linearProperty",
+          "name": "linearProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#LinearEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#areaProperty",
+          "name": "areaProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#AreaEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#volumeProperty",
+          "name": "volumeProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#VolumeEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#countProperty",
+          "name": "countProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#CountQuantityEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#timeProperty",
+          "name": "timeProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#TimeEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#miscProperty",
+          "name": "miscProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#MiscQuantityEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#itemQuantityProperty",
+          "name": "itemQuantityProperty",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "Uuid": {
+      "iri": "https://catenax.example.org/ontology/shared/uuid/2.0.0#Uuid",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/uuid/2.0.0#uuidV4Property",
+          "name": "uuidV4Property",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "SingleLevelBomAsBuilt": {
+      "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#SingleLevelBomAsBuilt",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#childItems",
+          "name": "childItems",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#ChildData",
+          "collection": true,
+          "optional": false
+        }
+      ]
+    },
+    "SingleLevelUsageAsBuilt": {
+      "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#SingleLevelUsageAsBuilt",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#customers",
+          "name": "customers",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": true,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#parentItems",
+          "name": "parentItems",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#ParentData",
+          "collection": true,
+          "optional": false
+        }
+      ]
+    }
+  },
+  "entities": {
+    "KeyValueList": {
+      "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#KeyValueList",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#key",
+          "name": "key",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#value",
+          "name": "value",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "ManufacturingEntity": {
+      "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#ManufacturingEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#date",
+          "name": "date",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#country",
+          "name": "country",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#sites",
+          "name": "sites",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#SitesEntity",
+          "collection": true,
+          "optional": true
+        }
+      ]
+    },
+    "PartTypeInformationEntity": {
+      "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#PartTypeInformationEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#manufacturerPartId",
+          "name": "manufacturerPartId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#customerPartId",
+          "name": "customerPartId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#nameAtManufacturer",
+          "name": "nameAtManufacturer",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/serial_part/3.0.0#nameAtCustomer",
+          "name": "nameAtCustomer",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#partClassification",
+          "name": "partClassification",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#ClassificationEntity",
+          "collection": true,
+          "optional": true
+        }
+      ]
+    },
+    "PartClassificationEntity": {
+      "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#PartClassificationEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#key",
+          "name": "key",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#value",
+          "name": "value",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "ValidityPeriodEntity": {
+      "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#ValidityPeriodEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#validFrom",
+          "name": "validFrom",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/part_as_specified/3.0.0#validTo",
+          "name": "validTo",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": true
+        }
+      ]
+    },
+    "ClassificationEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#ClassificationEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#classificationStandard",
+          "name": "classificationStandard",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#classificationID",
+          "name": "classificationID",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_classification/1.0.0#classificationDescription",
+          "name": "classificationDescription",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": true
+        }
+      ]
+    },
+    "SitesEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#SitesEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#catenaXsiteId",
+          "name": "catenaXsiteId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/part_site_information_as_built/2.0.0#function",
+          "name": "function",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "AreaEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#AreaEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#areaUnit",
+          "name": "areaUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "CountQuantityEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#CountQuantityEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#countUnit",
+          "name": "countUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "ItemQuantityEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#itemUnit",
+          "name": "itemUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "LinearEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#LinearEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#linearUnit",
+          "name": "linearUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "MassEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#MassEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#massUnit",
+          "name": "massUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "MiscQuantityEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#MiscQuantityEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#miscUnit",
+          "name": "miscUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "TimeEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#TimeEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#timeUnit",
+          "name": "timeUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "VolumeEntity": {
+      "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#VolumeEntity",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#quantityValue",
+          "name": "quantityValue",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#float",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/shared/quantity/2.0.0#volumeUnit",
+          "name": "volumeUnit",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/org/eclipse/esmf/samm/meta-model:2.1.0#curie",
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "ChildData": {
+      "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#ChildData",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#createdOn",
+          "name": "createdOn",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#quantity",
+          "name": "quantity",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity",
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#lastModifiedOn",
+          "name": "lastModifiedOn",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#businessPartner",
+          "name": "businessPartner",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#hasAlternatives",
+          "name": "hasAlternatives",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_bom_as_built/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    },
+    "ParentData": {
+      "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#ParentData",
+      "properties": [
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#quantity",
+          "name": "quantity",
+          "kind": "object",
+          "datatype": null,
+          "entity": "https://catenax.example.org/ontology/shared/quantity/2.0.0#ItemQuantityEntity",
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#createdOn",
+          "name": "createdOn",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#lastModifiedOn",
+          "name": "lastModifiedOn",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": true
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#isOnlyPotentialParent",
+          "name": "isOnlyPotentialParent",
+          "kind": "data",
+          "datatype": null,
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#businessPartner",
+          "name": "businessPartner",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        },
+        {
+          "iri": "https://catenax.example.org/ontology/single_level_usage_as_built/3.0.0#catenaXId",
+          "name": "catenaXId",
+          "kind": "data",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string",
+          "entity": null,
+          "collection": false,
+          "optional": false
+        }
+      ]
+    }
+  }
+}

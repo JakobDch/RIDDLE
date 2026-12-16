@@ -1,0 +1,537 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix syn:   <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix sdat:  <https://synthetichealth.github.io/synthea/data/> .
+
+# Synthea R2RML mapping
+# One TriplesMap per table. All IRIs are built from the Synthea UUIDs, which are
+# globally unique, so no composite keys are needed except for imaging studies.
+#
+# Every rr:column carries an explicit rr:datatype — Ontop throws
+# UnknownDatatypeException otherwise.
+#
+# Coded values: syn:hasCode carries the code as a literal, syn:hasCodeSystem the
+# system URI. Where the source has a system column it is used verbatim; where it
+# does not (immunizations = CVX, medications = RxNorm) the constant is supplied
+# by the mapping, because Synthea documents the system per file.
+
+# Patients
+<#Patient> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_patients" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{id}" ;
+                  rr:class syn:Patient ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBirthDate ;   rr:objectMap [ rr:column "birthdate" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDeathDate ;   rr:objectMap [ rr:column "deathdate" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasFirstName ;   rr:objectMap [ rr:column "first" ;  rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLastName ;    rr:objectMap [ rr:column "last" ;   rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasGender ;      rr:objectMap [ rr:column "gender" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasMaritalStatus ; rr:objectMap [ rr:column "marital" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasRace ;        rr:objectMap [ rr:column "race" ;      rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEthnicity ;   rr:objectMap [ rr:column "ethnicity" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAddress ;     rr:objectMap [ rr:column "address" ;   rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCity ;        rr:objectMap [ rr:column "city" ;      rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasState ;       rr:objectMap [ rr:column "state" ;     rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCounty ;      rr:objectMap [ rr:column "county" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasZip ;         rr:objectMap [ rr:column "zip" ;       rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLatitude ;    rr:objectMap [ rr:column "lat" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLongitude ;   rr:objectMap [ rr:column "lon" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasHealthcareExpenses ; rr:objectMap [ rr:column "healthcare_expenses" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasHealthcareCoverage ; rr:objectMap [ rr:column "healthcare_coverage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasIncome ;      rr:objectMap [ rr:column "income" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasNamePrefix ; rr:objectMap [ rr:column "prefix" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasMiddleName ; rr:objectMap [ rr:column "middle" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasNameSuffix ; rr:objectMap [ rr:column "suffix" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasMaidenName ; rr:objectMap [ rr:column "maiden" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBirthplace ; rr:objectMap [ rr:column "birthplace" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCountyFips ; rr:objectMap [ rr:column "fips" ; rr:datatype xsd:string ] ] .
+
+# Organizations / Providers / Payers
+<#Organization> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_organizations" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/organization/{id}" ;
+                  rr:class syn:Organization ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasName ;      rr:objectMap [ rr:column "name" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAddress ;   rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCity ;      rr:objectMap [ rr:column "city" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasState ;     rr:objectMap [ rr:column "state" ;   rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasZip ;       rr:objectMap [ rr:column "zip" ;     rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLatitude ;  rr:objectMap [ rr:column "lat" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLongitude ; rr:objectMap [ rr:column "lon" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasRevenue ;   rr:objectMap [ rr:column "revenue" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPhone ; rr:objectMap [ rr:column "phone" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUtilization ; rr:objectMap [ rr:column "utilization" ; rr:datatype xsd:integer ] ] .
+
+<#Provider> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_providers" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{id}" ;
+                  rr:class syn:Provider ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasName ;       rr:objectMap [ rr:column "name" ;       rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasGender ;     rr:objectMap [ rr:column "gender" ;     rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSpeciality ; rr:objectMap [ rr:column "speciality" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAddress ;    rr:objectMap [ rr:column "address" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCity ;       rr:objectMap [ rr:column "city" ;       rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasState ;      rr:objectMap [ rr:column "state" ;      rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasZip ;        rr:objectMap [ rr:column "zip" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOrganization ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/organization/{organization}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLatitude ; rr:objectMap [ rr:column "lat" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLongitude ; rr:objectMap [ rr:column "lon" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounterCount ; rr:objectMap [ rr:column "encounters" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasProcedureCount ; rr:objectMap [ rr:column "procedures" ; rr:datatype xsd:integer ] ] .
+
+<#Payer> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_payers" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{id}" ;
+                  rr:class syn:Payer ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasName ;    rr:objectMap [ rr:column "name" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCity ;    rr:objectMap [ rr:column "city" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasState ;   rr:objectMap [ rr:column "state_headquartered" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasZip ;     rr:objectMap [ rr:column "zip" ;     rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasRevenue ; rr:objectMap [ rr:column "revenue" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOwnership ; rr:objectMap [ rr:column "ownership" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAddress ; rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPhone ; rr:objectMap [ rr:column "phone" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAmountCovered ; rr:objectMap [ rr:column "amount_covered" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAmountUncovered ; rr:objectMap [ rr:column "amount_uncovered" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCoveredEncounters ; rr:objectMap [ rr:column "covered_encounters" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUncoveredEncounters ; rr:objectMap [ rr:column "uncovered_encounters" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCoveredMedications ; rr:objectMap [ rr:column "covered_medications" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUncoveredMedications ; rr:objectMap [ rr:column "uncovered_medications" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCoveredProcedures ; rr:objectMap [ rr:column "covered_procedures" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUncoveredProcedures ; rr:objectMap [ rr:column "uncovered_procedures" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCoveredImmunizations ; rr:objectMap [ rr:column "covered_immunizations" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUncoveredImmunizations ; rr:objectMap [ rr:column "uncovered_immunizations" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUniqueCustomers ; rr:objectMap [ rr:column "unique_customers" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasQolsAverage ; rr:objectMap [ rr:column "qols_avg" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasMemberMonths ; rr:objectMap [ rr:column "member_months" ; rr:datatype xsd:integer ] ] .
+
+# Encounters — the hub
+<#Encounter> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_encounters" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{id}" ;
+                  rr:class syn:Encounter ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounterClass ; rr:objectMap [ rr:column "encounterclass" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonCode ;        rr:objectMap [ rr:column "reasoncode" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonDescription ; rr:objectMap [ rr:column "reasondescription" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBaseCost ;       rr:objectMap [ rr:column "base_encounter_cost" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTotalClaimCost ; rr:objectMap [ rr:column "total_claim_cost" ;    rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayerCoverage ;  rr:objectMap [ rr:column "payer_coverage" ;      rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOrganization ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/organization/{organization}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasProvider ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{provider}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{payer}" ] ] .
+
+# Clinical events
+# Conditions, procedures, observations etc. have no own ID in the CSV. The
+# subject IRI is therefore composed of patient + code + date. In observations,
+# medications and supplies this key repeats (330 / 9 / 17 rows); those rows carry
+# row_seq > 1 and get the IRI suffix /{row_seq}.
+
+<#Condition> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_conditions" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/condition/{patient}/{code}/{start}" ;
+                  rr:class syn:Condition ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:column "system" ;      rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+<#Procedure> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_procedures" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/procedure/{patient}/{code}/{start}" ;
+                  rr:class syn:Procedure ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:column "system" ;      rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBaseCost ;    rr:objectMap [ rr:column "base_cost" ;   rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonCode ;        rr:objectMap [ rr:column "reasoncode" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonDescription ; rr:objectMap [ rr:column "reasondescription" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+<#Medication> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """SELECT start, stop, patient, payer, encounter, code, description, base_cost, payer_coverage, dispenses, totalcost, reasoncode, reasondescription FROM syn_medications WHERE row_seq = 1""" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/medication/{patient}/{code}/{start}" ;
+                  rr:class syn:MedicationRequest ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  # RxNorm is not carried in the CSV — Synthea documents it per file.
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://www.nlm.nih.gov/research/umls/rxnorm" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBaseCost ;      rr:objectMap [ rr:column "base_cost" ;      rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTotalCost ;     rr:objectMap [ rr:column "totalcost" ;      rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayerCoverage ; rr:objectMap [ rr:column "payer_coverage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDispenses ;     rr:objectMap [ rr:column "dispenses" ;      rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonCode ;        rr:objectMap [ rr:column "reasoncode" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonDescription ; rr:objectMap [ rr:column "reasondescription" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{payer}" ] ] .
+
+# Rows of syn_medications that repeat the (patient, code, date) key of an earlier row
+# (row_seq > 1, see schema.sql) get their own IRI with /{row_seq}.
+<#MedicationRepeated> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """SELECT start, stop, patient, payer, encounter, code, description, base_cost, payer_coverage, dispenses, totalcost, reasoncode, reasondescription, row_seq FROM syn_medications WHERE row_seq > 1""" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/medication/{patient}/{code}/{start}/{row_seq}" ;
+                  rr:class syn:MedicationRequest ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  # RxNorm is not carried in the CSV — Synthea documents it per file.
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://www.nlm.nih.gov/research/umls/rxnorm" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBaseCost ;      rr:objectMap [ rr:column "base_cost" ;      rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTotalCost ;     rr:objectMap [ rr:column "totalcost" ;      rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayerCoverage ; rr:objectMap [ rr:column "payer_coverage" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDispenses ;     rr:objectMap [ rr:column "dispenses" ;      rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonCode ;        rr:objectMap [ rr:column "reasoncode" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonDescription ; rr:objectMap [ rr:column "reasondescription" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{payer}" ] ] .
+
+<#Observation> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """SELECT date, patient, encounter, category, code, description, value, units, type FROM syn_observations WHERE row_seq = 1""" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/observation/{patient}/{code}/{date}" ;
+                  rr:class syn:Observation ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://loinc.org" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasValue ;    rr:objectMap [ rr:column "value" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUnits ;    rr:objectMap [ rr:column "units" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCategory ; rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasValueType ; rr:objectMap [ rr:column "type" ; rr:datatype xsd:string ] ] .
+
+# Rows of syn_observations that repeat the (patient, code, date) key of an earlier row
+# (row_seq > 1, see schema.sql) get their own IRI with /{row_seq}.
+<#ObservationRepeated> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """SELECT date, patient, encounter, category, code, description, value, units, type, row_seq FROM syn_observations WHERE row_seq > 1""" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/observation/{patient}/{code}/{date}/{row_seq}" ;
+                  rr:class syn:Observation ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://loinc.org" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasValue ;    rr:objectMap [ rr:column "value" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUnits ;    rr:objectMap [ rr:column "units" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCategory ; rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasValueType ; rr:objectMap [ rr:column "type" ; rr:datatype xsd:string ] ] .
+
+<#Immunization> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_immunizations" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/immunization/{patient}/{code}/{date}" ;
+                  rr:class syn:Immunization ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://hl7.org/fhir/sid/cvx" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBaseCost ;    rr:objectMap [ rr:column "base_cost" ;   rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+<#Allergy> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_allergies" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}" ;
+                  rr:class syn:AllergyIntolerance ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:column "system" ;      rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCategory ;    rr:objectMap [ rr:column "category" ;    rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSeverity ;    rr:objectMap [ rr:column "severity1" ;   rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAllergyType ; rr:objectMap [ rr:column "type" ; rr:datatype xsd:string ] ] .
+
+<#CarePlan> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_careplans" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/careplan/{id}" ;
+                  rr:class syn:CarePlan ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonCode ;        rr:objectMap [ rr:column "reasoncode" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReasonDescription ; rr:objectMap [ rr:column "reasondescription" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+<#Device> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_devices" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/device/{patient}/{code}/{start}" ;
+                  rr:class syn:Device ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "stop" ;  rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUdi ;         rr:objectMap [ rr:column "udi" ;         rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+<#Supply> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """SELECT date, patient, encounter, code, description, quantity FROM syn_supplies WHERE row_seq = 1""" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/supply/{patient}/{code}/{date}" ;
+                  rr:class syn:Supply ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasQuantity ;    rr:objectMap [ rr:column "quantity" ;    rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+# Rows of syn_supplies that repeat the (patient, code, date) key of an earlier row
+# (row_seq > 1, see schema.sql) get their own IRI with /{row_seq}.
+<#SupplyRepeated> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """SELECT date, patient, encounter, code, description, quantity, row_seq FROM syn_supplies WHERE row_seq > 1""" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/supply/{patient}/{code}/{date}/{row_seq}" ;
+                  rr:class syn:Supply ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "date" ; rr:datatype xsd:date ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "code" ;        rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasQuantity ;    rr:objectMap [ rr:column "quantity" ;    rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] .
+
+# Imaging: one row per DICOM instance, so the IRI needs all three key parts.
+<#ImagingStudy> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_imaging_studies" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/imagingstudy/{id}/{series_uid}/{instance_uid}" ;
+                  rr:class syn:ImagingStudy ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasModality ;    rr:objectMap [ rr:column "modality_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBodySite ;    rr:objectMap [ rr:column "bodysite_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "procedure_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "sop_description" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{encounter}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasBodySiteCode ; rr:objectMap [ rr:column "bodysite_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasModalityCode ; rr:objectMap [ rr:column "modality_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSopCode ; rr:objectMap [ rr:column "sop_code" ; rr:datatype xsd:string ] ] .
+
+# Billing
+<#Claim> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_claims" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claim/{id}" ;
+                  rr:class syn:Claim ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDate ; rr:objectMap [ rr:column "servicedate" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOutstanding ; rr:objectMap [ rr:column "outstanding1" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patientid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasProvider ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{providerid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReferringProvider ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{referringproviderid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSupervisingProvider ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{supervisingproviderid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{primarypatientinsuranceid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSecondaryPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{secondarypatientinsuranceid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{appointmentid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDepartmentId ; rr:objectMap [ rr:column "departmentid" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatientDepartmentId ; rr:objectMap [ rr:column "patientdepartmentid" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCurrentIllnessDate ; rr:objectMap [ rr:column "currentillnessdate" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPrimaryInsuranceStatus ; rr:objectMap [ rr:column "status1" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSecondaryInsuranceStatus ; rr:objectMap [ rr:column "status2" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatientStatus ; rr:objectMap [ rr:column "statusp" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOutstandingSecondary ; rr:objectMap [ rr:column "outstanding2" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOutstandingPatient ; rr:objectMap [ rr:column "outstandingp" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLastBilledDatePrimary ; rr:objectMap [ rr:column "lastbilleddate1" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLastBilledDateSecondary ; rr:objectMap [ rr:column "lastbilleddate2" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasLastBilledDatePatient ; rr:objectMap [ rr:column "lastbilleddatep" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasClaimTypePrimary ; rr:objectMap [ rr:column "healthcareclaimtypeid1" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasClaimTypeSecondary ; rr:objectMap [ rr:column "healthcareclaimtypeid2" ; rr:datatype xsd:string ] ] .
+
+<#ClaimTransaction> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_claims_transactions" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claimtransaction/{id}" ;
+                  rr:class syn:ClaimTransaction ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTransactionType ; rr:objectMap [ rr:column "type" ;   rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAmount ;      rr:objectMap [ rr:column "amount" ;      rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayments ;    rr:objectMap [ rr:column "payments" ;    rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasAdjustments ; rr:objectMap [ rr:column "adjustments" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOutstanding ; rr:objectMap [ rr:column "outstanding" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "fromdate" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "todate" ;   rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasProcedureCode ;  rr:objectMap [ rr:column "procedurecode" ;  rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPlaceOfService ; rr:objectMap [ rr:column "placeofservice" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:belongsToClaim ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claim/{claimid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patientid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasProvider ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{providerid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasChargeId ; rr:objectMap [ rr:column "chargeid" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPaymentMethod ; rr:objectMap [ rr:column "method" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasUnitAmount ; rr:objectMap [ rr:column "unitamount" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTransferType ; rr:objectMap [ rr:column "transfertype" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTransfers ; rr:objectMap [ rr:column "transfers" ; rr:datatype xsd:double ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasTransferOutChargeId ; rr:objectMap [ rr:column "transferoutid" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasNotes ; rr:objectMap [ rr:column "notes" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatientInsuranceId ; rr:objectMap [ rr:column "patientinsuranceid" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDepartmentId ; rr:objectMap [ rr:column "departmentid" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasEncounter ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/encounter/{appointmentid}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasOrganization ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/organization/{placeofservice}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSupervisingProvider ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/provider/{supervisingproviderid}" ] ] .
+
+<#PayerTransition> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "syn_payer_transitions" ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payertransition/{patient}/{payer}/{start_date}" ;
+                  rr:class syn:PayerTransition ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStart ; rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasStop ;  rr:objectMap [ rr:column "end_date" ;   rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasMemberId ;      rr:objectMap [ rr:column "memberid" ;       rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPlanOwnership ; rr:objectMap [ rr:column "plan_ownership" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPatient ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/patient/{patient}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{payer}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasSecondaryPayer ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/payer/{secondary_payer}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasPlanOwnerName ; rr:objectMap [ rr:column "owner_name" ; rr:datatype xsd:string ] ] .
+
+
+# Claim diagnoses (DIAGNOSIS1..8), diagnosis pointers of claim
+# lines (DIAGNOSISREF1..4), allergy reactions (REACTION/DESCRIPTION/SEVERITY 1..2)
+# Deliberately unmapped: patients.ssn/drivers/passport (synthetic identity document
+# numbers), claims_transactions.units and feescheduleid (constant 1),
+# modifier1/2 and linenote (empty).
+<#ClaimDiagnosis> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT id, 1 AS pos, diagnosis1 AS code FROM syn_claims WHERE diagnosis1 IS NOT NULL
+        UNION ALL SELECT id, 2 AS pos, diagnosis2 AS code FROM syn_claims WHERE diagnosis2 IS NOT NULL
+        UNION ALL SELECT id, 3 AS pos, diagnosis3 AS code FROM syn_claims WHERE diagnosis3 IS NOT NULL
+        UNION ALL SELECT id, 4 AS pos, diagnosis4 AS code FROM syn_claims WHERE diagnosis4 IS NOT NULL
+        UNION ALL SELECT id, 5 AS pos, diagnosis5 AS code FROM syn_claims WHERE diagnosis5 IS NOT NULL
+        UNION ALL SELECT id, 6 AS pos, diagnosis6 AS code FROM syn_claims WHERE diagnosis6 IS NOT NULL
+        UNION ALL SELECT id, 7 AS pos, diagnosis7 AS code FROM syn_claims WHERE diagnosis7 IS NOT NULL
+        UNION ALL SELECT id, 8 AS pos, diagnosis8 AS code FROM syn_claims WHERE diagnosis8 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claim/{id}/diagnosis/{pos}" ;
+                  rr:class syn:ClaimDiagnosis ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDiagnosisPosition ; rr:objectMap [ rr:column "pos" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;       rr:objectMap [ rr:column "code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ; rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] .
+
+<#ClaimHasDiagnosis> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT id, 1 AS pos, diagnosis1 AS code FROM syn_claims WHERE diagnosis1 IS NOT NULL
+        UNION ALL SELECT id, 2 AS pos, diagnosis2 AS code FROM syn_claims WHERE diagnosis2 IS NOT NULL
+        UNION ALL SELECT id, 3 AS pos, diagnosis3 AS code FROM syn_claims WHERE diagnosis3 IS NOT NULL
+        UNION ALL SELECT id, 4 AS pos, diagnosis4 AS code FROM syn_claims WHERE diagnosis4 IS NOT NULL
+        UNION ALL SELECT id, 5 AS pos, diagnosis5 AS code FROM syn_claims WHERE diagnosis5 IS NOT NULL
+        UNION ALL SELECT id, 6 AS pos, diagnosis6 AS code FROM syn_claims WHERE diagnosis6 IS NOT NULL
+        UNION ALL SELECT id, 7 AS pos, diagnosis7 AS code FROM syn_claims WHERE diagnosis7 IS NOT NULL
+        UNION ALL SELECT id, 8 AS pos, diagnosis8 AS code FROM syn_claims WHERE diagnosis8 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claim/{id}" ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasClaimDiagnosis ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claim/{id}/diagnosis/{pos}" ] ] .
+
+<#ClaimTransactionDiagnosisRef> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT id, diagnosisref1 AS ref FROM syn_claims_transactions WHERE diagnosisref1 IS NOT NULL
+        UNION ALL SELECT id, diagnosisref2 AS ref FROM syn_claims_transactions WHERE diagnosisref2 IS NOT NULL
+        UNION ALL SELECT id, diagnosisref3 AS ref FROM syn_claims_transactions WHERE diagnosisref3 IS NOT NULL
+        UNION ALL SELECT id, diagnosisref4 AS ref FROM syn_claims_transactions WHERE diagnosisref4 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/claimtransaction/{id}" ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDiagnosisReference ; rr:objectMap [ rr:column "ref" ; rr:datatype xsd:integer ] ] .
+
+<#AllergyReaction1> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT patient, code, start, reaction1 AS rcode, description1 AS rdesc, severity1 AS rsev
+        FROM syn_allergies WHERE reaction1 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}/reaction/1" ;
+                  rr:class syn:AllergyReaction ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "rcode" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "rdesc" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReactionSeverity ; rr:objectMap [ rr:column "rsev" ; rr:datatype xsd:string ] ] .
+
+<#AllergyHasReaction1> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT patient, code, start FROM syn_allergies WHERE reaction1 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}" ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReaction ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}/reaction/1" ] ] .
+
+<#AllergyReaction2> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT patient, code, start, reaction2 AS rcode, description2 AS rdesc, severity2 AS rsev
+        FROM syn_allergies WHERE reaction2 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}/reaction/2" ;
+                  rr:class syn:AllergyReaction ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCode ;        rr:objectMap [ rr:column "rcode" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasCodeSystem ;  rr:objectMap [ rr:constant "http://snomed.info/sct" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasDescription ; rr:objectMap [ rr:column "rdesc" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReactionSeverity ; rr:objectMap [ rr:column "rsev" ; rr:datatype xsd:string ] ] .
+
+<#AllergyHasReaction2> a rr:TriplesMap ;
+  rr:logicalTable [ rr:sqlQuery """
+        SELECT patient, code, start FROM syn_allergies WHERE reaction2 IS NOT NULL
+  """ ] ;
+  rr:subjectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}" ] ;
+  rr:predicateObjectMap [ rr:predicate syn:hasReaction ;
+      rr:objectMap [ rr:template "https://synthetichealth.github.io/synthea/data/allergy/{patient}/{code}/{start}/reaction/2" ] ] .

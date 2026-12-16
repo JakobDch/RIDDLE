@@ -1,0 +1,7 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+
+# label: Data structure definition
+# comment: Defines the structure of a DataSet or slice
+# every qb:DataStructureDefinition is also a: qb:ComponentSet
+qb:DataStructureDefinition a owl:Class .

@@ -1,0 +1,63 @@
+@prefix obsx: <https://benchmark.example.org/ontology/observation-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Observation
+# comment: Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with.
+sosa:Observation a owl:Class ;
+    obsx:aggregationTypeCode xsd:string ;
+    obsx:dataCapture xsd:decimal ;
+    obsx:unitOfMeasureCode xsd:string ;
+    sosa:hasSimpleResult xsd:decimal ;
+    sosa:resultTime xsd:dateTime ;
+    obsx:aggregationType skos:Concept ;
+    obsx:validity skos:Concept ;
+    obsx:verification skos:Concept ;
+    qudt:hasUnit rdfs:Resource ;
+    sosa:hasFeatureOfInterest sosa:FeatureOfInterest ;
+    sosa:madeBySensor ssn:System ;
+    sosa:observedProperty skos:Concept ;
+    sosa:phenomenonTime time:TemporalEntity .
+
+# obsx:aggregationTypeCode
+#   label: aggregation type code
+#   comment: Raw code as delivered by the source (hour/day/var), kept for traceability.
+# obsx:dataCapture
+#   label: data capture
+#   comment: Share of valid primary values underlying an aggregated observation (0-1 or percent, depending on source).
+# obsx:unitOfMeasureCode
+#   label: unit of measure code
+#   comment: Raw unit string of the source ("ug.m-3", "mg.m-3"). The resolved QUDT IRI is attached via qudt:hasUnit in parallel.
+# sosa:hasSimpleResult
+#   label: has simple result
+#   comment: The simple value of an Observation or Actuation or act of Sampling.
+# sosa:resultTime
+#   label: result time
+#   comment: The result time is the instant of time when the Observation, Actuation or Sampling activity was completed.
+# obsx:aggregationType
+#   label: aggregation type
+#   comment: The averaging period the observation refers to (hour, day or variable), as a coded concept.
+# obsx:validity
+#   label: observation validity
+#   comment: Coded validity of an observation, as a concept of the source's code list (for EEA data dd:aq/observationvalidity/{1,2,3,4,-1,-99}).
+# obsx:verification
+#   label: observation verification
+#   comment: Coded verification status (Eionet: 1 verified, 2 preliminary verified, 3 not verified). Distinguishes the E1a (verified) from the E2a (up-to-date) data flow.
+# sosa:hasFeatureOfInterest
+#   label: has feature of interest
+#   comment: A relation between an Observation and the entity whose quality was observed, or between an Actuation and the entity whose property was modified, or between an act of Sampling and the entity that was sampled.
+# sosa:madeBySensor
+#   label: made by sensor
+#   comment: Relation between an Observation and the Sensor which made the Observation.
+# sosa:observedProperty
+#   label: observed property
+#   comment: Relation linking an Observation to the property that was observed. The ObservableProperty should be a property of the FeatureOfInterest (linked by hasFeatureOfInterest) of this Observation.
+# sosa:phenomenonTime
+#   label: phenomenon time
+#   comment: The time that the Result of an Observation, Actuation or Sampling applies to the FeatureOfInterest. Not necessarily the same as the resultTime. May be an Interval or an Instant, or some other compound TemporalEntity.

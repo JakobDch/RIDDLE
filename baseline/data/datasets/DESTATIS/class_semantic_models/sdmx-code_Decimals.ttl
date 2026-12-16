@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Code list for Decimals (DECIMALS) - codelist class
+# comment: It provides a list of values showing the number of decimal digits used in the data.
+# every sdmx-code:Decimals is also a: skos:Concept
+sdmx-code:Decimals a owl:Class .

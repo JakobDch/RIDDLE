@@ -1,0 +1,17 @@
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: income
+# comment: revenue received during a period of time
+fibo-fnd-oac-own:Income a owl:Class ;
+    fibo-fnd-acc-cur:hasAmount xsd:decimal ;
+    fibo-fnd-acc-cur:hasCurrency fibo-fnd-acc-cur:CurrencyIdentifier .
+
+# fibo-fnd-acc-cur:hasAmount
+#   label: has amount
+#   comment: total number or quantity
+# fibo-fnd-acc-cur:hasCurrency
+#   label: has currency
+#   comment: specifies the medium of exchange value in which something, such as a monetary amount is denominated

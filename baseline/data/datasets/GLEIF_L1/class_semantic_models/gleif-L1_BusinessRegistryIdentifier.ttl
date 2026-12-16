@@ -1,0 +1,38 @@
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: business registry identifier
+# comment: The legal entity is a branch of another legal entity.
+# every gleif-L1:BusinessRegistryIdentifier is also a: gleif-base:Identifier, gleif-base:RegistryIdentifier
+gleif-L1:BusinessRegistryIdentifier a owl:Class ;
+    gleif-L1:hasEntityID xsd:string ;
+    gleif-L1:hasOtherAuthority xsd:string ;
+    gleif-base:hasTag xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string ;
+    gleif-L1:hasRegisteredAuthority gleif-base:Entity, gleif-base:Registry ;
+    gleif-base:identifies gleif-base:Entity ;
+    gleif-base:isRegisteredIn gleif-base:Entity, gleif-base:Registry .
+
+# gleif-L1:hasEntityID
+#   label: has entity id
+#   comment: The identifier of the entity at the indicated registration authority. Typically, the identifier of the legal entity as maintained by a business registry in the jurisdiction of legal registration, or if the entity is one that is not recorded in a business registry (e.g. one of the varieties of funds registered instead with financial regulators), the identifier of the entity in the appropriate registration authority.
+# gleif-L1:hasOtherAuthority
+#   label: has other authority
+#   comment: A legacy / historical reference code of a registration authority which is not yet entered in the Registration Authorities Code List (RAL) maintained by GLEIF, or the designation of an interim register until such time as an entry from RAL can be delivered.
+# gleif-base:hasTag
+#   label: has tag
+#   comment: Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies.
+# gleif-L1:hasRegisteredAuthority
+#   label: has registered authority
+#   comment: The reference of the registration authority, taken from the Registration Authorities Code List (RAL) maintained by GLEIF.
+# gleif-base:identifies
+#   label: identifies
+#   comment: The relationship between an identifier and the thing it uniquely identifies.
+# gleif-base:isRegisteredIn
+#   label: is registered in
+#   comment: indicates the registry that something is registered in

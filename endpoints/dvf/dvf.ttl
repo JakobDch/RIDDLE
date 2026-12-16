@@ -1,0 +1,338 @@
+@prefix dvf:     <https://w3id.org/benchmark/dvf#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix locn: <http://www.w3.org/ns/locn#> .
+
+# DVF — Demandes de valeurs foncieres geolocalisees (FR)
+# Source: DGFiP, prepared by Etalab/DINUM. Licence Ouverte 2.0.
+#
+# Language policy: ontology and mapping are english. The original French
+# terms are kept as rdfs:label@fr or skos:notation; the
+# SQL columns keep their original names anyway (valeur_fonciere, ...).
+#
+# The central modelling decision: two levels, not one
+# The source delivers 1 mutation as n rows with a repeated price.
+# Measured (2023+2024, 7,317,357 rows / 2,590,826 mutations):
+#     2.80 and 2.85 rows per mutation, respectively
+#     SUM over rows       2023: 2,359,728,802,233 EUR   <- naive, wrong
+#     SUM over mutations:         316,081,704,649 EUR   <- correct
+#     factor 7.47
+#
+# Both levels are modelled as separate classes:
+#     dvf:Mutation    — the transaction, carries the price exactly once
+#     dvf:Disposition — the raw row, carries the price repeatedly
+# The repetition is not normalised away. It is the ambiguity case:
+# "What did this mutation cost?" and "What is the sum of the rows?" are two
+# different readings, and only one of them makes sense as a total volume.
+# dvf:priceIsRepeatedAcrossRows makes the trap visible in the graph.
+#
+# Reuse instead of home-made terms (own terms only where nothing established exists):
+#   realign: shared alignment module (re-alignment.ttl)
+#   geo:     GeoSPARQL — parcel/point geometry (geo:asWKT)
+#   locn:    W3C Core Location Vocabulary — address/geometry
+#   dct:     date
+#   skos:    nature_mutation + type_local as code lists
+#   NUTS:    data.europa.eu/nuts/code/... as region IRIs
+# INSPIRE cp (Cadastral Parcels) was the conceptual template for
+# dvf:CadastralParcel/cadastralReference — not imported (draft, no
+# discernible licence).
+
+<https://w3id.org/benchmark/dvf>
+    a owl:Ontology ;
+    dct:title "DVF — French real property transaction vocabulary"@en ;
+    dct:description """Vocabulary for the French 'Demandes de valeurs
+        foncieres (geolocalisees)' open dataset published by DGFiP/Etalab.
+        Models the two-level structure of the source: a notarial transaction
+        (mutation) resolved into repeated rows (dispositions), with the price
+        deliberately kept on both levels."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source <https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/> ;
+    owl:imports <https://w3id.org/benchmark/real-estate-alignment> ;
+    rdfs:seeAlso <http://www.opengis.net/ont/geosparql> , <http://www.w3.org/ns/locn> ;
+    owl:versionInfo "1.1 (2026-11-04)" .
+
+# 1. The two levels
+
+dvf:Mutation a owl:Class ;
+    rdfs:subClassOf realign:PropertyTransaction ;
+    rdfs:label "mutation (property transfer)"@en , "mutation"@fr ;
+    rdfs:comment """One notarial transfer, identified by id_mutation. Carries
+        dvf:landValue EXACTLY ONCE — this is the correct basis for any price
+        aggregation.
+
+        A mutation can bundle several parcels, built units and even communes
+        (dvf:parcelCount, dvf:localCount, dvf:communeCount make this
+        explicit). Measured, there are on average 2.8 raw rows per mutation."""@en .
+
+dvf:Disposition a owl:Class ;
+    rdfs:label "disposition (source row)"@en ;
+    rdfs:comment """One row of the source file: a (disposition x parcel x local) combination. It carries dvf:landValue repeated; the same amount appears on every row belonging to the same mutation."""@en .
+
+dvf:CadastralParcel a owl:Class ;
+    rdfs:subClassOf realign:RealProperty ;
+    rdfs:label "cadastral parcel"@en , "parcelle cadastrale"@fr ;
+    rdfs:comment """Land parcel identified by the 14-character French cadastral
+        key (id_parcelle). Conceptual template: INSPIRE cp:CadastralParcel
+        (not imported)."""@en .
+
+dvf:BuiltUnit a owl:Class ;
+    rdfs:subClassOf realign:RealProperty ;
+    rdfs:label "built unit (local)"@en , "local"@fr ;
+    rdfs:comment """A built unit transferred in a transaction: a house (Maison), a flat (Appartement), an outbuilding (Dependance) or industrial or commercial premises (type_local). The source has no identifier for a unit and repeats it on one row per land-use line of its parcel; here every unit is stated once. The number of built units of a mutation is its dvf:localCount."""@en .
+
+dvf:Commune a owl:Class ;
+    rdfs:label "commune"@en , "commune"@fr ;
+    rdfs:comment "French municipality, identified by its INSEE code (code_commune)."@en .
+
+dvf:Departement a owl:Class ;
+    rdfs:label "departement"@en , "département"@fr ;
+    rdfs:comment """French department. FR-NUTS3 == departement (1:1), so this
+        is the level at which the federation's NUTS anchor attaches."""@en .
+
+# 2. Code lists (SKOS)
+
+dvf:NatureMutation a owl:Class ;
+    rdfs:subClassOf realign:TransactionCategory ;
+    rdfs:label "nature of mutation"@en ;
+    rdfs:comment """Kind of transfer as recorded by DGFiP: Vente, Vente en l'etat futur d'achevement (VEFA), Vente terrain a batir, Echange, Adjudication, Expropriation."""@en .
+
+dvf:TypeLocal a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "type of built unit"@en .
+
+dvf:natureMutationScheme a skos:ConceptScheme ;
+    rdfs:label "DVF nature_mutation code list"@en ;
+    dct:source <https://app.dvf.etalab.gouv.fr/faq.html> .
+
+dvf:typeLocalScheme a skos:ConceptScheme ;
+    rdfs:label "DVF type_local code list"@en .
+
+# 3. Properties — price and the row trap
+
+dvf:landValue a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "land value (valeur fonciere)"@en , "valeur foncière"@fr ;
+    skos:notation "valeur_fonciere" ;
+    rdfs:comment """The price in EUR as recorded by DGFiP. Definition (DVF FAQ, verbatim): 'Il s'agit d'un prix "net vendeur", c'est-a-dire ne comprenant ni frais d'agence immobiliere, ni frais de notaire.' -- 'La TVA est incluse.' Furniture/movables are not included. The value is given once on dvf:Mutation, but repeated on dvf:Disposition; only the mutation is a valid summation level."""@en .
+
+dvf:priceIsRepeatedAcrossRows a owl:DatatypeProperty ;
+    rdfs:domain dvf:Mutation ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "price is repeated across source rows"@en ;
+    rdfs:comment """True if the mutation consists of more than one raw row and its price is repeated across those rows."""@en .
+
+dvf:rowCount a owl:DatatypeProperty ;
+    rdfs:domain dvf:Mutation ; rdfs:range xsd:integer ;
+    rdfs:label "number of source rows"@en ;
+    skos:notation "n_lignes" .
+
+dvf:parcelCount a owl:DatatypeProperty ;
+    rdfs:domain dvf:Mutation ; rdfs:range xsd:integer ;
+    rdfs:label "number of distinct parcels"@en .
+
+dvf:localCount a owl:DatatypeProperty ;
+    rdfs:domain dvf:Mutation ; rdfs:range xsd:integer ;
+    rdfs:label "number of built units"@en .
+
+dvf:communeCount a owl:DatatypeProperty ;
+    rdfs:domain dvf:Mutation ; rdfs:range xsd:integer ;
+    rdfs:label "number of distinct communes touched"@en ;
+    rdfs:comment """A value greater than 1 means the mutation crosses a commune boundary, so a mutation-to-commune assignment is then not unique."""@en .
+
+dvf:mutationDate a owl:DatatypeProperty ;
+    rdfs:range xsd:date ;
+    rdfs:label "date of mutation"@en ;
+    skos:notation "date_mutation" .
+
+dvf:vintage a owl:DatatypeProperty ;
+    rdfs:range xsd:gYear ;
+    rdfs:label "source file vintage"@en ;
+    rdfs:comment """Vintage year of the source file. DVF is a rolling 5-year window, so older vintages disappear from the download page; the loaded vintage is recorded with its snapshot date in DOWNLOAD.md."""@en .
+
+# Structure
+
+dvf:hasDisposition a owl:ObjectProperty ;
+    rdfs:domain dvf:Mutation ; rdfs:range dvf:Disposition ;
+    rdfs:label "has disposition (source row)"@en .
+
+dvf:dispositionOf a owl:ObjectProperty ;
+    owl:inverseOf dvf:hasDisposition ;
+    rdfs:domain dvf:Disposition ; rdfs:range dvf:Mutation ;
+    rdfs:label "disposition of mutation"@en .
+
+dvf:concernsParcel a owl:ObjectProperty ;
+    rdfs:range dvf:CadastralParcel ;
+    rdfs:label "concerns cadastral parcel"@en .
+
+dvf:concernsBuiltUnit a owl:ObjectProperty ;
+    rdfs:range dvf:BuiltUnit ;
+    rdfs:label "concerns built unit"@en .
+
+dvf:hasBuiltUnit a owl:ObjectProperty ;
+    rdfs:domain dvf:Mutation ; rdfs:range dvf:BuiltUnit ;
+    rdfs:label "has built unit"@en ;
+    rdfs:comment "A built unit transferred in the mutation."@en .
+
+dvf:builtUnitOf a owl:ObjectProperty ;
+    owl:inverseOf dvf:hasBuiltUnit ;
+    rdfs:domain dvf:BuiltUnit ; rdfs:range dvf:Mutation ;
+    rdfs:label "built unit of mutation"@en .
+
+dvf:unitOnParcel a owl:ObjectProperty ;
+    rdfs:domain dvf:BuiltUnit ; rdfs:range dvf:CadastralParcel ;
+    rdfs:label "built unit on cadastral parcel"@en .
+
+dvf:hasNature a owl:ObjectProperty ;
+    rdfs:range dvf:NatureMutation ;
+    rdfs:label "has nature of mutation"@en .
+
+dvf:hasTypeLocal a owl:ObjectProperty ;
+    rdfs:range dvf:TypeLocal ; rdfs:label "has type of built unit"@en .
+
+dvf:inCommune a owl:ObjectProperty ;
+    rdfs:range dvf:Commune ; rdfs:label "in commune"@en .
+
+dvf:inDepartement a owl:ObjectProperty ;
+    rdfs:range dvf:Departement ; rdfs:label "in departement"@en .
+
+# Attributes
+
+dvf:cadastralReference a owl:DatatypeProperty ;
+    rdfs:domain dvf:CadastralParcel ; rdfs:range xsd:string ;
+    rdfs:label "national cadastral reference"@en ;
+    skos:notation "id_parcelle" ;
+    rdfs:comment "14-character cadastral key. INSPIRE template: nationalCadastralReference."@en .
+
+dvf:inseeCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "INSEE code"@en ;
+    skos:notation "code_commune" .
+
+dvf:departementCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "departement code"@en ;
+    skos:notation "code_departement" .
+
+dvf:builtArea a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ; rdfs:label "real built area (m2)"@en ;
+    skos:notation "surface_reelle_bati" .
+
+dvf:landArea a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ; rdfs:label "land area (m2)"@en ;
+    skos:notation "surface_terrain" ;
+    rdfs:comment """At the mutation level this is summed only over distinct parcels, to avoid summing the repeated rows."""@en .
+
+dvf:roomCount a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "number of main rooms"@en ;
+    skos:notation "nombre_pieces_principales" .
+
+dvf:lotCount a owl:DatatypeProperty ;
+    rdfs:range xsd:integer ; rdfs:label "number of lots"@en ;
+    skos:notation "nombre_lots" .
+
+dvf:natureCulture a owl:DatatypeProperty ;
+    rdfs:range xsd:string ; rdfs:label "land use category"@en ;
+    skos:notation "nature_culture" .
+
+dvf:postalCode a owl:DatatypeProperty ;
+    rdfs:subPropertyOf locn:postCode ;
+    rdfs:range xsd:string ; rdfs:label "postal code"@en ;
+    skos:notation "code_postal" ;
+    rdfs:comment """Postal code, fully retained; the French source carries no restriction on address data and DVF contains no personal names."""@en .
+
+# 4. Row detail, address and co-ownership lots
+dvf:Lot a owl:Class ;
+    rdfs:label "co-ownership lot"@en , "lot de copropriété"@fr ;
+    rdfs:comment """A lot of a co-ownership (copropriété) on a cadastral parcel, identified by
+        the parcel and the lot number. The source lists up to five lots per row."""@en .
+
+dvf:concernsLot a owl:ObjectProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range dvf:Lot ;
+    rdfs:label "concerns co-ownership lot"@en ;
+    skos:notation "lot1_numero .. lot5_numero" .
+
+dvf:lotOnParcel a owl:ObjectProperty ;
+    rdfs:domain dvf:Lot ; rdfs:range dvf:CadastralParcel ;
+    rdfs:label "lot on parcel"@en .
+
+dvf:lotNumber a owl:DatatypeProperty ;
+    rdfs:domain dvf:Lot ; rdfs:range xsd:string ;
+    rdfs:label "lot number"@en , "numéro de lot"@fr ;
+    skos:notation "lotN_numero" .
+
+dvf:carrezArea a owl:DatatypeProperty ;
+    rdfs:domain dvf:Lot ; rdfs:range xsd:decimal ;
+    rdfs:label "Carrez floor area (m2)"@en , "surface Carrez"@fr ;
+    skos:notation "lotN_surface_carrez" ;
+    rdfs:comment """Private floor area of the lot in square metres as defined by the Carrez law
+        (loi n° 96-1107), recorded at the sale."""@en .
+
+dvf:dispositionNumber a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "disposition number"@en , "numéro de disposition"@fr ;
+    skos:notation "numero_disposition" ;
+    rdfs:comment "Number of the disposition (part of the deed) within the mutation."@en .
+
+dvf:natureCultureCode a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "land use category code"@en ;
+    skos:notation "code_nature_culture" .
+
+dvf:specialNatureCulture a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "special land use category"@en , "nature de culture spéciale"@fr ;
+    skos:notation "nature_culture_speciale" .
+
+dvf:specialNatureCultureCode a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "special land use category code"@en ;
+    skos:notation "code_nature_culture_speciale" .
+
+dvf:volumeNumber a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "volume number"@en , "numéro de volume"@fr ;
+    skos:notation "numero_volume" ;
+    rdfs:comment "Number of the volume where the property is divided into volumes (division en volumes)."@en .
+
+dvf:streetNumber a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "street number"@en ;
+    skos:notation "adresse_numero" .
+
+dvf:streetNumberSuffix a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "street number suffix"@en ;
+    skos:notation "adresse_suffixe" ;
+    rdfs:comment "Suffix of the street number such as B (bis) or T (ter)."@en .
+
+dvf:streetName a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "street name"@en ;
+    skos:notation "adresse_nom_voie" .
+
+dvf:streetCode a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "street code"@en ;
+    skos:notation "adresse_code_voie" ;
+    rdfs:comment "Code of the street within the commune (FANTOIR/RIVOLI)."@en .
+
+dvf:formerInseeCode a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "former commune INSEE code"@en ;
+    skos:notation "ancien_code_commune" ;
+    rdfs:comment "INSEE code of the commune before a merger of communes, where it differs from the current one."@en .
+
+dvf:formerCommuneName a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "former commune name"@en ;
+    skos:notation "ancien_nom_commune" .
+
+dvf:formerCadastralReference a owl:DatatypeProperty ;
+    rdfs:domain dvf:Disposition ; rdfs:range xsd:string ;
+    rdfs:label "former cadastral reference"@en ;
+    skos:notation "ancien_id_parcelle" ;
+    rdfs:comment "Cadastral key of the parcel before a renumbering."@en .

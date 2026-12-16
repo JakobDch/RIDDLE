@@ -1,0 +1,15 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: field name
+# comment: A field name as it is used in wellbore targets, monthly production reports and licence field lists. Linked to the field record of the same name via nsta:refersToField where such a record exists.
+nsta:FieldName a owl:Class ;
+    rdfs:label xsd:string ;
+    nsta:refersToField npdv:Field .
+
+# nsta:refersToField
+#   label: refers to field
+#   comment: Links a field name to the field record that carries this name.

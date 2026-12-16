@@ -1,0 +1,4 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+eia:Plant a owl:Class .

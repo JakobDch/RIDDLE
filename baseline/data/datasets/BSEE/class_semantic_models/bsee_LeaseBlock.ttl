@@ -1,0 +1,31 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: lease area block
+# comment: Area/block grid (AREA_CODE + BLOCK_NUM).
+bsee:LeaseBlock a owl:Class ;
+    bsee:areaCode xsd:string ;
+    bsee:blockMaximumWaterDepth xsd:double ;
+    bsee:blockNumber xsd:string ;
+    bsee:leaseEffectiveDate xsd:date ;
+    bsee:leaseExpirationDate xsd:date ;
+    bsee:leaseStatus xsd:string ;
+    bsee:onLease bsee:Lease .
+
+# bsee:areaCode
+#   label: OCS area code
+# bsee:blockMaximumWaterDepth
+#   label: block maximum water depth (m)
+#   comment: Greatest vertical distance from mean sea level to the sea floor within the lease block, in metres.
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:leaseEffectiveDate
+#   label: lease effective date
+# bsee:leaseExpirationDate
+#   label: lease expiration date
+# bsee:leaseStatus
+#   label: lease status
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

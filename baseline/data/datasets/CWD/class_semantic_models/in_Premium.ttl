@@ -1,0 +1,17 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Premium
+in:Premium a owl:Class ;
+    in:premiumAmount xsd:decimal ;
+    in:premiumAmountMonthly xsd:decimal ;
+    in:premiumPeriod xsd:string .
+
+# in:premiumAmount
+#   label: Premium Amount
+# in:premiumAmountMonthly
+#   label: Premium Amount Monthly
+# in:premiumPeriod
+#   label: Premium Period
+#   comment: Period an amount refers to (Year for an annual premium).

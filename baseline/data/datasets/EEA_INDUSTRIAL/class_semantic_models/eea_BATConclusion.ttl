@@ -1,0 +1,18 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: BAT conclusion reference
+# comment: Best Available Techniques reference document applying to the installation (e.g. "LVOC"), plus whether an emission level derogation or a stricter condition was set.
+eea:BATConclusion a owl:Class ;
+    eea:batAEL xsd:string ;
+    eea:batAELStricterCondition xsd:string ;
+    eea:batConclusionCode xsd:string .
+
+# eea:batAEL
+#   label: BAT associated emission level derogation
+# eea:batAELStricterCondition
+#   label: BAT-AEL stricter permit condition
+#   comment: BAT-associated emission level for which the permit sets a stricter condition, e.g. GLS-NO2-BAT17-I.
+# eea:batConclusionCode
+#   label: BAT conclusion code

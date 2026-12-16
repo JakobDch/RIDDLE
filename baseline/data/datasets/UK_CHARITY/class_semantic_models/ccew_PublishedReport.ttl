@@ -1,0 +1,23 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: published report
+# comment: A regulatory report the Charity Commission published about a charity, e.g. an inquiry report, an official warning or the appointment of an interim manager.
+ccew:PublishedReport a owl:Class ;
+    ccew:datePublished xsd:date ;
+    ccew:reportLocation xsd:string ;
+    ccew:reportType xsd:string ;
+    ccew:reportAbout foaf:Agent .
+
+# ccew:datePublished
+#   label: date published
+# ccew:reportLocation
+#   label: report location
+#   comment: Web address of the published report.
+# ccew:reportType
+#   label: report type
+#   comment: Kind of report, e.g. 'STATEMENT OF INQUIRY', 'OFFICIAL WARNING'.
+# ccew:reportAbout
+#   label: report about

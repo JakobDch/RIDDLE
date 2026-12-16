@@ -1,0 +1,16 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Additional code
+# comment: Codes for identification can be for example commodity codes. In Europe, two commonly used codes for goods classification are the Harmonized System (HS) code and the Combined Nomenclature (CN). Other codes can also be given.
+cx:AdditionalCode a owl:Class ;
+    cx:additionalCodeName xsd:string ;
+    cx:additionalCodeValue xsd:string .
+
+# cx:additionalCodeName
+#   label: name
+#   comment: The name of the product type.
+# cx:additionalCodeValue
+#   label: Identifier Value
+#   comment: The value of an identifier.

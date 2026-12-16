@@ -1,0 +1,34 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix locations: <https://www.omg.org/spec/Commons/Locations/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix people: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: person
+people:Person a owl:Class ;
+    fiben:hasDateofbirth xsd:dateTime ;
+    people:hasFirstName xsd:string ;
+    people:hasGender xsd:string ;
+    people:hasLastName xsd:string ;
+    people:hasMiddleNameOrInitial xsd:string ;
+    people:hasPersonName xsd:string ;
+    fiben:hasCitizenship locations:Country ;
+    fiben:hasPlaceofbirth locations:Country .
+
+# fiben:hasDateofbirth
+#   label: hasDateofbirth
+#   comment: Maps FIBEN column 'HASDATEOFBIRTH'.
+# people:hasFirstName
+#   label: has first name
+# people:hasGender
+#   label: has gender
+# people:hasLastName
+#   label: has last name
+# people:hasMiddleNameOrInitial
+#   label: has middle name or initial
+# people:hasPersonName
+#   label: has person name
+# fiben:hasCitizenship
+#   label: hasCitizenship
+# fiben:hasPlaceofbirth
+#   label: hasPlaceofbirth

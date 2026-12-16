@@ -1,0 +1,66 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: decommissioning summary
+# comment: Overview of the decommissioning estimate for one authorization (a lease, a pipeline right-of-way, or a right-of-use and easement): counts of installed and proposed wells, platforms, site clearances and pipelines that carry a decommissioning obligation under it.
+# every bsee:DecommissioningSummary is also a: bsee:DecommissioningCostEstimate
+bsee:DecommissioningSummary a owl:Class ;
+    bsee:areaCode xsd:string ;
+    bsee:authorizationNumber xsd:string ;
+    bsee:authorizationType xsd:string ;
+    bsee:blockMaximumWaterDepth xsd:double ;
+    bsee:blockNumber xsd:string ;
+    bsee:costsAdjusted xsd:boolean ;
+    bsee:installedPipelineCount xsd:integer ;
+    bsee:installedPlatformCount xsd:integer ;
+    bsee:installedSiteClearanceCount xsd:integer ;
+    bsee:installedWellCount xsd:integer ;
+    bsee:leaseStatus xsd:string ;
+    bsee:proposedPipelineCount xsd:integer ;
+    bsee:proposedPlatformCount xsd:integer ;
+    bsee:proposedSiteClearanceCount xsd:integer ;
+    bsee:proposedWellCount xsd:integer ;
+    bsee:updatedDate xsd:date ;
+    bsee:onLease bsee:Lease .
+
+# bsee:areaCode
+#   label: OCS area code
+# bsee:authorizationNumber
+#   label: authorization number
+#   comment: Number of the lease, right-of-use and easement, or right-of-way under which the decommissioning obligation is held.
+# bsee:authorizationType
+#   label: authorization type
+#   comment: Kind of authorization under which the decommissioning obligation is held: "lease", "right-of-use and easement" or "right-of-way".
+# bsee:blockMaximumWaterDepth
+#   label: block maximum water depth (m)
+#   comment: Greatest vertical distance from mean sea level to the sea floor within the lease block, in metres.
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:costsAdjusted
+#   label: costs adjusted by technical assessment
+#   comment: Whether the site clearance, platform removal and well plugging costs under the authorization were modified by the regulator's technical assessment.
+# bsee:installedPipelineCount
+#   label: number of installed pipelines to decommission
+# bsee:installedPlatformCount
+#   label: number of installed platforms to remove
+# bsee:installedSiteClearanceCount
+#   label: number of site clearances for installed platforms
+# bsee:installedWellCount
+#   label: number of drilled wells to decommission
+# bsee:leaseStatus
+#   label: lease status
+# bsee:proposedPipelineCount
+#   label: number of proposed pipelines to decommission
+# bsee:proposedPlatformCount
+#   label: number of proposed platforms to remove
+# bsee:proposedSiteClearanceCount
+#   label: number of site clearances for proposed platforms
+# bsee:proposedWellCount
+#   label: number of proposed wells to decommission
+# bsee:updatedDate
+#   label: estimate update date
+#   comment: Date on which the decommissioning estimate of the authorization was last updated.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

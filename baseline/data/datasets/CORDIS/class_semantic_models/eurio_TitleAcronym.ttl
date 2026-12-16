@@ -1,0 +1,17 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Title Acronym
+# comment: An acronym explicitly defined as the title or name of another entity (e.g. Project, Organisation, Funding Scheme, etc.).
+# every eurio:TitleAcronym is also a: eurio:Acronym
+eurio:TitleAcronym a owl:Class ;
+    eurio:shortForm xsd:string ;
+    eurio:isAcronymOf eurio:Project .
+
+# eurio:shortForm
+#   label: short form
+#   comment: The value of the acronym.
+# eurio:isAcronymOf
+#   label: is acronym of
+#   comment: Relates the acronym to the entity or entities to which it belongs.

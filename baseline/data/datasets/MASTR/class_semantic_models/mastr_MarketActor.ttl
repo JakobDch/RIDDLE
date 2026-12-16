@@ -1,0 +1,246 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Market actor
+# comment: Operator or other actor registered in MaStR (MaStR source table 'market_actors', 63 columns).
+mastr:MarketActor a owl:Class ;
+    mastr:hasAcerCode xsd:string ;
+    mastr:hasAcerCodeNotAvailable xsd:boolean ;
+    mastr:hasAddressSupplement xsd:string ;
+    mastr:hasAddressSupplementOfDeliveryAddress xsd:string ;
+    mastr:hasBnetzaOperatingNumber xsd:string ;
+    mastr:hasBnetzaOperatingNumberNotAvailable xsd:boolean ;
+    mastr:hasCity xsd:string ;
+    mastr:hasCityOfDeliveryAddress xsd:string ;
+    mastr:hasCompanyName xsd:string ;
+    mastr:hasCountry xsd:string ;
+    mastr:hasCountryOfDeliveryAddress xsd:string ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDirectMarketingCompany xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasElectricityWholesaler xsd:string ;
+    mastr:hasEndOfActivity xsd:string ;
+    mastr:hasFaxNotAvailable xsd:boolean ;
+    mastr:hasFederalState xsd:string ;
+    mastr:hasForeignRegisterCourt xsd:string ;
+    mastr:hasForeignRegisterNumber xsd:string ;
+    mastr:hasGasWholesaler xsd:string ;
+    mastr:hasGrid xsd:string ;
+    mastr:hasGridOperatorWebPortal xsd:string ;
+    mastr:hasHouseNumber xsd:string ;
+    mastr:hasHouseNumberNotAvailable xsd:boolean ;
+    mastr:hasHouseNumberOfDeliveryAddress xsd:string ;
+    mastr:hasHouseNumberOfDeliveryAddressNotAvailable xsd:boolean ;
+    mastr:hasLastUpdateDate xsd:dateTime ;
+    mastr:hasLegalForm xsd:string ;
+    mastr:hasMarketActorMastrNumber xsd:string ;
+    mastr:hasMarketActorRegistrationDate xsd:dateTime ;
+    mastr:hasMarketActorStatus xsd:string ;
+    mastr:hasMarketFunction xsd:string ;
+    mastr:hasMarketRoles xsd:string ;
+    mastr:hasMastrNumber xsd:string ;
+    mastr:hasNuts2 xsd:string ;
+    mastr:hasOtherLegalForm xsd:string ;
+    mastr:hasPersonType xsd:string ;
+    mastr:hasPostalCode xsd:string ;
+    mastr:hasPostalCodeOfDeliveryAddress xsd:string ;
+    mastr:hasPrincipalEconomicActivityDivision xsd:string ;
+    mastr:hasPrincipalEconomicActivityGroup xsd:string ;
+    mastr:hasPrincipalEconomicActivitySection xsd:string ;
+    mastr:hasRegion xsd:string ;
+    mastr:hasRegisterCourt xsd:string ;
+    mastr:hasRegisterNumber xsd:string ;
+    mastr:hasRegisterNumberPrefix xsd:string ;
+    mastr:hasSmallOrMediumEnterprise xsd:string ;
+    mastr:hasStartOfActivity xsd:string ;
+    mastr:hasStreet xsd:string ;
+    mastr:hasStreetOfDeliveryAddress xsd:string ;
+    mastr:hasSupplyOfFinalCustomersElectricity xsd:string ;
+    mastr:hasSupplyOfFinalCustomersGas xsd:string ;
+    mastr:hasSupplyOfHouseholdCustomersElectricity xsd:string ;
+    mastr:hasSupplyOfHouseholdCustomersGas xsd:string ;
+    mastr:hasValueAddedTaxIdentificationNumber xsd:string ;
+    mastr:hasValueAddedTaxIdentificationNumberNotAvailable xsd:boolean ;
+    mastr:hasWebsiteNotAvailable xsd:boolean ;
+    rdfs:label xsd:string ;
+    mastr:performsMarketRole mastr:MarketRole .
+
+# mastr:hasAcerCode
+#   label: has acer code
+#   comment: Maps MaStR source column 'AcerCode'.
+# mastr:hasAcerCodeNotAvailable
+#   label: has acer code not available
+#   comment: Maps MaStR source column 'AcerCode_nv'.
+# mastr:hasAddressSupplement
+#   label: has address supplement
+#   comment: Maps MaStR source column 'Adresszusatz'.
+# mastr:hasAddressSupplementOfDeliveryAddress
+#   label: has address supplement of delivery address
+#   comment: Maps MaStR source column 'AdresszusatzAnZustelladresse'.
+# mastr:hasBnetzaOperatingNumber
+#   label: has BNETZA operating number
+#   comment: Maps MaStR source column 'BundesnetzagenturBetriebsnummer'.
+# mastr:hasBnetzaOperatingNumberNotAvailable
+#   label: has BNETZA operating number not available
+#   comment: Maps MaStR source column 'BundesnetzagenturBetriebsnummer_nv'.
+# mastr:hasCity
+#   label: has city
+#   comment: Maps MaStR source column 'Ort'.
+# mastr:hasCityOfDeliveryAddress
+#   label: has city of delivery address
+#   comment: Maps MaStR source column 'OrtAnZustelladresse'.
+# mastr:hasCompanyName
+#   label: has company name
+#   comment: Maps MaStR source column 'Firmenname'.
+# mastr:hasCountry
+#   label: has country
+#   comment: Maps MaStR source column 'Land'.
+# mastr:hasCountryOfDeliveryAddress
+#   label: has country of delivery address
+#   comment: Maps MaStR source column 'LandAnZustelladresse'.
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDirectMarketingCompany
+#   label: has direct marketing company
+#   comment: Maps MaStR source column 'Direktvermarktungsunternehmen'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasElectricityWholesaler
+#   label: has electricity wholesaler
+#   comment: Maps MaStR source column 'Stromgrosshaendler'.
+# mastr:hasEndOfActivity
+#   label: has end of activity
+#   comment: Maps MaStR source column 'Taetigkeitsende'.
+# mastr:hasFaxNotAvailable
+#   label: has fax not available
+#   comment: Maps MaStR source column 'Fax_nv'.
+# mastr:hasFederalState
+#   label: has federal state
+#   comment: Maps MaStR source column 'Bundesland'.
+# mastr:hasForeignRegisterCourt
+#   label: has foreign register court
+#   comment: Maps MaStR source column 'RegistergerichtAusland'.
+# mastr:hasForeignRegisterNumber
+#   label: has foreign register number
+#   comment: Maps MaStR source column 'RegisternummerAusland'.
+# mastr:hasGasWholesaler
+#   label: has gas wholesaler
+#   comment: Maps MaStR source column 'Gasgrosshaendler'.
+# mastr:hasGrid
+#   label: has grid
+#   comment: Maps MaStR source column 'Netz'.
+# mastr:hasGridOperatorWebPortal
+#   label: has grid operator web portal
+#   comment: Maps MaStR source column 'WebportalDesNetzbetreibers'.
+# mastr:hasHouseNumber
+#   label: has house number
+#   comment: Maps MaStR source column 'Hausnummer'.
+# mastr:hasHouseNumberNotAvailable
+#   label: has house number not available
+#   comment: Maps MaStR source column 'Hausnummer_nv'.
+# mastr:hasHouseNumberOfDeliveryAddress
+#   label: has house number of delivery address
+#   comment: Maps MaStR source column 'HausnummerAnZustelladresse'.
+# mastr:hasHouseNumberOfDeliveryAddressNotAvailable
+#   label: has house number of delivery address not available
+#   comment: Maps MaStR source column 'HausnummerAnZustelladresse_nv'.
+# mastr:hasLastUpdateDate
+#   label: has last update date
+#   comment: Maps MaStR source column 'DatumLetzeAktualisierung'.
+# mastr:hasLegalForm
+#   label: has legal form
+#   comment: Maps MaStR source column 'Rechtsform'.
+# mastr:hasMarketActorMastrNumber
+#   label: has market actor MaStR number
+#   comment: Maps MaStR source column 'MarktakteurMastrNummer'.
+# mastr:hasMarketActorRegistrationDate
+#   label: has market actor registration date
+#   comment: Maps MaStR source column 'RegistrierungsdatumMarktakteur'.
+# mastr:hasMarketActorStatus
+#   label: has market actor status
+#   comment: Maps MaStR source column 'MarktakteurStatus'.
+# mastr:hasMarketFunction
+#   label: has market function
+#   comment: Maps MaStR source column 'Marktfunktion'.
+# mastr:hasMarketRoles
+#   label: has market roles
+#   comment: Maps MaStR source column 'Marktrollen'.
+# mastr:hasMastrNumber
+#   label: has MaStR number
+#   comment: Maps MaStR source column 'MastrNummer'.
+# mastr:hasNuts2
+#   label: has nuts2
+#   comment: Maps MaStR source column 'Nuts2'.
+# mastr:hasOtherLegalForm
+#   label: has other legal form
+#   comment: Maps MaStR source column 'SonstigeRechtsform'.
+# mastr:hasPersonType
+#   label: has person type
+#   comment: Maps MaStR source column 'Personenart'.
+# mastr:hasPostalCode
+#   label: has postal code
+#   comment: Maps MaStR source column 'Postleitzahl'.
+# mastr:hasPostalCodeOfDeliveryAddress
+#   label: has postal code of delivery address
+#   comment: Maps MaStR source column 'PostleitzahlAnZustelladresse'.
+# mastr:hasPrincipalEconomicActivityDivision
+#   label: has principal economic activity division
+#   comment: Maps MaStR source column 'HauptwirtdschaftszweigAbteilung'.
+# mastr:hasPrincipalEconomicActivityGroup
+#   label: has principal economic activity group
+#   comment: Maps MaStR source column 'HauptwirtdschaftszweigGruppe'.
+# mastr:hasPrincipalEconomicActivitySection
+#   label: has principal economic activity section
+#   comment: Maps MaStR source column 'HauptwirtdschaftszweigAbschnitt'.
+# mastr:hasRegion
+#   label: has region
+#   comment: Maps MaStR source column 'Region'.
+# mastr:hasRegisterCourt
+#   label: has register court
+#   comment: Maps MaStR source column 'Registergericht'.
+# mastr:hasRegisterNumber
+#   label: has register number
+#   comment: Maps MaStR source column 'Registernummer'.
+# mastr:hasRegisterNumberPrefix
+#   label: has register number prefix
+#   comment: Maps MaStR source column 'RegisternummerPraefix'.
+# mastr:hasSmallOrMediumEnterprise
+#   label: has small or medium enterprise status
+#   comment: Maps MaStR source column 'Kmu'.
+# mastr:hasStartOfActivity
+#   label: has start of activity
+#   comment: Maps MaStR source column 'Taetigkeitsbeginn'.
+# mastr:hasStreet
+#   label: has street
+#   comment: Maps MaStR source column 'Strasse'.
+# mastr:hasStreetOfDeliveryAddress
+#   label: has street of delivery address
+#   comment: Maps MaStR source column 'StrasseAnZustelladresse'.
+# mastr:hasSupplyOfFinalCustomersElectricity
+#   label: has supply of final customers electricity
+#   comment: Maps MaStR source column 'BelieferungVonLetztverbrauchernStrom'.
+# mastr:hasSupplyOfFinalCustomersGas
+#   label: has supply of final customers gas
+#   comment: Maps MaStR source column 'BelieferungVonLetztverbrauchernGas'.
+# mastr:hasSupplyOfHouseholdCustomersElectricity
+#   label: has supply of household customers electricity
+#   comment: Maps MaStR source column 'BelieferungHaushaltskundenStrom'.
+# mastr:hasSupplyOfHouseholdCustomersGas
+#   label: has supply of household customers gas
+#   comment: Maps MaStR source column 'BelieferungHaushaltskundenGas'.
+# mastr:hasValueAddedTaxIdentificationNumber
+#   label: has value added tax identification number
+#   comment: Maps MaStR source column 'Umsatzsteueridentifikationsnummer'.
+# mastr:hasValueAddedTaxIdentificationNumberNotAvailable
+#   label: has value added tax identification number not available
+#   comment: Maps MaStR source column 'Umsatzsteueridentifikationsnummer_nv'.
+# mastr:hasWebsiteNotAvailable
+#   label: has website not available
+#   comment: Maps MaStR source column 'Webseite_nv'.
+# mastr:performsMarketRole
+#   label: performs market role
+#   comment: Links a market actor to a market role it performs (inverse of belongs to market actor).

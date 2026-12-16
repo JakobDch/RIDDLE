@@ -1,0 +1,81 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix om2: <http://www.ontology-of-units-of-measure.org/resource/om-2/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Exchange
+# comment: A quantified occurrence of a flow in one specific activity: an input to or an output of that activity. Corresponds to one row of an LCI table. Distinct from oriont:Flow, which denotes the flow itself.
+lciext:Exchange a owl:Class ;
+    ext:hasMeasureUnit xsd:string ;
+    lciext:hasAmount xsd:double ;
+    lciext:hasAmountFormula xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasUncertaintyGeometricMean xsd:double ;
+    lciext:hasUncertaintyGeometricSd xsd:double ;
+    lciext:hasUncertaintyMaximum xsd:double ;
+    lciext:hasUncertaintyMean xsd:double ;
+    lciext:hasUncertaintyMinimum xsd:double ;
+    lciext:hasUncertaintyMode xsd:double ;
+    lciext:hasUncertaintySd xsd:double ;
+    lciext:hasUncertaintyType xsd:string ;
+    lciext:isAvoidedProduct xsd:boolean ;
+    lciext:isInput xsd:boolean ;
+    lciext:isQuantitativeReference xsd:boolean ;
+    lciext:exchangeOf skos:ConceptScheme ;
+    lciext:exchangedFlow om2:Measure, skos:ConceptScheme ;
+    lciext:hasFlowProperty lciext:FlowProperty ;
+    lciext:hasUnit lciext:Unit .
+
+# ext:hasMeasureUnit
+#   label: has measure unit
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# lciext:hasAmount
+#   label: has amount
+#   comment: Numeric amount of the exchange. Uses xsd:double rather than the xsd:decimal of oriont-ext:hasMeasureValue because LCI values span many orders of magnitude (1e-15 to 1e9).
+# lciext:hasAmountFormula
+#   label: has amount formula
+#   comment: Parametric expression from which the amount is computed.
+# lciext:hasDescription
+#   label: has description
+# lciext:hasUncertaintyGeometricMean
+#   label: has uncertainty geometric mean
+#   comment: Geometric mean of a log-normal uncertainty distribution of the exchange amount.
+# lciext:hasUncertaintyGeometricSd
+#   label: has uncertainty geometric standard deviation
+#   comment: Geometric standard deviation of a log-normal uncertainty distribution of the exchange amount.
+# lciext:hasUncertaintyMaximum
+#   label: has uncertainty maximum
+#   comment: Maximum of a triangle or uniform uncertainty distribution of the exchange amount.
+# lciext:hasUncertaintyMean
+#   label: has uncertainty mean
+# lciext:hasUncertaintyMinimum
+#   label: has uncertainty minimum
+#   comment: Minimum of a triangle or uniform uncertainty distribution of the exchange amount.
+# lciext:hasUncertaintyMode
+#   label: has uncertainty mode
+#   comment: Mode of a triangle uncertainty distribution of the exchange amount.
+# lciext:hasUncertaintySd
+#   label: has uncertainty standard deviation
+# lciext:hasUncertaintyType
+#   label: has uncertainty type
+#   comment: LOG_NORMAL_DISTRIBUTION, NORMAL_DISTRIBUTION, ...
+# lciext:isAvoidedProduct
+#   label: is avoided product
+#   comment: Marks a substituted product (system expansion / credit).
+# lciext:isInput
+#   label: is input
+#   comment: True for inputs, false for outputs. Complements the ORIONT object properties isInputOf / isOutputOf, which are also asserted.
+# lciext:isQuantitativeReference
+#   label: is quantitative reference
+#   comment: Marks the reference flow that defines the functional unit of the activity (ISO 14044). All other exchanges are scaled relative to it.
+# lciext:exchangeOf
+#   label: exchange of
+#   comment: The activity this exchange belongs to.
+# lciext:exchangedFlow
+#   label: exchanged flow
+# lciext:hasFlowProperty
+#   label: has flow property
+# lciext:hasUnit
+#   label: has unit

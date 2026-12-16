@@ -1,0 +1,356 @@
+@prefix ais:   <https://marinecadastre.gov/ontology/ais#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix geo:   <http://www.opengis.net/ont/geosparql#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+
+# AIS Gulf of Mexico — movement/trajectory semantics
+# movement semantics. Sources such as bsee and eia860 are
+# state or event registers (bsee: platform stands there; eia860: power plant
+# has capacity X). Here the subject is a moving object whose
+# location is defined only as a function of time.
+#
+# Reused vocabularies (standard vocabularies are reused wherever possible)
+#   GeoSPARQL 1.1  — geometry. ais:PositionReport is a geo:Feature with
+#                    geo:hasGeometry/geo:asWKT. This makes the proximity join to
+#                    bsee expressible without a custom vocabulary.
+#                    With Ontop 5.4.0 the
+#                    geometry representation works fully (geo:asWKT as
+#                    geo:wktLiteral, 2000 samples well-formed, lon/lat
+#                    order correct). The geometry functions, however, do
+#                    not: geof:distance fails with
+#                      SQLSerializationException: Only DBFunctionSymbols must
+#                      be provided to a SQLTermSerializer
+#                    Ontop translates geof:* into SQL functions of the backend —
+#                    without PostGIS there is nothing there it could map
+#                    to. The proximity join therefore uses
+#                    bounding-box arithmetic in the FILTER (purely arithmetic,
+#                    hence serialisable) plus a Haversine recomputation.
+#                    With PostGIS in the database, the data supports
+#                    geof:distance without any model change.
+#   SOSA           — observation structure. An AIS position report is a
+#                    sosa:Observation: a sensor (transponder) measures, at a
+#                    point in time, a property of an object (the vessel).
+#                    This is exactly what SOSA is built for; a custom term here would be
+#                    pure duplication.
+#   OWL-Time       — temporal reference. resultTime carries the timestamp; the
+#                    trajectory gets a time:Interval with beginning/end.
+#   SKOS           — vessel type code list (ITU-R M.1371), see vessel_type.ttl.
+#   QUDT           — units on the measured quantities (knots, degrees, metres).
+#
+# Custom terms only where AIS knows something none of these vocabularies has:
+# MMSI/IMO/call sign as identifier kinds, SOG/COG/heading/NavStatus as
+# AIS-specific measured quantities, and the trajectory aggregates.
+#
+# datAcron — licence checked, deliberately not imported
+# The datAcron ontology (Santipantakis, Vouros, Glenis, Doulkeridis, Vlachou;
+# EU H2020 project datAcron) is the relevant maritime trajectory
+# ontology. Its licence is unambiguous in the primary text and permissive:
+#   "You are granted a license to use, reproduce and create derivative works of
+#    this document under Creative Commons Attribution 3.0 Unported License.
+#    This copyright applies to datAcron Ontology specification and RDF."
+#   (http://ai-group.ds.unipi.gr/datacron_ontology/, accessed 2026-08-07)
+# It is nevertheless not included, for two technical reasons:
+#   1. No retrievable artefact. The namespace IRI
+#      http://www.datacron-project.eu/datAcron and all candidate files under
+#      the publication directory returned 404 (accessed 2026-08-07); there is
+#      only the HTML specification. An ontology that cannot be dereferenced
+#      is unusable as an owl:imports target in the benchmark.
+#   2. DUL dependency. datAcron imports DUL.owl (DOLCE Ultra-Lite) as well as
+#      opengis sf and ssn. DOLCE pulls in a complete upper ontology with
+#      axioms far outside OWL 2 QL — Ontop's profile.
+#      The import would jeopardise the answerability of the queries without
+#      contributing anything domain-wise that SOSA+GeoSPARQL do not already provide.
+# datAcron therefore serves as a conceptual template (Trajectory -> TrajectoryPart
+# -> Event with Move/Stop distinction), cited, but rebuilt in a lean
+# form. This modelling decision is justified in sources/ais_gom/MODELING.md.
+
+<https://marinecadastre.gov/ontology/ais>
+    a owl:Ontology ;
+    dct:title "AIS Vessel Movement Ontology (Gulf of Mexico)"@en ;
+    dct:description """Lean trajectory ontology for AIS position
+        reports. A position report is both a sosa:Observation and a
+        geo:Feature; vessels carry MMSI/IMO/call sign; vessel types come
+        from the ITU-R M.1371 code list as a SKOS scheme. Trajectory aggregates
+        conceptually follow the datAcron ontology without importing it."""@en ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:source <https://github.com/ocm-marinecadastre/ais-vessel-traffic> ;
+    rdfs:seeAlso <http://www.opengis.net/ont/geosparql> ,
+                 <http://www.w3.org/ns/sosa/> ,
+                 <http://ai-group.ds.unipi.gr/datacron_ontology/> ;
+    owl:versionInfo "1.0 (2026-08-08)" .
+
+
+# -----------------------------------------------------------------------------
+# 1. VESSEL
+# -----------------------------------------------------------------------------
+# Deliberately NO sosa:FeatureOfInterest declared as superclass: SOSA treats
+# FeatureOfInterest not as a class whose instances are typed in advance,
+# but as a role in the observation. The role is established via
+# sosa:hasFeatureOfInterest (see PositionReport).
+ais:Vessel a owl:Class ;
+    rdfs:label "vessel"@en ;
+    rdfs:comment """A vessel identified by its MMSI. The MMSI is tied to the radio installation and flag state and is reassigned on reflagging, occasionally being reused; the more stable IMO number is transmitted by only a minority of vessels in this extract. Name, mass and type are derived from the AIS static messages, i.e. self-reported by the vessel rather than from a register, and may be missing or incorrect."""@en .
+
+ais:mmsi a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "MMSI"@en ;
+    rdfs:comment """Maritime Mobile Service Identity, nine digits. The first three digits are the MID (country code of the flag state)."""@en .
+
+ais:flagState a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "flag state"@en ;
+    rdfs:comment """The state whose flag the vessel flies, by its English name. It is the country or area to which the first three digits of the MMSI (the Maritime Identification Digits) are allocated in the ITU table; where that table names a part of a state (Alaska; the Azores and Madeira), the state is given (United States; Portugal). A vessel whose digits are allocated to no one has no flag state."""@en .
+
+ais:imoNumber a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "IMO number"@en ;
+    rdfs:comment """Globally unique vessel number that stays stable over the vessel's lifetime. In AIS it is often empty or transmitted as 'IMO0000000'."""@en .
+
+ais:callSign a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "call sign"@en .
+
+ais:vesselName a owl:DatatypeProperty ;
+    rdfs:subPropertyOf rdfs:label ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "vessel name"@en ;
+    rdfs:comment """Vessel name as self-reported in the AIS static message."""@en .
+
+ais:vesselType a owl:ObjectProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range ais:VesselTypeCode ;
+    rdfs:label "vessel type"@en ;
+    rdfs:comment """References the ITU-R M.1371 code list for vessel type. The code is self-assigned by the vessel."""@en .
+
+ais:length a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:M ;
+    rdfs:label "length overall"@en .
+
+ais:width a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:M ;
+    rdfs:label "beam"@en .
+
+ais:draft a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:M ;
+    rdfs:label "draught"@en ;
+    rdfs:comment """Draft of the vessel. Reported statically in the AIS message; the reported value is a snapshot that changes with loading condition, not a fixed master-data value."""@en .
+
+ais:transceiverClass a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "transceiver class"@en ;
+    rdfs:comment """AIS transceiver class, A or B. Class B devices are predominantly fitted on small and recreational craft, which are largely excluded from this extract by the applied type filter (see README)."""@en .
+
+ais:cargoCode a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:string ;
+    rdfs:label "cargo code"@en .
+
+ais:observationCount a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:integer ;
+    rdfs:label "number of position reports"@en ;
+    rdfs:comment """Number of position reports for this vessel within the extract. This is a measure of presence in the data, not of activity, since a vessel lying idle for a long time continues to transmit."""@en .
+
+
+# 2. Position report — the core
+# Double classification, both sides carry real semantics:
+#   sosa:Observation — point in time, observed object, measured values
+#   geo:Feature      — carries a geometry, hence GeoSPARQL-capable
+ais:PositionReport a owl:Class ;
+    rdfs:subClassOf sosa:Observation , geo:Feature ;
+    rdfs:label "AIS position report"@en ;
+    rdfs:comment """A single AIS position report: the vessel's position (lon, lat), speed over ground (SOG) and course over ground (COG) at a given time. Modelled as a sosa:Observation and as a geo:Feature whose geometry is attached via geo:hasGeometry. The dataset is thinned to a 5-minute grid (see README), so gaps of several minutes occur between successive reports."""@en .
+
+ais:reportOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf sosa:hasFeatureOfInterest ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range ais:Vessel ;
+    rdfs:label "position report of vessel"@en .
+
+ais:baseDateTime a owl:DatatypeProperty ;
+    rdfs:subPropertyOf sosa:resultTime ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "report timestamp (UTC)"@en ;
+    rdfs:comment """BaseDateTime of the source record, in UTC."""@en .
+
+ais:latitude a owl:DatatypeProperty ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double ;
+    rdfs:label "latitude (WGS84)"@en .
+
+ais:longitude a owl:DatatypeProperty ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double ;
+    rdfs:label "longitude (WGS84)"@en .
+
+ais:speedOverGround a owl:DatatypeProperty ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:KN ;
+    rdfs:label "speed over ground"@en ;
+    rdfs:comment """Speed over ground in knots. The special value 102.3 means 'not available' in AIS and is not a real speed value; it must be filtered out of averages."""@en .
+
+ais:courseOverGround a owl:DatatypeProperty ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:DEG ;
+    rdfs:label "course over ground"@en ;
+    rdfs:comment """Course over ground in degrees, 0-359.9. The special value 360 means 'not available'. COG is the track made good over ground, while heading is the orientation of the hull; the two diverge under the influence of current and wind."""@en .
+
+ais:heading a owl:DatatypeProperty ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:DEG ;
+    rdfs:label "true heading"@en ;
+    rdfs:comment """Heading in degrees, 0-359; the value 511 means 'not available'."""@en .
+
+ais:navigationalStatus a owl:DatatypeProperty ;
+    rdfs:domain ais:PositionReport ;
+    rdfs:range xsd:string ;
+    rdfs:label "navigational status code"@en ;
+    rdfs:comment """Navigational status per the ITU code list: 0 under way using engine, 1 at anchor, 2 not under command, 5 moored, 7 engaged in fishing, 15 undefined. The value is self-reported by the vessel."""@en .
+
+
+# 3. Trajectory — conceptually after datAcron, rebuilt in lean form
+# datAcron template: Trajectory -> TrajectoryPart -> Event{Move,Stop}.
+# Reduced here to the level that can be derived from the data without
+# additional assumptions: a vessel's daily voyage as an ordered point sequence.
+# A Move/Stop segmentation would be an analysis result (threshold-
+# dependent), not source data — it is therefore carried as a derived attribute
+# and not asserted as an event class of its own.
+ais:Trajectory a owl:Class ;
+    rdfs:subClassOf geo:Feature ;
+    rdfs:label "vessel day trajectory"@en ;
+    rdfs:comment """The position reports of one vessel on one calendar day (UTC), as a temporally ordered sequence."""@en .
+
+ais:trajectoryOf a owl:ObjectProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range ais:Vessel ;
+    rdfs:label "trajectory of vessel"@en .
+
+ais:hasPositionReport a owl:ObjectProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range ais:PositionReport ;
+    rdfs:label "has position report"@en .
+
+ais:trajectoryDate a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:date ;
+    rdfs:label "trajectory date (UTC)"@en .
+
+ais:hasTemporalExtent a owl:ObjectProperty ;
+    rdfs:subPropertyOf time:hasTime ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range time:Interval ;
+    rdfs:label "temporal extent"@en ;
+    rdfs:comment """OWL-Time interval spanning from the first to the last report."""@en .
+
+ais:startTime a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "first report time"@en .
+
+ais:endTime a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "last report time"@en .
+
+ais:reportCount a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:integer ;
+    rdfs:label "number of reports in trajectory"@en .
+
+ais:maxSpeed a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:KN ;
+    rdfs:label "maximum speed over ground"@en .
+
+ais:avgSpeed a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    qudt:unit unit:KN ;
+    rdfs:label "mean speed over ground"@en ;
+    rdfs:comment """Average speed computed across the reports (not across time); special values (102.3) are excluded."""@en .
+
+ais:stationaryShare a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    rdfs:label "share of reports below 0.5 kn"@en ;
+    rdfs:comment """Share of reports with SOG below 0.5 kn."""@en .
+
+
+# 4. Vessel type code list (SKOS) — scheme here, concepts in vessel_type.ttl
+ais:VesselTypeCode a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "AIS vessel type code"@en ;
+    rdfs:comment """A code of the ITU-R M.1371 list 'Ship and cargo type'.
+        The concepts are in vessel_type.ttl."""@en .
+
+ais:VesselTypeGroup a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "AIS vessel type group"@en ;
+    rdfs:comment """Coarse vessel type group (Cargo, Tanker, Passenger, Tug & Towing, Fishing, Other). The tens digit of the AIS type code carries the group for codes 6x-8x, but not for other ranges, so the grouping is maintained explicitly rather than derived from the code."""@en .
+
+ais:typeCode a owl:DatatypeProperty ;
+    rdfs:domain ais:VesselTypeCode ;
+    rdfs:range xsd:integer ;
+    rdfs:label "numeric type code"@en .
+
+
+# Further source columns
+ais:firstSeen a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "first report in the extract"@en ;
+    rdfs:comment """Time of the earliest position report of the vessel within the extract."""@en .
+
+ais:lastSeen a owl:DatatypeProperty ;
+    rdfs:domain ais:Vessel ;
+    rdfs:range xsd:dateTime ;
+    rdfs:label "last report in the extract"@en ;
+    rdfs:comment """Time of the latest position report of the vessel within the extract."""@en .
+
+ais:minLatitude a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    rdfs:label "southern bound of the trajectory"@en ;
+    rdfs:comment """Smallest latitude (WGS84, decimal degrees) of the position reports of the daily trajectory."""@en .
+
+ais:maxLatitude a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    rdfs:label "northern bound of the trajectory"@en ;
+    rdfs:comment """Largest latitude (WGS84, decimal degrees) of the position reports of the daily trajectory."""@en .
+
+ais:minLongitude a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    rdfs:label "western bound of the trajectory"@en ;
+    rdfs:comment """Smallest longitude (WGS84, decimal degrees) of the position reports of the daily trajectory."""@en .
+
+ais:maxLongitude a owl:DatatypeProperty ;
+    rdfs:domain ais:Trajectory ;
+    rdfs:range xsd:double ;
+    rdfs:label "eastern bound of the trajectory"@en ;
+    rdfs:comment """Largest longitude (WGS84, decimal degrees) of the position reports of the daily trajectory."""@en .

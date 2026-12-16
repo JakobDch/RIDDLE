@@ -1,0 +1,5 @@
+@prefix contracts: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: contract party
+contracts:ContractParty a owl:Class .

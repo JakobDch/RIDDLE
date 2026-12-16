@@ -1,0 +1,136 @@
+@prefix obsx:  <https://benchmark.example.org/ontology/observation-ext#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix ssn:   <http://www.w3.org/ns/ssn/> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix qudt:  <http://qudt.org/schema/qudt/> .
+@prefix unit:  <http://qudt.org/vocab/unit/> .
+
+# Observation extension, shared by the sensor and time-series datasets of the
+# benchmark (eea_airquality, epa_aqs, dwd).
+# W3C SOSA/SSN carries the structure, OWL-Time the time, QUDT the units. This
+# file adds only what none of the three provides.
+#
+# Terms that already exist as standard terms or official SKOS code lists are
+# reused, not rebuilt:
+#
+#   Validity      -> dd.eionet.europa.eu/vocabulary/aq/observationvalidity/
+#                    (7 concepts: 1 Valid, 2/3 below detection limit,
+#                     -1 Not valid, -99 maintenance, 4 Ozone CCQM)
+#   Verification  -> dd.eionet.europa.eu/vocabulary/aq/observationverification/
+#                    (3 concepts: 1 Verified, 2 Preliminary, 3 Not verified)
+#   Aggregation   -> dd.eionet.europa.eu/vocabulary/aq/aggregationprocess/
+#   Pollutant     -> dd.eionet.europa.eu/vocabulary/aq/pollutant/ (679 conc.)
+#   Equipment     -> dd.eionet.europa.eu/vocabulary/aq/measurementequipment/
+#   Time zone     -> dd.eionet.europa.eu/vocabulary/aq/timezone/
+#   Units         -> QUDT (unit:MicroGM-PER-M3 for "ug.m-3" etc.)
+#   Time interval -> time:Interval + time:hasBeginning/hasEnd
+#   Sensor/Platform/Observation/FeatureOfInterest -> sosa:
+#
+# The gaps that no standard closes but real measurement networks carry are
+# listed below.
+#
+# Properties used on several classes have no rdfs:domain, because a domain
+# types instances via OWL inheritance and distorts counts; obsx:validity, for
+# example, is attached to observations of each of the three sources.
+#
+# sosa.ttl and ssn.ttl declare individuals of their own; a count such as "how
+# many sensors are there?" must be restricted to the dataset's IRI space
+# (FILTER STRSTARTS(STR(?s), "https://www.eea.europa.eu/...")).
+
+<https://benchmark.example.org/ontology/observation-ext#>
+    a owl:Ontology ;
+    dct:title "Observation benchmark extension (SOSA/SSN)"@en ;
+    dct:description """Minimal extension of W3C SOSA/SSN for real measurement
+        networks. Adds only what neither SOSA/SSN, OWL-Time, QUDT nor the
+        official Eionet SKOS code lists provide: data-capture ratio,
+        the coded-value attachment points, and the sampling-point level
+        that sits between platform and sensor."""@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:seeAlso <http://www.w3.org/ns/sosa/> ,
+                 <http://www.w3.org/2006/time#> ,
+                 <http://dd.eionet.europa.eu/vocabulary/aq/> ;
+    owl:versionInfo "1.0 (2026-08-08)" .
+
+
+# 1. Sampling point
+# SOSA has sosa:Platform (station) and sosa:Sensor (device). Air-quality
+# networks carry a third, legally binding level in between: the sampling point
+# (EEA: SPO.DE_DEBB007_NO2_dataGroup1; EPA: Site+Parameter+POC). Limit-value
+# exceedances and data capture refer to it, not to the station. A station can
+# measure the same pollutant several times, so "how many measuring sites
+# measure NO2 in DE?" has two answers: 815 stations or 845 sampling points.
+#
+# The sampling point is a subclass of sosa:Sensor: it makes the observation
+# (sosa:madeBySensor) and is hosted by the station (sosa:isHostedBy).
+
+obsx:SamplingPoint a owl:Class ;
+    rdfs:subClassOf sosa:Sensor ;
+    rdfs:label "sampling point"@en ;
+    rdfs:comment """The regulatory measurement unit: one observed property,
+        measured at one station. Sits between sosa:Platform (station) and the
+        physical device. A station can host several sampling points for the
+        same observed property."""@en .
+
+
+# 2. Data capture
+# The share of valid raw values from which an aggregate was formed. No standard
+# vocabulary has it, every measurement regulation requires it. A daily mean
+# from 3 of 24 hours is not valid under Directive 2008/50/EC, so "the station's
+# daily mean" is underspecified without a data-capture threshold.
+
+obsx:dataCapture a owl:DatatypeProperty ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "data capture"@en ;
+    rdfs:comment """Share of valid primary values underlying an aggregated
+        observation (0-1 or percent, depending on source)."""@en ;
+    skos:notation "DataCapture" .
+
+
+# 3. Coded quality attributes
+# The values are Eionet SKOS IRIs (see above); SOSA has no property that links
+# a sosa:Observation to them. The properties have no rdfs:range because the
+# three sources use different code lists (Eionet, EPA qualifier, DWD QN).
+
+obsx:validity a owl:ObjectProperty ;
+    rdfs:label "observation validity"@en ;
+    rdfs:comment """Coded validity of an observation, as a concept of the source's code list (for EEA data dd:aq/observationvalidity/{1,2,3,4,-1,-99})."""@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/aq/observationvalidity/> ;
+    skos:notation "Validity" .
+
+obsx:verification a owl:ObjectProperty ;
+    rdfs:label "observation verification"@en ;
+    rdfs:comment """Coded verification status (Eionet: 1 verified,
+        2 preliminary verified, 3 not verified). Distinguishes the E1a
+        (verified) from the E2a (up-to-date) data flow."""@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/aq/observationverification/> ;
+    skos:notation "Verification" .
+
+obsx:aggregationType a owl:ObjectProperty ;
+    rdfs:label "aggregation type"@en ;
+    rdfs:comment """The averaging period the observation refers to (hour, day or variable), as a coded concept."""@en ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/aq/aggregationprocess/> ;
+    skos:notation "AggType" .
+
+obsx:aggregationTypeCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "aggregation type code"@en ;
+    rdfs:comment "Raw code as delivered by the source (hour/day/var), kept for traceability."@en ;
+    skos:notation "AggType" .
+
+
+# 4. Unit
+# qudt:hasUnit is used on the property where the unit is constant and on the
+# instance where it changes per row. This property only records the raw unit
+# string of the source.
+
+obsx:unitOfMeasureCode a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "unit of measure code"@en ;
+    rdfs:comment """Raw unit string of the source ("ug.m-3", "mg.m-3").
+        The resolved QUDT IRI is attached via qudt:hasUnit in parallel."""@en ;
+    skos:notation "Unit" .

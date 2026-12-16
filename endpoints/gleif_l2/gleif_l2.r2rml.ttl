@@ -1,0 +1,389 @@
+@prefix rr:          <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix gleif-base:  <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-L2:    <https://www.gleif.org/ontology/L2/> .
+@prefix gleif-l2ext: <https://www.gleif.org/ontology/L2-ext/> .
+
+# R2RML: GLEIF LEI Level 2 (RR-CDF 2.1 + RepEx)  ->  official GLEIF L2 ontology
+# Source : tables from mapping/schema.sql
+# Target : gleif-L2 / gleif-Base (official) + gleif-l2ext (only the RepEx gap)
+# Engine : Ontop (tested against PostgreSQL)
+#
+# Central decision — merging with Level 1
+# According to the ontology, hasSource/hasTarget/hasParent/hasChild point to gleif-base:Entity.
+# The entity IRIs are built here with exactly the same template as in
+# endpoints/gleif_l1/gleif_l1.r2rml.ttl:
+#     https://www.gleif.org/data/entity/{lei}
+# As a result, L1 and L2 automatically merge in the federated graph into one
+# navigable whole — without an additional bridge. A legal entity from L1
+# then directly carries its relationships from L2.
+#
+# IRI strategy
+#   Relationship     .../data/relationship/{rr_id}
+#   Relationship record .../data/rrrecord/{rr_id}
+#   Period           .../data/period/{rr_id}/{period_seq}
+#   Reporting exception .../data/repex/{lei}/{category}
+#   Exception reason .../data/repexreason/{lei}/{category}/{reason_seq}
+#   Legal entity     .../data/entity/{lei}          <- identical to L1
+#
+# Direction convention (CDF): StartNode = child/subsidiary, EndNode = parent.
+#   hasSource -> StartNode, hasTarget -> EndNode
+#   hasChild  -> StartNode, hasParent -> EndNode
+
+
+# 1. Relationship
+
+# 1a. Base data of each relationship
+<#RelationshipMap>
+    rr:logicalTable [ rr:tableName "rr_relationship" ] ;
+
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/relationship/{rr_id}" ;
+        rr:class gleif-base:LegalEntityRelationship
+    ] ;
+
+    # Child (StartNode) and parent (EndNode) - both as L1-compatible entity IRIs
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasSource ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/entity/{start_node}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasTarget ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/entity/{end_node}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasChild ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/entity/{start_node}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasParent ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/entity/{end_node}" ]
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasRelationshipTypeCode ;
+        rr:objectMap [ rr:column "relationship_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasRelationshipStatus ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/relstatus/{relationship_status}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "{start_node} {relationship_type} {end_node}" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ]
+    ] .
+
+# 1b. Fine-grained typing by RelationshipType.
+#     The ontology has dedicated classes for the consolidation kinds and
+#     international branches. Separate TriplesMaps instead of rr:template, because
+#     a template would also produce invalid class IRIs (and because there is
+#     no class at all for the fund types).
+<#DirectConsolidationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id FROM rr_relationship
+        WHERE relationship_type = 'IS_DIRECTLY_CONSOLIDATED_BY'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/relationship/{rr_id}" ;
+        rr:class gleif-L2:DirectConsolidation
+    ] .
+
+<#UltimateConsolidationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id FROM rr_relationship
+        WHERE relationship_type = 'IS_ULTIMATELY_CONSOLIDATED_BY'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/relationship/{rr_id}" ;
+        rr:class gleif-L2:UltimateConsolidation
+    ] .
+
+<#InternationalBranchMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id FROM rr_relationship
+        WHERE relationship_type = 'IS_INTERNATIONAL_BRANCH_OF'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/relationship/{rr_id}" ;
+        rr:class gleif-L2:InternationalBranchRelationship
+    ] .
+
+# Fund relationships (IS_FUND-MANAGED_BY, IS_SUBFUND_OF, IS_FEEDER_TO) have no
+# dedicated class in the official ontology. They therefore remain generic
+# LegalEntityRelationship instances; distinguishable via
+# gleif-l2ext:hasRelationshipTypeCode.
+
+<#RelationshipStatusMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT relationship_status FROM rr_relationship
+        WHERE relationship_status IS NOT NULL AND relationship_status <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/relstatus/{relationship_status}" ;
+        rr:class gleif-L2:RelationshipStatus
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "relationship_status" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Relationship record (registration lifecycle)
+
+<#RelationshipRecordMap>
+    rr:logicalTable [ rr:tableName "rr_relationship" ] ;
+
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/rrrecord/{rr_id}" ;
+        rr:class gleif-L2:LegalEntityRelationshipRecord
+    ] ;
+
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:records ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/relationship/{rr_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasRegistrationStatus ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/regstatus/{reg_status}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasInitialRegistrationDate ;
+        rr:objectMap [ rr:column "reg_initial_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasLastUpdateDate ;
+        rr:objectMap [ rr:column "reg_last_update" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasNextRenewalDate ;
+        rr:objectMap [ rr:column "reg_next_renewal" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:isManagedBy ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/lou/{reg_managing_lou}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasValidationSources ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/validationsource/{reg_validation_sources}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasValidationDocuments ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/validationdoc/{reg_validation_documents}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasValidationReference ;
+        rr:objectMap [ rr:column "reg_validation_reference" ; rr:datatype xsd:string ]
+    ] .
+
+<#RegistrationStatusL2Map>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT reg_status FROM rr_relationship
+        WHERE reg_status IS NOT NULL AND reg_status <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/regstatus/{reg_status}" ;
+        rr:class gleif-base:RegistrationStatus
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "reg_status" ; rr:datatype xsd:string ]
+    ] .
+
+<#ValidationDocumentsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT reg_validation_documents FROM rr_relationship
+        WHERE reg_validation_documents IS NOT NULL AND reg_validation_documents <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/validationdoc/{reg_validation_documents}" ;
+        rr:class gleif-L2:RelationshipValidationDocumentsKind
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "reg_validation_documents" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. Periods
+# The ontology has three separate properties depending on the period kind. Hence one
+# TriplesMap each with a matching WHERE filter.
+# Note: hasRelationshipPeriod is attached to the relationship, hasAccountingPeriod and
+# hasDocumentFilingPeriod, according to the ontology, to the record.
+
+<#PeriodMap>
+    rr:logicalTable [ rr:tableName "rr_period" ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/period/{rr_id}/{period_seq}" ;
+        rr:class gleif-base:Period
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasStart ;
+        rr:objectMap [ rr:column "start_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:hasEnd ;
+        rr:objectMap [ rr:column "end_date" ; rr:datatype xsd:dateTime ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasPeriodType ;
+        rr:objectMap [ rr:column "period_type" ; rr:datatype xsd:string ]
+    ] .
+
+<#RelationshipPeriodLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id, period_seq FROM rr_period
+        WHERE period_type = 'RELATIONSHIP_PERIOD'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/relationship/{rr_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasRelationshipPeriod ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/period/{rr_id}/{period_seq}" ]
+    ] .
+
+<#AccountingPeriodLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id, period_seq FROM rr_period
+        WHERE period_type = 'ACCOUNTING_PERIOD'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/rrrecord/{rr_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasAccountingPeriod ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/period/{rr_id}/{period_seq}" ]
+    ] .
+
+<#FilingPeriodLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id, period_seq FROM rr_period
+        WHERE period_type = 'DOCUMENT_FILING_PERIOD'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/rrrecord/{rr_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasDocumentFilingPeriod ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/period/{rr_id}/{period_seq}" ]
+    ] .
+
+
+# 4. Qualifier (accounting standard)
+
+<#AccountingStandardMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT qualifier_category FROM rr_qualifier
+        WHERE qualifier_dimension = 'ACCOUNTING_STANDARD'
+          AND qualifier_category IS NOT NULL AND qualifier_category <> ''
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/accountingstandard/{qualifier_category}" ;
+        rr:class gleif-L2:AccountingStandard
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "qualifier_category" ; rr:datatype xsd:string ]
+    ] .
+
+# hasAccountingStandard has domain AccountingConsolidation -> set it only for the
+# consolidation relationships, otherwise it would violate the domain.
+<#RelationshipAccountingStandardMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT q.rr_id, q.qualifier_category
+        FROM rr_qualifier q
+        JOIN rr_relationship r ON r.rr_id = q.rr_id
+        WHERE q.qualifier_dimension = 'ACCOUNTING_STANDARD'
+          AND q.qualifier_category IS NOT NULL AND q.qualifier_category <> ''
+          AND r.relationship_type IN ('IS_DIRECTLY_CONSOLIDATED_BY',
+                                      'IS_ULTIMATELY_CONSOLIDATED_BY')
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/relationship/{rr_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-L2:hasAccountingStandard ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/accountingstandard/{qualifier_category}" ]
+    ] .
+
+
+# 5. Quantifier (ownership percentage)
+
+<#QuantifierMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rr_id, quantifier_amount, quantifier_units, measurement_method
+        FROM rr_quantifier
+        WHERE quantifier_amount IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/relationship/{rr_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-base:isQuantifiedBy ;
+        rr:objectMap [ rr:column "quantifier_amount" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasQuantifierUnits ;
+        rr:objectMap [ rr:column "quantifier_units" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasMeasurementMethod ;
+        rr:objectMap [ rr:column "measurement_method" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 6. Reporting exceptions (RepEx, via gleif-l2ext)
+# The counterpart to the relationships: 6.26 million justified cases in which
+# no parent was reported. Central for anti-join questions.
+
+<#ReportingExceptionMap>
+    rr:logicalTable [ rr:tableName "repex_exception" ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/repex/{lei}/{category}" ;
+        rr:class gleif-l2ext:ReportingException
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasExceptionCategory ;
+        rr:objectMap [ rr:column "category" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:exceptionOf ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/entity/{lei}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "No {category} reported for {lei}" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ]
+    ] .
+
+# Reverse direction: legal entity -> its reporting exceptions
+<#EntityReportingExceptionMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT lei, category FROM repex_exception
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/entity/{lei}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasReportingException ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/repex/{lei}/{category}" ]
+    ] .
+
+<#ExceptionReasonMap>
+    rr:logicalTable [ rr:tableName "repex_reason" ] ;
+    rr:subjectMap [
+        rr:template "https://www.gleif.org/data/repexreason/{lei}/{category}/{reason_seq}" ;
+        rr:class gleif-l2ext:ExceptionReason
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasReasonCode ;
+        rr:objectMap [ rr:column "reason" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasReasonReference ;
+        rr:objectMap [ rr:column "reference" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "reason" ; rr:datatype xsd:string ]
+    ] .
+
+<#ExceptionReasonLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT lei, category, reason_seq FROM repex_reason
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.gleif.org/data/repex/{lei}/{category}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate gleif-l2ext:hasExceptionReason ;
+        rr:objectMap [ rr:template "https://www.gleif.org/data/repexreason/{lei}/{category}/{reason_seq}" ]
+    ] .

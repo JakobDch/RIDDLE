@@ -1,0 +1,21 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix gleif-l2ext: <https://www.gleif.org/ontology/L2-ext/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: period
+# comment: A period of time, with at least a start time, and possibly an end.
+gleif-base:Period a owl:Class ;
+    gleif-base:hasEnd xsd:dateTime ;
+    gleif-base:hasStart xsd:dateTime ;
+    gleif-l2ext:hasPeriodType xsd:string .
+
+# gleif-base:hasEnd
+#   label: has end
+#   comment: The end time of a period.
+# gleif-base:hasStart
+#   label: has start
+#   comment: The start time of a period.
+# gleif-l2ext:hasPeriodType
+#   label: has period type
+#   comment: RELATIONSHIP_PERIOD, ACCOUNTING_PERIOD, or DOCUMENT_FILING_PERIOD; the assignment is also expressed via the corresponding object property (hasRelationshipPeriod / hasAccountingPeriod / hasDocumentFilingPeriod), and this raw value serves schema-level queries.

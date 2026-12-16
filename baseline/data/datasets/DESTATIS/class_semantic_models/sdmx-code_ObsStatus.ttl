@@ -1,0 +1,8 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix sdmx-code: <http://purl.org/linked-data/sdmx/2009/code#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Observation status - codelist class
+# comment: This code list provides coded information about the "status" of an observation (with respect events such as the ones reflected in the codes composing the code list).
+# every sdmx-code:ObsStatus is also a: skos:Concept
+sdmx-code:ObsStatus a owl:Class .

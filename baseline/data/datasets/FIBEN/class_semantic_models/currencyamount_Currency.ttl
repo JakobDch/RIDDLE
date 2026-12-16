@@ -1,0 +1,18 @@
+@prefix currencyamount: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: currency
+currencyamount:Currency a owl:Class ;
+    currencyamount:hasMinorUnit xsd:string ;
+    currencyamount:hasNumericCode xsd:string ;
+    fiben:hasCurrencyname xsd:string .
+
+# currencyamount:hasMinorUnit
+#   label: has minor unit
+# currencyamount:hasNumericCode
+#   label: has numeric code
+# fiben:hasCurrencyname
+#   label: hasCurrencyname
+#   comment: Maps FIBEN column 'HASCURRENCYNAME'.

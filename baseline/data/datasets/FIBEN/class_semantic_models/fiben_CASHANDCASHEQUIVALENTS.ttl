@@ -1,0 +1,73 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: CASHANDCASHEQUIVALENTS
+# every fiben:CASHANDCASHEQUIVALENTS is also a: fiben:DisclosureConcept
+fiben:CASHANDCASHEQUIVALENTS a owl:Class ;
+    fiben:Applicableperiod xsd:string ;
+    fiben:hasDocumenttype xsd:string ;
+    fiben:hasMetriccontextdimensions xsd:string ;
+    fiben:hasMetricenddate xsd:date ;
+    fiben:hasMetricendquarter xsd:string ;
+    fiben:hasMetricstartdate xsd:date ;
+    fiben:hasMetricstartquarter xsd:string ;
+    fiben:hasMetricvalue xsd:double ;
+    fiben:hasMetricyearcalendar xsd:integer ;
+    fiben:hasMetricyearfiscal xsd:integer ;
+    fiben:hasName xsd:string ;
+    fiben:hasUniqueidentifier xsd:string ;
+    fiben:hasUnit xsd:string ;
+    fiben:hasUrl xsd:string ;
+    fiben:isComputed xsd:string ;
+    rdfs:label xsd:string ;
+    fiben:isMemberof fiben:FINANCIALREPORT .
+
+# fiben:Applicableperiod
+#   label: Applicableperiod
+#   comment: Maps FIBEN column 'APPLICABLEPERIOD'.
+# fiben:hasDocumenttype
+#   label: hasDocumenttype
+#   comment: Maps FIBEN column 'HASDOCUMENTTYPE'.
+# fiben:hasMetriccontextdimensions
+#   label: hasMetriccontextdimensions
+#   comment: Maps FIBEN column 'HASMETRICCONTEXTDIMENSIONS'.
+# fiben:hasMetricenddate
+#   label: hasMetricenddate
+#   comment: Maps FIBEN column 'HASMETRICENDDATE'.
+# fiben:hasMetricendquarter
+#   label: hasMetricendquarter
+#   comment: Maps FIBEN column 'HASMETRICENDQUARTER'.
+# fiben:hasMetricstartdate
+#   label: hasMetricstartdate
+#   comment: Maps FIBEN column 'HASMETRICSTARTDATE'.
+# fiben:hasMetricstartquarter
+#   label: hasMetricstartquarter
+#   comment: Maps FIBEN column 'HASMETRICSTARTQUARTER'.
+# fiben:hasMetricvalue
+#   label: hasMetricvalue
+#   comment: Maps FIBEN column 'HASMETRICVALUE'.
+# fiben:hasMetricyearcalendar
+#   label: hasMetricyearcalendar
+#   comment: Maps FIBEN column 'HASMETRICYEARCALENDAR'.
+# fiben:hasMetricyearfiscal
+#   label: hasMetricyearfiscal
+#   comment: Maps FIBEN column 'HASMETRICYEARFISCAL'.
+# fiben:hasName
+#   label: hasName
+#   comment: Maps FIBEN column 'HASNAME'.
+# fiben:hasUniqueidentifier
+#   label: hasUniqueidentifier
+#   comment: Maps FIBEN column 'HASUNIQUEIDENTIFIER'.
+# fiben:hasUnit
+#   label: hasUnit
+#   comment: Maps FIBEN column 'HASUNIT'.
+# fiben:hasUrl
+#   label: hasUrl
+#   comment: Maps FIBEN column 'HASURL'.
+# fiben:isComputed
+#   label: isComputed
+#   comment: Maps FIBEN column 'ISCOMPUTED'.
+# fiben:isMemberof
+#   label: isMemberof

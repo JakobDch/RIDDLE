@@ -1,0 +1,62 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: well decommissioning cost
+# comment: Estimated cost of permanently plugging and abandoning one drilled or proposed well.
+# every bsee:WellDecommissioningCost is also a: bsee:DecommissioningCostEstimate
+bsee:WellDecommissioningCost a owl:Class ;
+    bsee:areaCode xsd:string ;
+    bsee:blockNumber xsd:string ;
+    bsee:boreholeStatus xsd:string ;
+    bsee:decommissioningCost xsd:double ;
+    bsee:decommissioningCostDeterministic xsd:double ;
+    bsee:decommissioningCostP50 xsd:double ;
+    bsee:decommissioningCostP70 xsd:double ;
+    bsee:decommissioningCostP90 xsd:double ;
+    bsee:effectiveDate xsd:date ;
+    bsee:estimateBasis xsd:string ;
+    rdfs:label xsd:string ;
+    bsee:decommissioningCostOf npdv:Wellbore ;
+    bsee:onLease bsee:Lease ;
+    bsee:surfaceLease bsee:Lease .
+
+# bsee:areaCode
+#   label: OCS area code
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:boreholeStatus
+#   label: borehole status code
+#   comment: PA=Plugged&Abandoned, ST=Sidetrack, COM=Completed, TA, CNL ...
+# bsee:decommissioningCost
+#   label: decommissioning cost
+#   comment: The generic decommissioning cost in US dollars; values are recorded only via its percentile and deterministic subproperties for wells and platforms.
+# bsee:decommissioningCostDeterministic
+#   label: well decommissioning cost (deterministic)
+#   comment: Deterministic well plugging and abandonment cost estimate in US dollars, given in addition to or instead of the percentile values.
+# bsee:decommissioningCostP50
+#   label: well decommissioning cost (P50)
+#   comment: Well plugging and abandonment cost in US dollars that the actual cost stays below with 50 % probability.
+# bsee:decommissioningCostP70
+#   label: well decommissioning cost (P70)
+#   comment: Well plugging and abandonment cost in US dollars that the actual cost stays below with 70 % probability.
+# bsee:decommissioningCostP90
+#   label: well decommissioning cost (P90)
+#   comment: Well plugging and abandonment cost in US dollars that the actual cost stays below with 90 % probability.
+# bsee:effectiveDate
+#   label: effective date
+#   comment: Date from which a record takes effect, such as a cost estimate or a lease ownership interest.
+# bsee:estimateBasis
+#   label: estimate basis
+#   comment: Whether the estimated item already exists ("installed": a drilled well or an installed platform) or is only planned ("proposed").
+# bsee:decommissioningCostOf
+#   label: decommissioning cost of
+#   comment: Links a cost record to the borehole or platform whose decommissioning it estimates.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.
+# bsee:surfaceLease
+#   label: surface lease
+#   comment: Lease on which the surface location of a well lies. bsee:onLease on boreholes and well cost records refers to the lease of the bottom-hole location.

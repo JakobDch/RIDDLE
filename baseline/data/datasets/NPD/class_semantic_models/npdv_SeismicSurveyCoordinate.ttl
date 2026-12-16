@@ -1,0 +1,18 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:SeismicSurveyCoordinate is also a: geo:SpatialObject, n11:Entity, npdv:Point, snap:Continuant
+npdv:SeismicSurveyCoordinate a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:degreesEW xsd:integer ;
+    npdv:degreesNS xsd:integer ;
+    npdv:minutesEW xsd:integer ;
+    npdv:minutesNS xsd:integer ;
+    npdv:polygonPointNo xsd:integer ;
+    npdv:secondsEW xsd:decimal ;
+    npdv:secondsNS xsd:decimal ;
+    npdv:coordinateForSurvey n11:Entity .

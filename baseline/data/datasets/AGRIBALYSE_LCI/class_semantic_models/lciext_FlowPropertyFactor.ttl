@@ -1,0 +1,19 @@
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Flow property factor
+# comment: Conversion factor of a flow into one of its flow properties (e.g. mass of one unit of an item), relative to the reference flow property of the flow.
+lciext:FlowPropertyFactor a owl:Class ;
+    lciext:hasConversionFactor xsd:double ;
+    lciext:isReferenceFlowProperty xsd:boolean ;
+    lciext:forFlowProperty lciext:FlowProperty .
+
+# lciext:hasConversionFactor
+#   label: has conversion factor
+#   comment: Factor relative to the reference unit of the unit group.
+# lciext:isReferenceFlowProperty
+#   label: is reference flow property
+#   comment: True when the flow property of this factor is the reference flow property of the flow.
+# lciext:forFlowProperty
+#   label: for flow property

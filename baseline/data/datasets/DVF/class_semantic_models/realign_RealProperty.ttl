@@ -1,0 +1,35 @@
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: real property
+# comment: A parcel of land or a built unit that a transaction refers to. In FR this is a cadastral parcel (id_parcelle) and/or a `local` (Maison/Appartement/Dependance); in UK it is the property identified by the (withheld) address, characterised only by type and tenure. Conceptual template: INSPIRE cp:CadastralParcel (not imported, see header comment).
+# every realign:RealProperty is also a: geo:Feature
+realign:RealProperty a owl:Class ;
+    dvf:builtArea xsd:decimal ;
+    dvf:cadastralReference xsd:string ;
+    dvf:roomCount xsd:integer ;
+    dvf:builtUnitOf realign:PropertyTransaction ;
+    dvf:hasTypeLocal skos:Concept ;
+    dvf:inCommune dvf:Commune ;
+    dvf:unitOnParcel geo:Feature ;
+    geo:hasGeometry geo:Geometry, geo:Point .
+
+# dvf:builtArea
+#   label: real built area (m2)
+# dvf:cadastralReference
+#   label: national cadastral reference
+#   comment: 14-character cadastral key. INSPIRE template: nationalCadastralReference.
+# dvf:roomCount
+#   label: number of main rooms
+# dvf:builtUnitOf
+#   label: built unit of mutation
+# dvf:hasTypeLocal
+#   label: has type of built unit
+# dvf:inCommune
+#   label: in commune
+# dvf:unitOnParcel
+#   label: built unit on cadastral parcel

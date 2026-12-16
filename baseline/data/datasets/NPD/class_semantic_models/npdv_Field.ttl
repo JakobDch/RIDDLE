@@ -1,0 +1,31 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Field is also a: n11:Entity, snap:Continuant, snap:IndependentContinuant
+npdv:Field a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:dateUpdatedMax xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:name xsd:string ;
+    npdv:status xsd:string ;
+    geo:hasGeometry n11:Entity ;
+    npdext:hasFieldDescription npdext:FieldDescription ;
+    npdv:currentFieldOperator n11:Entity ;
+    npdv:currentFieldOwner n11:Entity ;
+    npdv:discoveryWellbore n11:Entity ;
+    npdv:factMapURL rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource .
+
+# geo:hasGeometry
+#   label: hasGeometry
+#   comment: A spatial representation for a given feature.
+# npdext:hasFieldDescription
+#   label: has field description section
+#   comment: Links a field to a section of its textual description.

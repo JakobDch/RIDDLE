@@ -1,0 +1,11 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: area
+# comment: A named group of stops defined by the feed (GTFS areas.txt), used to describe where fares or services apply.
+gtfsx:Area a owl:Class ;
+    dct:identifier xsd:string ;
+    foaf:name xsd:string .

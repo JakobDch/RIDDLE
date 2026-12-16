@@ -1,0 +1,10 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Expense Reserve
+in:ExpenseReserve a owl:Class ;
+    in:expenseReserveAmount xsd:decimal .
+
+# in:expenseReserveAmount
+#   label: Expense Reserve Amount

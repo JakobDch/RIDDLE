@@ -1,0 +1,5 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: registry
+gleif-base:Registry a owl:Class .

@@ -1,0 +1,35 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Change Event
+# comment: Represents an event which resulted in a major change to an organization such as a merger or complete restructuring. It is intended for situations where the resulting organization is sufficient distinct from the original organizations that it has a distinct identity and distinct URI. Extension vocabularies should define sub-classes of this to denote particular categories of event. The instant or interval at which the event occurred should be given by `prov:startAtTime` and `prov:endedAtTime`, a description should be given by `dct:description`.
+# every org:ChangeEvent is also a: prov:Activity
+org:ChangeEvent a owl:Class ;
+    ccew:eventDate xsd:date ;
+    ccew:eventOrder xsd:integer ;
+    ccew:eventReason xsd:string ;
+    ccew:eventType xsd:string ;
+    ccew:associatedCharity foaf:Agent ;
+    ccew:eventOf foaf:Agent .
+
+# ccew:eventDate
+#   label: event date
+# ccew:eventOrder
+#   label: event order number
+#   comment: Sequence number of the event within the charity's register history.
+# ccew:eventReason
+#   label: event reason
+#   comment: Reason recorded for the event, e.g. 'Ceased to exist', 'Amalgamated', 'Does not operate'.
+# ccew:eventType
+#   label: event type
+#   comment: Kind of register event, e.g. 'Standard registration', 'CIO registration', 'Removed', 'Asset transfer in', 'Asset transfer out'.
+# ccew:associatedCharity
+#   label: associated charity
+#   comment: The other charity involved in the event, e.g. the charity that received or transferred the assets.
+# ccew:eventOf
+#   label: event of
+#   comment: The charity whose register history records the event.

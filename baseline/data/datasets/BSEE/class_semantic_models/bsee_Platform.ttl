@@ -1,0 +1,86 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: offshore platform structure
+# every bsee:Platform is also a: npdv:Facility
+bsee:Platform a owl:Class ;
+    bsee:areaCode xsd:string ;
+    bsee:attendedEightHours xsd:boolean ;
+    bsee:blockNumber xsd:string ;
+    bsee:complexIdNumber xsd:string ;
+    bsee:districtCode xsd:string ;
+    bsee:fieldNameCode xsd:string ;
+    bsee:hasHeliport xsd:boolean ;
+    bsee:installDate xsd:date ;
+    bsee:latitude xsd:double ;
+    bsee:longitude xsd:double ;
+    bsee:majorStructure xsd:boolean ;
+    bsee:mannedTwentyFourHours xsd:boolean ;
+    bsee:operatorName xsd:string ;
+    bsee:removalDate xsd:date ;
+    bsee:removalDisposition xsd:string ;
+    bsee:siteClearanceDate xsd:date ;
+    bsee:structureNumber xsd:string ;
+    bsee:structureType xsd:string ;
+    bsee:waterDepth xsd:double ;
+    rdfs:label xsd:string ;
+    bsee:onLease bsee:Lease .
+
+# bsee:areaCode
+#   label: OCS area code
+# bsee:attendedEightHours
+#   label: attended 8 hours per day
+#   comment: Whether the location is staffed 8 hours per day.
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:complexIdNumber
+#   label: complex ID number
+#   comment: Identifier of a single structure or of a group of structures connected by walkways.
+# bsee:districtCode
+#   label: district code
+#   comment: Code of the regional district office responsible for permitting and inspecting operations at a structure or well.
+# bsee:fieldNameCode
+#   label: field name code
+#   comment: Code of the oil or gas field in which a structure stands or in which the bottom hole of a borehole lies.
+# bsee:hasHeliport
+#   label: has heliport
+# bsee:installDate
+#   label: installation date
+# bsee:latitude
+#   label: latitude
+#   comment: Latitude in decimal degrees.
+# bsee:longitude
+#   label: longitude
+#   comment: Longitude in decimal degrees.
+# bsee:majorStructure
+#   label: major structure
+#   comment: Whether the platform has at least six completions or more than two pieces of production equipment.
+# bsee:mannedTwentyFourHours
+#   label: manned 24 hours per day
+#   comment: Whether personnel are on board 24 hours per day.
+# bsee:operatorName
+#   label: operator name
+#   comment: Name of the operating company as written in the source record. Boreholes and platforms carry only this name and no company key, so linking them to bsee:Company goes through the name.
+# bsee:removalDate
+#   label: removal date
+#   comment: Date the structure was removed; the decommissioning anchor date.
+# bsee:removalDisposition
+#   label: removal disposition
+#   comment: What became of a removed structure, as written in the source: "To Shore", "Rigs-to-Reef" or "Reuse".
+# bsee:siteClearanceDate
+#   label: site clearance date
+#   comment: Date on which the seabed site of the structure was cleared after removal.
+# bsee:structureNumber
+#   label: structure number
+#   comment: Number of the structure within its complex.
+# bsee:structureType
+#   label: structure type code
+#   comment: Code for the type of structure, e.g. FIXED, CAIS (caisson), WP (well protector), SPAR, TLP (tension leg platform), FPSO.
+# bsee:waterDepth
+#   label: water depth (ft)
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

@@ -1,0 +1,46 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: well completion
+# comment: A completion of a borehole in one producing interval, with the date of the completion and the completion status reported for it.
+bsee:Completion a owl:Class ;
+    bsee:apiWellNumber xsd:string ;
+    bsee:completionDate xsd:date ;
+    bsee:completionStatus xsd:string ;
+    bsee:productionIntervalCode xsd:string ;
+    bsee:regionCode xsd:string ;
+    bsee:squeezedDate xsd:date ;
+    bsee:unitCompletionCode xsd:string ;
+    bsee:unitNumber xsd:string ;
+    bsee:forBorehole npdv:Wellbore ;
+    bsee:onLease bsee:Lease .
+
+# bsee:apiWellNumber
+#   label: API well number
+#   comment: Hierarchically encoded.
+# bsee:completionDate
+#   label: completion date
+# bsee:completionStatus
+#   label: completion status code
+#   comment: Status code reported for the completion, e.g. POW, PGW, GLO, OSI, GSI, WIW.
+# bsee:productionIntervalCode
+#   label: production interval code
+#   comment: Code of the completed producing interval of the borehole, e.g. S01, D02.
+# bsee:regionCode
+#   label: OCS region code
+# bsee:squeezedDate
+#   label: squeezed date
+#   comment: Date on which the completed interval was squeezed (sealed off).
+# bsee:unitCompletionCode
+#   label: unit completion code
+#   comment: Code stating whether the completion belongs to a unit (Y, N, T, P).
+# bsee:unitNumber
+#   label: unit number
+# bsee:forBorehole
+#   label: for borehole
+#   comment: Borehole (API well number) to which a completion, drilling permit or drilling permit submission refers.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

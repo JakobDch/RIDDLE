@@ -1,0 +1,17 @@
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: business registry identifier
+# comment: An identifier associated with an entry in a registry, i.e., one that provides an index to the registry for the recorded item.
+gleif-L1:BusinessRegistryIdentifier a owl:Class ;
+    gleif-L1:hasEntityID xsd:string ;
+    gleif-base:isRegisteredIn gleif-base:Registry .
+
+# gleif-L1:hasEntityID
+#   label: has entity id
+#   comment: The identifier of the entity at the indicated registration authority.
+# gleif-base:isRegisteredIn
+#   label: is registered in
+#   comment: indicates the registry that something is registered in

@@ -1,0 +1,30 @@
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Method
+# comment: Method refers to a procedure, e.g. evaluating the sustainability performance of products regarding an individual aspect (e.g. climate change, child labour, investment costs) under a life cycle perspective (ORIENTING)
+oriont:Method a owl:Class ;
+    lciaext:hasLastChange xsd:dateTime ;
+    lciaext:hasMethodDescription xsd:string ;
+    lciaext:hasMethodVersion xsd:string ;
+    rdfs:label xsd:string ;
+    lciaext:definesImpactCategory oriont:ImpactCategory ;
+    lciaext:hasSource lciaext:Source .
+
+# lciaext:hasLastChange
+#   label: has last change
+#   comment: Time of the last change of the record in the source.
+# lciaext:hasMethodDescription
+#   label: has method description
+# lciaext:hasMethodVersion
+#   label: has method version
+#   comment: Version of the LCIA method, e.g. 'TRACI 2.2'.
+# lciaext:definesImpactCategory
+#   label: defines impact category
+#   comment: Links an LCIA method to the impact categories it defines. ORIONT has containsMethod (Methodology -> Method) but no method -> category edge, which is what a factor database needs.
+# lciaext:hasSource
+#   label: has source
+#   comment: The publication on which an LCIA method is based.

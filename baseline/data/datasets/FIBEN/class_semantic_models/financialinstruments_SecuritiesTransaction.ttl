@@ -1,0 +1,31 @@
+@prefix currencyamount: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix financialinstruments: <https://spec.edmcouncil.org/fibo/ontology/FBC/FinancialInstruments/FinancialInstruments/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix securitieslistings: <https://spec.edmcouncil.org/fibo/ontology/SEC/Securities/SecuritiesListings/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: securities transaction
+financialinstruments:SecuritiesTransaction a owl:Class ;
+    fiben:hasCount xsd:double ;
+    fiben:hasSettlementdate xsd:dateTime ;
+    fiben:hasType xsd:string ;
+    fiben:Refersto securitieslistings:ListedSecurity ;
+    fiben:hasPrice currencyamount:MonetaryAmount ;
+    fiben:isFacilitatedby fiben:FINANCIALSERVICEACCOUNT .
+
+# fiben:hasCount
+#   label: hasCount
+#   comment: Maps FIBEN column 'HASCOUNT'.
+# fiben:hasSettlementdate
+#   label: hasSettlementdate
+#   comment: Maps FIBEN column 'HASSETTLEMENTDATE'.
+# fiben:hasType
+#   label: hasType
+#   comment: Maps FIBEN column 'HASTYPE'.
+# fiben:Refersto
+#   label: Refersto
+# fiben:hasPrice
+#   label: hasPrice
+# fiben:isFacilitatedby
+#   label: isFacilitatedby

@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: GLN Type Code
+# comment: GLN Type Code indicates what type of thing is being identified by a GLN. gs1:GLN_TypeCode value selections SHALL NOT contain both gs1:GLN_TypeCode-FIXED_PHYSICAL_LOCATION and gs1:GLN_TypeCode-MOBILE_PHYSICAL_LOCATION.
+# every gs1:GLN_TypeCode is also a: gs1:TypeCode, voc2:GLN_TypeCode, voc2:TypeCode, voc:GLN_TypeCode, voc:TypeCode
+gs1:GLN_TypeCode a owl:Class .

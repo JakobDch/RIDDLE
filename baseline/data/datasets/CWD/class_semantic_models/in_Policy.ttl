@@ -1,0 +1,28 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Policy
+in:Policy a owl:Class ;
+    in:policyEffectiveDate xsd:date ;
+    in:policyExpirationDate xsd:date ;
+    in:policyNumber xsd:string ;
+    in:hasPolicyCoverageDetail in:PolicyCoverageDetail ;
+    in:hasPolicyHolder in:PolicyHolder ;
+    in:hasUnderwritingAssessment in:UnderwritingAssessment ;
+    in:soldByAgent in:Agent .
+
+# in:policyEffectiveDate
+#   label: Policy Effective Date
+# in:policyExpirationDate
+#   label: Policy Expiration Date
+# in:policyNumber
+#   label: Policy Number
+# in:hasPolicyCoverageDetail
+#   label: has policy coverage detail
+# in:hasPolicyHolder
+#   label: has policy holder
+# in:hasUnderwritingAssessment
+#   label: has underwriting assessment
+# in:soldByAgent
+#   label: sold by agent

@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Organization Classification Type
+# comment: A code value indicating a specific taxonomy that classifies business sectors, activities, and other organisational classifications. National Classification systems are often based on global or regional Classification systems (e.g., ISIC, SIC, NACE). If so, the national system extends the international system adding new or longer code values. In case the code value from the local system is in fact the same as in the international system, it is highly recommended to use the Organization Classification Type for the international system rather than that for the national system. By using the international code, many more organisation will be able to interpret the code value used easily and correctly.
+# every gs1:OrganizationClassificationType is also a: gs1:TypeCode, voc2:OrganizationClassificationType, voc2:TypeCode, voc:OrganizationClassificationType, voc:TypeCode
+gs1:OrganizationClassificationType a owl:Class .

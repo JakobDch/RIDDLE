@@ -1,0 +1,10 @@
+# Snapshot 2026-08-08 — DVF is a rolling 5-year window, deviations are possible.
+# file	bytes	data_rows	sha256
+full_2023.csv.gz	101479952	3817426	9ecfee4de5cc1e34e9dbe438cb02b2957ecee2e4cd8cad9d28291e947611b5c6
+full_2024.csv.gz	92633147	3499931	f702185bb169c53627cf3619760e0a93d5e39912d3fded30d587e8033e083cc7
+# Not loaded (retrieved 2026-11-04 from files.data.gouv.fr/geo-dvf/latest/csv/{year}/full.csv.gz,
+# publisher Last-Modified 2026-05-18). Recorded so that the choice of the two loaded years stays reproducible.
+# Rows = lines minus header (same count as fetch_dvf.py).
+full_2021.csv.gz	122292058	4674542	bf7146c51827415302539b780e3009277530b40e08f3746fc3d73b2145938a07	not loaded
+full_2022.csv.gz	122755368	4676187	fb4bc89a8ff5dd057525428dbd5335e229e856522090043a6bf2964e62253d09	not loaded
+full_2025.csv.gz	98313852	3714829	bf80533b27c44471287026e9ce679fa803ecdd9efd8267cf5710d40fd7a22980	not loaded

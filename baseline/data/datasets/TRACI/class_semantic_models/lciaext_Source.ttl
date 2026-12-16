@@ -1,0 +1,18 @@
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Source
+# comment: A publication on which an LCIA method is based.
+lciaext:Source a owl:Class ;
+    lciaext:hasSourceCitation xsd:string ;
+    lciaext:hasSourceYear xsd:integer ;
+    rdfs:label xsd:string .
+
+# lciaext:hasSourceCitation
+#   label: has source citation
+#   comment: Bibliographic citation of a source.
+# lciaext:hasSourceYear
+#   label: has source year
+#   comment: Publication year of a source.

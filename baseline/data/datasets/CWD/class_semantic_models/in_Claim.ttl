@@ -1,0 +1,41 @@
+@prefix cwdx: <https://cwd.example.org/ontology#> .
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Claim
+in:Claim a owl:Class ;
+    in:claimCloseDate xsd:date ;
+    in:claimNumber xsd:string ;
+    in:claimOpenDate xsd:date ;
+    cwdx:hasOccurrence cwdx:Occurrence ;
+    in:against in:PolicyCoverageDetail ;
+    in:hasCatastrophe in:Catastrophe ;
+    in:hasExpensePayment in:ExpensePayment ;
+    in:hasExpenseReserve in:ExpenseReserve ;
+    in:hasLossPayment in:LossPayment ;
+    in:hasLossReserve in:LossReserve ;
+    in:involvesInsurableObject in:InsurableObject .
+
+# in:claimCloseDate
+#   label: Claim Close Date
+# in:claimNumber
+#   label: Claim Number
+# in:claimOpenDate
+#   label: Claim Open Date
+# cwdx:hasOccurrence
+#   label: has occurrence
+# in:against
+#   label: against
+# in:hasCatastrophe
+#   label: has catastrophe
+# in:hasExpensePayment
+#   label: has expense payment
+# in:hasExpenseReserve
+#   label: has expense reserve
+# in:hasLossPayment
+#   label: has loss payment
+# in:hasLossReserve
+#   label: has loss reserve
+# in:involvesInsurableObject
+#   label: involves insurable object

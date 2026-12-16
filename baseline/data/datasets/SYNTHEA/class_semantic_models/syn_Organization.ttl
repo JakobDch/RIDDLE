@@ -1,0 +1,39 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Organization
+# comment: A healthcare provider organisation (hospital, practice).
+syn:Organization a owl:Class ;
+    syn:hasAddress xsd:string ;
+    syn:hasCity xsd:string ;
+    syn:hasLatitude xsd:double ;
+    syn:hasLongitude xsd:double ;
+    syn:hasName xsd:string ;
+    syn:hasPhone xsd:string ;
+    syn:hasRevenue xsd:double ;
+    syn:hasState xsd:string ;
+    syn:hasUtilization xsd:integer ;
+    syn:hasZip xsd:string .
+
+# syn:hasAddress
+#   label: has address
+# syn:hasCity
+#   label: has city
+# syn:hasLatitude
+#   label: has latitude
+# syn:hasLongitude
+#   label: has longitude
+# syn:hasName
+#   label: has name
+# syn:hasPhone
+#   label: has phone number
+# syn:hasRevenue
+#   label: has revenue
+# syn:hasState
+#   label: has state
+# syn:hasUtilization
+#   label: has utilization
+#   comment: Number of encounters performed by the organization.
+# syn:hasZip
+#   label: has ZIP code

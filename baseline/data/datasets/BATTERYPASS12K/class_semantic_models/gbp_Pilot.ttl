@@ -1,0 +1,39 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gbp: <https://www.globalbattery.org/ontology/battery-passport#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: GBA battery passport pilot
+# comment: One of the Global Battery Alliance Battery Passport MVP pilots of 2024 from which the passports derive, with its consortium partners and source page.
+gbp:Pilot a owl:Class ;
+    gbp:passportCount xsd:integer ;
+    gbp:pilotId xsd:string ;
+    gbp:pilotYear xsd:integer ;
+    gbp:programme xsd:string ;
+    gbp:sourceUrl xsd:anyURI ;
+    rdfs:label xsd:string ;
+    gbp:hasPartner foaf:Agent ;
+    gbp:primaryCompany foaf:Agent .
+
+# gbp:passportCount
+#   label: passport count
+#   comment: Number of passports in the dataset that derive from this pilot.
+# gbp:pilotId
+#   label: pilot id
+#   comment: Pilot number as used by the GBA, e.g. 'Pilot 01'.
+# gbp:pilotYear
+#   label: pilot year
+#   comment: Year of the pilot programme.
+# gbp:programme
+#   label: programme
+#   comment: Name of the pilot programme.
+# gbp:sourceUrl
+#   label: source URL
+#   comment: GBA web page of the pilot.
+# gbp:hasPartner
+#   label: has partner
+#   comment: A consortium partner of the pilot as listed on the GBA pilot page.
+# gbp:primaryCompany
+#   label: primary company
+#   comment: The company leading the pilot, where the source states one.

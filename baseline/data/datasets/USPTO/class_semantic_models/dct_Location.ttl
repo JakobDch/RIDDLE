@@ -1,0 +1,24 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pv: <https://data.uspto.gov/ontology/patentsview#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dct:Location a owl:Class ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    pv:city xsd:string ;
+    pv:countryCode xsd:string ;
+    pv:county xsd:string ;
+    pv:stateCode xsd:string .
+
+# pv:city
+#   label: city
+# pv:countryCode
+#   label: country code
+#   comment: Two-letter country code as given in the source (disambig_country).
+# pv:county
+#   label: county
+# pv:stateCode
+#   label: state code
+#   comment: Two-letter state or province code as given in the source (disambig_state).

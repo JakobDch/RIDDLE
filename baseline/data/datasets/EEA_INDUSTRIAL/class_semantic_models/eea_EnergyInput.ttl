@@ -1,0 +1,28 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: energy input
+# comment: Annual energy input of a large combustion plant by fuel type, in terajoules. The fuel is an Eionet FuelInputValue IRI.
+eea:EnergyInput a owl:Class ;
+    eea:energyInputTJ xsd:decimal ;
+    eea:featureType xsd:string ;
+    eea:reportingYear xsd:integer ;
+    eea:atInstallationPart eea:ProductionInstallationPart ;
+    eea:fuel rdfs:Resource .
+
+# eea:energyInputTJ
+#   label: energy input (TJ)
+# eea:featureType
+#   label: reported feature type
+#   comment: Raw EAV discriminator of the source, kept for traceability.
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:atInstallationPart
+#   label: at installation part
+#   comment: Links an LCP observation (energy input, emission, plant characteristic) to its installation part.
+# eea:fuel
+#   label: fuel
+#   comment: Eionet FuelInputValue (Coal, Lignite, Biomass, ...).

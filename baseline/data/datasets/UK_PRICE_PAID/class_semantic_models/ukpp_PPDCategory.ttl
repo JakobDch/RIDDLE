@@ -1,0 +1,15 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ukpp: <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: PPD category type
+# comment: The PPD (Price Paid Data) category distinguishing which transfers are counted as a sale. Category A is a Standard Price Paid entry: a single residential property sold at full market value in an arm's-length transaction to a private individual, recorded since 1995. Category B is an Additional Price Paid entry, covering repossessions/power-of-sale transactions, buy-to-lets identifiable through a mortgage, transfers to non-private individuals, and 'Other' property types, recorded only from October 2013 onward.
+# every ukpp:PPDCategory is also a: realign:TransactionCategory, skos:Concept
+ukpp:PPDCategory a owl:Class ;
+    skos:definition rdf:langString ;
+    skos:notation xsd:string ;
+    skos:prefLabel rdf:langString ;
+    skos:inScheme skos:ConceptScheme .

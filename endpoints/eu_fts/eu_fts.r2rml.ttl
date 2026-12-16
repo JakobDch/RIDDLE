@@ -1,0 +1,582 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+@prefix org:   <http://www.w3.org/ns/org#> .
+@prefix fts:   <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix fibo-fnd-acc-cur:  <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-acc-4217: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/ISO4217-CurrencyCodes/> .
+
+# R2RML: EU Financial Transparency System (FTS) 2023 + 2024
+# Source : mapping/schema.sql (fts_commitment 224,689 rows, nuts_region 315)
+# Target : ontology/eu-fts.ttl + w3c-org.ttl + fibo-subset.ttl
+# Engine : Ontop 5.4.0 against PostgreSQL
+#
+# IRI strategy
+#   Commitment     https://ec.europa.eu/budget/fts/data/commitment/{lc-ref}
+#   Beneficiary share .../data/share/{row_id}
+#   Organisation   .../data/organisation/{slug}     <- name+country normalised
+#   Site           .../data/site/{row_id}
+#   Amount         .../data/amount/{row_id}/{kind}
+#   Amount kind    .../data/amountkind/{kind}       <- SKOS
+#   Programme      .../data/programme/{slug}        <- SKOS
+#   Budget line    .../data/budgetline/{number}     <- SKOS
+#   Expense type   .../data/expensetype/{slug}      <- SKOS
+#   Management type .../data/managementtype/{slug}  <- SKOS
+#   Contract type  .../data/contracttype/{slug}     <- SKOS
+#   Beneficiary type .../data/beneficiarytype/{slug} <- SKOS
+#   Department     .../data/department/{slug}
+#   NUTS region    http://data.europa.eu/nuts/code/{code}   <- official IRI
+#
+# Organisation identity (deliberate decision)
+# FTS has no stable organisation key: "Main registration number"
+# is 100 % empty in 2023/2024, the VAT number is filled in 87 % of rows.
+# The organisation IRI is therefore built from (normalised name + country)
+# - this is an assumption, not a register identifier, and it is
+# documented explicitly here instead of being made silently. Where a
+# VAT number is present, it is additionally exposed as org:identifier;
+# it is the more reliable anchor for a federation.
+#
+# R2RML pitfalls (see uk_charity for the derivation)
+#   * rr:datatype everywhere; no rr:languageColumn; PG lowercase.
+#   * The IRI templates build exclusively on TEXT columns of the view
+#     v_fts (rid, yr) - an integer/text UNION makes Ontop fail.
+#   * The 7 amount columns are unpivoted via CROSS JOIN LATERAL (VALUES ...),
+#     casts in the view, no CASE alias next to the LATERAL.
+#   * NULL amounts filtered out in the WHERE clause.
+
+
+# 1. Legal commitment
+# 57,362 distinct LC references for 224,689 rows -> a commitment has
+# four beneficiary shares on average (consortia).
+
+<#CommitmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT commitment_reference AS lcref,
+               CAST(year AS varchar) AS yr,
+               budget, subject, benefiting_country,
+               project_start_date, project_end_date
+        FROM fts_commitment
+        WHERE commitment_reference IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/commitment/{lcref}" ;
+        rr:class fts:LegalCommitment
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:commitmentReference ;
+        rr:objectMap [ rr:column "lcref" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:year ;
+        rr:objectMap [ rr:column "yr" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:budget ;
+        rr:objectMap [ rr:column "budget" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:subject ;
+        rr:objectMap [ rr:column "subject" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "subject" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:benefitingCountry ;
+        rr:objectMap [ rr:column "benefiting_country" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:startDate ;
+        rr:objectMap [ rr:column "project_start_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:endDate ;
+        rr:objectMap [ rr:column "project_end_date" ; rr:datatype xsd:date ]
+    ] .
+
+# Code list assignments of the commitment
+<#CommitmentCodesMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT commitment_reference AS lcref,
+               programme_name, budget_line_number,
+               expense_type, management_type, contract_type,
+               responsible_department
+        FROM fts_commitment
+        WHERE commitment_reference IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/commitment/{lcref}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:programme ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/programme/{programme_name}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:budgetLine ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/budgetline/{budget_line_number}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:expenseType ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/expensetype/{expense_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:managementType ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/managementtype/{management_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:contractType ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/contracttype/{contract_type}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:responsibleDepartment ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/department/{responsible_department}" ]
+    ] .
+
+
+# 2. Beneficiary share  (the actual row granularity)
+
+<#ShareMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rid, yr, commitment_reference AS lcref, budget_reference,
+               is_coordinator, amount_source
+        FROM v_fts
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/share/{rid}" ;
+        rr:class fts:BeneficiaryShare
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:ofCommitment ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/commitment/{lcref}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:budgetReference ;
+        rr:objectMap [ rr:column "budget_reference" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:isCoordinator ;
+        rr:objectMap [ rr:column "is_coordinator" ; rr:datatype xsd:boolean ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:reportingYear ;
+        rr:objectMap [ rr:column "yr" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:amountSource ;
+        rr:objectMap [ rr:column "amount_source" ; rr:datatype xsd:string ]
+    ] ;
+    # The site as published with this share. Own property instead of org:hasSite:
+    # W3C ORG declares rdfs:domain org:Organization for org:hasSite, which would
+    # type every share as an organisation; the site is per row, not a stable
+    # property of the organisation (see modeling.md section 10).
+    rr:predicateObjectMap [
+        rr:predicate fts:shareSite ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/site/{rid}" ]
+    ] .
+
+# Link share -> beneficiary organisation
+# The slug is (name|country), normalised for accents and whitespace. This is the
+# assumption about organisation identity documented above.
+<#ShareBeneficiaryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rid,
+               replace(replace(replace(lower(
+                   beneficiary_name || '|' || COALESCE(beneficiary_country,'')),
+                   ' ', '_'), '/', '-'), '''', '') AS orgslug
+        FROM v_fts
+        WHERE beneficiary_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/share/{rid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:beneficiary ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/organisation/{orgslug}" ]
+    ] .
+
+
+# 3. Beneficiary organisation
+# 37,934 distinct names. org:Organization is reused; the
+# nonprofit flags are the domain bridge concept to the rest of the family.
+
+<#OrganisationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+               replace(replace(replace(lower(
+                   beneficiary_name || '|' || COALESCE(beneficiary_country,'')),
+                   ' ', '_'), '/', '-'), '''', '') AS orgslug,
+               beneficiary_name, beneficiary_country,
+               beneficiary_vat_no, beneficiary_group_code
+        FROM fts_commitment
+        WHERE beneficiary_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/organisation/{orgslug}" ;
+        rr:class org:Organization
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "beneficiary_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:vatNumber ;
+        rr:objectMap [ rr:column "beneficiary_vat_no" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:beneficiaryGroupCode ;
+        rr:objectMap [ rr:column "beneficiary_group_code" ; rr:datatype xsd:string ]
+    ] .
+
+# NFPO: own typing so that "nonprofit" is queryable
+<#NfpoMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+               replace(replace(replace(lower(
+                   beneficiary_name || '|' || COALESCE(beneficiary_country,'')),
+                   ' ', '_'), '/', '-'), '''', '') AS orgslug
+        FROM fts_commitment
+        WHERE beneficiary_name IS NOT NULL AND is_nfpo
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/organisation/{orgslug}" ;
+        rr:class fts:NotForProfitOrganisation
+    ] .
+
+<#NgoMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+               replace(replace(replace(lower(
+                   beneficiary_name || '|' || COALESCE(beneficiary_country,'')),
+                   ' ', '_'), '/', '-'), '''', '') AS orgslug
+        FROM fts_commitment
+        WHERE beneficiary_name IS NOT NULL AND is_ngo
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/organisation/{orgslug}" ;
+        rr:class fts:NonGovernmentalOrganisation
+    ] .
+
+# Beneficiary type as SKOS assignment
+<#OrganisationTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+               replace(replace(replace(lower(
+                   beneficiary_name || '|' || COALESCE(beneficiary_country,'')),
+                   ' ', '_'), '/', '-'), '''', '') AS orgslug,
+               replace(replace(lower(beneficiary_type), ' ', '_'), '/', '-') AS btslug
+        FROM fts_commitment
+        WHERE beneficiary_name IS NOT NULL AND beneficiary_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/organisation/{orgslug}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:beneficiaryType ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/beneficiarytype/{btslug}" ]
+    ] .
+
+
+# 4. Site + NUTS  — the edge to eurostat / cordis
+
+<#SiteMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rid, address, city, postal_code,
+               beneficiary_country, nuts2_label
+        FROM v_fts
+        WHERE address IS NOT NULL OR city IS NOT NULL
+           OR beneficiary_country IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/site/{rid}" ;
+        rr:class org:Site
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:streetAddress ;
+        rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:postalCode ;
+        rr:objectMap [ rr:column "postal_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:beneficiaryCountry ;
+        rr:objectMap [ rr:column "beneficiary_country" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:nuts2Label ;
+        rr:objectMap [ rr:column "nuts2_label" ; rr:datatype xsd:string ]
+    ] .
+
+# The official NUTS IRI
+# Produces http://data.europa.eu/nuts/code/{code} - the official NUTS IRIs
+# that eurostat and cordis also use, so that the join to them works without
+# string tinkering.
+<#SiteNutsMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT rid, nuts2_code
+        FROM v_fts
+        WHERE nuts2_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/site/{rid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:nuts2Region ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{nuts2_code}" ]
+    ] .
+
+# The matched NUTS regions as SKOS concepts
+<#NutsRegionMap>
+    rr:logicalTable [ rr:tableName "nuts_region" ] ;
+    rr:subjectMap [
+        rr:template "http://data.europa.eu/nuts/code/{nuts_code}" ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "nuts_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:nutsLevel ;
+        rr:objectMap [ rr:column "nuts_level" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "nuts_label" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "nuts_label" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 5. Amounts  — unpivot of the 7 amount columns via CROSS JOIN LATERAL
+# The source gives seven different amounts per row. Separating them is
+# mandatory in domain terms: "contracted", "estimated"
+# and "consumed" are different quantities, and
+# the beneficiary share is something other than the total commitment.
+# This is exactly what gives rise to the interesting ambiguity of
+# "How much did organisation X receive?".
+
+<#AmountItemMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.rid, v.kind, v.amt
+        FROM v_fts f
+        CROSS JOIN LATERAL (VALUES
+            ('beneficiary_contracted',           f.beneficiary_contracted_amount),
+            ('beneficiary_estimated_contracted', f.beneficiary_estimated_contracted_amount),
+            ('beneficiary_estimated_consumed',   f.beneficiary_estimated_consumed_amount),
+            ('commitment_contracted',            f.commitment_contracted_amount),
+            ('commitment_additional_reduced',    f.additional_reduced_amount),
+            ('commitment_total',                 f.commitment_total_amount),
+            ('commitment_consumed',              f.commitment_consumed_amount)
+        ) AS v(kind, amt)
+        WHERE v.amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/amount/{rid}/{kind}" ;
+        rr:class fts:AmountItem
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasAmount ;
+        rr:objectMap [ rr:column "amt" ; rr:datatype xsd:decimal ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fibo-fnd-acc-cur:hasCurrency ;
+        rr:objectMap [ rr:constant fibo-fnd-acc-4217:EUR ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:amountKind ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/amountkind/{kind}" ]
+    ] .
+
+<#ShareHasAmountMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT f.rid, v.kind
+        FROM v_fts f
+        CROSS JOIN LATERAL (VALUES
+            ('beneficiary_contracted',           f.beneficiary_contracted_amount),
+            ('beneficiary_estimated_contracted', f.beneficiary_estimated_contracted_amount),
+            ('beneficiary_estimated_consumed',   f.beneficiary_estimated_consumed_amount),
+            ('commitment_contracted',            f.commitment_contracted_amount),
+            ('commitment_additional_reduced',    f.additional_reduced_amount),
+            ('commitment_total',                 f.commitment_total_amount),
+            ('commitment_consumed',              f.commitment_consumed_amount)
+        ) AS v(kind, amt)
+        WHERE v.amt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/share/{rid}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:hasAmountItem ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/budget/fts/data/amount/{rid}/{kind}" ]
+    ] .
+
+# Code list of amount kinds (materialised, see schema.sql)
+<#AmountKindMap>
+    rr:logicalTable [ rr:tableName "amount_kind" ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/amountkind/{kind}" ;
+        rr:class fts:AmountKind
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "kind" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "lbl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "lbl" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate fts:amountScope ;
+        rr:objectMap [ rr:column "scope" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 6. Code lists (SKOS)
+
+<#ProgrammeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT programme_name
+        FROM fts_commitment
+        WHERE programme_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/programme/{programme_name}" ;
+        rr:class fts:Programme
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "programme_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "programme_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#BudgetLineMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT budget_line_number, min(budget_line_name) AS budget_line_name
+        FROM fts_commitment
+        WHERE budget_line_number IS NOT NULL
+        GROUP BY budget_line_number
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/budgetline/{budget_line_number}" ;
+        rr:class fts:BudgetLine
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "budget_line_number" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "budget_line_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "budget_line_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#ExpenseTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT expense_type
+        FROM fts_commitment WHERE expense_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/expensetype/{expense_type}" ;
+        rr:class fts:ExpenseType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "expense_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "expense_type" ; rr:datatype xsd:string ]
+    ] .
+
+<#ManagementTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT management_type
+        FROM fts_commitment WHERE management_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/managementtype/{management_type}" ;
+        rr:class fts:ManagementType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "management_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "management_type" ; rr:datatype xsd:string ]
+    ] .
+
+<#ContractTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT contract_type
+        FROM fts_commitment WHERE contract_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/contracttype/{contract_type}" ;
+        rr:class fts:ContractType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "contract_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "contract_type" ; rr:datatype xsd:string ]
+    ] .
+
+<#BeneficiaryTypeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT beneficiary_type,
+               replace(replace(lower(beneficiary_type), ' ', '_'), '/', '-') AS btslug
+        FROM fts_commitment WHERE beneficiary_type IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/beneficiarytype/{btslug}" ;
+        rr:class fts:BeneficiaryType
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "beneficiary_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "beneficiary_type" ; rr:datatype xsd:string ]
+    ] .
+
+# Responsible department as organisation
+# Deliberately org:Organization and not just a code: the department is an
+# organisation, and that makes it the counterparty of the beneficiaries - as well as
+# connectable to the buyer side of ted/ocds.
+<#DepartmentMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT responsible_department
+        FROM fts_commitment WHERE responsible_department IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/budget/fts/data/department/{responsible_department}" ;
+        rr:class fts:Department
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "responsible_department" ; rr:datatype xsd:string ]
+    ] .

@@ -1,0 +1,13 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: FINANCIALMARKET
+fiben:FINANCIALMARKET a owl:Class ;
+    fiben:hasName xsd:string ;
+    rdfs:label xsd:string .
+
+# fiben:hasName
+#   label: hasName
+#   comment: Maps FIBEN column 'HASNAME'.

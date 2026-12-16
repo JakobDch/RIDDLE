@@ -1,0 +1,121 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Activity
+# comment: Activity is the act of making or doing something which is defined both spatially and temporally. This is one of the identifying dimensions of a datapoint. This class defines multiple properties on the type and direction of flows. ‘Process’ is a commonly used synonym in other LCA databases. (Ghose et al. 2021)
+# every oriont:Activity is also a: skos:ConceptScheme
+oriont:Activity a owl:Class ;
+    ext:hasActivityName xsd:string ;
+    ext:hasCategoryPath xsd:string ;
+    lciext:hasAllocationMethod xsd:string ;
+    lciext:hasCompletenessDescription xsd:string ;
+    lciext:hasCreationDate xsd:dateTime ;
+    lciext:hasDataSelectionDescription xsd:string ;
+    lciext:hasDataTreatmentDescription xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasGeographyDescription xsd:string ;
+    lciext:hasIntendedApplication xsd:string ;
+    lciext:hasInventoryMethodDescription xsd:string ;
+    lciext:hasLastChange xsd:dateTime ;
+    lciext:hasLibrary xsd:string ;
+    lciext:hasProcessType xsd:string ;
+    lciext:hasRestrictionsDescription xsd:string ;
+    lciext:hasSamplingDescription xsd:string ;
+    lciext:hasTechnologyDescription xsd:string ;
+    lciext:hasTimeDescription xsd:string ;
+    lciext:hasValidFrom xsd:dateTime ;
+    lciext:hasValidUntil xsd:dateTime ;
+    lciext:hasVersion xsd:string ;
+    lciext:isCopyrightProtected xsd:boolean ;
+    lciext:isInfrastructureProcess xsd:boolean ;
+    rdfs:label xsd:string ;
+    agrilci:hasAllocationFactor agrilci:AllocationFactor ;
+    agrilci:hasParameter agrilci:Parameter ;
+    lciext:hasDataDocumentor skos:ConceptScheme ;
+    lciext:hasDataGenerator skos:ConceptScheme ;
+    lciext:hasPublication lciext:Source ;
+    lciext:hasSource lciext:Source ;
+    lciext:suppliedBy skos:ConceptScheme ;
+    oriont:hasLocation oriont:Location .
+
+# ext:hasActivityName
+#   label: has activity name
+#   comment: Name or label of the activity or process. Extension property.
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# lciext:hasAllocationMethod
+#   label: has allocation method
+#   comment: Default allocation method for multi-output processes (CAUSAL_ALLOCATION, ECONOMIC_ALLOCATION, PHYSICAL_ALLOCATION).
+# lciext:hasCompletenessDescription
+#   label: has completeness description
+# lciext:hasCreationDate
+#   label: has creation date
+# lciext:hasDataSelectionDescription
+#   label: has data selection description
+#   comment: How the data were selected (openLCA process documentation).
+# lciext:hasDataTreatmentDescription
+#   label: has data treatment description
+#   comment: How the data were treated, e.g. extrapolations and cut-offs (openLCA process documentation).
+# lciext:hasDescription
+#   label: has description
+# lciext:hasGeographyDescription
+#   label: has geography description
+# lciext:hasIntendedApplication
+#   label: has intended application
+# lciext:hasInventoryMethodDescription
+#   label: has inventory method description
+# lciext:hasLastChange
+#   label: has last change
+# lciext:hasLibrary
+#   label: has library
+#   comment: Identifier of the openLCA library that contains the dataset.
+# lciext:hasProcessType
+#   label: has process type
+#   comment: UNIT_PROCESS (single operation) or LCI_RESULT (aggregated cradle-to-gate result). The distinction matters: aggregated results must not be combined with their own upstream processes, or impacts are double counted.
+# lciext:hasRestrictionsDescription
+#   label: has restrictions description
+#   comment: Access and use restrictions of the dataset (openLCA process documentation).
+# lciext:hasSamplingDescription
+#   label: has sampling description
+#   comment: Sampling procedure of the data (openLCA process documentation).
+# lciext:hasTechnologyDescription
+#   label: has technology description
+# lciext:hasTimeDescription
+#   label: has time description
+# lciext:hasValidFrom
+#   label: has valid from
+#   comment: Start of the validity period. More precise than the ORIONT hasValidityYear, which only carries a year.
+# lciext:hasValidUntil
+#   label: has valid until
+# lciext:hasVersion
+#   label: has version
+# lciext:isCopyrightProtected
+#   label: is copyright protected
+# lciext:isInfrastructureProcess
+#   label: is infrastructure process
+# agrilci:hasAllocationFactor
+#   label: has allocation factor
+# agrilci:hasParameter
+#   label: has parameter
+# lciext:hasDataDocumentor
+#   label: has data documentor
+# lciext:hasDataGenerator
+#   label: has data generator
+#   comment: The organisation that produced the dataset.
+# lciext:hasPublication
+#   label: has publication
+# lciext:hasSource
+#   label: has source
+# lciext:suppliedBy
+#   label: supplied by
+#   comment: Shortcut: activity A is supplied by activity B if some input exchange of A has B as its default provider. Convenience for path queries.
+# oriont:hasLocation
+#   label: has location
+#   comment: Specifies the location of an Activity, Agent, Flow or Characterization Factor (CF)

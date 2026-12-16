@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+# label: Day of week
+# comment: The day of week
+time:DayOfWeek a owl:Class .

@@ -1,0 +1,13 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Material certificate
+cx:MaterialCertificate a owl:Class ;
+    cx:certificateLink xsd:string ;
+    cx:certificateName xsd:string .
+
+# cx:certificateLink
+#   label: certificate link
+# cx:certificateName
+#   label: certificate name

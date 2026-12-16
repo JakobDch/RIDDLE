@@ -1,0 +1,21 @@
+@prefix agriext: <https://orienting.eu/oriont-agri-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Impact category
+# comment: Class representing environmental issues of concern to which life cycle inventory analysis results may be assigned; for example climate change or acidification. (ISO 14040)
+# every oriont:ImpactCategory is also a: oriont:SocialTopic
+oriont:ImpactCategory a owl:Class ;
+    agriext:hasCategoryNameFrench xsd:string ;
+    agriext:hasCategoryUnit xsd:string ;
+    rdfs:label rdf:langString .
+
+# agriext:hasCategoryNameFrench
+#   label: has category name (French)
+#   comment: Original French name of the impact category as used in the source.
+# agriext:hasCategoryUnit
+#   label: has category unit
+#   comment: e.g. 'kg CO2 eq', 'mol H+ eq', 'CTUe'.

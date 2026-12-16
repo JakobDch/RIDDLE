@@ -1,0 +1,15 @@
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Characterisation flow unit
+# comment: Units of characterisation factors are given in the unit of the indicator quantified divided by the unit of the reference flow or property (if any); otherwise it is equivalent to the indicator unit. (ORIENTING)
+oriont:CFUnit a owl:Class ;
+    ext:hasCFUnitLabel xsd:string ;
+    rdfs:label xsd:string .
+
+# ext:hasCFUnitLabel
+#   label: has CF unit label
+#   comment: Label for the characterisation factor unit (e.g., kg CO2 eq/kg). Extension property.

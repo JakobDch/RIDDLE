@@ -1,0 +1,186 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+npdv:FieldMonthlyProduction a owl:Class ;
+    nsta:associatedGasDensity xsd:double ;
+    nsta:associatedGasProduction xsd:double ;
+    nsta:associatedGasProductionMMSCFD xsd:double ;
+    nsta:associatedGasProductionMass xsd:double ;
+    nsta:associatedGasProductionVolume xsd:double ;
+    nsta:condensateDensity xsd:double ;
+    nsta:condensateProduction xsd:double ;
+    nsta:condensateProductionMBD xsd:double ;
+    nsta:condensateProductionMass xsd:double ;
+    nsta:condensateProductionVolume xsd:double ;
+    nsta:dryGasDensity xsd:double ;
+    nsta:dryGasProduction xsd:double ;
+    nsta:dryGasProductionMMSCFD xsd:double ;
+    nsta:dryGasProductionMass xsd:double ;
+    nsta:dryGasProductionVolume xsd:double ;
+    nsta:fieldArea xsd:string ;
+    nsta:gasExported xsd:double ;
+    nsta:gasExportedCalorificValue xsd:double ;
+    nsta:gasExportedDensity xsd:double ;
+    nsta:gasExportedMMSCFD xsd:double ;
+    nsta:gasFlared xsd:double ;
+    nsta:gasFlaredDensity xsd:double ;
+    nsta:gasFlaredNH xsd:double ;
+    nsta:gasInjected xsd:double ;
+    nsta:gasInjectedCalorificValue xsd:double ;
+    nsta:gasVented xsd:double ;
+    nsta:gasVentedDensity xsd:double ;
+    nsta:gasVentedNH xsd:double ;
+    nsta:oilDensity xsd:double ;
+    nsta:oilProduction xsd:double ;
+    nsta:oilProductionMBD xsd:double ;
+    nsta:oilProductionMass xsd:double ;
+    nsta:oilProductionVolume xsd:double ;
+    nsta:onshoreOffshore xsd:string ;
+    nsta:producedWaterReinjected xsd:double ;
+    nsta:productionMonth xsd:integer ;
+    nsta:productionPeriodDate xsd:date ;
+    nsta:productionYear xsd:integer ;
+    nsta:reportingUnitName xsd:string ;
+    nsta:reportingUnitType xsd:string ;
+    nsta:reportingUnitTypeCode xsd:string ;
+    nsta:waterInjected xsd:double ;
+    nsta:waterInjectedMBD xsd:double ;
+    nsta:waterProduced xsd:double ;
+    nsta:waterProducedMBD xsd:double ;
+    nsta:producedByField nsta:FieldName ;
+    nsta:reportingGroup nsta:OrganisationGroup .
+
+# nsta:associatedGasDensity
+#   label: associated gas density (kg/m3)
+#   comment: Density of the associated gas in kilograms per standard cubic metre.
+# nsta:associatedGasProduction
+#   label: associated gas production
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:associatedGasProductionMMSCFD
+#   label: associated gas production (MMscf/d)
+#   comment: Associated gas production as a daily rate in million standard cubic feet per day.
+# nsta:associatedGasProductionMass
+#   label: associated gas production (t)
+#   comment: Associated gas produced in the month, in tonnes.
+# nsta:associatedGasProductionVolume
+#   label: associated gas production (thousand sm3)
+#   comment: Associated gas produced in the month, in thousand standard cubic metres.
+# nsta:condensateDensity
+#   label: condensate density (kg/m3)
+#   comment: Density of the condensate in kilograms per cubic metre.
+# nsta:condensateProduction
+#   label: condensate production
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:condensateProductionMBD
+#   label: condensate production (thousand bbl/d)
+#   comment: Condensate production as a daily rate in thousand barrels per day.
+# nsta:condensateProductionMass
+#   label: condensate production (t)
+#   comment: Condensate produced in the month, in tonnes.
+# nsta:condensateProductionVolume
+#   label: condensate production (m3)
+#   comment: Condensate produced in the month, in cubic metres.
+# nsta:dryGasDensity
+#   label: dry gas density (kg/m3)
+#   comment: Density of the dry gas in kilograms per standard cubic metre.
+# nsta:dryGasProduction
+#   label: dry gas production
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:dryGasProductionMMSCFD
+#   label: dry gas production (MMscf/d)
+#   comment: Dry gas production as a daily rate in million standard cubic feet per day.
+# nsta:dryGasProductionMass
+#   label: dry gas production (t)
+#   comment: Dry gas produced in the month, in tonnes.
+# nsta:dryGasProductionVolume
+#   label: dry gas production (thousand sm3)
+#   comment: Dry gas produced in the month, in thousand standard cubic metres.
+# nsta:fieldArea
+#   label: field area
+#   comment: Area of the field: CNS, NNS, SNS (central, northern, southern North Sea), IS (Irish Sea), WOS (west of Shetland), LAND (onshore).
+# nsta:gasExported
+#   label: gas exported by pipeline (thousand sm3)
+#   comment: Gas exported by pipeline in the month, in thousand standard cubic metres.
+# nsta:gasExportedCalorificValue
+#   label: calorific value of exported gas
+#   comment: Calorific value of the gas exported by pipeline as reported (MJ per standard cubic metre).
+# nsta:gasExportedDensity
+#   label: exported gas density (kg/m3)
+#   comment: Density of the gas exported by pipeline in kilograms per standard cubic metre.
+# nsta:gasExportedMMSCFD
+#   label: gas exported by pipeline (MMscf/d)
+#   comment: Gas exported by pipeline as a daily rate in million standard cubic feet per day.
+# nsta:gasFlared
+#   label: gas flared (volume)
+# nsta:gasFlaredDensity
+#   label: flared gas density (kg/m3)
+#   comment: Density of the flared gas in kilograms per standard cubic metre.
+# nsta:gasFlaredNH
+#   label: flared gas NH value
+#   comment: Value reported in the source field GASFLARNH for the flared gas.
+# nsta:gasInjected
+#   label: gas injected (thousand sm3)
+#   comment: Gas injected in the month, in thousand standard cubic metres.
+# nsta:gasInjectedCalorificValue
+#   label: calorific value of injected gas
+#   comment: Calorific value of the injected gas as reported (MJ per standard cubic metre).
+# nsta:gasVented
+#   label: gas vented (volume)
+# nsta:gasVentedDensity
+#   label: vented gas density (kg/m3)
+#   comment: Density of the vented gas in kilograms per standard cubic metre.
+# nsta:gasVentedNH
+#   label: vented gas NH value
+#   comment: Value reported in the source field GASVENTNH for the vented gas.
+# nsta:oilDensity
+#   label: oil density (kg/m3)
+#   comment: Density of the produced oil in kilograms per cubic metre.
+# nsta:oilProduction
+#   label: oil production
+# nsta:oilProductionMBD
+#   label: oil production (mbd)
+# nsta:oilProductionMass
+#   label: oil production (mass)
+# nsta:oilProductionVolume
+#   label: oil production (m3)
+# nsta:onshoreOffshore
+#   label: onshore or offshore
+#   comment: Onshore or Offshore.
+# nsta:producedWaterReinjected
+#   label: produced water re-injected (m3)
+#   comment: Produced water re-injected in the month, in cubic metres.
+# nsta:productionMonth
+#   label: production month
+# nsta:productionPeriodDate
+#   label: production period date
+#   comment: Representative date (the 15th) of the production month.
+# nsta:productionYear
+#   label: production year
+# nsta:reportingUnitName
+#   label: reporting unit
+#   comment: Name of the reporting unit (field or tanker loader) of the production record.
+# nsta:reportingUnitType
+#   label: reporting unit type
+#   comment: Type of the reporting unit, e.g. Oil Field Exporting to Pipeline, Dry Gas Field, Offshore Tanker Loader, Onshore Oil Field.
+# nsta:reportingUnitTypeCode
+#   label: reporting unit type code
+#   comment: Code of the reporting unit type (P, G, OTL, T).
+# nsta:waterInjected
+#   label: water injected (m3)
+#   comment: Water injected in the month, in cubic metres.
+# nsta:waterInjectedMBD
+#   label: water injected (thousand bbl/d)
+#   comment: Water injected as a daily rate in thousand barrels per day.
+# nsta:waterProduced
+#   label: water produced (m3)
+#   comment: Water produced in the month, in cubic metres.
+# nsta:waterProducedMBD
+#   label: water produced (thousand bbl/d)
+#   comment: Water produced as a daily rate in thousand barrels per day.
+# nsta:producedByField
+#   label: production of field
+# nsta:reportingGroup
+#   label: reporting corporate group
+#   comment: Corporate group that reports the production record or the infrastructure feature.

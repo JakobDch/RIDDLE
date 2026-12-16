@@ -1,0 +1,969 @@
+@prefix rr:   <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cms:  <https://data.cms.gov/ontology/medicare#> .
+
+# R2RML: CMS Medicare  ->  cms ontology (aligned to synthea)
+# IRI strategy
+#   Hospital     .../data/hospital/{enrollment_id}
+#   Care         .../data/inpatient/{ccn}/{data_year}   (one per provider and data year)
+#   Ownership    .../data/ownership/{enrollment_id}/{owner_associate_id}/{seq}
+#   Owner        .../data/owner/{owner_associate_id}
+#   Change       .../data/chow/{seq}
+#   Party owner  .../data/chow-party-interest/{enrollment_id}/{owner_associate_id}/{role_code}
+#
+# The CCN links enrollment and care aggregate — but not completely:
+# 9,162 enrollments face 3,044 care aggregates of data year 2024
+# (38,594 provider-years 2013-2024). The gap is anti-join material.
+#
+# rr:datatype is explicit everywhere.
+
+
+# 1. Hospitals
+<#HospitalMap>
+    rr:logicalTable [ rr:tableName "cms_enrollment" ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ;
+        rr:class cms:Hospital
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:enrollmentId ;
+        rr:objectMap [ rr:column "enrollment_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "organization_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ccn ;
+        rr:objectMap [ rr:column "ccn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:npi ;
+        rr:objectMap [ rr:column "npi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:providerTypeText ;
+        rr:objectMap [ rr:column "provider_type_text" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:organizationTypeStructure ;
+        rr:objectMap [ rr:column "organization_type_structure" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:state ;
+        rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:incorporationDate ;
+        rr:objectMap [ rr:column "incorporation_date" ; rr:datatype xsd:date ]
+    ] .
+
+# Hospital type: 13 Y/N columns resolved to values via UNION
+# A hospital can carry several types -> "What kind of hospital is X?"
+# often has more than one answer.
+<#HospitalSubgroupMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT e.enrollment_id AS eid, v.sg AS sg
+        FROM cms_enrollment e
+        CROSS JOIN LATERAL (VALUES
+            ('GENERAL',        e.subgroup_general),
+            ('ACUTE_CARE',     e.subgroup_acute_care),
+            ('ALCOHOL_DRUG',   e.subgroup_alcohol_drug),
+            ('CHILDRENS',      e.subgroup_childrens),
+            ('LONG_TERM',      e.subgroup_long_term),
+            ('PSYCHIATRIC',    e.subgroup_psychiatric),
+            ('REHABILITATION', e.subgroup_rehabilitation),
+            ('SHORT_TERM',     e.subgroup_short_term),
+            ('SWING_BED',      e.subgroup_swing_bed),
+            ('PSYCH_UNIT',     e.subgroup_psych_unit),
+            ('REHAB_UNIT',     e.subgroup_rehab_unit),
+            ('SPECIALTY',      e.subgroup_specialty),
+            ('OTHER',          e.subgroup_other)
+        ) AS v(sg, flag)
+        WHERE v.flag = 'Y'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{eid}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:hospitalSubgroup ;
+        rr:objectMap [ rr:column "sg" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. Care aggregate — the level contrast to synthea
+<#InpatientSummaryMap>
+    rr:logicalTable [ rr:tableName "cms_inpatient_provider" ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/inpatient/{ccn}/{data_year}" ;
+        rr:class cms:InpatientProviderSummary
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ccn ;
+        rr:objectMap [ rr:column "ccn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:dataYear ;
+        rr:objectMap [ rr:column "data_year" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "organization_name" ; rr:datatype xsd:string ]
+    ] ;
+    # Three amounts for the same case
+    rr:predicateObjectMap [
+        rr:predicate cms:submittedCoveredCharge ;
+        rr:objectMap [ rr:column "tot_submtd_cvrd_chrg" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:totalPayment ;
+        rr:objectMap [ rr:column "tot_pymt_amt" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:medicarePayment ;
+        rr:objectMap [ rr:column "tot_mdcr_pymt_amt" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:totalBeneficiaries ;
+        rr:objectMap [ rr:column "tot_benes" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:totalDischarges ;
+        rr:objectMap [ rr:column "tot_dschrgs" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:totalDays ;
+        rr:objectMap [ rr:column "tot_days" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:averageAge ;
+        rr:objectMap [ rr:column "bene_avg_age" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:averageRiskScore ;
+        rr:objectMap [ rr:column "bene_avg_risk_scre" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:state ;
+        rr:objectMap [ rr:column "state_abbrev" ; rr:datatype xsd:string ]
+    ] .
+
+# The bridge enrollment <-> care via the CCN
+# Only where both sides carry a CCN; one link per data year.
+<#SummaryForHospitalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT i.ccn, i.data_year, e.enrollment_id
+        FROM cms_inpatient_provider i
+        JOIN cms_enrollment e ON e.ccn = i.ccn
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/inpatient/{ccn}/{data_year}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:summaryFor ;
+        rr:objectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ]
+    ] .
+
+
+# 3. Ownership — fifth variant of the ownership-share pattern
+<#OwnershipMap>
+    rr:logicalTable [ rr:tableName "cms_owner" ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/ownership/{enrollment_id}/{owner_associate_id}/{seq}" ;
+        rr:class cms:OwnershipInterest
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:percentageOwnership ;
+        rr:objectMap [ rr:column "percentage_ownership" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerRole ;
+        rr:objectMap [ rr:column "role_text" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerType ;
+        rr:objectMap [ rr:column "owner_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:heldBy ;
+        rr:objectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ]
+    ] .
+
+<#HospitalOwnershipMap>
+    rr:logicalTable [ rr:tableName "cms_owner" ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:hasOwnershipInterest ;
+        rr:objectMap [
+            rr:template "https://data.cms.gov/data/ownership/{enrollment_id}/{owner_associate_id}/{seq}"
+        ]
+    ] .
+
+# Owners come from both owner files (All Owners and the owners of the
+# buyer/seller enrollments of a change of ownership); one subject per PAC ID,
+# every owner-level property from exactly one map (UNION inside the SQL).
+<#OwnerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT owner_associate_id,
+               COALESCE(owner_organization_name,
+                        owner_last_name || ', ' || owner_first_name) AS nm,
+               owner_state
+        FROM (SELECT owner_associate_id, owner_organization_name, owner_last_name,
+                     owner_first_name, owner_state FROM cms_owner
+              UNION ALL
+              SELECT owner_associate_id, owner_organization_name, owner_last_name,
+                     owner_first_name, owner_state FROM cms_chow_owner) u
+        WHERE owner_associate_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ;
+        rr:class cms:Owner
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerName ;
+        rr:objectMap [ rr:column "nm" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:state ;
+        rr:objectMap [ rr:column "owner_state" ; rr:datatype xsd:string ]
+    ] .
+
+# Owner category: 15 Y/N columns resolved via UNION
+# "Is hospital X owned by a private equity investor?" runs via this —
+# and an owner can carry several categories.
+<#OwnerCategoryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT o.enrollment_id AS eid, o.owner_associate_id AS oid,
+               o.seq AS sq, v.cat AS cat
+        FROM cms_owner o
+        CROSS JOIN LATERAL (VALUES
+            ('CORPORATION',             o.is_corporation),
+            ('LLC',                     o.is_llc),
+            ('MEDICAL_PROVIDER',        o.is_medical_provider),
+            ('MANAGEMENT_SERVICES',     o.is_management_services),
+            ('MEDICAL_STAFFING',        o.is_medical_staffing),
+            ('HOLDING_COMPANY',         o.is_holding_company),
+            ('INVESTMENT_FIRM',         o.is_investment_firm),
+            ('FINANCIAL_INSTITUTION',   o.is_financial_institution),
+            ('CONSULTING_FIRM',         o.is_consulting_firm),
+            ('FOR_PROFIT',              o.is_for_profit),
+            ('NON_PROFIT',              o.is_non_profit),
+            ('PRIVATE_EQUITY',          o.is_private_equity),
+            ('REIT',                    o.is_reit),
+            ('CHAIN_HOME_OFFICE',       o.is_chain_home_office),
+            ('CREATED_FOR_ACQUISITION', o.created_for_acquisition),
+            ('OTHER',                   o.other_type)
+        ) AS v(cat, flag)
+        WHERE v.flag = 'Y'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/ownership/{eid}/{oid}/{sq}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerCategory ;
+        rr:objectMap [ rr:column "cat" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. Changes of ownership
+<#ChangeOfOwnershipMap>
+    rr:logicalTable [ rr:tableName "cms_change_of_ownership" ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/chow/{seq}" ;
+        rr:class cms:ChangeOfOwnership
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:transactionType ;
+        rr:objectMap [ rr:column "transaction_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "buyer_organization_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#ChowBuyerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, buyer_enrollment_id FROM cms_change_of_ownership
+        WHERE buyer_enrollment_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyer ;
+        rr:objectMap [
+            rr:template "https://data.cms.gov/data/hospital/{buyer_enrollment_id}"
+        ]
+    ] .
+
+<#ChowSellerMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq, seller_enrollment_id FROM cms_change_of_ownership
+        WHERE seller_enrollment_id IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:seller ;
+        rr:objectMap [
+            rr:template "https://data.cms.gov/data/hospital/{seller_enrollment_id}"
+        ]
+    ] .
+
+
+# 5. Further source fields
+# Deliberately unmapped: cms_owner.associate_id / organization_name (copies of
+# the hospital's), cms_owner.owner_type flag 'other_type' is mapped as
+# ownerCategory other. Y/N flags become xsd:boolean via two filtered maps
+# (constant true/false), as in dvf.
+
+<#HospitalDetailMap>
+    rr:logicalTable [ rr:tableName "cms_enrollment" ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:associateId ;
+        rr:objectMap [ rr:column "associate_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:doingBusinessAsName ;
+        rr:objectMap [ rr:column "doing_business_as_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:enrollmentState ;
+        rr:objectMap [ rr:column "enrollment_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:providerTypeCode ;
+        rr:objectMap [ rr:column "provider_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:incorporationState ;
+        rr:objectMap [ rr:column "incorporation_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:proprietaryNonprofit ;
+        rr:objectMap [ rr:column "proprietary_nonprofit" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:addressLine1 ;
+        rr:objectMap [ rr:column "address_line_1" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:addressLine2 ;
+        rr:objectMap [ rr:column "address_line_2" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:zipCode ;
+        rr:objectMap [ rr:column "zip_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:practiceLocationType ;
+        rr:objectMap [ rr:column "practice_location_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:organizationOtherTypeText ;
+        rr:objectMap [ rr:column "organization_other_type_text" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:locationOtherTypeText ;
+        rr:objectMap [ rr:column "location_other_type_text" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:subgroupOtherText ;
+        rr:objectMap [ rr:column "subgroup_other_text" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:rehConversionDate ;
+        rr:objectMap [ rr:column "reh_conversion_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:formerCcn ;
+        rr:objectMap [ rr:column "cah_or_hospital_ccn" ; rr:datatype xsd:string ]
+    ] .
+
+<#HospitalMultipleNpiTrue>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT enrollment_id FROM cms_enrollment WHERE multiple_npi_flag = 'Y'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:hasMultipleNpis ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#HospitalMultipleNpiFalse>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT enrollment_id FROM cms_enrollment WHERE multiple_npi_flag = 'N'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:hasMultipleNpis ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#HospitalRehConversionTrue>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT enrollment_id FROM cms_enrollment WHERE reh_conversion_flag = 'Y'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:convertedToRuralEmergencyHospital ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#HospitalRehConversionFalse>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT enrollment_id FROM cms_enrollment WHERE reh_conversion_flag = 'N'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/hospital/{enrollment_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:convertedToRuralEmergencyHospital ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#OwnershipDetailMap>
+    rr:logicalTable [ rr:tableName "cms_owner" ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/ownership/{enrollment_id}/{owner_associate_id}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:roleCode ;
+        rr:objectMap [ rr:column "role_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:associationDate ;
+        rr:objectMap [ rr:column "association_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerTitle ;
+        rr:objectMap [ rr:column "owner_title" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerCategoryOtherText ;
+        rr:objectMap [ rr:column "other_type_text" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnershipOwnedByAnotherTrue>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT enrollment_id, owner_associate_id, seq FROM cms_owner WHERE owned_by_another = 'Y'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/ownership/{enrollment_id}/{owner_associate_id}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownedByAnother ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#OwnershipOwnedByAnotherFalse>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT enrollment_id, owner_associate_id, seq FROM cms_owner WHERE owned_by_another = 'N'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/ownership/{enrollment_id}/{owner_associate_id}/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownedByAnother ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#OwnerFirstNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_first_name FROM cms_owner WHERE owner_first_name IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_first_name FROM cms_chow_owner WHERE owner_first_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:firstName ;
+        rr:objectMap [ rr:column "owner_first_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerMiddleNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_middle_name FROM cms_owner WHERE owner_middle_name IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_middle_name FROM cms_chow_owner WHERE owner_middle_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:middleName ;
+        rr:objectMap [ rr:column "owner_middle_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerLastNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_last_name FROM cms_owner WHERE owner_last_name IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_last_name FROM cms_chow_owner WHERE owner_last_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:lastName ;
+        rr:objectMap [ rr:column "owner_last_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerDoingBusinessAsNameMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_dba_name FROM cms_owner WHERE owner_dba_name IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_dba_name FROM cms_chow_owner WHERE owner_dba_name IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:doingBusinessAsName ;
+        rr:objectMap [ rr:column "owner_dba_name" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerAddressLine1Map>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_address_line_1 FROM cms_owner WHERE owner_address_line_1 IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_address_line_1 FROM cms_chow_owner WHERE owner_address_line_1 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:addressLine1 ;
+        rr:objectMap [ rr:column "owner_address_line_1" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerAddressLine2Map>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_address_line_2 FROM cms_owner WHERE owner_address_line_2 IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_address_line_2 FROM cms_chow_owner WHERE owner_address_line_2 IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:addressLine2 ;
+        rr:objectMap [ rr:column "owner_address_line_2" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerCityMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_city FROM cms_owner WHERE owner_city IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_city FROM cms_chow_owner WHERE owner_city IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:city ;
+        rr:objectMap [ rr:column "owner_city" ; rr:datatype xsd:string ]
+    ] .
+
+<#OwnerZipCodeMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT owner_associate_id, owner_zip FROM cms_owner WHERE owner_zip IS NOT NULL
+        UNION
+        SELECT owner_associate_id, owner_zip FROM cms_chow_owner WHERE owner_zip IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:zipCode ;
+        rr:objectMap [ rr:column "owner_zip" ; rr:datatype xsd:string ]
+    ] .
+
+<#InpatientDetailMap>
+    rr:logicalTable [ rr:tableName "cms_inpatient_provider" ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/inpatient/{ccn}/{data_year}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:addressLine1 ;
+        rr:objectMap [ rr:column "street" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:city ;
+        rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:zipCode ;
+        rr:objectMap [ rr:column "zip5" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:stateFips ;
+        rr:objectMap [ rr:column "state_fips" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:rucaCode ;
+        rr:objectMap [ rr:column "ruca" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:rucaDescription ;
+        rr:objectMap [ rr:column "ruca_desc" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:totalCoveredDays ;
+        rr:objectMap [ rr:column "tot_cvrd_days" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:femaleBeneficiaries ;
+        rr:objectMap [ rr:column "bene_feml_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:maleBeneficiaries ;
+        rr:objectMap [ rr:column "bene_male_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:dualEligibleBeneficiaries ;
+        rr:objectMap [ rr:column "bene_dual_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:medicareOnlyBeneficiaries ;
+        rr:objectMap [ rr:column "bene_ndual_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:beneficiariesUnder65 ;
+        rr:objectMap [ rr:column "bene_age_lt_65_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:beneficiaries65To74 ;
+        rr:objectMap [ rr:column "bene_age_65_74_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:beneficiaries75To84 ;
+        rr:objectMap [ rr:column "bene_age_75_84_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:beneficiariesOver84 ;
+        rr:objectMap [ rr:column "bene_age_gt_84_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:whiteBeneficiaries ;
+        rr:objectMap [ rr:column "bene_race_wht_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:blackBeneficiaries ;
+        rr:objectMap [ rr:column "bene_race_black_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:asianPacificIslanderBeneficiaries ;
+        rr:objectMap [ rr:column "bene_race_api_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:hispanicBeneficiaries ;
+        rr:objectMap [ rr:column "bene_race_hspnc_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:nativeAmericanBeneficiaries ;
+        rr:objectMap [ rr:column "bene_race_natind_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:otherRaceBeneficiaries ;
+        rr:objectMap [ rr:column "bene_race_othr_cnt" ; rr:datatype xsd:integer ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithDiabetes ;
+        rr:objectMap [ rr:column "cc_diabetes_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithHypertension ;
+        rr:objectMap [ rr:column "cc_hypertension_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithCopd ;
+        rr:objectMap [ rr:column "cc_copd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithDepression ;
+        rr:objectMap [ rr:column "cc_depression_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithCkd ;
+        rr:objectMap [ rr:column "cc_ckd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithAdhdOthcd ;
+        rr:objectMap [ rr:column "cc_adhd_othcd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithAlcoholDrug ;
+        rr:objectMap [ rr:column "cc_alcohol_drug_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithTobacco ;
+        rr:objectMap [ rr:column "cc_tobacco_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithAlzNonalzdem ;
+        rr:objectMap [ rr:column "cc_alz_nonalzdem_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithAnxiety ;
+        rr:objectMap [ rr:column "cc_anxiety_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithBipolar ;
+        rr:objectMap [ rr:column "cc_bipolar_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithMood ;
+        rr:objectMap [ rr:column "cc_mood_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithPd ;
+        rr:objectMap [ rr:column "cc_pd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithPtsd ;
+        rr:objectMap [ rr:column "cc_ptsd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithSchizoOthpsy ;
+        rr:objectMap [ rr:column "cc_schizo_othpsy_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithAsthma ;
+        rr:objectMap [ rr:column "cc_asthma_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithAfib ;
+        rr:objectMap [ rr:column "cc_afib_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithCancer6 ;
+        rr:objectMap [ rr:column "cc_cancer6_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithHfNonihd ;
+        rr:objectMap [ rr:column "cc_hf_nonihd_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithHyperlipidemia ;
+        rr:objectMap [ rr:column "cc_hyperlipidemia_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithIschemicheart ;
+        rr:objectMap [ rr:column "cc_ischemicheart_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithOsteoporosis ;
+        rr:objectMap [ rr:column "cc_osteoporosis_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithParkinson ;
+        rr:objectMap [ rr:column "cc_parkinson_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithArthritis ;
+        rr:objectMap [ rr:column "cc_arthritis_pct" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:shareWithStrokeTia ;
+        rr:objectMap [ rr:column "cc_stroke_tia_pct" ; rr:datatype xsd:double ]
+    ] .
+
+<#ChangeOfOwnershipDetailMap>
+    rr:logicalTable [ rr:tableName "cms_change_of_ownership" ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:transactionDate ;
+        rr:objectMap [ rr:column "transaction_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:transactionTypeCode ;
+        rr:objectMap [ rr:column "chow_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerName ;
+        rr:objectMap [ rr:column "buyer_organization_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerDoingBusinessAsName ;
+        rr:objectMap [ rr:column "buyer_dba_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerCcn ;
+        rr:objectMap [ rr:column "buyer_ccn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerNpi ;
+        rr:objectMap [ rr:column "buyer_npi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerState ;
+        rr:objectMap [ rr:column "buyer_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerProviderType ;
+        rr:objectMap [ rr:column "buyer_provider_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerProviderTypeCode ;
+        rr:objectMap [ rr:column "buyer_provider_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerAssociateId ;
+        rr:objectMap [ rr:column "buyer_associate_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerName ;
+        rr:objectMap [ rr:column "seller_organization_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerDoingBusinessAsName ;
+        rr:objectMap [ rr:column "seller_dba_name" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerCcn ;
+        rr:objectMap [ rr:column "seller_ccn" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerNpi ;
+        rr:objectMap [ rr:column "seller_npi" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerState ;
+        rr:objectMap [ rr:column "seller_state" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerProviderType ;
+        rr:objectMap [ rr:column "seller_provider_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerProviderTypeCode ;
+        rr:objectMap [ rr:column "seller_provider_type_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerAssociateId ;
+        rr:objectMap [ rr:column "seller_associate_id" ; rr:datatype xsd:string ]
+    ] .
+
+<#ChowBuyerMultipleNpiTrue>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq FROM cms_change_of_ownership WHERE buyer_multiple_npi_flag = 'Y'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerHasMultipleNpis ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#ChowBuyerMultipleNpiFalse>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq FROM cms_change_of_ownership WHERE buyer_multiple_npi_flag = 'N'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerHasMultipleNpis ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#ChowSellerMultipleNpiTrue>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq FROM cms_change_of_ownership WHERE seller_multiple_npi_flag = 'Y'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerHasMultipleNpis ;
+        rr:objectMap [ rr:constant "true" ; rr:datatype xsd:boolean ]
+    ] .
+
+<#ChowSellerMultipleNpiFalse>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT seq FROM cms_change_of_ownership WHERE seller_multiple_npi_flag = 'N'
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerHasMultipleNpis ;
+        rr:objectMap [ rr:constant "false" ; rr:datatype xsd:boolean ]
+    ] .
+
+
+# 6. Owners of the buyer and seller enrollments of a change of ownership
+#    (HOSPITAL_CHOW_OWNERS)
+# One record per (enrollment, owner, role). Own class, not an
+# OwnershipInterest: for the 759 buyer enrollments the records largely repeat
+# All Owners; the 768 seller enrollments are not in the enrollment file.
+# Deliberately unmapped: associate_id / organization_name (copies of the
+# buyer/seller values of the change of ownership).
+<#ChowPartyInterestMap>
+    rr:logicalTable [ rr:tableName "cms_chow_owner" ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/chow-party-interest/{enrollment_id}/{owner_associate_id}/{role_code}" ;
+        rr:class cms:ChangeOfOwnershipPartyInterest
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:enrollmentId ;
+        rr:objectMap [ rr:column "enrollment_id" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:heldBy ;
+        rr:objectMap [ rr:template "https://data.cms.gov/data/owner/{owner_associate_id}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:roleCode ;
+        rr:objectMap [ rr:column "role_code" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerRole ;
+        rr:objectMap [ rr:column "role_text" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerType ;
+        rr:objectMap [ rr:column "owner_type" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:associationDate ;
+        rr:objectMap [ rr:column "association_date" ; rr:datatype xsd:date ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerTitle ;
+        rr:objectMap [ rr:column "owner_title" ; rr:datatype xsd:string ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:percentageOwnership ;
+        rr:objectMap [ rr:column "percentage_ownership" ; rr:datatype xsd:double ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerCategoryOtherText ;
+        rr:objectMap [ rr:column "other_type_text" ; rr:datatype xsd:string ]
+    ] .
+
+<#ChowPartyInterestCategoryMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT o.enrollment_id AS eid, o.owner_associate_id AS oid,
+               o.role_code AS rc, v.cat AS cat
+        FROM cms_chow_owner o
+        CROSS JOIN LATERAL (VALUES
+            ('CORPORATION',             o.is_corporation),
+            ('LLC',                     o.is_llc),
+            ('MEDICAL_PROVIDER',        o.is_medical_provider),
+            ('MANAGEMENT_SERVICES',     o.is_management_services),
+            ('MEDICAL_STAFFING',        o.is_medical_staffing),
+            ('HOLDING_COMPANY',         o.is_holding_company),
+            ('INVESTMENT_FIRM',         o.is_investment_firm),
+            ('FINANCIAL_INSTITUTION',   o.is_financial_institution),
+            ('CONSULTING_FIRM',         o.is_consulting_firm),
+            ('FOR_PROFIT',              o.is_for_profit),
+            ('NON_PROFIT',              o.is_non_profit),
+            ('CREATED_FOR_ACQUISITION', o.created_for_acquisition),
+            ('OTHER',                   o.other_type)
+        ) AS v(cat, flag)
+        WHERE v.flag = 'Y'
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://data.cms.gov/data/chow-party-interest/{eid}/{oid}/{rc}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:ownerCategory ;
+        rr:objectMap [ rr:column "cat" ; rr:datatype xsd:string ]
+    ] .
+
+<#ChowBuyerOwnershipMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.seq, o.enrollment_id, o.owner_associate_id, o.role_code
+        FROM cms_change_of_ownership c
+        JOIN cms_chow_owner o ON o.enrollment_id = c.buyer_enrollment_id
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:buyerOwnershipInterest ;
+        rr:objectMap [
+            rr:template "https://data.cms.gov/data/chow-party-interest/{enrollment_id}/{owner_associate_id}/{role_code}"
+        ]
+    ] .
+
+<#ChowSellerOwnershipMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT c.seq, o.enrollment_id, o.owner_associate_id, o.role_code
+        FROM cms_change_of_ownership c
+        JOIN cms_chow_owner o ON o.enrollment_id = c.seller_enrollment_id
+    """ ] ;
+    rr:subjectMap [ rr:template "https://data.cms.gov/data/chow/{seq}" ] ;
+    rr:predicateObjectMap [
+        rr:predicate cms:sellerOwnershipInterest ;
+        rr:objectMap [
+            rr:template "https://data.cms.gov/data/chow-party-interest/{enrollment_id}/{owner_associate_id}/{role_code}"
+        ]
+    ] .

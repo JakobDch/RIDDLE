@@ -1,0 +1,4 @@
+@prefix ns2: <http://qudt.org/schema/qudt/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ns2:Unit a owl:Class .

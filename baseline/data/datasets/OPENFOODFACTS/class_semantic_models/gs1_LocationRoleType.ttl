@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Location Role Code
+# comment: Indicates the role and/or purpose of a location (i.e., fixed or mobile physical location or digital location) identified with a GLN.
+# every gs1:LocationRoleType is also a: gs1:TypeCode, voc2:LocationRoleType, voc2:TypeCode, voc:LocationRoleType, voc:TypeCode
+gs1:LocationRoleType a owl:Class .

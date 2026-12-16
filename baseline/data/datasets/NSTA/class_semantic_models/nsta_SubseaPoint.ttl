@@ -1,0 +1,72 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: subsea infrastructure point
+# comment: A point subsea infrastructure feature, e.g. a wellhead, manifold, protection structure, mattress or grout bag (see nsta:infrastructureType).
+nsta:SubseaPoint a owl:Class ;
+    npdv:currentStatus xsd:string ;
+    nsta:description xsd:string ;
+    nsta:featureId xsd:string ;
+    nsta:infrastructureType xsd:string ;
+    nsta:legacyId xsd:string ;
+    nsta:originalX xsd:double ;
+    nsta:originalY xsd:double ;
+    nsta:pipelineEndDate xsd:date ;
+    nsta:pipelineEndReason xsd:string ;
+    nsta:pointDescription xsd:string ;
+    nsta:protectedBy xsd:string ;
+    nsta:remarks xsd:string ;
+    nsta:sourceCrsCode xsd:string ;
+    nsta:sourceCrsName xsd:string ;
+    nsta:startDate xsd:date ;
+    rdfs:label xsd:string ;
+    nsta:reportingGroup nsta:OrganisationGroup .
+
+# nsta:description
+#   label: description
+#   comment: Free-text description of the infrastructure feature.
+# nsta:featureId
+#   label: feature ID
+#   comment: Unique identifier (GUID) of the infrastructure feature.
+# nsta:infrastructureType
+#   label: infrastructure type
+#   comment: Kind of infrastructure feature, e.g. PIPELINE, UMBILICAL, ROCK DUMP, MATTRESS, WELLHEAD.
+# nsta:legacyId
+#   label: legacy ID
+#   comment: Identifier of the feature in the former NSTA infrastructure database.
+# nsta:originalX
+#   label: original X / longitude
+#   comment: X coordinate (easting or longitude) in the source coordinate reference system nsta:sourceCrsName.
+# nsta:originalY
+#   label: original Y / latitude
+#   comment: Y coordinate (northing or latitude) in the source coordinate reference system nsta:sourceCrsName.
+# nsta:pipelineEndDate
+#   label: end date
+#   comment: Date on which the infrastructure feature (pipeline, subsea point or surface installation) went out of use or was removed.
+# nsta:pipelineEndReason
+#   label: end reason
+#   comment: Reason recorded for the end date of the infrastructure feature.
+# nsta:pointDescription
+#   label: point description
+#   comment: Which point of the structure the position refers to, e.g. CENTRE POINT.
+# nsta:protectedBy
+#   label: protected by
+#   comment: Kind of protection, e.g. ROCK DUMP.
+# nsta:remarks
+#   label: remarks
+#   comment: Free-text remarks on the subsea point or surface installation.
+# nsta:sourceCrsCode
+#   label: source CRS code
+#   comment: EPSG code of the coordinate reference system in which the feature was reported (0 = unknown).
+# nsta:sourceCrsName
+#   label: source CRS name
+#   comment: Name of the coordinate reference system in which the feature was reported.
+# nsta:startDate
+#   label: start date
+#   comment: Date from which the infrastructure feature is in place.
+# nsta:reportingGroup
+#   label: reporting corporate group
+#   comment: Corporate group that reports the production record or the infrastructure feature.

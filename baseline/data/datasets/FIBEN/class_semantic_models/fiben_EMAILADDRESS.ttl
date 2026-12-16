@@ -1,0 +1,11 @@
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: EMAILADDRESS
+fiben:EMAILADDRESS a owl:Class ;
+    fiben:hasValue xsd:string .
+
+# fiben:hasValue
+#   label: hasValue
+#   comment: Maps FIBEN column 'HASVALUE'.

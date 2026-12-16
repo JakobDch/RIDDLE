@@ -1,0 +1,19 @@
+@prefix dvf: <https://w3id.org/benchmark/dvf#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: cadastral parcel
+# comment: Land parcel identified by the 14-character French cadastral key (id_parcelle). Conceptual template: INSPIRE cp:CadastralParcel (not imported).
+# every dvf:CadastralParcel is also a: geo:Feature, realign:RealProperty
+dvf:CadastralParcel a owl:Class ;
+    dvf:cadastralReference xsd:string ;
+    dvf:inCommune dvf:Commune ;
+    geo:hasGeometry geo:Geometry, geo:Point .
+
+# dvf:cadastralReference
+#   label: national cadastral reference
+#   comment: 14-character cadastral key. INSPIRE template: nationalCadastralReference.
+# dvf:inCommune
+#   label: in commune

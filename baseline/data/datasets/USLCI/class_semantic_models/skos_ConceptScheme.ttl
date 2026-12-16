@@ -1,0 +1,204 @@
+@prefix agrilci: <https://orienting.eu/oriont-agrilci-ext#> .
+@prefix ext: <https://orienting.eu/oriont-ext#> .
+@prefix lciext: <https://orienting.eu/oriont-lci-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:ConceptScheme a owl:Class ;
+    ext:hasActivityName xsd:string ;
+    ext:hasCategoryPath xsd:string ;
+    ext:hasFlowName xsd:string ;
+    ext:hasFlowObjectName xsd:string ;
+    ext:hasMeasureUnit xsd:string ;
+    ext:hasMeasureValue xsd:decimal ;
+    lciext:hasAgentAddress xsd:string ;
+    lciext:hasAgentCity xsd:string ;
+    lciext:hasAgentCountry xsd:string ;
+    lciext:hasAgentName xsd:string ;
+    lciext:hasAgentPostalCode xsd:string ;
+    lciext:hasAgentWebsite xsd:string ;
+    lciext:hasAllocationMethod xsd:string ;
+    lciext:hasCasNumber xsd:string ;
+    lciext:hasChemicalFormula xsd:string ;
+    lciext:hasCompletenessDescription xsd:string ;
+    lciext:hasCreationDate xsd:dateTime ;
+    lciext:hasDataSelectionDescription xsd:string ;
+    lciext:hasDataTreatmentDescription xsd:string ;
+    lciext:hasDescription xsd:string ;
+    lciext:hasFlowUuid xsd:string ;
+    lciext:hasGeographyDescription xsd:string ;
+    lciext:hasIntendedApplication xsd:string ;
+    lciext:hasInventoryMethodDescription xsd:string ;
+    lciext:hasLastChange xsd:dateTime ;
+    lciext:hasLibrary xsd:string ;
+    lciext:hasProcessType xsd:string ;
+    lciext:hasReferenceUnitName xsd:string ;
+    lciext:hasRestrictionsDescription xsd:string ;
+    lciext:hasSamplingDescription xsd:string ;
+    lciext:hasSynonym xsd:string ;
+    lciext:hasTechnologyDescription xsd:string ;
+    lciext:hasTimeDescription xsd:string ;
+    lciext:hasValidFrom xsd:dateTime ;
+    lciext:hasValidUntil xsd:dateTime ;
+    lciext:hasVersion xsd:string ;
+    lciext:isCopyrightProtected xsd:boolean ;
+    lciext:isInfrastructureFlow xsd:boolean ;
+    lciext:isInfrastructureProcess xsd:boolean ;
+    rdfs:label xsd:string ;
+    agrilci:hasAllocationFactor agrilci:AllocationFactor ;
+    agrilci:hasParameter agrilci:Parameter ;
+    lciext:hasDataDocumentor skos:ConceptScheme ;
+    lciext:hasDataGenerator skos:ConceptScheme ;
+    lciext:hasFlowPropertyFactor lciext:FlowPropertyFactor ;
+    lciext:hasPublication lciext:Source ;
+    lciext:hasReferenceFlowProperty lciext:FlowProperty ;
+    lciext:hasSource lciext:Source ;
+    lciext:suppliedBy skos:ConceptScheme ;
+    oriont:hasEFCategorisation oriont:EFCategorisation ;
+    oriont:hasFlowClassification oriont:FlowClassification ;
+    oriont:hasLocation oriont:Location ;
+    oriont:hasObjectType skos:ConceptScheme ;
+    oriont:isInputOf skos:ConceptScheme ;
+    oriont:isOutputOf skos:ConceptScheme .
+
+# ext:hasActivityName
+#   label: has activity name
+#   comment: Name or label of the activity or process. Extension property.
+# ext:hasCategoryPath
+#   label: has category path
+#   comment: Hierarchical category path string. Extension property.
+# ext:hasFlowName
+#   label: has flow name
+#   comment: Name or label of the flow (material, energy, emission). Extension property.
+# ext:hasFlowObjectName
+#   label: has flow object name
+#   comment: Name of the flow object. Extension property.
+# ext:hasMeasureUnit
+#   label: has measure unit
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# ext:hasMeasureValue
+#   label: has measure value
+#   comment: Domain extended here to Flow or Exchange, since in this database the quantity is attached to the Exchange rather than to the Flow.
+# lciext:hasAgentAddress
+#   label: has agent address
+#   comment: Street address of an agent.
+# lciext:hasAgentCity
+#   label: has agent city
+#   comment: City of the address of an agent.
+# lciext:hasAgentCountry
+#   label: has agent country
+# lciext:hasAgentName
+#   label: has agent name
+# lciext:hasAgentPostalCode
+#   label: has agent postal code
+#   comment: Postal code of the address of an agent.
+# lciext:hasAgentWebsite
+#   label: has agent website
+#   comment: Web site of an agent.
+# lciext:hasAllocationMethod
+#   label: has allocation method
+#   comment: Default allocation method for multi-output processes (CAUSAL_ALLOCATION, ECONOMIC_ALLOCATION, PHYSICAL_ALLOCATION).
+# lciext:hasCasNumber
+#   label: has CAS number
+#   comment: Chemical Abstracts Service registry number of the substance of the flow.
+# lciext:hasChemicalFormula
+#   label: has chemical formula
+# lciext:hasCompletenessDescription
+#   label: has completeness description
+# lciext:hasCreationDate
+#   label: has creation date
+# lciext:hasDataSelectionDescription
+#   label: has data selection description
+#   comment: How the data were selected (openLCA process documentation).
+# lciext:hasDataTreatmentDescription
+#   label: has data treatment description
+#   comment: How the data were treated, e.g. extrapolations and cut-offs (openLCA process documentation).
+# lciext:hasDescription
+#   label: has description
+# lciext:hasFlowUuid
+#   label: has flow UUID
+#   comment: Federal Elementary Flow List (FEDEFL) UUID of the flow.
+# lciext:hasGeographyDescription
+#   label: has geography description
+# lciext:hasIntendedApplication
+#   label: has intended application
+# lciext:hasInventoryMethodDescription
+#   label: has inventory method description
+# lciext:hasLastChange
+#   label: has last change
+# lciext:hasLibrary
+#   label: has library
+#   comment: Identifier of the openLCA library that contains the dataset.
+# lciext:hasProcessType
+#   label: has process type
+#   comment: UNIT_PROCESS (single operation) or LCI_RESULT (aggregated cradle-to-gate result). The distinction matters: aggregated results must not be combined with their own upstream processes, or impacts are double counted.
+# lciext:hasReferenceUnitName
+#   label: has reference unit name
+#   comment: Name of the reference unit in which amounts of the flow are given, e.g. kg or MJ.
+# lciext:hasRestrictionsDescription
+#   label: has restrictions description
+#   comment: Access and use restrictions of the dataset (openLCA process documentation).
+# lciext:hasSamplingDescription
+#   label: has sampling description
+#   comment: Sampling procedure of the data (openLCA process documentation).
+# lciext:hasSynonym
+#   label: has synonym
+# lciext:hasTechnologyDescription
+#   label: has technology description
+# lciext:hasTimeDescription
+#   label: has time description
+# lciext:hasValidFrom
+#   label: has valid from
+#   comment: Start of the validity period. More precise than the ORIONT hasValidityYear, which only carries a year.
+# lciext:hasValidUntil
+#   label: has valid until
+# lciext:hasVersion
+#   label: has version
+# lciext:isCopyrightProtected
+#   label: is copyright protected
+# lciext:isInfrastructureFlow
+#   label: is infrastructure flow
+#   comment: True when the flow is a capital good (infrastructure) rather than a consumable.
+# lciext:isInfrastructureProcess
+#   label: is infrastructure process
+# agrilci:hasAllocationFactor
+#   label: has allocation factor
+# agrilci:hasParameter
+#   label: has parameter
+# lciext:hasDataDocumentor
+#   label: has data documentor
+# lciext:hasDataGenerator
+#   label: has data generator
+#   comment: The organisation that produced the dataset.
+# lciext:hasFlowPropertyFactor
+#   label: has flow property factor
+# lciext:hasPublication
+#   label: has publication
+# lciext:hasReferenceFlowProperty
+#   label: has reference flow property
+# lciext:hasSource
+#   label: has source
+# lciext:suppliedBy
+#   label: supplied by
+#   comment: Shortcut: activity A is supplied by activity B if some input exchange of A has B as its default provider. Convenience for path queries.
+# oriont:hasEFCategorisation
+#   label: has elementary flow categorisation
+#   comment: Specifies the categorisation of an elementary flow
+# oriont:hasFlowClassification
+#   label: has flow classification
+#   comment: Specifies the classification of a product, waste, or other flow
+# oriont:hasLocation
+#   label: has location
+#   comment: Specifies the location of an Activity, Agent, Flow or Characterization Factor (CF)
+# oriont:hasObjectType
+#   label: has object type
+#   comment: Specifies the Flow Object consumed or produced
+# oriont:isInputOf
+#   label: is input of
+#   comment: Specifies the Activity that a Flow is an input to
+# oriont:isOutputOf
+#   label: is output of
+#   comment: Specifies the Activity that a Flow is an output of

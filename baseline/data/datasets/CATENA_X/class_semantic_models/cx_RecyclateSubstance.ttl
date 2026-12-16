@@ -1,0 +1,16 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Recyclate substance
+# comment: Details for the other optional substances.
+cx:RecyclateSubstance a owl:Class ;
+    cx:substanceName xsd:string ;
+    cx:substancePercentage xsd:double .
+
+# cx:substanceName
+#   label: name
+#   comment: The name of the product type.
+# cx:substancePercentage
+#   label: Substance Percentage
+#   comment: Substance percentage of the recycled content.

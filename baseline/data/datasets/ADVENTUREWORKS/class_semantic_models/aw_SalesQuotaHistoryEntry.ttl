@@ -1,0 +1,16 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Sales quota history entry
+aw:SalesQuotaHistoryEntry a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasSalesQuota xsd:decimal ;
+    aw:hasSalesPerson aw:BusinessEntity .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasSalesQuota
+#   label: has sales quota
+# aw:hasSalesPerson
+#   label: has sales person

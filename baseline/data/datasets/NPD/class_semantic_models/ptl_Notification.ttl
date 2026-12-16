@@ -1,0 +1,16 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ptl: <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every ptl:Notification is also a: n11:Entity, snap:Continuant
+ptl:Notification a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    ptl:dateMessageRegistered xsd:date ;
+    ptl:dateUpdated xsd:date ;
+    ptl:messageNo xsd:integer ;
+    ptl:messageType xsd:string ;
+    npdv:messageForLicence n11:Entity ;
+    ptl:messageForTUF n11:Entity .

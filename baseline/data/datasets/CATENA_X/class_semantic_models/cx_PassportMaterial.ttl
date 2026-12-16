@@ -1,0 +1,24 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Passport material
+# comment: Information on different materials in the product.
+cx:PassportMaterial a owl:Class ;
+    cx:materialName xsd:string ;
+    cx:materialPercentage xsd:double ;
+    cx:recycled xsd:boolean ;
+    cx:renewable xsd:boolean .
+
+# cx:materialName
+#   label: material name
+#   comment: Name of the material
+# cx:materialPercentage
+#   label: Percentage
+#   comment: Percentage of the material.
+# cx:recycled
+#   label: Recycled
+#   comment: A flag if the material is recovered recyclate content from the product.
+# cx:renewable
+#   label: Renewable
+#   comment: Flag if the material is made of natural resources that can be replenished. Renewable resources are those that can be reproduced by physical, chemical, or mechanical processes. These are the kind of resources that can be regenerated throughout time. Forest wood, for example, can be grown through reforestation.

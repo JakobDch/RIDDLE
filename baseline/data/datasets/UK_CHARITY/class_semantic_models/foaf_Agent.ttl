@@ -1,0 +1,171 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+foaf:Agent a owl:Class ;
+    ccew:activities xsd:string ;
+    ccew:areaOfBenefit xsd:string ;
+    ccew:charitableObjects xsd:string ;
+    ccew:charityType xsd:string ;
+    ccew:cioDissolutionNoticeDate xsd:date ;
+    ccew:cioIsDissolved xsd:boolean ;
+    ccew:claimsGiftAid xsd:boolean ;
+    ccew:companyRegistrationNumber xsd:string ;
+    ccew:dateOfRegistration xsd:date ;
+    ccew:dateOfRemoval xsd:date ;
+    ccew:governingDocument xsd:string ;
+    ccew:holdsLand xsd:boolean ;
+    ccew:isCDForCIF xsd:string ;
+    ccew:isCIO xsd:boolean ;
+    ccew:isInAdministration xsd:boolean ;
+    ccew:isInsolvent xsd:boolean ;
+    ccew:isPreviouslyExcepted xsd:boolean ;
+    ccew:latestFinPeriodEndDate xsd:date ;
+    ccew:latestFinPeriodStartDate xsd:date ;
+    ccew:linkedCharityNumber xsd:integer ;
+    ccew:organisationNumber xsd:integer ;
+    ccew:previousName xsd:string ;
+    ccew:registeredCharityNumber xsd:string ;
+    ccew:registrationStatus xsd:string ;
+    ccew:regulatorWebsite xsd:string ;
+    ccew:reportingStatus xsd:string ;
+    ccew:workingName xsd:string ;
+    dct:modified xsd:date ;
+    org:identifier xsd:integer, xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:integer, xsd:string ;
+    ccew:gleifRegistryId gleif-L1:BusinessRegistryIdentifier ;
+    ccew:hasAnnualReturn ccew:AnnualReturn ;
+    ccew:hasPolicy skos:Concept ;
+    ccew:hasRegisterEvent prov:Activity ;
+    ccew:latestExpenditure fibo-fnd-acc-cur:MonetaryAmount ;
+    ccew:latestIncome fibo-fnd-oac-own:Income ;
+    ccew:operatesIn skos:Concept ;
+    ccew:otherRegulator foaf:Agent ;
+    org:classification skos:Concept ;
+    org:hasPrimarySite org:Site ;
+    org:hasRegisteredSite org:Site ;
+    org:hasSite org:Site ;
+    org:hasSubOrganization foaf:Agent ;
+    org:subOrganizationOf foaf:Agent ;
+    org:transitiveSubOrganizationOf foaf:Agent .
+
+# ccew:activities
+#   label: activities
+#   comment: Free-text description of what the charity does, as filed.
+# ccew:areaOfBenefit
+#   label: area of benefit
+#   comment: The area of benefit stated in the governing document.
+# ccew:charitableObjects
+#   label: charitable objects
+#   comment: The charity's objects (purposes) as set out in its governing document.
+# ccew:charityType
+#   label: charity type
+# ccew:cioDissolutionNoticeDate
+#   label: date of the CIO dissolution notice
+#   comment: Date on which notice of the dissolution of a charitable incorporated organisation was given.
+# ccew:cioIsDissolved
+#   label: CIO is dissolved
+# ccew:claimsGiftAid
+#   label: claims gift aid
+# ccew:companyRegistrationNumber
+#   label: company registration number
+#   comment: Companies House number for charitable companies. Corresponds to GLEIF Registration Authority RA000585.
+# ccew:dateOfRegistration
+#   label: date of registration
+# ccew:dateOfRemoval
+#   label: date of removal
+# ccew:governingDocument
+#   label: governing document
+#   comment: Description of the charity's governing document (type, date, amendments).
+# ccew:holdsLand
+#   label: holds land
+# ccew:isCDForCIF
+#   label: is a common deposit or common investment fund
+# ccew:isCIO
+#   label: is a charitable incorporated organisation
+# ccew:isInAdministration
+#   label: is in administration
+# ccew:isInsolvent
+#   label: is insolvent
+# ccew:isPreviouslyExcepted
+#   label: was previously excepted
+# ccew:latestFinPeriodEndDate
+#   label: end of the latest financial period
+#   comment: End of the financial period to which the latest reported income and expenditure of the charity refer.
+# ccew:latestFinPeriodStartDate
+#   label: start of the latest financial period
+#   comment: Start of the financial period to which the latest reported income and expenditure of the charity refer.
+# ccew:linkedCharityNumber
+#   label: linked charity number
+# ccew:organisationNumber
+#   label: organisation number
+# ccew:previousName
+#   label: previous name
+#   comment: A name the charity was registered under before.
+# ccew:registeredCharityNumber
+#   label: registered charity number
+#   comment: The Charity Commission registration number. This is the value registered under GLEIF Registration Authority RA000589; see ccew:gleifRegistryId.
+# ccew:registrationStatus
+#   label: registration status
+#   comment: 'Registered' or 'Removed'.
+# ccew:regulatorWebsite
+#   label: regulator website
+# ccew:reportingStatus
+#   label: reporting status
+# ccew:workingName
+#   label: working name
+#   comment: A name the charity works under besides its registered name.
+# org:identifier
+#   label: identifier
+#   comment: Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.
+# ccew:gleifRegistryId
+#   label: GLEIF business registry identifier
+#   comment: The charity's identifier in a business registry: the registration authority and the entity's number there.
+# ccew:hasAnnualReturn
+#   label: has annual return
+# ccew:hasPolicy
+#   label: has policy
+#   comment: A written policy the charity reports having.
+# ccew:hasRegisterEvent
+#   label: has register event
+# ccew:latestExpenditure
+#   label: latest reported expenditure
+# ccew:latestIncome
+#   label: latest reported income
+# ccew:operatesIn
+#   label: operates in
+#   comment: Declared area of operation, which is NOT the registered office location (org:hasSite).
+# ccew:otherRegulator
+#   label: other regulator
+#   comment: A regulator besides the Charity Commission to which the charity is subject.
+# org:classification
+#   label: classification
+#   comment: Indicates a classification for this Organization within some classification scheme. Extension vocabularies may wish to specialize this property to have a range corresponding to a specific `skos:ConceptScheme`. This property is under discussion and may be revised or removed - in many cases organizations are best categorized by defining a sub-class hierarchy in an extension vocabulary.
+# org:hasPrimarySite
+#   label: primary Site
+#   comment: Indicates a primary site for the Organization, this is the default means by which an Organization can be contacted and is not necessarily the formal headquarters.
+# org:hasRegisteredSite
+#   label: registered Site
+#   comment: Indicates the legally registered site for the organization, in many legal jurisdictions there is a requirement that FormalOrganizations such as Companies or Charities have such a primary designed site.
+# org:hasSite
+#   label: has site
+#   comment: Indicates a site at which the Organization has some presence even if only indirect (e.g. virtual office or a professional service which is acting as the registered address for a company). Inverse of `org:siteOf`.
+# org:hasSubOrganization
+#   label: has SubOrganization
+#   comment: Represents hierarchical containment of Organizations or Organizational Units; indicates an organization which is a sub-part or child of this organization. Inverse of `org:subOrganizationOf`.
+# org:subOrganizationOf
+#   label: subOrganization of
+#   comment: Represents hierarchical containment of Organizations or OrganizationalUnits; indicates an Organization which contains this Organization. Inverse of `org:hasSubOrganization`.
+# org:transitiveSubOrganizationOf
+#   label: transitive sub-organization
+#   comment: The transitive closure of subOrganizationOf, giving a representation of all organizations that contain this one. Note that technically this is a super property of the transitive closure so it could contain additional assertions but such usage is discouraged.

@@ -1,0 +1,21 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: OrganizationalUnit
+# comment: An Organization such as a University Support Unit which is part of some larger FormalOrganization and only has full recognition within the context of that FormalOrganization, it is not a Legal Entity in its own right. Units can be large and complex containing other Units and even FormalOrganizations. Alternative names: _OU_ _Unit_ _Department_
+# every org:OrganizationalUnit is also a: foaf:Agent, foaf:Organization, org:Organization
+org:OrganizationalUnit a owl:Class ;
+    aw:hasGroupName xsd:string ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string .
+
+# aw:hasGroupName
+#   label: has group name
+#   comment: The group a department belongs to.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name

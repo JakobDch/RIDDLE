@@ -1,0 +1,42 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix ocdsx: <https://standard.open-contracting.org/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Transaction
+# comment: A payment made under a contract.
+ocdsx:Transaction a owl:Class ;
+    ocdsx:hasFinancialCode xsd:string ;
+    ocdsx:hasPaymentRequestDate xsd:dateTime ;
+    ocdsx:hasSourceSystem xsd:string ;
+    ocdsx:hasTransactionDate xsd:dateTime ;
+    ocdsx:hasTransactionId xsd:string ;
+    ocdsx:hasPayee org:Organization ;
+    ocdsx:hasPayer org:Organization ;
+    ocdsx:hasTransactionValue epo:MaskableObject .
+
+# ocdsx:hasFinancialCode
+#   label: has financial code
+#   comment: Budget code under which the payment is booked.
+# ocdsx:hasPaymentRequestDate
+#   label: has payment request date
+#   comment: Date on which the payment was requested.
+# ocdsx:hasSourceSystem
+#   label: has source system
+#   comment: Information system that recorded the payment.
+# ocdsx:hasTransactionDate
+#   label: has transaction date
+#   comment: Date of the payment.
+# ocdsx:hasTransactionId
+#   label: has transaction id
+#   comment: Identifier of the payment.
+# ocdsx:hasPayee
+#   label: has payee
+#   comment: Party that received the payment.
+# ocdsx:hasPayer
+#   label: has payer
+#   comment: Party that made the payment.
+# ocdsx:hasTransactionValue
+#   label: has transaction value
+#   comment: Amount paid.

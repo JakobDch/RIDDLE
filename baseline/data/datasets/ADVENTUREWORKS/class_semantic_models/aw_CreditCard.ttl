@@ -1,0 +1,22 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Credit card
+aw:CreditCard a owl:Class ;
+    aw:hasCardNumber xsd:string ;
+    aw:hasCardType xsd:string ;
+    aw:hasExpMonth xsd:integer ;
+    aw:hasExpYear xsd:integer ;
+    aw:hasModifiedDate xsd:dateTime .
+
+# aw:hasCardNumber
+#   label: has card number
+# aw:hasCardType
+#   label: has card type
+# aw:hasExpMonth
+#   label: has expiration month
+# aw:hasExpYear
+#   label: has expiration year
+# aw:hasModifiedDate
+#   label: has modified date

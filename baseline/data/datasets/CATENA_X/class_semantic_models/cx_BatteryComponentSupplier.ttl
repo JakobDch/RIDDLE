@@ -1,0 +1,57 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Battery component supplier
+# comment: Contact details of the suppliers of replacement parts / spare parts is describing a regulatory requirement. Available fields should be like: Name - Street - Number - ZIP Code - City - State - Country - Phone - Fax - Email - Website
+cx:BatteryComponentSupplier a owl:Class ;
+    cx:componentsSupplierName xsd:string ;
+    cx:contactEmail xsd:string ;
+    cx:contactFaxNumber xsd:string ;
+    cx:contactPhoneNumber xsd:string ;
+    cx:contactWebsite xsd:string ;
+    cx:localityTechnicalKey xsd:string ;
+    cx:localityValue xsd:string ;
+    cx:postCodeTechnicalKey xsd:string ;
+    cx:postCodeValue xsd:string ;
+    cx:postalDeliveryPointTechnicalKey xsd:string ;
+    cx:postalDeliveryPointValue xsd:string ;
+    cx:premiseTechnicalKey xsd:string ;
+    cx:premiseValue xsd:string ;
+    cx:thoroughfareNumber xsd:string ;
+    cx:thoroughfareTechnicalKey xsd:string ;
+    cx:thoroughfareValue xsd:string .
+
+# cx:componentsSupplierName
+#   label: components supplier name
+#   comment: Name of the components supplier
+# cx:contactEmail
+#   label: contact email
+# cx:contactFaxNumber
+#   label: contact fax number
+# cx:contactPhoneNumber
+#   label: contact phone number
+# cx:contactWebsite
+#   label: contact website
+# cx:localityTechnicalKey
+#   label: locality technical key
+# cx:localityValue
+#   label: locality value
+# cx:postCodeTechnicalKey
+#   label: post code technical key
+# cx:postCodeValue
+#   label: post code value
+# cx:postalDeliveryPointTechnicalKey
+#   label: postal delivery point technical key
+# cx:postalDeliveryPointValue
+#   label: postal delivery point value
+# cx:premiseTechnicalKey
+#   label: premise technical key
+# cx:premiseValue
+#   label: premise value
+# cx:thoroughfareNumber
+#   label: thoroughfare number
+# cx:thoroughfareTechnicalKey
+#   label: thoroughfare technical key
+# cx:thoroughfareValue
+#   label: thoroughfare value

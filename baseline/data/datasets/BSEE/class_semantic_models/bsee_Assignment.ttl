@@ -1,0 +1,46 @@
+@prefix bsee: <https://www.data.bsee.gov/ontology/ocs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: lease assignment
+# comment: Transfer of a lease (assignor -> assignee).
+bsee:Assignment a owl:Class ;
+    bsee:approvalDate xsd:date ;
+    bsee:areaCode xsd:string ;
+    bsee:assignee xsd:string ;
+    bsee:assignmentType xsd:string ;
+    bsee:assignor xsd:string ;
+    bsee:blockNumber xsd:string ;
+    bsee:receivedDate xsd:date ;
+    bsee:returnRemark xsd:string ;
+    bsee:returnedDate xsd:date ;
+    rdfs:label xsd:string ;
+    bsee:onLease bsee:Lease .
+
+# bsee:approvalDate
+#   label: approval date
+#   comment: Date on which the regulator approved the application, assignment or permit.
+# bsee:areaCode
+#   label: OCS area code
+# bsee:assignee
+#   label: assignee name
+# bsee:assignmentType
+#   label: assignment type
+#   comment: Code for the kind of interest transferred, e.g. RT = record title, OR = operating rights.
+# bsee:assignor
+#   label: assignor name
+# bsee:blockNumber
+#   label: OCS block number
+# bsee:receivedDate
+#   label: date received
+#   comment: Date on which the regulator received the assignment application.
+# bsee:returnRemark
+#   label: return remark
+#   comment: Explanation given when the assignment application was returned.
+# bsee:returnedDate
+#   label: date returned
+#   comment: Date on which the assignment application was returned to the applicant.
+# bsee:onLease
+#   label: on lease
+#   comment: Occurs on borehole, lease block, production, incident, completion, drilling permit and decommissioning records, so no single rdfs:domain applies.

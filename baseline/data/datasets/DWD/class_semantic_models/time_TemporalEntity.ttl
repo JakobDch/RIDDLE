@@ -1,0 +1,24 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Temporal entity
+# comment: A temporal interval or instant.
+time:TemporalEntity a owl:Class ;
+    time:inXSDDate xsd:date ;
+    time:hasBeginning time:TemporalEntity ;
+    time:hasEnd time:TemporalEntity ;
+    time:hasTime time:TemporalEntity .
+
+# time:inXSDDate
+#   label: in XSD date
+#   comment: Position of an instant, expressed using xsd:date
+# time:hasBeginning
+#   label: has beginning
+#   comment: Beginning of a temporal entity
+# time:hasEnd
+#   label: has end
+#   comment: End of a temporal entity.
+# time:hasTime
+#   label: has time
+#   comment: Supports the association of a temporal entity (instant or interval) to any thing

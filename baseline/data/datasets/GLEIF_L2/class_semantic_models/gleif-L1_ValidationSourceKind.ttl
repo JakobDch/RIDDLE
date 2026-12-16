@@ -1,0 +1,4 @@
+@prefix gleif-L1: <https://www.gleif.org/ontology/L1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+gleif-L1:ValidationSourceKind a owl:Class .

@@ -1,0 +1,17 @@
+@prefix gts-30: <http://resource.geosciml.org/ontology/timescale/gts-30#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:LithostratigraphicUnit is also a: n11:Entity, snap:Continuant, snap:IndependentContinuant, snap:Site
+npdv:LithostratigraphicUnit a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:name xsd:string ;
+    npdv:stratigraphicLevel xsd:string ;
+    npdv:geochronologicEra gts-30:GeochronologicEra, skos:Concept ;
+    npdv:stratigraphicParent n11:Entity .

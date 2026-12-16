@@ -1,0 +1,19 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Shipping method
+aw:ShipMethod a owl:Class ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string ;
+    aw:hasShipBase xsd:decimal ;
+    aw:hasShipRate xsd:decimal .
+
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name
+# aw:hasShipBase
+#   label: has minimum shipping charge
+# aw:hasShipRate
+#   label: has shipping charge per pound

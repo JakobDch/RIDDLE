@@ -1,0 +1,36 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Recycling material component
+# comment: Components the material consists of
+cx:RecyclingMaterialComponent a owl:Class ;
+    cx:aggregateState xsd:string ;
+    cx:componentWeight xsd:string ;
+    cx:materialAbbreviation xsd:string ;
+    cx:materialClass xsd:string ;
+    cx:materialName xsd:string ;
+    cx:quantityUnit xsd:string ;
+    cx:quantityValue xsd:double ;
+    cx:recycledContent xsd:double .
+
+# cx:aggregateState
+#   label: aggregate state
+# cx:componentWeight
+#   label: weight
+#   comment: Weight of the item is describing a regulatory requirement.
+# cx:materialAbbreviation
+#   label: material abbreviation
+# cx:materialClass
+#   label: material class
+# cx:materialName
+#   label: material name
+#   comment: Name of the material
+# cx:quantityUnit
+#   label: quantity unit
+#   comment: unit:piece, unit:kilogram, … (SAMM unit namespace).
+# cx:quantityValue
+#   label: quantity value
+# cx:recycledContent
+#   label: recycled content
+#   comment: Indicates if the material was is recycled. Percentage of how much of the material was recycled. This can be an aggregation regarding the materials below.

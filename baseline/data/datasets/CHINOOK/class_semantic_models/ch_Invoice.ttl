@@ -1,0 +1,32 @@
+@prefix ch: <https://chinook.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Invoice
+# comment: A billed sale to a customer, with its own billing address.
+ch:Invoice a owl:Class ;
+    ch:hasAddress xsd:string ;
+    ch:hasCity xsd:string ;
+    ch:hasCountry xsd:string ;
+    ch:hasInvoiceDate xsd:dateTime ;
+    ch:hasPostalCode xsd:string ;
+    ch:hasState xsd:string ;
+    ch:hasTotal xsd:decimal ;
+    ch:hasCustomer ch:Customer .
+
+# ch:hasAddress
+#   label: has address
+# ch:hasCity
+#   label: has city
+# ch:hasCountry
+#   label: has country
+# ch:hasInvoiceDate
+#   label: has invoice date
+# ch:hasPostalCode
+#   label: has postal code
+# ch:hasState
+#   label: has state
+# ch:hasTotal
+#   label: has total
+# ch:hasCustomer
+#   label: has customer

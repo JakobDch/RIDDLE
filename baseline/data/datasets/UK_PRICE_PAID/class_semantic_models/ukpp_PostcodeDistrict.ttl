@@ -1,0 +1,36 @@
+@prefix locn: <http://www.w3.org/ns/locn#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix ukpp: <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: postcode district (outward code)
+# comment: The outward part of a UK postcode, e.g. 'PL6', averaging around 1,180 postcodes per district. The full postcode unit is not stored, and since postcode districts do not respect administrative boundaries, the mapping to LAD/ITL/NUTS is a best fit whose quality is given by ukpp:ladShare.
+ukpp:PostcodeDistrict a owl:Class ;
+    locn:postCode xsd:string ;
+    rdfs:label xsd:string ;
+    ukpp:itl3Code xsd:string ;
+    ukpp:ladShare xsd:decimal ;
+    ukpp:outwardCode xsd:string ;
+    realign:nutsRegion rdfs:Resource ;
+    ukpp:inLocalAuthority ukpp:LocalAuthorityDistrict ;
+    ukpp:nuts3BestEffort rdfs:Resource .
+
+# ukpp:itl3Code
+#   label: ITL level 3 code
+#   comment: The UK-internal successor to the NUTS3 codes (TLK41 instead of UKK41); the prefix mapping TL to UK is syntactically 1:1, but the underlying geography was redrawn after Brexit (see ukpp:nuts3BestEffort).
+# ukpp:ladShare
+#   label: share of postcodes in the assigned local authority
+#   comment: Quality measure of the best-fit mapping: 1.0 means the district lies entirely within one LAD, while a value below 1.0 means it spans several, making the regional assignment correspondingly imprecise.
+# ukpp:outwardCode
+#   label: outward code
+#   comment: The outward code only (e.g. 'PL6'); the full postcode is Royal Mail/Ordnance Survey licensed and is not stored.
+# realign:nutsRegion
+#   label: NUTS region
+#   comment: The NUTS region as a concept IRI of the EU Vocabularies (http://data.europa.eu/nuts/code/...). For France derived from the departement, which corresponds 1:1 to a NUTS 3 region; NUTS 3 and NUTS 1 both carry this property. For England and Wales derived from the postcode district through local authority district and ITL 1 to NUTS 1 on a best-fit basis, since postcode districts do not follow administrative boundaries (ukpp:ladShare quantifies the fit); the finer level is given by ukpp:nuts3BestEffort. UK NUTS codes are marked as deprecated in the EU vocabulary, but the IRIs still exist and carry labels.
+# ukpp:inLocalAuthority
+#   label: in local authority district
+# ukpp:nuts3BestEffort
+#   label: NUTS-3 region (best effort)
+#   comment: The NUTS3 IRI mirrored from the ITL3 code. Measured against the GISCO NUTS 2021 list, only 122 of 182 ITL3 codes (67.0 percent) map to an existing NUTS3 concept, while at ITL1/NUTS1 it is 12 of 12 (100 percent); only the NUTS1 level therefore carries realign:nutsRegion. No rdfs:range is declared, since the target vocabulary supplies its own instances.

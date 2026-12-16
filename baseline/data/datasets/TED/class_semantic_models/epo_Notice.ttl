@@ -1,0 +1,67 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Document published by the Buyer about market opportunities and results.
+epo:Notice a owl:Class ;
+    epox:hasFormType xsd:string ;
+    epox:hasIssueDate xsd:date ;
+    epox:hasLegalBasisCelex xsd:string ;
+    epox:hasNoticeLanguage xsd:string ;
+    epox:hasNoticeLocalId xsd:string ;
+    epox:hasNoticeTypeCode xsd:string ;
+    epox:hasNoticeTypeName xsd:string ;
+    epox:hasProcedureIdentifier xsd:string ;
+    epox:hasProcedureTitle xsd:string ;
+    epox:hasProcedureTypeCode xsd:string ;
+    epox:hasSourceFile xsd:string ;
+    rdfs:label xsd:string ;
+    epo:hasLegalBasis rdfs:Resource ;
+    epo:hasTotalValue epo:MaskableObject ;
+    epo:refersToProcedure epo:MaskableObject, epo:ProcurementElement ;
+    epox:hasBuyerOrganisation org:Organization .
+
+# epox:hasFormType
+#   label: has form type
+#   comment: eForms form type of the notice (BT-03): planning | competition | result | dir-awa-pre | cont-modif | consultation.
+# epox:hasIssueDate
+#   label: has issue date
+# epox:hasLegalBasisCelex
+#   label: has legal basis CELEX
+#   comment: The legal basis of the notice exactly as published in BT-01 (cbc:RegulatoryDomain): a CELEX number such as "32014L0024", or the token "other". The act itself is given by epo:hasLegalBasis.
+# epox:hasNoticeLanguage
+#   label: has notice language
+#   comment: Three-letter code of the language the notice was submitted in (cbc:NoticeLanguageCode, e.g. POL, FRA).
+# epox:hasNoticeLocalId
+#   label: has notice-local id
+#   comment: Identifier valid only within one notice (ORG-0001, LOT-0001, TEN-0001, RES-0001, CON-0001). The same identifier in another notice denotes a different resource.
+# epox:hasNoticeTypeCode
+#   label: has notice type code
+#   comment: eForms notice type (BT-02), e.g. cn-standard (contract notice), can-standard (contract award notice), pin-only (prior information notice), can-modif (contract modification).
+# epox:hasNoticeTypeName
+#   label: has notice type name
+#   comment: Document type of the notice: ContractNotice | ContractAwardNotice | PriorInformationNotice
+# epox:hasProcedureIdentifier
+#   label: has procedure identifier
+#   comment: Identifier of the procurement procedure (cbc:ContractFolderID, BT-04). All notices published for the same procedure carry the same identifier.
+# epox:hasProcedureTitle
+#   label: has procedure title
+#   comment: Title of the procedure as given in the notice (BT-21 at procedure level).
+# epox:hasProcedureTypeCode
+#   label: has procedure type code
+#   comment: Type of procedure stated in the notice (BT-105): open | restricted | neg-w-call | neg-wo-call | comp-dial | comp-tend | oth-single | oth-mult.
+# epox:hasSourceFile
+#   label: has source file
+#   comment: Original XML filename in the daily package, for traceability.
+# epo:hasLegalBasis
+#   comment: The legal basis under which the procurement procedure takes place. Additional Information: For example European Directives or Regulations, national laws etc. The recommended code list is the example for the legal basis at the European level.
+# epo:hasTotalValue
+#   comment: Relation indicating the overall Monetary Value.
+# epo:refersToProcedure
+#   comment: Reference to a Procedure.
+# epox:hasBuyerOrganisation
+#   label: has buyer organisation
+#   comment: An organisation acting as buyer (contracting authority or entity) in the notice (cac:ContractingParty). Joint procurement notices name several buyers.

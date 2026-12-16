@@ -1,0 +1,18 @@
+@prefix at: <http://publications.europa.eu/ontology/authority/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+at:MappedCode
+    at:affected-table xsd:string ;
+    at:legacy-code xsd:string ;
+    dc:source xsd:string .
+
+# at:affected-table
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# at:legacy-code
+#   comment: Term of the published EU vocabulary files; no machine-readable definition is published at its namespace.
+# dc:source
+#   label: Source
+#   comment: A related resource from which the described resource is derived.
+#   description: The described resource may be derived from the related resource in whole or in part. Recommended best practice is to identify the related resource by means of a string conforming to a formal identification system.

@@ -1,0 +1,17 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+foaf:Agent a owl:Class ;
+    aw:hasGroupName xsd:string ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string .
+
+# aw:hasGroupName
+#   label: has group name
+#   comment: The group a department belongs to.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name

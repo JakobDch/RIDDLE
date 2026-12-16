@@ -1,0 +1,19 @@
+@prefix ecfox: <https://w3id.org/ecfo-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Global warming potential
+# comment: The 100-year GWP of a greenhouse gas as published by a registry. Needed to convert gas-specific factors into CO2 equivalents.
+ecfox:GlobalWarmingPotential a owl:Class ;
+    ecfox:hasGas xsd:string ;
+    ecfox:hasGwpValue xsd:double ;
+    rdfs:label xsd:string ;
+    ecfox:gwpPublishedIn ecfox:Registry .
+
+# ecfox:hasGas
+#   label: has gas
+# ecfox:hasGwpValue
+#   label: has GWP value
+# ecfox:gwpPublishedIn
+#   label: GWP published in

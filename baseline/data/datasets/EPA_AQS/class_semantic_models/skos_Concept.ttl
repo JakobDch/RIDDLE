@@ -1,0 +1,51 @@
+@prefix aqs: <https://www.epa.gov/aqs/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:Concept a owl:Class ;
+    aqs:casNumber xsd:string ;
+    aqs:parameterAbbreviation xsd:string ;
+    aqs:parameterAlternateName xsd:string ;
+    aqs:parameterCode xsd:string ;
+    aqs:parameterName xsd:string ;
+    aqs:roundingRule xsd:string ;
+    aqs:standardUnits xsd:string ;
+    aqs:stillValid xsd:string ;
+    rdfs:label xsd:string ;
+    skos:altLabel xsd:string ;
+    skos:notation xsd:string ;
+    skos:prefLabel xsd:string ;
+    skos:closeMatch rdfs:Resource ;
+    skos:inScheme skos:ConceptScheme ;
+    sosa:isObservedBy ssn:System .
+
+# aqs:casNumber
+#   label: CAS number
+#   comment: CAS Registry Number in dashed format ("10028-15-6" for ozone); absent for non-substance parameters (PM mass, meteorology).
+# aqs:parameterAbbreviation
+#   label: parameter abbreviation
+#   comment: Short chemical notation (O3, NO2, PM10).
+# aqs:parameterAlternateName
+#   label: parameter alternate name
+#   comment: Alternative name of the parameter, e.g. a trade name or common abbreviation (HFC-125).
+# aqs:parameterCode
+#   label: AQS parameter code
+#   comment: Five-digit code, kept as string (leading zeros occur in the full code table). No domain: carried by parameter, monitor and observation.
+# aqs:parameterName
+#   label: parameter name
+# aqs:roundingRule
+#   label: rounding rule
+#   comment: Whether values of the parameter are rounded ('round') or truncated ('truncate') to the reported precision.
+# aqs:standardUnits
+#   label: standard units (as published)
+#   comment: Verbatim source string, e.g. "Parts per million".
+# aqs:stillValid
+#   label: still valid (YES/NO)
+#   comment: Retired parameter codes stay in the code table.
+# sosa:isObservedBy
+#   label: is observed by
+#   comment: Relation between an ObservableProperty and the Sensor able to observe it.

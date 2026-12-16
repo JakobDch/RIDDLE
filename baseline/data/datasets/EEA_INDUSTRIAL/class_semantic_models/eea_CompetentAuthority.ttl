@@ -1,0 +1,26 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: competent authority
+# comment: The national or regional body that inspects an installation.
+eea:CompetentAuthority a owl:Class ;
+    eea:authorityPostalCode xsd:string ;
+    eea:buildingNumber xsd:string ;
+    eea:city xsd:string ;
+    eea:organisationName xsd:string ;
+    eea:streetName xsd:string ;
+    eea:telephoneNumber xsd:string .
+
+# eea:authorityPostalCode
+#   label: postal code of the competent authority
+# eea:buildingNumber
+#   label: building number
+# eea:city
+#   label: city
+# eea:organisationName
+#   label: organisation name
+# eea:streetName
+#   label: street name
+# eea:telephoneNumber
+#   label: telephone number

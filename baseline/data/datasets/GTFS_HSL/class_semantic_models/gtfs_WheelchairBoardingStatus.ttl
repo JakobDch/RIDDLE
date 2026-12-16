@@ -1,0 +1,6 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Wheelchair Boarding Information
+# comment: A class whom's instances indicate how accessible a gtfs:Trip, gtfs:Stop or gtfs:Station is.
+gtfs:WheelchairBoardingStatus a owl:Class .

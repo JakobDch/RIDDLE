@@ -1,0 +1,57 @@
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Thesis
+# comment: A book authored by a student containing a formal presentations of research outputs submitted for examination in completion of a course of study at an institution of higher education, to fulfil the requirements for an academic degree. Also know as a dissertation.
+# every eurio:ThesisDissertation is also a: eurio:ProjectPublication, eurio:Result
+eurio:ThesisDissertation a owl:Class ;
+    eurio:authorList xsd:string ;
+    eurio:doi xsd:anyURI ;
+    eurio:isbn xsd:string ;
+    eurio:issn xsd:string ;
+    eurio:journalNumber xsd:string ;
+    eurio:journalTitle xsd:string ;
+    eurio:publishedYear xsd:nonNegativeInteger ;
+    eurio:publisher xsd:string ;
+    eurio:rcn xsd:nonNegativeInteger ;
+    eurio:title rdf:langString ;
+    rdfs:label rdf:langString ;
+    eurio:isResultOf eurio:Project ;
+    rdfs:seeAlso rdfs:Resource .
+
+# eurio:authorList
+#   label: author list
+#   comment: The list of authors.
+# eurio:doi
+#   label: doi
+#   comment: The digital object identifier of a publication.
+# eurio:isbn
+#   label: isbn
+#   comment: The international standard book number of book publications.
+# eurio:issn
+#   label: issn
+#   comment: The international standard serial number of journal publications.
+# eurio:journalNumber
+#   label: journal number
+#   comment: The journal number of a published result.
+# eurio:journalTitle
+#   label: journal title
+#   comment: The title of the journal of a published result.
+# eurio:publishedYear
+#   label: published year
+#   comment: The year of publication.
+# eurio:publisher
+#   label: publisher
+#   comment: Represents the publishing body of a published result.
+# eurio:rcn
+#   label: rcn
+#   comment: Internal CORDIS identifier used for the identification of the domain entities (e.g., projects, project results, organisations, funding schemes, etc.). Stands for Resource Control Number.
+# eurio:title
+#   label: title
+#   comment: The entity’s (e.g. project, work package, etc.) official name or title.
+# eurio:isResultOf
+#   label: is result of
+#   comment: Relates the results with the Project(s) involved.

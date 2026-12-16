@@ -1,0 +1,18 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every voc:Brand is also a: gs1:Brand, voc2:Brand
+voc:Brand a owl:Class ;
+    gs1:brandName rdf:langString ;
+    rdfs:label xsd:string ;
+    schema1:name rdf:langString .
+
+# gs1:brandName
+#   label: Brand Name
+#   comment: The brand name of the product that appears on the consumer package.

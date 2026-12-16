@@ -1,0 +1,538 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix aqs:   <https://www.epa.gov/aqs/ontology#> .
+@prefix sosa:  <http://www.w3.org/ns/sosa/> .
+@prefix time:  <http://www.w3.org/2006/time#> .
+@prefix geo:   <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix obsx:  <https://benchmark.example.org/ontology/observation-ext#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+# No qudt:/unit: prefix needed: the unit IRI is built via rr:template
+# from a literal prefix + column ("http://qudt.org/vocab/unit/{unit_iri}").
+
+# =============================================================================
+# EPA AQS — R2RML mapping (PostgreSQL `epa_aqs` -> VKG via Ontop)
+# =============================================================================
+# CORE DECISIONS
+#
+#  * SOSA CARRIES THE MODEL. Every entity gets TWO rr:class statements: the
+#    reused SOSA class AND the thin AQS subclass. This way generic SOSA
+#    queries (?s a sosa:Observation) find the dataset without having to
+#    rely on OWL inference (Ontop reasons in OWL 2 QL, but not every
+#    deployment configuration activates the ontology).
+#
+#  * COMPOSITE KEYS STAY COMPOSITE. The IRIs reproduce the
+#    source key:
+#      Site    .../site/{state_code}-{county_code}-{site_number}
+#      Monitor .../monitor/{state}-{county}-{site}-{parameter_code}-{poc}
+#      Obs     .../observation/{state}-{county}-{site}-{param}-{poc}-{ts}
+#    No surrogate in the IRI (obs_id stays purely technical), so that the IRIs
+#    remain stable across reloads.
+#
+#  * TIME. sosa:phenomenonTime is an ObjectProperty and points to a
+#    time:Interval (the measured hour), NOT to a literal. The interval
+#    gets time:hasBeginning/hasEnd -> time:Instant, and the instants carry
+#    time:inXSDDateTimeStamp.
+#    ⚠️ PITFALL: time:inXSDDateTimeStamp has rdfs:range xsd:dateTimeStamp —
+#    this datatype STRICTLY requires a timezone. The PG column is a
+#    zoneless TIMESTAMP, so the "Z" is appended in SQL (column
+#    gmt_stamp of the view) and typed as xsd:dateTimeStamp. A bare
+#    xsd:dateTime would violate the range here.
+#    sosa:resultTime, by contrast, has rdfs:range xsd:dateTime (the ONLY
+#    rdfs:range in all of SOSA) and gets exactly that.
+#
+#  * UNITS as QUDT IRI, derived from the source string. The CASE derivation
+#    sits in an INNER subquery — a CASE alias must NOT be in the same
+#    SELECT as a CROSS JOIN LATERAL that uses it.
+#    There is no LATERAL here, but the separation is kept because
+#    Ontop does not guarantee to resolve alias references within the same
+#    SELECT block anyway.
+#
+#  * rr:datatype is MANDATORY on EVERY literal (Ontop UnknownDatatypeException).
+#  * ⚠️ rr:template + rr:datatype WITHOUT rr:termType makes Ontop abort:
+#      "The term termMapType is rr:IRI. Should be rr:Literal."
+#    Reason: R2RML sets the default term type IRI for rr:template; an
+#    rr:datatype next to it is then contradictory. Where a template is to
+#    produce a LITERAL (composite labels),
+#    rr:termType rr:Literal must be stated EXPLICITLY. For rr:column the
+#    default is Literal, so rr:datatype alone suffices there.
+#  * NO rr:languageColumn (that is RML, not R2RML).
+#  * All column and table names lowercase (PG folds unquoted identifiers).
+#  * Foreign-vocabulary ranges checked against the source TTLs:
+#      sosa:hasSimpleResult  -> NO rdfs:range  => typed literal ok
+#      sosa:resultTime       -> xsd:dateTime
+#      time:inXSDDateTimeStamp -> xsd:dateTimeStamp (zone mandatory, see above)
+#      time:hasBeginning/hasEnd -> time:Instant (IRIs, not literals!)
+#      geo:lat/geo:long      -> NO rdfs:range => xsd:double ok
+# =============================================================================
+
+
+# 1. Parameter -> sosa:ObservableProperty + skos:Concept
+# The EPA has no RDF vocabulary for the parameter codes,
+# so the code list is materialised here from the official CSV.
+<#ParameterMap>
+    rr:logicalTable [ rr:tableName "aqs_parameter" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/parameter/{parameter_code}" ;
+        rr:class aqs:Parameter ;
+        rr:class sosa:ObservableProperty ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterCode ;
+        rr:objectMap [ rr:column "parameter_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterName ;
+        rr:objectMap [ rr:column "parameter_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "parameter_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "parameter_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "parameter_abbreviation" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterAbbreviation ;
+        rr:objectMap [ rr:column "parameter_abbreviation" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:casNumber ;
+        rr:objectMap [ rr:column "cas_number" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:standardUnits ;
+        rr:objectMap [ rr:column "standard_units" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:stillValid ;
+        rr:objectMap [ rr:column "still_valid" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:constant <https://www.epa.gov/aqs/parameter> ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterAlternateName ;
+        rr:objectMap [ rr:column "parameter_alternate_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate skos:altLabel ;
+        rr:objectMap [ rr:column "parameter_alternate_name" ; rr:datatype xsd:string ] ] .
+
+# Rounding rule of the parameter (source code R/T made readable)
+# CASE in an inner subquery (Ontop alias rule).
+<#ParameterRoundingMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT parameter_code, rounding FROM (
+            SELECT parameter_code,
+                   CASE round_or_truncate WHEN 'R' THEN 'round'
+                                          WHEN 'T' THEN 'truncate' END AS rounding
+            FROM aqs_parameter
+        ) t WHERE rounding IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.epa.gov/aqs/parameter/{parameter_code}" ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:roundingRule ;
+        rr:objectMap [ rr:column "rounding" ; rr:datatype xsd:string ] ] .
+
+# 2. The EU <-> US bridge: skos:closeMatch to the Eionet concepts
+# The object is an IRI in exactly the code list that `eea_airquality` uses
+# (dd.eionet.europa.eu/vocabulary/aq/pollutant/N). closeMatch rather than exactMatch,
+# because the EPA distinguishes measurement conditions that Eionet does not know
+# (e.g. PM2.5 "Local Conditions" vs. "STP").
+#
+# Pitfall (actually occurred): The complete IRI is stored in full in the
+#    column eionet_uri. It must therefore not be inserted via rr:template
+#    — R2RML percent-escapes every template placeholder and appends the
+#    result to the Ontop base IRI. Thus
+#      http://dd.eionet.europa.eu/vocabulary/aq/pollutant/7
+#    became
+#      http://example.com/base/http%3A%2F%2Fdd.eionet...%2F7
+#    and the bridge pointed nowhere (check 20 returned 0 instead of 24).
+#    The correct way is rr:column + rr:termType rr:IRI: with termType IRI,
+#    column values are taken unchanged as absolute IRIs.
+<#ParameterEionetBridgeMap>
+    rr:logicalTable [ rr:tableName "aqs_param_eionet" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/parameter/{parameter_code}" ;
+        rr:termType rr:IRI
+    ] ;
+    rr:predicateObjectMap [ rr:predicate skos:closeMatch ;
+        rr:objectMap [ rr:column "eionet_uri" ; rr:termType rr:IRI ] ] .
+
+# 3. Site -> sosa:Platform
+<#SiteMap>
+    rr:logicalTable [ rr:tableName "aqs_site" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/site/{state_code}-{county_code}-{site_number}" ;
+        rr:class aqs:MonitoringSite ;
+        rr:class sosa:Platform
+    ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:stateCode ;
+        rr:objectMap [ rr:column "state_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:countyCode ;
+        rr:objectMap [ rr:column "county_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:siteNumber ;
+        rr:objectMap [ rr:column "site_number" ; rr:datatype xsd:string ] ] ;
+    # Geo reused via W3C WGS84 (no own coordinate properties)
+    rr:predicateObjectMap [ rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:geodeticDatum ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:elevation ;
+        rr:objectMap [ rr:column "elevation" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:landUse ;
+        rr:objectMap [ rr:column "land_use" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:locationSetting ;
+        rr:objectMap [ rr:column "location_setting" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:siteEstablishedDate ;
+        rr:objectMap [ rr:column "site_established_date" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:siteClosedDate ;
+        rr:objectMap [ rr:column "site_closed_date" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:gmtOffset ;
+        rr:objectMap [ rr:column "gmt_offset" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:localSiteName ;
+        rr:objectMap [ rr:column "local_site_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "local_site_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:address ;
+        rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:zipCode ;
+        rr:objectMap [ rr:column "zip_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:stateName ;
+        rr:objectMap [ rr:column "state_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:countyName ;
+        rr:objectMap [ rr:column "county_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:cityName ;
+        rr:objectMap [ rr:column "city_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:cbsaName ;
+        rr:objectMap [ rr:column "cbsa_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:tribeName ;
+        rr:objectMap [ rr:column "tribe_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:extractionDate ;
+        rr:objectMap [ rr:column "extraction_date" ; rr:datatype xsd:date ] ] ;
+    # Owning agency as IRI (name-derived — AQS carries no agency ID)
+    rr:predicateObjectMap [ rr:predicate aqs:owningAgency ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/agency/{owning_agency}" ;
+                       rr:termType rr:IRI ] ] ;
+    # meteorological site used for this site (source "Met Site ...")
+    rr:predicateObjectMap [ rr:predicate aqs:metSiteType ;
+        rr:objectMap [ rr:column "met_site_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:metSiteDistance ;
+        rr:objectMap [ rr:column "met_site_distance" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:metSiteDirection ;
+        rr:objectMap [ rr:column "met_site_direction" ; rr:datatype xsd:string ] ] .
+
+# Link to the meteorological site when it is itself an AQS site (all 437
+# references resolve to aqs_site).
+<#MetSiteLinkMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT state_code, county_code, site_number,
+               met_site_state_code, met_site_county_code, met_site_site_number
+        FROM aqs_site
+        WHERE met_site_state_code IS NOT NULL AND met_site_county_code IS NOT NULL
+          AND met_site_site_number IS NOT NULL
+    """ ] ;
+    rr:subjectMap [ rr:template "https://www.epa.gov/aqs/site/{state_code}-{county_code}-{site_number}" ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:meteorologicalSite ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/site/{met_site_state_code}-{met_site_county_code}-{met_site_site_number}" ;
+                       rr:termType rr:IRI ] ] .
+
+# 3b. Feature of interest: the ambient air at the site
+# One instance per site (not per monitor): several monitors at one site
+# sample the same air. Without these instances sosa:hasFeatureOfInterest
+# would dangle and generic SOSA queries would return nothing.
+<#AmbientAirMap>
+    rr:logicalTable [ rr:tableName "aqs_site" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/air/{state_code}-{county_code}-{site_number}" ;
+        rr:class aqs:AmbientAir ;
+        rr:class sosa:FeatureOfInterest
+    ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "Ambient air at AQS site {state_code}-{county_code}-{site_number}" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ] ] .
+
+# 4. Monitor -> sosa:Sensor
+<#MonitorMap>
+    rr:logicalTable [ rr:tableName "aqs_monitor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/monitor/{state_code}-{county_code}-{site_number}-{parameter_code}-{poc}" ;
+        rr:class aqs:Monitor ;
+        rr:class sosa:Sensor
+    ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:stateCode ;
+        rr:objectMap [ rr:column "state_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:countyCode ;
+        rr:objectMap [ rr:column "county_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:siteNumber ;
+        rr:objectMap [ rr:column "site_number" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterCode ;
+        rr:objectMap [ rr:column "parameter_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterName ;
+        rr:objectMap [ rr:column "parameter_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:poc ;
+        rr:objectMap [ rr:column "poc" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate geo:lat ;
+        rr:objectMap [ rr:column "latitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate geo:long ;
+        rr:objectMap [ rr:column "longitude" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:geodeticDatum ;
+        rr:objectMap [ rr:column "datum" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:firstYearOfData ;
+        rr:objectMap [ rr:column "first_year_of_data" ; rr:datatype xsd:integer ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:lastSampleDate ;
+        rr:objectMap [ rr:column "last_sample_date" ; rr:datatype xsd:date ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:monitorType ;
+        rr:objectMap [ rr:column "monitor_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:networks ;
+        rr:objectMap [ rr:column "networks" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:reportingAgency ;
+        rr:objectMap [ rr:column "reporting_agency" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:pqao ;
+        rr:objectMap [ rr:column "pqao" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:collectingAgency ;
+        rr:objectMap [ rr:column "collecting_agency" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:exclusions ;
+        rr:objectMap [ rr:column "exclusions" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:monitoringObjective ;
+        rr:objectMap [ rr:column "monitoring_objective" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:lastMethodCode ;
+        rr:objectMap [ rr:column "last_method_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:lastMethodName ;
+        rr:objectMap [ rr:column "last_method" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:measurementScale ;
+        rr:objectMap [ rr:column "measurement_scale" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:naaqsPrimaryMonitor ;
+        rr:objectMap [ rr:column "naaqs_primary_monitor" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:qaPrimaryMonitor ;
+        rr:objectMap [ rr:column "qa_primary_monitor" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:cbsaName ;
+        rr:objectMap [ rr:column "cbsa_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:stateName ;
+        rr:objectMap [ rr:column "state_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:countyName ;
+        rr:objectMap [ rr:column "county_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:template "{parameter_name} monitor at {state_code}-{county_code}-{site_number} (POC {poc})" ;
+                       rr:termType rr:Literal ; rr:datatype xsd:string ] ] ;
+    # Monitor -> site (SOSA reused + own subproperty)
+    rr:predicateObjectMap [ rr:predicate sosa:isHostedBy ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/site/{state_code}-{county_code}-{site_number}" ;
+                       rr:termType rr:IRI ] ] ;
+    # Monitor -> observed quantity
+    rr:predicateObjectMap [ rr:predicate sosa:observes ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/parameter/{parameter_code}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:measuresParameter ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/parameter/{parameter_code}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:measurementScaleDefinition ;
+        rr:objectMap [ rr:column "measurement_scale_def" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:extractionDate ;
+        rr:objectMap [ rr:column "extraction_date" ; rr:datatype xsd:date ] ] .
+# Deliberately unmapped monitor columns: local_site_name, address, city_name,
+# tribe_name (identical to the site row for all monitors, reachable via
+# sosa:isHostedBy).
+
+# Reverse direction site -> monitor (sosa:hosts)
+# Separate TriplesMap so that the subject is the site.
+<#SiteHostsMonitorMap>
+    rr:logicalTable [ rr:tableName "aqs_monitor" ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/site/{state_code}-{county_code}-{site_number}" ;
+        rr:termType rr:IRI
+    ] ;
+    rr:predicateObjectMap [ rr:predicate sosa:hosts ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/monitor/{state_code}-{county_code}-{site_number}-{parameter_code}-{poc}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:hasMonitor ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/monitor/{state_code}-{county_code}-{site_number}-{parameter_code}-{poc}" ;
+                       rr:termType rr:IRI ] ] .
+
+# 5. Observation -> sosa:Observation
+# The logical table is a view because three things have to be prepared
+# in SQL:
+#   (a) unit_iri   — CASE over the unit string -> QUDT IRI suffix
+#   (b) gmt_stamp  — timestamp with "Z" (xsd:dateTimeStamp requires a zone)
+#   (c) ts_key     — compact time key for the IRI (no special characters)
+# (a) sits in an INNER subquery: a CASE alias must not be reused in the same
+# SELECT block, which Ontop relies on.
+<#ObservationMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT
+            state_code, county_code, site_num, parameter_code, poc,
+            parameter_name, sample_measurement, units_of_measure,
+            mdl, uncertainty, qualifier,
+            method_type, method_code, method_name,
+            state_name, county_name, date_of_last_change,
+            datetime_local, datetime_gmt, datetime_gmt_end,
+            unit_iri,
+            ts_key,
+            to_char(datetime_gmt,     'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS gmt_stamp,
+            to_char(datetime_gmt_end, 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS gmt_stamp_end,
+            to_char(datetime_gmt,     'YYYY-MM-DD"T"HH24:MI:SS')    AS gmt_plain,
+            to_char(datetime_local,   'YYYY-MM-DD"T"HH24:MI:SS')    AS local_plain
+        FROM (
+            SELECT
+                h.*,
+                CASE h.units_of_measure
+                    WHEN 'Parts per million' THEN 'PPM'
+                    WHEN 'Parts per billion' THEN 'PPB'
+                    WHEN 'Micrograms/cubic meter (25 C)' THEN 'MicroGM-PER-M3'
+                    WHEN 'Micrograms/cubic meter (LC)'   THEN 'MicroGM-PER-M3'
+                    WHEN 'Milligrams/cubic meter (25 C)' THEN 'MilliGM-PER-M3'
+                END AS unit_iri,
+                to_char(h.datetime_gmt, 'YYYYMMDDHH24MI') AS ts_key
+            FROM aqs_hourly h
+        ) AS s
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/observation/{state_code}-{county_code}-{site_num}-{parameter_code}-{poc}-{ts_key}" ;
+        rr:class aqs:SampleMeasurement ;
+        rr:class sosa:Observation
+    ] ;
+
+    # the measured value: SOSA property and typed AQS subproperty
+    rr:predicateObjectMap [ rr:predicate sosa:hasSimpleResult ;
+        rr:objectMap [ rr:column "sample_measurement" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:sampleMeasurement ;
+        rr:objectMap [ rr:column "sample_measurement" ; rr:datatype xsd:double ] ] ;
+
+    # Unit as QUDT IRI
+    rr:predicateObjectMap [ rr:predicate aqs:unit ;
+        rr:objectMap [ rr:template "http://qudt.org/vocab/unit/{unit_iri}" ;
+                       rr:termType rr:IRI ] ] ;
+    # Raw unit string: reused from the shared module
+    # (sources/_shared/sosa/obs-ext.ttl), no own term.
+    rr:predicateObjectMap [ rr:predicate obsx:unitOfMeasureCode ;
+        rr:objectMap [ rr:column "units_of_measure" ; rr:datatype xsd:string ] ] ;
+
+    # Structure: sensor / quantity / feature of interest
+    rr:predicateObjectMap [ rr:predicate sosa:madeBySensor ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/monitor/{state_code}-{county_code}-{site_num}-{parameter_code}-{poc}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate sosa:observedProperty ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/parameter/{parameter_code}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate sosa:hasFeatureOfInterest ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/air/{state_code}-{county_code}-{site_num}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate sosa:usedProcedure ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/method/{method_code}" ;
+                       rr:termType rr:IRI ] ] ;
+
+    # Time
+    # resultTime: SOSA rdfs:range is xsd:dateTime -> deliver exactly that.
+    rr:predicateObjectMap [ rr:predicate sosa:resultTime ;
+        rr:objectMap [ rr:column "gmt_plain" ; rr:datatype xsd:dateTime ] ] ;
+    # phenomenonTime is an ObjectProperty -> points to the hourly interval.
+    rr:predicateObjectMap [ rr:predicate sosa:phenomenonTime ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/interval/{ts_key}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:dateTimeGmt ;
+        rr:objectMap [ rr:column "gmt_plain" ; rr:datatype xsd:dateTime ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:dateTimeLocal ;
+        rr:objectMap [ rr:column "local_plain" ; rr:datatype xsd:dateTime ] ] ;
+
+    # Quality / method
+    rr:predicateObjectMap [ rr:predicate aqs:mdl ;
+        rr:objectMap [ rr:column "mdl" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:uncertainty ;
+        rr:objectMap [ rr:column "uncertainty" ; rr:datatype xsd:double ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:qualifier ;
+        rr:objectMap [ rr:column "qualifier" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:methodType ;
+        rr:objectMap [ rr:column "method_type" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:methodCode ;
+        rr:objectMap [ rr:column "method_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:methodName ;
+        rr:objectMap [ rr:column "method_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:dateOfLastChange ;
+        rr:objectMap [ rr:column "date_of_last_change" ; rr:datatype xsd:date ] ] ;
+
+    # Administrative keys directly on the observation
+    # (the source denormalises them into every row; this is kept
+    #  so that state filters are possible without a join via the site)
+    rr:predicateObjectMap [ rr:predicate aqs:stateCode ;
+        rr:objectMap [ rr:column "state_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:countyCode ;
+        rr:objectMap [ rr:column "county_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:siteNumber ;
+        rr:objectMap [ rr:column "site_num" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:parameterCode ;
+        rr:objectMap [ rr:column "parameter_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:stateName ;
+        rr:objectMap [ rr:column "state_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:countyName ;
+        rr:objectMap [ rr:column "county_name" ; rr:datatype xsd:string ] ] .
+
+# 6. Time intervals (OWL-Time) — the measured hour made explicit
+# One instance per DISTINCT hourly timestamp (not per observation): all
+# monitors measuring the same GMT hour share the same interval. This turns
+# 12.6 million observations into ~8,760 intervals instead of 12.6 million — that
+# is the correct modelling and saves a massive number of triples.
+<#IntervalMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+            to_char(datetime_gmt, 'YYYYMMDDHH24MI') AS ts_key,
+            to_char(datetime_gmt,     'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS gmt_stamp,
+            to_char(datetime_gmt_end, 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS gmt_stamp_end
+        FROM aqs_hourly
+        WHERE datetime_gmt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/interval/{ts_key}" ;
+        rr:class time:Interval
+    ] ;
+    rr:predicateObjectMap [ rr:predicate time:hasBeginning ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/instant/{ts_key}" ;
+                       rr:termType rr:IRI ] ] ;
+    rr:predicateObjectMap [ rr:predicate time:hasEnd ;
+        rr:objectMap [ rr:template "https://www.epa.gov/aqs/instant-end/{ts_key}" ;
+                       rr:termType rr:IRI ] ] .
+
+# The instants themselves
+# time:inXSDDateTimeStamp requires xsd:dateTimeStamp -> zone is mandatory,
+#    hence the "Z" appended in SQL.
+<#IntervalStartInstantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+            to_char(datetime_gmt, 'YYYYMMDDHH24MI') AS ts_key,
+            to_char(datetime_gmt, 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS gmt_stamp
+        FROM aqs_hourly
+        WHERE datetime_gmt IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/instant/{ts_key}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [ rr:predicate time:inXSDDateTimeStamp ;
+        rr:objectMap [ rr:column "gmt_stamp" ; rr:datatype xsd:dateTimeStamp ] ] .
+
+<#IntervalEndInstantMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT
+            to_char(datetime_gmt,     'YYYYMMDDHH24MI') AS ts_key,
+            to_char(datetime_gmt_end, 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS gmt_stamp_end
+        FROM aqs_hourly
+        WHERE datetime_gmt IS NOT NULL AND datetime_gmt_end IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/instant-end/{ts_key}" ;
+        rr:class time:Instant
+    ] ;
+    rr:predicateObjectMap [ rr:predicate time:inXSDDateTimeStamp ;
+        rr:objectMap [ rr:column "gmt_stamp_end" ; rr:datatype xsd:dateTimeStamp ] ] .
+
+# 7. Methods as sosa:Procedure
+# sosa:usedProcedure above points to these IRIs; without this TriplesMap the
+# procedure instances would not exist (reused vocabularies do not
+# bring their own instances along).
+<#MethodMap>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT DISTINCT method_code, method_name, method_type
+        FROM aqs_hourly
+        WHERE method_code IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://www.epa.gov/aqs/method/{method_code}" ;
+        rr:class sosa:Procedure
+    ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:methodCode ;
+        rr:objectMap [ rr:column "method_code" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:methodName ;
+        rr:objectMap [ rr:column "method_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate rdfs:label ;
+        rr:objectMap [ rr:column "method_name" ; rr:datatype xsd:string ] ] ;
+    rr:predicateObjectMap [ rr:predicate aqs:methodType ;
+        rr:objectMap [ rr:column "method_type" ; rr:datatype xsd:string ] ] .

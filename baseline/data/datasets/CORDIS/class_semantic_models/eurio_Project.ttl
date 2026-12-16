@@ -1,0 +1,77 @@
+@prefix cext: <http://data.europa.eu/s66/ontology-ext#> .
+@prefix eurio: <http://data.europa.eu/s66#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Project
+# comment: A planned research work that has one or more objectives (divided or not into tasks) and is conducted by one or more organisations. In CORDIS, it represents a project funded by an EU programme.
+eurio:Project a owl:Class ;
+    eurio:date xsd:date ;
+    eurio:endDate xsd:date ;
+    eurio:identifier xsd:string ;
+    eurio:keyword xsd:string ;
+    eurio:projectStatus xsd:string ;
+    eurio:rcn xsd:nonNegativeInteger ;
+    eurio:signatureDate xsd:date ;
+    eurio:startDate xsd:date ;
+    eurio:title rdf:langString ;
+    rdfs:label rdf:langString ;
+    cext:hasWebLink cext:WebLink ;
+    eurio:hasAcronym eurio:Acronym ;
+    eurio:hasEuroSciVocClassification skos:Concept ;
+    eurio:hasInvolvedParty eurio:Role ;
+    eurio:hasResult eurio:Result ;
+    eurio:hasTotalCost eurio:MonetaryAmount ;
+    eurio:isFundedBy eurio:Grant .
+
+# eurio:date
+#   label: date
+#   comment: The date in which the grant payment took place.
+# eurio:endDate
+#   label: end date
+#   comment: The date on which an entity (e.g. project, grant, etc.) is finalized or ceases to exist.
+# eurio:identifier
+#   label: identifier
+#   comment: The internal CORDA identifier.
+# eurio:keyword
+#   label: keyword
+#   comment: Word or words that represent the main idea of a referred entity (e.g., project. project result, etc.)
+# eurio:projectStatus
+#   label: project status
+#   comment: The current status (signed, ongoing, terminated, etc.) of the project.
+# eurio:rcn
+#   label: rcn
+#   comment: Internal CORDIS identifier used for the identification of the domain entities (e.g., projects, project results, organisations, funding schemes, etc.). Stands for Resource Control Number.
+# eurio:signatureDate
+#   label: signature date
+#   comment: The day a grant agreement has been signed.
+# eurio:startDate
+#   label: start date
+#   comment: The time an entity (e.g. project, grant, etc.) is initialized or starts to take effect.
+# eurio:title
+#   label: title
+#   comment: The entity’s (e.g. project, work package, etc.) official name or title.
+# cext:hasWebLink
+#   label: has web link
+#   comment: Relates a project to a web link published for it.
+# eurio:hasAcronym
+#   label: has acronym
+#   comment: Relates an entity (e.g. project, grant, etc.) with its acronym(s). This includes acronyms representing the entity’s title as well as any additional acronyms extracted from other attributes of the entity.
+# eurio:hasEuroSciVocClassification
+#   label: has EuroSciVoc classification
+#   comment: One or more values from the EuroSciVoc taxonomy that represent the main fields of science of the project.
+# eurio:hasInvolvedParty
+#   label: has involved party
+#   comment: Relates the Project to the roles that are involved in the project.
+# eurio:hasResult
+#   label: has result
+#   comment: Relates the project with its result(s).
+# eurio:hasTotalCost
+#   label: has total cost
+#   comment: Relates the project with the amount of money expected, required, or given in payment for the project.
+# eurio:isFundedBy
+#   label: is funded by
+#   comment: Relates the project with the grant(s) that completely or partially fund the project.

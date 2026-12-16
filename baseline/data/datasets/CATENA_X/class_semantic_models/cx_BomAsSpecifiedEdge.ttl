@@ -1,0 +1,54 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: BoM as specified edge
+# comment: The child Items of the observed parent item
+cx:BomAsSpecifiedEdge a owl:Class ;
+    cx:childItemCategory xsd:string ;
+    cx:childItemVersion xsd:string ;
+    cx:createdOn xsd:dateTime ;
+    cx:itemClassificationKey xsd:string ;
+    cx:itemClassificationValue xsd:string ;
+    cx:itemDescription xsd:string ;
+    cx:itemPositioning xsd:string ;
+    cx:lastModifiedOn xsd:dateTime ;
+    cx:measurementUnit xsd:string ;
+    cx:ownerItemId xsd:string ;
+    cx:quantityNumber xsd:double ;
+    cx:hasChild cx:DigitalTwin, cx:Part, cx:PartAsSpecified .
+
+# cx:childItemCategory
+#   label: Child Item Category
+#   comment: The BomAsSpecified defines the view of the OEM or producer of the whole product, e.g. the OEM of a vehicle. It is free of any supplier-related information and specifies the promised and guaranteed content of the whole product to the end customer. This "top-down" view is in contrast to the "bottom-up" view of the SingleLevelBoMAsPlanned, though several sub-aspects are shared. The BomAsSpecified is merely one aspect, which is attached to the twin of the whole product and itself does neither introduce further twins nor reference them. Instead it merely comprises all functional information required by dismantlers, workshops or requestors for used parts to search for and to make a match on the market place.
+# cx:childItemVersion
+#   label: Item Version
+#   comment: Version of the child item as specified (SAMM itemVersion of the child item).
+# cx:createdOn
+#   label: created on
+# cx:itemClassificationKey
+#   label: item classification key
+#   comment: Key of the item classification, of the form <BPNL>:PartFamily.
+# cx:itemClassificationValue
+#   label: item classification value
+#   comment: Value of the item classification (the part family).
+# cx:itemDescription
+#   label: Item Description
+#   comment: The description of the item in the primary language of the production facility of the product owner.
+# cx:itemPositioning
+#   label: Item Positioning
+#   comment: Some parts are intended to be used on either the left or right side, e.g. mirrors, hence this entity describes on which side a part is to be used
+# cx:lastModifiedOn
+#   label: last modified on
+# cx:measurementUnit
+#   label: Measurement Unit
+#   comment: Unit of measurement for the quantity of serialized objects.
+# cx:ownerItemId
+#   label: Owner Item ID
+#   comment: This is the key field of the component which usually keeps the part numbers used in after-sales, e.g. when repairing broken parts and searching for a replacement. This ownerPartId itself isn't usually bound to one part version, with the assumption that all part versions with the same ownerPartId are mutually interchangeable.
+# cx:quantityNumber
+#   label: Quantity Number
+#   comment: The number of objects related to the measurement unit.
+# cx:hasChild
+#   label: has child
+#   comment: Declared without an rdfs:domain because both BomEdge and UsageEdge use it.

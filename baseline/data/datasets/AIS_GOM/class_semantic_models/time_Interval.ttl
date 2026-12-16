@@ -1,0 +1,20 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+# label: Time interval
+# comment: A temporal entity with an extent or duration
+# every time:Interval is also a: time:TemporalEntity
+time:Interval a owl:Class ;
+    time:hasBeginning time:TemporalEntity ;
+    time:hasEnd time:TemporalEntity ;
+    time:hasTime time:TemporalEntity .
+
+# time:hasBeginning
+#   label: has beginning
+#   comment: Beginning of a temporal entity
+# time:hasEnd
+#   label: has end
+#   comment: End of a temporal entity.
+# time:hasTime
+#   label: has time
+#   comment: Supports the association of a temporal entity (instant or interval) to any thing

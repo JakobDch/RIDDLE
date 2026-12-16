@@ -1,0 +1,65 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: production installation
+# comment: The IED permitting unit. One facility can hold several installations, each with its own permit, BAT conclusions and inspection schedule.
+eea:ProductionInstallation a owl:Class ;
+    eea:city xsd:string ;
+    eea:dateOfStartOfOperation xsd:string ;
+    eea:eprtrActivityCode xsd:string ;
+    eea:espirsIdentifier xsd:string ;
+    eea:etsIdentifier xsd:string ;
+    eea:iedActivityCode xsd:string ;
+    eea:iedActivityName xsd:string ;
+    eea:inspireId xsd:string ;
+    eea:installationStatus xsd:string ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    eea:atFacility eea:ProductionFacility ;
+    eea:hasBATConclusion eea:BATConclusion ;
+    eea:hasInspection eea:Inspection ;
+    eea:hasPermitDetail eea:PermitDetail ;
+    eea:iedActivity rdfs:Resource ;
+    eea:inspectedBy eea:CompetentAuthority .
+
+# eea:city
+#   label: city
+# eea:dateOfStartOfOperation
+#   label: date of start of operation
+# eea:eprtrActivityCode
+#   label: E-PRTR Annex I activity code
+#   comment: Raw code as printed by the source, e.g. "1(c)".
+# eea:espirsIdentifier
+#   label: eSPIRS identifier
+#   comment: Identifier of the installation in eSPIRS, the EU register of Seveso establishments.
+# eea:etsIdentifier
+#   label: EU ETS identifier
+#   comment: Identifier of the installation in the EU Emissions Trading System.
+# eea:iedActivityCode
+#   label: IED Annex I activity code
+# eea:iedActivityName
+#   label: IED main activity name
+# eea:inspireId
+#   label: INSPIRE identifier
+#   comment: The key used at every level; not always a real national identifier, since unmatched pre-2017 records were given dummy IDs in the namespace <CC>.EEA during the historical mapping exercise.
+# eea:installationStatus
+#   label: installation status
+#   comment: functional / disused / decommissioned / notRegulated.
+# eea:atFacility
+#   label: at production facility
+#   comment: Links an installation, release, transfer or installation part to its facility. No rdfs:domain is declared.
+# eea:hasBATConclusion
+#   label: has BAT conclusion
+# eea:hasInspection
+#   label: has inspection record
+# eea:hasPermitDetail
+#   label: has permit detail
+# eea:iedActivity
+#   label: IED Annex I main activity
+#   comment: Eionet ied/annex1 concept (e.g. 4_1 for 4.1(b)).
+# eea:inspectedBy
+#   label: inspected by competent authority

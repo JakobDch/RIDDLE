@@ -1,0 +1,35 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: facility details
+# comment: Details reported for one facility in one reporting year: operational status, number of employees, operating hours and stack height.
+eea:FacilityDetail a owl:Class ;
+    eea:confidentialityReason xsd:string ;
+    eea:facilityStatus xsd:string ;
+    eea:numberOfEmployees xsd:integer ;
+    eea:numberOfOperatingHours xsd:integer ;
+    eea:remarks xsd:string ;
+    eea:reportingYear xsd:integer ;
+    eea:representativeStackHeightM xsd:integer ;
+    eea:stackHeightClass xsd:string .
+
+# eea:confidentialityReason
+#   label: confidentiality reason
+#   comment: Reason (article of Directive 2003/4/EC) for which a reported value was withheld.
+# eea:facilityStatus
+#   label: facility status
+#   comment: functional / disused / decommissioned / notRegulated.
+# eea:numberOfEmployees
+#   label: number of employees
+# eea:numberOfOperatingHours
+#   label: number of operating hours
+# eea:remarks
+#   label: remarks
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:representativeStackHeightM
+#   label: representative stack height (m)
+# eea:stackHeightClass
+#   label: stack height class

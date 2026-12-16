@@ -1,0 +1,15 @@
+@prefix currencyamount: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fiben: <https://github.com/IBM/fiben-benchmark/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: monetary amount
+currencyamount:MonetaryAmount a owl:Class ;
+    fiben:hasAmount xsd:double ;
+    fiben:hasCurrency currencyamount:Currency .
+
+# fiben:hasAmount
+#   label: hasAmount
+#   comment: Maps FIBEN column 'HASAMOUNT'.
+# fiben:hasCurrency
+#   label: hasCurrency

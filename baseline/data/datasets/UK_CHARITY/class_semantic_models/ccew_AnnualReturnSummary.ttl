@@ -1,0 +1,51 @@
+@prefix ccew: <https://register-of-charities.charitycommission.gov.uk/ontology#> .
+@prefix fibo-fnd-acc-cur: <https://spec.edmcouncil.org/fibo/ontology/FND/Accounting/CurrencyAmount/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: annual return summary
+# comment: Gross income and expenditure reported for a financial period by any charity, including those below the Part B threshold.
+# every ccew:AnnualReturnSummary is also a: ccew:AnnualReturn
+ccew:AnnualReturnSummary a owl:Class ;
+    ccew:accountsQualified xsd:boolean ;
+    ccew:accountsReceivedDate xsd:date ;
+    ccew:cycleReference xsd:string ;
+    ccew:dueDate xsd:date ;
+    ccew:finPeriodEndDate xsd:date ;
+    ccew:finPeriodStartDate xsd:date ;
+    ccew:isSuppressed xsd:boolean ;
+    ccew:receivedDate xsd:date ;
+    ccew:suppressionType xsd:string ;
+    ccew:filedBy foaf:Agent ;
+    ccew:grossExpenditure fibo-fnd-acc-cur:MonetaryAmount ;
+    ccew:grossIncome fibo-fnd-oac-own:Income .
+
+# ccew:accountsQualified
+#   label: accounts qualified
+# ccew:accountsReceivedDate
+#   label: accounts received date
+#   comment: Date on which the Charity Commission received the accounts for the financial period.
+# ccew:cycleReference
+#   label: annual return cycle reference
+# ccew:dueDate
+#   label: due date
+# ccew:finPeriodEndDate
+#   label: financial period end date
+# ccew:finPeriodStartDate
+#   label: financial period start date
+# ccew:isSuppressed
+#   label: is suppressed
+#   comment: True if the Charity Commission has suppressed the return for this financial period from the public register.
+# ccew:receivedDate
+#   label: received date
+# ccew:suppressionType
+#   label: suppression type
+#   comment: Reason category of a suppression, e.g. 'Covid' or 'Other'.
+# ccew:filedBy
+#   label: filed by
+# ccew:grossExpenditure
+#   label: total gross expenditure
+# ccew:grossIncome
+#   label: total gross income

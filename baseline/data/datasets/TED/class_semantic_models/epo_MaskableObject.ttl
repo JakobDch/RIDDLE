@@ -1,0 +1,95 @@
+@prefix epo: <http://data.europa.eu/a4g/ontology#> .
+@prefix epox: <http://data.europa.eu/a4g/ontology-ext#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# comment: Entity within the procurement data model whose visibility, accessibility, or disclosure may be conditionally restricted due to legal, confidentiality, or security requirements.
+epo:MaskableObject a owl:Class ;
+    epox:hasAmountValue xsd:double ;
+    epox:hasCountryCodeIso3 xsd:string ;
+    epox:hasCurrencyCode xsd:string ;
+    epox:hasDescription xsd:string ;
+    epox:hasNoticeLocalId xsd:string ;
+    epox:hasNutsCode xsd:string ;
+    epox:hasPlannedEndDate xsd:date ;
+    epox:hasPlannedStartDate xsd:date ;
+    epox:hasProcedureIdentifier xsd:string ;
+    epox:hasProcurementTypeCode xsd:string ;
+    epox:hasResultCode xsd:string ;
+    epox:hasTenderCount xsd:integer ;
+    epox:hasTenderRank xsd:integer ;
+    rdfs:label xsd:string ;
+    epo:concernsLot epo:MaskableObject, epo:ProcurementElement ;
+    epo:concernsTender epo:MaskableObject ;
+    epo:hasCountryCode rdfs:Resource ;
+    epo:hasEstimatedValue epo:MaskableObject ;
+    epo:hasFinancialOfferValue epo:MaskableObject ;
+    epo:hasHighestReceivedTenderValue epo:MaskableObject ;
+    epo:hasLowestReceivedTenderValue epo:MaskableObject ;
+    epo:hasNutsCode rdfs:Resource ;
+    epo:hasPurpose epo:Purpose ;
+    epo:isSubmittedBy org:Organization ;
+    epox:appearsInNotice epo:Notice .
+
+# epox:hasAmountValue
+#   label: has amount value
+# epox:hasCountryCodeIso3
+#   label: has country code (ISO 3166-1 alpha-3)
+#   comment: Three-letter ISO 3166-1 country code as printed in the notice (POL, FRA, HRV).
+# epox:hasCurrencyCode
+#   label: has currency code
+# epox:hasDescription
+#   label: has description
+#   comment: Free-text description of the lot (BT-24).
+# epox:hasNoticeLocalId
+#   label: has notice-local id
+#   comment: Identifier valid only within one notice (ORG-0001, LOT-0001, TEN-0001, RES-0001, CON-0001). The same identifier in another notice denotes a different resource.
+# epox:hasNutsCode
+#   label: has NUTS code
+#   comment: NUTS region code: of the address for an organisation, of the place of performance for a lot. The region as IRI (http://data.europa.eu/nuts/code/{code}) is given by epo:hasNutsCode.
+# epox:hasPlannedEndDate
+#   label: has planned end date
+#   comment: Planned end of the contract duration of the lot (BT-537).
+# epox:hasPlannedStartDate
+#   label: has planned start date
+#   comment: Planned start of the contract duration of the lot (BT-536).
+# epox:hasProcedureIdentifier
+#   label: has procedure identifier
+#   comment: Identifier of the procurement procedure (cbc:ContractFolderID, BT-04). All notices published for the same procedure carry the same identifier.
+# epox:hasProcurementTypeCode
+#   label: has procurement type code
+#   comment: works | supplies | services
+# epox:hasResultCode
+#   label: has result code
+#   comment: Winner selection status of the lot result (BT-142): selec-w = at least one winner chosen, clos-nw = no winner chosen and the competition is closed, open-nw = no winner chosen yet.
+# epox:hasTenderCount
+#   label: has tender count
+#   comment: Number of tenders received for the lot (received-submissions statistic with code 'tenders', BT-759).
+# epox:hasTenderRank
+#   label: has tender rank
+#   comment: Position of the tender in the ranking of the lot (BT-171); 1 is the best ranked tender.
+# epo:concernsLot
+#   comment: Relates to Lot.
+# epo:concernsTender
+#   comment: Relates to Tender.
+# epo:hasCountryCode
+#   comment: Relation indicating the Country code.
+# epo:hasEstimatedValue
+#   comment: A forecast of the value of the procurement before competition. Additional Information: Different cases of estimated values may refer to a lot, the global value of the procedure, or of a combinatorial value of a group of lots. The forecast is calculated by the buyer and covers all revenues whether coming from the buyer or third parties. See for example recital (19), Article 5 of Directive 2014/24/EU and other articles from the rest of Directives about procurement. In the case of framework agreements and dynamic purchasing systems this refers to the maximum estimated value.
+# epo:hasFinancialOfferValue
+#   comment: The value offered by the Tenderer for a Lot. Additional Information: This value is normally the one awarded for a winning Tender Lot. In case of negotiated procedures the original financial value may be reviewed and the offer updated.
+# epo:hasHighestReceivedTenderValue
+#   comment: Amount of the Tender with the highest value. Additional Information The value must correspond to an admissible tender. For example, tenders compliant with the procurement document requirements, not having an abnormally low price or cost, etc.
+# epo:hasLowestReceivedTenderValue
+#   comment: Amount of the Tender with the lowest value. Additional Information The value must correspond to an admissible tender. For example, tenders compliant with the procurement document requirements, not having an abnormally low price or cost, etc.
+# epo:hasNutsCode
+#   comment: Relation indicating the Nomenclature of Territorial Units for Statistics code.
+# epo:hasPurpose
+#   comment: Relation indicating the Purpose of a concept.
+# epo:isSubmittedBy
+#   comment: Relation indicating the submission of a tender by an economic operator.
+# epox:appearsInNotice
+#   label: appears in notice
+#   comment: The notice in which this organisation, lot, tender, lot result or contract occurs.

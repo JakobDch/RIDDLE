@@ -1,0 +1,92 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdext: <https://w3id.org/benchmark/npd-ext#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ptl: <http://sws.ifi.uio.no/vocab/npd-v2-ptl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Agent is also a: n11:Entity, snap:Continuant, snap:DependentContinuant
+npdv:Agent a owl:Class ;
+    npdext:organisationNumberBrReg xsd:string ;
+    npdv:SDFI xsd:decimal ;
+    npdv:TUFOwnerShare xsd:decimal ;
+    npdv:companyShare xsd:decimal ;
+    npdv:currentAreaSize xsd:decimal ;
+    npdv:currentStatus xsd:string ;
+    npdv:dateApproved xsd:date ;
+    npdv:dateBaaLicenseeValidFrom xsd:date ;
+    npdv:dateBaaLicenseeValidTo xsd:date ;
+    npdv:dateBaaValidFrom xsd:date ;
+    npdv:dateBaaValidTo xsd:date ;
+    npdv:dateFieldLicenseeFrom xsd:date ;
+    npdv:dateFieldLicenseeTo xsd:date ;
+    npdv:dateFieldOperatorFrom xsd:date ;
+    npdv:dateFieldOperatorTo xsd:date ;
+    npdv:dateFieldOwnerFrom xsd:date ;
+    npdv:dateFieldOwnerTo xsd:date ;
+    npdv:dateLicenceGranted xsd:date ;
+    npdv:dateLicenceValidTo xsd:date ;
+    npdv:dateLicenseeValidFrom xsd:date ;
+    npdv:dateLicenseeValidTo xsd:date ;
+    npdv:dateOperatorValidFrom xsd:date ;
+    npdv:dateOperatorValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateTUFOperatorValidFrom xsd:date ;
+    npdv:dateTUFOperatorValidTo xsd:date ;
+    npdv:dateTUFOwnerValidFrom xsd:date ;
+    npdv:dateTUFOwnerValidTo xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:dateUpdatedMax xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:isActive xsd:string ;
+    npdv:isCurrentLicenceLicensee xsd:string ;
+    npdv:isCurrentLicenceOperator xsd:string ;
+    npdv:isFormerLicenceLicensee xsd:string ;
+    npdv:isFormerLicenceOperator xsd:string ;
+    npdv:licenseeInterest xsd:decimal ;
+    npdv:licensingActivityName xsd:string ;
+    npdv:name xsd:string ;
+    npdv:originalAreaSize xsd:decimal ;
+    npdv:shortName xsd:string ;
+    ptl:dateAwarded xsd:date ;
+    ptl:dateLicenceValidFrom xsd:date ;
+    ptl:dateLicenceValidTo xsd:date ;
+    ptl:dateUpdated xsd:date ;
+    ptl:dateUpdatedMax xsd:date ;
+    ptl:licenseeInterest xsd:decimal ;
+    ptl:name xsd:string ;
+    geo:hasGeometry n11:Entity ;
+    npdv:baaLicensee n11:Entity ;
+    npdv:baaOperatorCompany n11:Entity ;
+    npdv:factMapURL rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource ;
+    npdv:fieldLicensee n11:Entity ;
+    npdv:fieldOperator n11:Entity ;
+    npdv:licenceLicensee n11:Entity ;
+    npdv:licenceOperatorCompany n11:Entity ;
+    npdv:licenseeForBAA n11:Entity ;
+    npdv:licenseeForField n11:Entity ;
+    npdv:licenseeForLicence n11:Entity ;
+    npdv:mainAreaLocation rdfs:Resource ;
+    npdv:operatorForField n11:Entity ;
+    npdv:operatorForLicence n11:Entity ;
+    npdv:ownerForField n11:Entity ;
+    ptl:TUFLicenceeCompany n11:Entity ;
+    ptl:TUFLicenceeForTUF n11:Entity ;
+    ptl:TUFOperatorCompany n11:Entity ;
+    ptl:TUFOperatorForLicence n11:Entity ;
+    ptl:TUFOwnerCompany n11:Entity ;
+    ptl:TUFOwnerForLicence n11:Entity ;
+    ptl:licenceLicenceeCompany n11:Entity ;
+    ptl:licenceOperatorCompany n11:Entity ;
+    ptl:licenceeForLicence n11:Entity .
+
+# npdext:organisationNumberBrReg
+#   label: organisation number (Brønnøysund)
+#   comment: Organisation number of the company in the Brønnøysund Register Centre, the Norwegian business register (column: cmpOrgNumberBrReg).
+# geo:hasGeometry
+#   label: hasGeometry
+#   comment: A spatial representation for a given feature.

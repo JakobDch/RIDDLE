@@ -1,0 +1,17 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: method classification
+# comment: Measurement or calculation methodology used for one reported release quantity, e.g. an internationally approved standard (CEN-ISO), a methodology prescribed in the permit (PER) or the EU ETS monitoring guidelines (ETS).
+eea:MethodClassification a owl:Class ;
+    eea:methodClassificationCode xsd:string ;
+    eea:methodClassificationDetails xsd:string ;
+    eea:methodClassificationName xsd:string .
+
+# eea:methodClassificationCode
+#   label: method classification code
+# eea:methodClassificationDetails
+#   label: method classification details
+# eea:methodClassificationName
+#   label: method classification name

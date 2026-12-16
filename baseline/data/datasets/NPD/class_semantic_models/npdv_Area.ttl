@@ -1,0 +1,51 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Area is also a: geo:SpatialObject, n11:Entity, snap:Continuant
+npdv:Area a owl:Class ;
+    npdv:ZValueFrom xsd:integer ;
+    npdv:ZValueTo xsd:integer ;
+    npdv:areaSize xsd:decimal ;
+    npdv:areaSize3DKm2 xsd:decimal ;
+    npdv:blockId xsd:integer ;
+    npdv:dateBaaAreaValidFrom xsd:date ;
+    npdv:dateBaaAreaValidTo xsd:date ;
+    npdv:dateLicenceAreaValidFrom xsd:date ;
+    npdv:dateLicenceAreaValidTo xsd:date ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:idNPD xsd:integer ;
+    npdv:isActive xsd:string ;
+    npdv:isMarketAvailable xsd:string ;
+    npdv:isStratigraphical xsd:string ;
+    npdv:isTurnAreaIncluded xsd:string ;
+    npdv:lengthPlannedBoatKm xsd:integer ;
+    npdv:lengthPlannedCdpKm xsd:integer ;
+    npdv:mapNo xsd:integer ;
+    npdv:name xsd:string ;
+    npdv:polygonNo xsd:integer ;
+    npdv:sensorLength xsd:string ;
+    npdv:sensorNumbers xsd:string ;
+    npdv:sensorType xsd:string ;
+    npdv:sourceNumber xsd:string ;
+    npdv:sourcePressure xsd:string ;
+    npdv:sourceSize xsd:string ;
+    npdv:sourceType xsd:string ;
+    npdv:blockLocation rdfs:Resource ;
+    npdv:containsWellbore n11:Entity ;
+    npdv:country rdfs:Resource ;
+    npdv:factPageURL rdfs:Resource ;
+    npdv:isGeometryOfFeature n11:Entity ;
+    npdv:lastOperatorCompany n11:Entity ;
+    npdv:npdPageURL rdfs:Resource ;
+    npdv:provinceLocation rdfs:Resource ;
+    npdv:quadrantLocation n11:Entity ;
+    npdv:resourcesIncludedInDiscovery n11:Entity .
+
+# npdv:isGeometryOfFeature
+#   comment: Note: There is no geos:hasFeature. This property is created for reasons of convenience.

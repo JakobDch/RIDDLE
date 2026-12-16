@@ -1,0 +1,11 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Service
+# comment: Service dates specified using a weekly schedule with start and end dates.
+gtfs:Service a owl:Class ;
+    gtfs:serviceRule gtfs:CalendarDateRule, gtfs:ServiceRule .
+
+# gtfs:serviceRule
+#   label: Service rule
+#   comment: Service rules which define together a set of dates

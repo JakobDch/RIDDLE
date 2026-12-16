@@ -1,0 +1,23 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Calendar date rule
+# comment: Defines exceptions for the services defined in gtfs:Service.
+gtfs:CalendarDateRule a owl:Class ;
+    dct:date xsd:date ;
+    gtfs:date xsd:date ;
+    gtfs:exceptionType rdfs:Resource ;
+    gtfs:service gtfs:Service .
+
+# gtfs:date
+#   label: Date
+#   comment: Date when service exception occurs.
+# gtfs:exceptionType
+#   label: Exception Type
+#   comment: Indicates whether service is available on the date specified in the date field. Valid options are: 1 - Service has been added for the specified date. 2 - Service has been removed for the specified date.
+# gtfs:service
+#   label: Service
+#   comment: Identifies a set of dates when service is available for one or more routes.

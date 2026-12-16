@@ -1,0 +1,6 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Pickup Type
+# comment: Instances of this class can be used by gtfs:pickupType
+gtfs:PickupType a owl:Class .

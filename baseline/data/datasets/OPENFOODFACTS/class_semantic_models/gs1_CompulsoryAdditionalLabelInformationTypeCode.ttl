@@ -1,0 +1,9 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Compulsory Additional Label Information Type Code
+# comment: The code indicating the type of the legally required/compulsory additional information that is stated on the product packaging or label.
+# every gs1:CompulsoryAdditionalLabelInformationTypeCode is also a: gs1:TypeCode, voc2:CompulsoryAdditionalLabelInformationTypeCode, voc2:TypeCode, voc:CompulsoryAdditionalLabelInformationTypeCode, voc:TypeCode
+gs1:CompulsoryAdditionalLabelInformationTypeCode a owl:Class .

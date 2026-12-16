@@ -1,0 +1,11 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qb: <http://purl.org/linked-data/cube#> .
+@prefix scovo: <http://purl.org/NET/scovo#> .
+
+# every scovo:Dataset is also a: qb:Attachable, qb:DataSet
+scovo:Dataset a owl:Class ;
+    qb:structure qb:ComponentSet .
+
+# qb:structure
+#   label: structure
+#   comment: indicates the structure to which this data set conforms

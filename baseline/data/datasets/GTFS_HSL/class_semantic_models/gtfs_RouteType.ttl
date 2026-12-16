@@ -1,0 +1,6 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Route type
+# comment: Describes the type of transportation used on a route
+gtfs:RouteType a owl:Class .

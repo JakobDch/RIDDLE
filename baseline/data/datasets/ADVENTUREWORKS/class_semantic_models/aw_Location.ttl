@@ -1,0 +1,22 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Location
+# comment: A manufacturing or storage location with cost and availability rate.
+# every aw:Location is also a: org:Site
+aw:Location a owl:Class ;
+    aw:hasAvailability xsd:decimal ;
+    aw:hasCostRate xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasName xsd:string .
+
+# aw:hasAvailability
+#   label: has availability
+# aw:hasCostRate
+#   label: has cost rate
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasName
+#   label: has name

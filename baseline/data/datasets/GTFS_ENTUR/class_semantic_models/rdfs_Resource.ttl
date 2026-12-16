@@ -1,0 +1,17 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Resources that have no class. They are reached through a link or by their IRI; a query on
+# them has no type triple.
+# IRIs like http://vocab.gtfs.org/terms#DropOffType_{…} carry: rdfs:label, skos:notation
+# IRIs like http://vocab.gtfs.org/terms#ExceptionType_{…} carry: rdfs:label, skos:notation
+# IRIs like http://vocab.gtfs.org/terms#LocationType_{…} carry: rdfs:label, skos:notation
+# IRIs like http://vocab.gtfs.org/terms#PickupType_{…} carry: rdfs:label, skos:notation
+# IRIs like http://vocab.gtfs.org/terms#RouteType_{…} carry: rdfs:label, skos:notation
+# IRIs like http://vocab.gtfs.org/terms#WheelchairBoardingStatus_{…} carry: rdfs:label, skos:notation
+rdfs:Resource a owl:Class ;
+    rdfs:label rdf:langString ;
+    skos:notation xsd:string .

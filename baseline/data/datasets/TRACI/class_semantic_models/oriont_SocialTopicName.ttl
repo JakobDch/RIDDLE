@@ -1,0 +1,10 @@
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Social topic name
+# comment: Description of the meaning of the social topic. (ORIONT)
+# every oriont:SocialTopicName is also a: oriont:ImpactCategoryName
+oriont:SocialTopicName a owl:Class ;
+    rdfs:label xsd:string .

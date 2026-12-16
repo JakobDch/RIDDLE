@@ -1,0 +1,10 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Loss Payment
+in:LossPayment a owl:Class ;
+    in:lossPaymentAmount xsd:decimal .
+
+# in:lossPaymentAmount
+#   label: Loss Payment Amount

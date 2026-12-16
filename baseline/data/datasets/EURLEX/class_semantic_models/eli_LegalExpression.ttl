@@ -1,0 +1,24 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix frbroo: <http://iflastandards.info/ns/fr/frbr/frbroo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Legal Expression
+# comment: The intellectual realisation of a legal resource in the form of a "sequence of signs" (typically alpha-numeric characters in a legal context). For example, any version of the legal resource whose content is specified and different from others for any reason: language, versions, etc.; Note that ELI ontology accommodates different point of view on what should be considered a new legal resource, or a new legal expression of the same resource. Typically, a consolidated version can be viewed, in the context of ELI, either as separate legal resource (linked to original version and previous consolidated version using corresponding ELI relations), or as a different legal expression of the same legal resource.
+# every eli:LegalExpression is also a: eli:Expression, frbroo:F22_Self-Contained_Expression
+eli:LegalExpression a owl:Class ;
+    eli:title rdf:langString ;
+    eli:language skos:Concept ;
+    eli:realizes frbroo:F1_Work ;
+    frbroo:R3i_realises frbroo:F1_Work .
+
+# eli:title
+#   label: title
+#   comment: The title, or name, of an expression. Note that, if needed, a title can also be stated on a legal resource using the Dublin Core "title" property.
+# eli:language
+#   label: language
+#   comment: The language of an expression. EU Publications Office provides a list of languages at https://op.europa.eu/en/web/eu-vocabularies/at-dataset/-/resource/dataset/language. This list is large enough so that member states should not have to declare local values. Note that, if needed, a language can also be stated on a legal resource using the DublinCore "language" property.
+# eli:realizes
+#   label: realizes
+#   comment: Relates an expression to a work realised through that expression. Inverse of "is_realized_by".

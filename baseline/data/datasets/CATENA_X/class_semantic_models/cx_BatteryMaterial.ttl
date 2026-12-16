@@ -1,0 +1,23 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Battery material
+cx:BatteryMaterial a owl:Class ;
+    cx:materialName xsd:string ;
+    cx:materialPercentageMassFraction xsd:double ;
+    cx:materialRole xsd:string ;
+    cx:materialWeight xsd:double .
+
+# cx:materialName
+#   label: material name
+#   comment: Name of the material
+# cx:materialPercentageMassFraction
+#   label: material percentage mass fraction
+#   comment: Percentage mass fraction of a material.
+# cx:materialRole
+#   label: material role
+#   comment: Name of the SAMM material collection the entry belongs to (e.g. anodeActiveMaterials, compositionOfBattery).
+# cx:materialWeight
+#   label: material weight
+#   comment: Weight of the material (in gram)

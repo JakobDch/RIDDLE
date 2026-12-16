@@ -1,0 +1,365 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: UKCS wellbore
+# comment: A wellbore on the UK continental shelf. Each wellbore appears twice in the dataset, once with ED50 coordinates and once with WGS84, distinguished by crs and linked via nsta:sameWellboreAs.
+# every nsta:Wellbore is also a: npdv:Wellbore
+nsta:Wellbore a owl:Class ;
+    npdv:currentStatus xsd:string ;
+    nsta:ageAtTotalDepth xsd:string ;
+    nsta:bottomHoleDatum xsd:string ;
+    nsta:bottomHoleLatitude xsd:double ;
+    nsta:bottomHoleLongitude xsd:double ;
+    nsta:completionDate xsd:date ;
+    nsta:completionStatus xsd:string ;
+    nsta:conventionality xsd:string ;
+    nsta:coordinateReferenceSystem xsd:string ;
+    nsta:currentIntent xsd:string ;
+    nsta:dataReleaseDate xsd:date ;
+    nsta:datumElevation xsd:double ;
+    nsta:datumElevationFeet xsd:double ;
+    nsta:datumElevationMetres xsd:double ;
+    nsta:depthDatumType xsd:string ;
+    nsta:designated xsd:string ;
+    nsta:developmentWellType xsd:string ;
+    nsta:deviationType xsd:string ;
+    nsta:facilityName xsd:string ;
+    nsta:facilityStatus xsd:string ;
+    nsta:facilityType xsd:string ;
+    nsta:flowClassification xsd:string ;
+    nsta:fluidTypes xsd:string ;
+    nsta:groundElevation xsd:double ;
+    nsta:groundElevationFeet xsd:double ;
+    nsta:groundElevationMetres xsd:double ;
+    nsta:licenceType xsd:string ;
+    nsta:maxTemperature xsd:double ;
+    nsta:maxTemperatureCelsius xsd:double ;
+    nsta:maxTemperatureFahrenheit xsd:double ;
+    nsta:minTemperature xsd:double ;
+    nsta:minTemperatureCelsius xsd:double ;
+    nsta:minTemperatureFahrenheit xsd:double ;
+    nsta:multilateral xsd:string ;
+    nsta:originalIntent xsd:string ;
+    nsta:otherClassification xsd:string ;
+    nsta:parentRelation xsd:string ;
+    nsta:parentWellboreNumber xsd:string ;
+    nsta:platformCode xsd:string ;
+    nsta:pressureClass xsd:string ;
+    nsta:primaryTarget xsd:string ;
+    nsta:prospect xsd:string ;
+    nsta:responsibleDataOperatorPreviousNames xsd:string ;
+    nsta:responsibleDataOperatorReason xsd:string ;
+    nsta:responsibleWellOperatorPreviousNames xsd:string ;
+    nsta:responsibleWellOperatorReason xsd:string ;
+    nsta:rigType xsd:string ;
+    nsta:sidetrackStartDepth xsd:double ;
+    nsta:sidetrackStartDepthMDFeet xsd:double ;
+    nsta:sidetrackStartDepthMDMetres xsd:double ;
+    nsta:sidetrackStartDepthTVDSSFeet xsd:double ;
+    nsta:sidetrackStartDepthTVDSSMetres xsd:double ;
+    nsta:sidetrackType xsd:string ;
+    nsta:slotNumber xsd:string ;
+    nsta:spudDate xsd:date ;
+    nsta:subareaOperatorPreviousNames xsd:string ;
+    nsta:tdDatumElevationFeet xsd:double ;
+    nsta:tdDatumElevationMetres xsd:double ;
+    nsta:tdOperatorPreviousNames xsd:string ;
+    nsta:temperatureClass xsd:string ;
+    nsta:topHoleDatum xsd:string ;
+    nsta:topHoleLatitude xsd:double ;
+    nsta:topHoleLongitude xsd:double ;
+    nsta:totalDepthDate xsd:date ;
+    nsta:totalDepthMD xsd:double ;
+    nsta:totalDepthMDFeet xsd:double ;
+    nsta:totalDepthMDMetres xsd:double ;
+    nsta:totalDepthTVDSS xsd:double ;
+    nsta:totalDepthTVDSSFeet xsd:double ;
+    nsta:totalDepthTVDSSMetres xsd:double ;
+    nsta:unconventionalWellType xsd:string ;
+    nsta:waterDepth xsd:double ;
+    nsta:waterDepthFeet xsd:double ;
+    nsta:waterDepthMetres xsd:double ;
+    nsta:wellAlias xsd:string ;
+    nsta:wellOperationalStatus xsd:string ;
+    nsta:wellOrigin xsd:string ;
+    nsta:wellOriginStatus xsd:string ;
+    nsta:wellRegistrationNumber xsd:string ;
+    nsta:wellSuffix xsd:string ;
+    rdfs:label xsd:string ;
+    nsta:belongsToGroup nsta:OrganisationGroup ;
+    nsta:hasOperatorRole npdv:Company ;
+    nsta:originLicence npdv:ProductionLicence ;
+    nsta:parentWellbore npdv:Wellbore ;
+    nsta:responsibleDataOperator npdv:Company ;
+    nsta:responsibleDataOperatorGroup nsta:OrganisationGroup ;
+    nsta:responsibleWellOperator npdv:Company ;
+    nsta:responsibleWellOperatorGroup nsta:OrganisationGroup ;
+    nsta:sameWellboreAs npdv:Wellbore ;
+    nsta:subareaOperator npdv:Company ;
+    nsta:targetField nsta:FieldName ;
+    nsta:tdLicence npdv:ProductionLicence ;
+    nsta:tdOperator npdv:Company ;
+    nsta:tdOperatorGroup nsta:OrganisationGroup .
+
+# nsta:ageAtTotalDepth
+#   label: geological age at total depth
+#   comment: Stratigraphic age of the formation at total depth.
+# nsta:bottomHoleDatum
+#   label: original datum of the bottom hole position
+#   comment: Geodetic datum in which the bottom hole position was originally recorded.
+# nsta:bottomHoleLatitude
+#   label: bottom hole latitude
+#   comment: Latitude of the bottom hole in decimal degrees, in the coordinate reference system of the record.
+# nsta:bottomHoleLongitude
+#   label: bottom hole longitude
+#   comment: Longitude of the bottom hole in decimal degrees, in the coordinate reference system of the record.
+# nsta:completionDate
+#   label: completion date
+#   comment: Date on which drilling of the wellbore was completed.
+# nsta:completionStatus
+#   label: completion status
+#   comment: Completion and abandonment status, e.g. Completed (Operating), Abandoned Phase 1/2/3.
+# nsta:conventionality
+#   label: conventional or unconventional
+#   comment: Conventional or Unconventional.
+# nsta:coordinateReferenceSystem
+#   label: coordinate reference system
+# nsta:currentIntent
+#   label: current intent
+#   comment: Current purpose of the wellbore (same categories as nsta:originalIntent).
+# nsta:dataReleaseDate
+#   label: data release date
+#   comment: Date from which the well data is released to the public.
+# nsta:datumElevation
+#   label: datum elevation
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:datumElevationFeet
+#   label: datum elevation (ft)
+#   comment: Elevation of the depth reference datum above mean sea level, in feet.
+# nsta:datumElevationMetres
+#   label: datum elevation (m)
+#   comment: Elevation of the depth reference datum above mean sea level, in metres.
+# nsta:depthDatumType
+#   label: depth reference datum
+#   comment: Reference point of the depth measurements, e.g. Kelly Bushing, Rotary Table, Mean Sea Level.
+# nsta:designated
+#   label: designated (DESIGNATED flag)
+#   comment: Y/N flag DESIGNATED as reported by NSTA for the wellbore.
+# nsta:developmentWellType
+#   label: development well type
+#   comment: Type of a development wellbore: Producer, Injector, Disposal or Other.
+# nsta:deviationType
+#   label: deviation type
+#   comment: Vertical, Deviated or Horizontal.
+# nsta:facilityName
+#   label: facility name
+#   comment: Name of the facility (platform or rig) the wellbore was drilled from.
+# nsta:facilityStatus
+#   label: facility status
+#   comment: Status of the facility: OP - Operational, CD - Closed Down, DECD - Decommissioned.
+# nsta:facilityType
+#   label: facility type
+#   comment: Type of the facility, e.g. PLS - Platform - Large Steel, MDRJ - Mobile Drilling Jackup.
+# nsta:flowClassification
+#   label: flow classification
+#   comment: Result classification, e.g. Oil Well, Gas Well, Dry Hole, Oil Show.
+# nsta:fluidTypes
+#   label: fluid types
+#   comment: Fluids encountered by the wellbore (comma-separated, e.g. Oil, Gas, Condensate, Water).
+# nsta:groundElevation
+#   label: ground elevation
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:groundElevationFeet
+#   label: ground elevation (ft)
+#   comment: Ground elevation of an onshore well, in feet.
+# nsta:groundElevationMetres
+#   label: ground elevation (m)
+#   comment: Ground elevation of an onshore well, in metres.
+# nsta:licenceType
+#   label: licence type
+# nsta:maxTemperature
+#   label: maximum hole temperature
+# nsta:maxTemperatureCelsius
+#   label: max temperature (C)
+# nsta:maxTemperatureFahrenheit
+#   label: max temperature (F)
+# nsta:minTemperature
+#   label: minimum hole temperature
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:minTemperatureCelsius
+#   label: minimum hole temperature (°C)
+#   comment: Minimum temperature recorded in the hole, in degrees Celsius.
+# nsta:minTemperatureFahrenheit
+#   label: minimum hole temperature (°F)
+#   comment: Minimum temperature recorded in the hole, in degrees Fahrenheit.
+# nsta:multilateral
+#   label: multilateral
+#   comment: "Y" if the wellbore is part of a multilateral well, otherwise "N".
+# nsta:originalIntent
+#   label: original intent
+#   comment: Purpose for which the wellbore was drilled: Exploration, Appraisal, Development or Carbon capture & storage.
+# nsta:otherClassification
+#   label: other classification
+#   comment: Further classification, e.g. Junked Well, Water Disposal, Observation Well.
+# nsta:parentRelation
+#   label: relation to parent wellbore
+#   comment: How the wellbore derives from its parent: Sidetrack, Re-drill or Re-spud.
+# nsta:parentWellboreNumber
+#   label: parent wellbore registration number
+#   comment: Registration number of the wellbore this wellbore was sidetracked, re-drilled or re-spudded from.
+# nsta:platformCode
+#   label: platform code
+#   comment: Letter identifying the platform the wellbore was drilled from.
+# nsta:pressureClass
+#   label: pressure class
+#   comment: NP normal, HP high or UHP ultra-high pressure.
+# nsta:primaryTarget
+#   label: primary target
+#   comment: Primary geological target of the wellbore.
+# nsta:prospect
+#   label: prospect
+#   comment: Name of the prospect the wellbore was drilled on.
+# nsta:responsibleDataOperatorPreviousNames
+#   label: previous names of the responsible data operator
+#   comment: Earlier company names of the responsible data operator (comma-separated).
+# nsta:responsibleDataOperatorReason
+#   label: reason for the responsible data operator
+#   comment: Why the company is the responsible data operator, e.g. Field Operator, Subarea Operator at Well Origin.
+# nsta:responsibleWellOperatorPreviousNames
+#   label: previous names of the responsible well operator
+#   comment: Earlier company names of the responsible well operator (comma-separated).
+# nsta:responsibleWellOperatorReason
+#   label: reason for the responsible well operator
+#   comment: Why the company is the responsible well operator, e.g. Field Operator, Subarea Operator at Well Origin.
+# nsta:rigType
+#   label: rig type
+#   comment: Kind of rig used: Platform, Semi, Jackup, Jackup over platform, No rig and others.
+# nsta:sidetrackStartDepth
+#   label: sidetrack start depth
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:sidetrackStartDepthMDFeet
+#   label: sidetrack start depth MD (ft)
+#   comment: Measured depth at which the sidetrack leaves the parent wellbore, in feet.
+# nsta:sidetrackStartDepthMDMetres
+#   label: sidetrack start depth MD (m)
+#   comment: Measured depth at which the sidetrack leaves the parent wellbore, in metres.
+# nsta:sidetrackStartDepthTVDSSFeet
+#   label: sidetrack start depth TVDSS (ft)
+#   comment: True vertical depth subsea at which the sidetrack leaves the parent wellbore, in feet.
+# nsta:sidetrackStartDepthTVDSSMetres
+#   label: sidetrack start depth TVDSS (m)
+#   comment: True vertical depth subsea at which the sidetrack leaves the parent wellbore, in metres.
+# nsta:sidetrackType
+#   label: sidetrack type
+#   comment: Mechanical or Geological.
+# nsta:slotNumber
+#   label: slot number
+#   comment: Number of the platform or template slot the wellbore was drilled from.
+# nsta:spudDate
+#   label: spud date
+# nsta:subareaOperatorPreviousNames
+#   label: previous names of the subarea operator
+#   comment: Earlier company names of the subarea operator at well origin (comma-separated).
+# nsta:tdDatumElevationFeet
+#   label: datum elevation at total depth (ft)
+#   comment: Elevation of the depth reference datum used at total depth, in feet.
+# nsta:tdDatumElevationMetres
+#   label: datum elevation at total depth (m)
+#   comment: Elevation of the depth reference datum used at total depth, in metres.
+# nsta:tdOperatorPreviousNames
+#   label: previous names of the operator at total depth
+#   comment: Earlier company names of the subarea operator at total depth (comma-separated).
+# nsta:temperatureClass
+#   label: temperature class
+#   comment: NT normal, HT high or UHT ultra-high temperature.
+# nsta:topHoleDatum
+#   label: original datum of the top hole position
+#   comment: Geodetic datum in which the top hole position was originally recorded (e.g. ED50).
+# nsta:topHoleLatitude
+#   label: top hole latitude
+#   comment: Latitude of the top hole in decimal degrees, in the coordinate reference system of the record (nsta:coordinateReferenceSystem).
+# nsta:topHoleLongitude
+#   label: top hole longitude
+#   comment: Longitude of the top hole in decimal degrees, in the coordinate reference system of the record (nsta:coordinateReferenceSystem).
+# nsta:totalDepthDate
+#   label: date total depth reached
+#   comment: Date on which the wellbore reached its total depth.
+# nsta:totalDepthMD
+#   label: total depth (measured)
+# nsta:totalDepthMDFeet
+#   label: total depth MD (ft)
+# nsta:totalDepthMDMetres
+#   label: total depth MD (m)
+# nsta:totalDepthTVDSS
+#   label: total depth TVDSS
+#   comment: A generic term that is populated only through its unit-specific subproperties.
+# nsta:totalDepthTVDSSFeet
+#   label: total depth TVDSS (ft)
+#   comment: True vertical depth subsea at total depth, in feet.
+# nsta:totalDepthTVDSSMetres
+#   label: total depth TVDSS (m)
+#   comment: True vertical depth subsea at total depth, in metres.
+# nsta:unconventionalWellType
+#   label: unconventional well type
+#   comment: Type of an unconventional wellbore, e.g. tight gas.
+# nsta:waterDepth
+#   label: water depth
+# nsta:waterDepthFeet
+#   label: water depth (ft)
+# nsta:waterDepthMetres
+#   label: water depth (m)
+# nsta:wellAlias
+#   label: well alias
+#   comment: Alternative name of the wellbore.
+# nsta:wellOperationalStatus
+#   label: well operational status
+#   comment: Operational status of the wellbore: Constructing, Constructed, Suspended or Decommissioned (source spelling "Decomissioned").
+# nsta:wellOrigin
+#   label: well origin
+#   comment: Registration number of the well at whose origin the wellbore starts.
+# nsta:wellOriginStatus
+#   label: well origin status
+#   comment: Status of the well origin: Present, Decommissioned or Derogated.
+# nsta:wellRegistrationNumber
+#   label: well registration number
+#   comment: NSTA registration number of the wellbore (e.g. 16/26-A20). Shared by the ED50 and the WGS84 record of the same wellbore.
+# nsta:wellSuffix
+#   label: well suffix
+#   comment: Letter suffix of the registration number that marks sidetracks and re-drills.
+# nsta:belongsToGroup
+#   label: belongs to corporate group
+# nsta:hasOperatorRole
+#   label: has operator role
+# nsta:originLicence
+#   label: licence at well origin
+# nsta:parentWellbore
+#   label: parent wellbore
+#   comment: The wellbore (record in the same coordinate reference system) from which this wellbore was sidetracked, re-drilled or re-spudded.
+# nsta:responsibleDataOperator
+#   label: responsible data reporting operator
+# nsta:responsibleDataOperatorGroup
+#   label: corporate group of the responsible data operator
+#   comment: Corporate group of the responsible data operator.
+# nsta:responsibleWellOperator
+#   label: responsible wellbore operator
+# nsta:responsibleWellOperatorGroup
+#   label: corporate group of the responsible well operator
+#   comment: Corporate group of the responsible well operator.
+# nsta:sameWellboreAs
+#   label: same wellbore in another CRS
+#   comment: Links the ED50 and WGS84 instances of the same wellbore.
+# nsta:subareaOperator
+#   label: subarea operator at well origin
+# nsta:targetField
+#   label: target field
+# nsta:tdLicence
+#   label: licence at total depth
+# nsta:tdOperator
+#   label: subarea operator at total depth
+#   comment: May differ from the operator at the well origin.
+# nsta:tdOperatorGroup
+#   label: corporate group of the operator at total depth
+#   comment: Corporate group of the subarea operator at total depth.

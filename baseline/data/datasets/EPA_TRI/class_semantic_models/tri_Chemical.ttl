@@ -1,0 +1,48 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix tri: <https://www.epa.gov/tri/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: TRI chemical
+# comment: A TRI-listed chemical or chemical category, identified by the TRI chemical/compound id. Carries CAS number (categories carry N-codes instead of a real CAS), EPA SRS id, and regulatory flags (carcinogen, PBT, PFAS, metal, Clean Air Act).
+tri:Chemical a owl:Class ;
+    tri:carcinogen xsd:string ;
+    tri:casNormalized xsd:string ;
+    tri:casNumber xsd:string ;
+    tri:chemicalId xsd:string ;
+    tri:chemicalName xsd:string ;
+    tri:classification xsd:string ;
+    tri:cleanAirActChemical xsd:string ;
+    tri:metal xsd:string ;
+    tri:metalCategory xsd:string ;
+    tri:pbt xsd:string ;
+    tri:pfas xsd:string ;
+    tri:srsId xsd:string .
+
+# tri:carcinogen
+#   label: carcinogen (YES/NO)
+# tri:casNormalized
+#   label: CAS number (normalized)
+#   comment: CAS number as digits only: dashes and leading zeros removed; absent for category N-codes.
+# tri:casNumber
+#   label: CAS number (as reported)
+#   comment: Source format, dashed ("7439-92-1"). TRI chemical CATEGORIES (e.g. "Lead compounds") carry their N-code here instead of a CAS number.
+# tri:chemicalId
+#   label: TRI chemical/compound id
+# tri:chemicalName
+#   label: chemical name
+# tri:classification
+#   label: TRI classification
+#   comment: TRI | PBT | DIOXIN — governs reporting thresholds and units.
+# tri:cleanAirActChemical
+#   label: Clean Air Act chemical (YES/NO)
+# tri:metal
+#   label: metal (YES/NO)
+# tri:metalCategory
+#   label: metal category
+# tri:pbt
+#   label: persistent bioaccumulative toxic (YES/NO)
+# tri:pfas
+#   label: PFAS (YES/NO)
+# tri:srsId
+#   label: EPA SRS internal tracking number
+#   comment: EPA Substance Registry Services identifier.

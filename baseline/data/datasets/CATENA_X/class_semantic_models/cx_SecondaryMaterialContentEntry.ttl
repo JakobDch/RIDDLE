@@ -1,0 +1,83 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Secondary material content entry
+cx:SecondaryMaterialContentEntry a owl:Class ;
+    cx:additionalInformation xsd:string ;
+    cx:bioBasedClass xsd:string ;
+    cx:grossMaterialInputMass xsd:double ;
+    cx:isPreviousIndustryAutomotive xsd:boolean ;
+    cx:materialClass xsd:string ;
+    cx:materialNameStandardizedValue xsd:string ;
+    cx:materialNetMass xsd:double ;
+    cx:postConsumerAutomotiveChemicalRecyclingIsMassBalanced xsd:boolean ;
+    cx:postConsumerAutomotiveChemicalRecyclingPercentageOfMaterialWeight xsd:double ;
+    cx:postConsumerAutomotiveMechanicalRecyclingIsMassBalanced xsd:boolean ;
+    cx:postConsumerAutomotiveMechanicalRecyclingPercentageOfMaterialWeight xsd:double ;
+    cx:postConsumerChemicalRecyclingIsMassBalanced xsd:boolean ;
+    cx:postConsumerChemicalRecyclingPercentageOfMaterialWeight xsd:double ;
+    cx:postConsumerMechanicalRecyclingIsMassBalanced xsd:boolean ;
+    cx:postConsumerMechanicalRecyclingPercentageOfMaterialWeight xsd:double ;
+    cx:preConsumerMechanicalRecyclingIsMassBalanced xsd:boolean ;
+    cx:preConsumerMechanicalRecyclingPercentageOfMaterialWeight xsd:double ;
+    cx:primaryBioBasedPercentageOfMaterialWeight xsd:double ;
+    cx:primaryInorganicPercentageOfMaterialWeight xsd:double ;
+    cx:referencedStandard xsd:string ;
+    cx:referencedStandardID xsd:string ;
+    cx:secondaryBioBasedIsMassBalanced xsd:boolean ;
+    cx:secondaryBioBasedPercentageOfMaterialWeight xsd:double ;
+    cx:unitOfMeasureKey xsd:string ;
+    cx:hasCertificate cx:MaterialCertificate .
+
+# cx:additionalInformation
+#   label: Additional Information
+#   comment: Open field for additional information such as a link.
+# cx:bioBasedClass
+#   label: bio based class
+# cx:grossMaterialInputMass
+#   label: gross material input mass
+# cx:isPreviousIndustryAutomotive
+#   label: is previous industry automotive
+# cx:materialClass
+#   label: material class
+# cx:materialNameStandardizedValue
+#   label: material name standardized value
+# cx:materialNetMass
+#   label: material net mass
+# cx:postConsumerAutomotiveChemicalRecyclingIsMassBalanced
+#   label: post consumer automotive chemical recycling is mass balanced
+# cx:postConsumerAutomotiveChemicalRecyclingPercentageOfMaterialWeight
+#   label: post consumer automotive chemical recycling percentage of material weight
+# cx:postConsumerAutomotiveMechanicalRecyclingIsMassBalanced
+#   label: post consumer automotive mechanical recycling is mass balanced
+# cx:postConsumerAutomotiveMechanicalRecyclingPercentageOfMaterialWeight
+#   label: post consumer automotive mechanical recycling percentage of material weight
+# cx:postConsumerChemicalRecyclingIsMassBalanced
+#   label: post consumer chemical recycling is mass balanced
+# cx:postConsumerChemicalRecyclingPercentageOfMaterialWeight
+#   label: post consumer chemical recycling percentage of material weight
+# cx:postConsumerMechanicalRecyclingIsMassBalanced
+#   label: post consumer mechanical recycling is mass balanced
+# cx:postConsumerMechanicalRecyclingPercentageOfMaterialWeight
+#   label: post consumer mechanical recycling percentage of material weight
+# cx:preConsumerMechanicalRecyclingIsMassBalanced
+#   label: pre consumer mechanical recycling is mass balanced
+# cx:preConsumerMechanicalRecyclingPercentageOfMaterialWeight
+#   label: pre consumer mechanical recycling percentage of material weight
+# cx:primaryBioBasedPercentageOfMaterialWeight
+#   label: primary bio based percentage of material weight
+# cx:primaryInorganicPercentageOfMaterialWeight
+#   label: primary inorganic percentage of material weight
+# cx:referencedStandard
+#   label: referenced standard
+# cx:referencedStandardID
+#   label: referenced standard id
+# cx:secondaryBioBasedIsMassBalanced
+#   label: secondary bio based is mass balanced
+# cx:secondaryBioBasedPercentageOfMaterialWeight
+#   label: secondary bio based percentage of material weight
+# cx:unitOfMeasureKey
+#   label: unit of measure key
+# cx:hasCertificate
+#   label: has certificate

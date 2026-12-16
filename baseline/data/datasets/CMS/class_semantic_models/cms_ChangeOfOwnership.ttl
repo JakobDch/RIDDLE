@@ -1,0 +1,86 @@
+@prefix cms: <https://data.cms.gov/ontology/medicare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: change of ownership
+# comment: A change of ownership of a provider, with buyer and seller.
+cms:ChangeOfOwnership a owl:Class ;
+    cms:buyerAssociateId xsd:string ;
+    cms:buyerCcn xsd:string ;
+    cms:buyerDoingBusinessAsName xsd:string ;
+    cms:buyerHasMultipleNpis xsd:string ;
+    cms:buyerName xsd:string ;
+    cms:buyerNpi xsd:string ;
+    cms:buyerProviderType xsd:string ;
+    cms:buyerProviderTypeCode xsd:string ;
+    cms:buyerState xsd:string ;
+    cms:sellerAssociateId xsd:string ;
+    cms:sellerCcn xsd:string ;
+    cms:sellerDoingBusinessAsName xsd:string ;
+    cms:sellerHasMultipleNpis xsd:string ;
+    cms:sellerName xsd:string ;
+    cms:sellerNpi xsd:string ;
+    cms:sellerProviderType xsd:string ;
+    cms:sellerProviderTypeCode xsd:string ;
+    cms:sellerState xsd:string ;
+    cms:transactionDate xsd:date ;
+    cms:transactionType xsd:string ;
+    cms:transactionTypeCode xsd:string ;
+    rdfs:label xsd:string ;
+    cms:buyer syn:Organization ;
+    cms:buyerOwnershipInterest cms:ChangeOfOwnershipPartyInterest ;
+    cms:seller syn:Organization ;
+    cms:sellerOwnershipInterest cms:ChangeOfOwnershipPartyInterest .
+
+# cms:buyerAssociateId
+#   label: buyer PECOS associate ID
+# cms:buyerCcn
+#   label: buyer CCN
+# cms:buyerDoingBusinessAsName
+#   label: buyer doing-business-as name
+# cms:buyerHasMultipleNpis
+#   label: buyer has multiple NPIs
+# cms:buyerName
+#   label: buyer organisation name
+# cms:buyerNpi
+#   label: buyer NPI
+# cms:buyerProviderType
+#   label: buyer provider type
+# cms:buyerProviderTypeCode
+#   label: buyer provider type code
+# cms:buyerState
+#   label: buyer enrollment state
+# cms:sellerAssociateId
+#   label: seller PECOS associate ID
+# cms:sellerCcn
+#   label: seller CCN
+# cms:sellerDoingBusinessAsName
+#   label: seller doing-business-as name
+# cms:sellerHasMultipleNpis
+#   label: seller has multiple NPIs
+# cms:sellerName
+#   label: seller organisation name
+# cms:sellerNpi
+#   label: seller NPI
+# cms:sellerProviderType
+#   label: seller provider type
+# cms:sellerProviderTypeCode
+#   label: seller provider type code
+# cms:sellerState
+#   label: seller enrollment state
+# cms:transactionDate
+#   label: effective date of the change of ownership
+# cms:transactionType
+#   label: transaction type
+# cms:transactionTypeCode
+#   label: change of ownership type code
+# cms:buyer
+#   label: buyer
+# cms:buyerOwnershipInterest
+#   label: ownership interest in the buyer
+# cms:seller
+#   label: seller
+# cms:sellerOwnershipInterest
+#   label: ownership interest in the seller

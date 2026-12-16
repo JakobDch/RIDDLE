@@ -1,0 +1,8 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: Resource type
+# comment: Formally defined as the set of skos:Concept in concept scheme eli:ResourceTypeTable
+# every eli:ResourceType is also a: skos:Concept
+eli:ResourceType a owl:Class .

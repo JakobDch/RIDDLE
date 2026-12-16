@@ -1,0 +1,178 @@
+@prefix rr:    <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix ch:    <https://chinook.example.org/ontology#> .
+
+# Chinook R2RML
+# 11 TriplesMaps, one per table. Written by hand (unlike
+# adventureworks, where 70 tables make a generator necessary).
+#
+# Observed:
+#   * rr:datatype is set on every rr:column -- otherwise
+#     UnknownDatatypeException in Ontop.
+#   * IRI segments are prefix-free or separated by /id/: Ontop matches
+#     subject templates by prefix, so a template .../address/{id} would
+#     also capture .../addresstype/1.
+#   * playlist_track is a pure M:N table and therefore gets no class
+#     of its own, only the two ObjectProperties.
+
+<#Artist> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"artist\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/artist/id/{artist_id}" ;
+                  rr:class ch:Artist ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+<#Album> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"album\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/album/id/{album_id}" ;
+                  rr:class ch:Album ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasTitle ;
+      rr:objectMap [ rr:column "title" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasArtist ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/artist/id/{artist_id}" ] ] .
+
+<#Genre> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"genre\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/genre/id/{genre_id}" ;
+                  rr:class ch:Genre ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+<#MediaType> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"media_type\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/mediatype/id/{media_type_id}" ;
+                  rr:class ch:MediaType ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+<#Track> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"track\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/track/id/{track_id}" ;
+                  rr:class ch:Track ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasComposer ;
+      rr:objectMap [ rr:column "composer" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasMilliseconds ;
+      rr:objectMap [ rr:column "milliseconds" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasBytes ;
+      rr:objectMap [ rr:column "bytes" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasUnitPrice ;
+      rr:objectMap [ rr:column "unit_price" ; rr:datatype xsd:decimal ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasAlbum ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/album/id/{album_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasGenre ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/genre/id/{genre_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasMediaType ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/mediatype/id/{media_type_id}" ] ] .
+
+<#Playlist> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"playlist\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/playlist/id/{playlist_id}" ;
+                  rr:class ch:Playlist ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasName ;
+      rr:objectMap [ rr:column "name" ; rr:datatype xsd:string ] ] .
+
+# M:N without a class of its own -- the link table becomes an edge.
+<#PlaylistTrack> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"playlist_track\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/playlist/id/{playlist_id}" ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasTrack ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/track/id/{track_id}" ] ] .
+
+<#Employee> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"employee\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/employee/id/{employee_id}" ;
+                  rr:class ch:Employee ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasFirstName ;
+      rr:objectMap [ rr:column "first_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasLastName ;
+      rr:objectMap [ rr:column "last_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasJobTitle ;
+      rr:objectMap [ rr:column "title" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasBirthDate ;
+      rr:objectMap [ rr:column "birth_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasHireDate ;
+      rr:objectMap [ rr:column "hire_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasEmail ;
+      rr:objectMap [ rr:column "email" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasPhone ;
+      rr:objectMap [ rr:column "phone" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasFax ;
+      rr:objectMap [ rr:column "fax" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasAddress ;
+      rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCity ;
+      rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasState ;
+      rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCountry ;
+      rr:objectMap [ rr:column "country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasPostalCode ;
+      rr:objectMap [ rr:column "postal_code" ; rr:datatype xsd:string ] ] ;
+  # The self-reference -- the reason for this dataset.
+  rr:predicateObjectMap [ rr:predicate ch:reportsTo ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/employee/id/{reports_to}" ] ] .
+
+<#Customer> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"customer\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/customer/id/{customer_id}" ;
+                  rr:class ch:Customer ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasFirstName ;
+      rr:objectMap [ rr:column "first_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasLastName ;
+      rr:objectMap [ rr:column "last_name" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCompany ;
+      rr:objectMap [ rr:column "company" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasEmail ;
+      rr:objectMap [ rr:column "email" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasPhone ;
+      rr:objectMap [ rr:column "phone" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasFax ;
+      rr:objectMap [ rr:column "fax" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasAddress ;
+      rr:objectMap [ rr:column "address" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCity ;
+      rr:objectMap [ rr:column "city" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasState ;
+      rr:objectMap [ rr:column "state" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCountry ;
+      rr:objectMap [ rr:column "country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasPostalCode ;
+      rr:objectMap [ rr:column "postal_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasSupportRep ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/employee/id/{support_rep_id}" ] ] .
+
+<#Invoice> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"invoice\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/invoice/id/{invoice_id}" ;
+                  rr:class ch:Invoice ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasInvoiceDate ;
+      rr:objectMap [ rr:column "invoice_date" ; rr:datatype xsd:dateTime ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasTotal ;
+      rr:objectMap [ rr:column "total" ; rr:datatype xsd:decimal ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasAddress ;
+      rr:objectMap [ rr:column "billing_address" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCity ;
+      rr:objectMap [ rr:column "billing_city" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasState ;
+      rr:objectMap [ rr:column "billing_state" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCountry ;
+      rr:objectMap [ rr:column "billing_country" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasPostalCode ;
+      rr:objectMap [ rr:column "billing_postal_code" ; rr:datatype xsd:string ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasCustomer ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/customer/id/{customer_id}" ] ] .
+
+<#InvoiceLine> a rr:TriplesMap ;
+  rr:logicalTable [ rr:tableName "\"public\".\"invoice_line\"" ] ;
+  rr:subjectMap [ rr:template "https://chinook.example.org/data/invoiceline/id/{invoice_line_id}" ;
+                  rr:class ch:InvoiceLine ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasUnitPrice ;
+      rr:objectMap [ rr:column "unit_price" ; rr:datatype xsd:decimal ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasQuantity ;
+      rr:objectMap [ rr:column "quantity" ; rr:datatype xsd:integer ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:belongsToInvoice ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/invoice/id/{invoice_id}" ] ] ;
+  rr:predicateObjectMap [ rr:predicate ch:hasTrack ;
+      rr:objectMap [ rr:template "https://chinook.example.org/data/track/id/{track_id}" ] ] .

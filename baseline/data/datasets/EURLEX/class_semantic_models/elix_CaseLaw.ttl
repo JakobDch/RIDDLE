@@ -1,0 +1,45 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix elix: <http://data.europa.eu/eli/ontology-ext#> .
+@prefix frbroo: <http://iflastandards.info/ns/fr/frbr/frbroo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Case law
+# comment: A decision of a court of law as a legal resource: CJEU judgments, orders, and opinions of the Advocate General (CELEX sector 6).
+# every elix:CaseLaw is also a: eli:LegalResource, eli:Work, frbroo:F1_Work
+elix:CaseLaw a owl:Class ;
+    eli:date_document xsd:date ;
+    eli:id_local xsd:string ;
+    elix:ecli xsd:string ;
+    eli:cites frbroo:F1_Work ;
+    eli:is_realized_by frbroo:F22_Self-Contained_Expression ;
+    eli:refers_to frbroo:F1_Work ;
+    eli:type_document skos:Concept ;
+    eli:work_type skos:Concept ;
+    frbroo:R3_is_realised_in frbroo:F22_Self-Contained_Expression .
+
+# eli:date_document
+#   label: date of the document
+#   comment: Date of adoption or signature (of the form yyyy-mm-dd)
+# eli:id_local
+#   label: local id
+#   comment: The unique identifier used in a local reference system to maintain backwards compatibility. For examples the CELEX at EU level, or the NOR in France.
+# elix:ecli
+#   label: ECLI
+#   comment: European Case Law Identifier (e.g. ECLI:EU:C:2017:685), from cdm:case-law_ecli. The CELEX number of the decision is given by eli:id_local.
+# eli:cites
+#   label: cites
+#   comment: Citation in the text of the legislation. This may be at the legal resource or legal expression level, as required by the implementation context. This includes verbatim citation and citations in referrals.
+# eli:is_realized_by
+#   label: is realized by
+#   comment: Relates a work to an expression of this work in the form of a "sequence of signs" (typically alpha-numeric characters in a legal context). Inverse of "realizes".
+# eli:refers_to
+#   label: refers to
+#   comment: Any entity that this work or expression refers to ; typically references are made to other Works, but it can be also to legislative processes, persons, etc. Note that specific subproperties exist in ELI-DL to describe future legal impacts (\"foresees_xxxx\" links) and links between amendments and draft legislation. Example : an opinion refers to the specific version of the draft legislation on which it is based.
+# eli:type_document
+#   label: type of document
+#   comment: The type of a legal resource (e.g. "Directive", "Règlement grand ducal", "law", "règlement ministériel", "draft proposition", "Parliamentary act", etc.). Member states are encouraged to make their own list of values in the corresponding concept scheme. EU Publications Office provides a list of values for EU resource types at https://op.europa.eu/en/web/eu-vocabularies/at-dataset/-/resource/dataset/resource-type
+# eli:work_type
+#   label: work type
+#   comment: The type of a work, taken from a controlled vocabulary. Member States need to define their own work type values.

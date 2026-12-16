@@ -1,0 +1,27 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Planned site
+# comment: A site is a delimited geographical area where a legal entity does business (geographical address with geo coordinates).A site always has a primary physical address. It is possible that further physical addresses are specified for the site. P.O. box details are only possible in addition to the physical address. A site has a 1:n relation to addresses, means at least 1 address is necessary and multiple addresses are possible.
+cx:PlannedSite a owl:Class ;
+    cx:catenaXSiteId xsd:string ;
+    cx:functionValidFrom xsd:dateTime ;
+    cx:functionValidUntil xsd:dateTime ;
+    cx:siteFunction xsd:string ;
+    cx:siteId xsd:string .
+
+# cx:catenaXSiteId
+#   label: catena xsite id
+#   comment: Site BPNS given under the key catenaXSiteId, a spelling variant of catenaXsiteId.
+# cx:functionValidFrom
+#   label: Function valid from
+#   comment: Timestamp, from when the site has the specified function for the given part
+# cx:functionValidUntil
+#   label: functionValidUntil
+#   comment: Timestamp, until when the site has the specified function for the given part
+# cx:siteFunction
+#   label: site function
+# cx:siteId
+#   label: site ID
+#   comment: Business Partner Number of a site (BPNS).

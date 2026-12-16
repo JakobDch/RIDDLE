@@ -1,0 +1,17 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:WellboreCore is also a: n11:Entity, snap:Continuant, snap:IndependentContinuant, snap:MaterialEntity, snap:Object
+npdv:WellboreCore a owl:Class ;
+    npdv:coreIntervalBottom xsd:decimal ;
+    npdv:coreIntervalTop xsd:decimal ;
+    npdv:coreIntervalUOM xsd:string ;
+    npdv:coreNo xsd:integer ;
+    npdv:coresTotalLength xsd:decimal ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:isCoreSampleAvailable xsd:string ;
+    npdv:coreForWellbore n11:Entity .

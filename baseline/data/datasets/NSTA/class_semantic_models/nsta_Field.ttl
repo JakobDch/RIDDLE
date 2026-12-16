@@ -1,0 +1,60 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: UKCS hydrocarbon field
+# every nsta:Field is also a: npdv:Field
+nsta:Field a owl:Class ;
+    npdv:currentStatus xsd:string ;
+    nsta:determinationStatus xsd:string ;
+    nsta:discoveryMonth xsd:gYearMonth ;
+    nsta:discoveryWellNumber xsd:string ;
+    nsta:fieldType xsd:string ;
+    nsta:originalOperatorName xsd:string ;
+    nsta:productionStartMonth xsd:gYearMonth ;
+    nsta:shortName xsd:string ;
+    nsta:statusCode xsd:string ;
+    nsta:waterDepth xsd:double ;
+    nsta:waterDepthMetres xsd:double ;
+    rdfs:label xsd:string ;
+    nsta:belongsToGroup nsta:OrganisationGroup ;
+    nsta:hasEquityInterest nsta:EquityInterest ;
+    nsta:originalLicence npdv:ProductionLicence .
+
+# nsta:determinationStatus
+#   label: determination status
+#   comment: Whether the field is DETERMINED (field boundaries determined), a SUB AREA or UNDETERMINED.
+# nsta:discoveryMonth
+#   label: discovery month
+#   comment: Year and month in which the field was discovered.
+# nsta:discoveryWellNumber
+#   label: discovery well
+#   comment: Registration number of the wellbore that discovered the field.
+# nsta:fieldType
+#   label: field type
+#   comment: Main hydrocarbon of the field: OIL, GAS or COND (condensate).
+# nsta:originalOperatorName
+#   label: original operator
+#   comment: Name of the operator at discovery.
+# nsta:productionStartMonth
+#   label: production start month
+#   comment: Year and month in which production from the field started.
+# nsta:shortName
+#   label: short name
+#   comment: Short name of the field.
+# nsta:statusCode
+#   label: field status code
+#   comment: Numeric code of the field status given by npd-v2:currentStatus (e.g. 700 producing, 900 production ceased).
+# nsta:waterDepth
+#   label: water depth
+# nsta:waterDepthMetres
+#   label: water depth (m)
+# nsta:belongsToGroup
+#   label: belongs to corporate group
+# nsta:hasEquityInterest
+#   label: has equity interest
+# nsta:originalLicence
+#   label: original licence
+#   comment: A licence under which the field was discovered (up to five per field).

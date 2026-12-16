@@ -1,0 +1,67 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix realign: <https://w3id.org/benchmark/real-estate-alignment#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ukpp: <https://w3id.org/benchmark/uk-price-paid#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: property transaction
+# comment: A transfer of real property recorded by a public register. In France one notarial transaction (mutation), which may bundle several parcels or premises; in England and Wales one transaction covers exactly one property.
+realign:PropertyTransaction a owl:Class ;
+    dcterms:date xsd:date ;
+    realign:registerJurisdiction xsd:string ;
+    realign:transactionDate xsd:date ;
+    realign:transactionPrice xsd:decimal ;
+    ukpp:dateOfTransfer xsd:date ;
+    ukpp:isNewBuild xsd:string ;
+    ukpp:pricePaid xsd:decimal ;
+    ukpp:recordStatus xsd:string ;
+    ukpp:vintage xsd:gYear ;
+    realign:hasCategory skos:Concept ;
+    realign:nutsRegion rdfs:Resource ;
+    ukpp:hasPPDCategory skos:Concept ;
+    ukpp:hasPropertyType skos:Concept ;
+    ukpp:hasTenure skos:Concept ;
+    ukpp:inPostcodeDistrict ukpp:PostcodeDistrict ;
+    ukpp:nuts3BestEffort rdfs:Resource .
+
+# realign:registerJurisdiction
+#   label: register jurisdiction
+#   comment: 'FR' or 'EW' (England and Wales): the jurisdiction of the register the record comes from.
+# realign:transactionDate
+#   label: transaction date
+#   comment: FR: date_mutation (date of the notarial deed). UK: Date of Transfer. Both are deed dates, not payment or registration dates.
+# realign:transactionPrice
+#   label: transaction price
+#   comment: The price recorded by the register, in the register's own currency (FR: EUR, UK: GBP; no currency conversion is performed). The French valeur_fonciere is a 'prix net vendeur' excluding agency and notary fees but including VAT (TVA), while the UK price is the amount stated on the transfer deed excluding stamp duty and legal/agency costs; the two also differ in the unit of reference, since a French price can cover several objects while a UK price covers exactly one.
+# ukpp:dateOfTransfer
+#   label: date of transfer
+#   comment: Date of transfer per the deed, not the date of registration.
+# ukpp:isNewBuild
+#   label: is new build
+#   comment: Source values Old/New (Y/N); Y means new build/first occupation, N means existing stock. Relevant to price comparison because UK new builds de facto include VAT while existing stock does not.
+# ukpp:pricePaid
+#   label: price paid (GBP)
+#   comment: 'The amount stated on the transfer deed', i.e. the purchase price per the transfer deed, given in GBP as an integer, excluding stamp duty and legal/agency costs.
+# ukpp:recordStatus
+#   label: record status
+#   comment: A=Addition, C=Change, D=Delete; relevant only in monthly update files.
+# ukpp:vintage
+#   label: source file vintage
+# realign:hasCategory
+#   label: has transaction category
+# realign:nutsRegion
+#   label: NUTS region
+#   comment: The NUTS region as a concept IRI of the EU Vocabularies (http://data.europa.eu/nuts/code/...). For France derived from the departement, which corresponds 1:1 to a NUTS 3 region; NUTS 3 and NUTS 1 both carry this property. For England and Wales derived from the postcode district through local authority district and ITL 1 to NUTS 1 on a best-fit basis, since postcode districts do not follow administrative boundaries (ukpp:ladShare quantifies the fit); the finer level is given by ukpp:nuts3BestEffort. UK NUTS codes are marked as deprecated in the EU vocabulary, but the IRIs still exist and carry labels.
+# ukpp:hasPPDCategory
+#   label: has PPD category
+# ukpp:hasPropertyType
+#   label: has property type
+# ukpp:hasTenure
+#   label: has tenure
+# ukpp:inPostcodeDistrict
+#   label: in postcode district
+# ukpp:nuts3BestEffort
+#   label: NUTS-3 region (best effort)
+#   comment: The NUTS3 IRI mirrored from the ITL3 code. Measured against the GISCO NUTS 2021 list, only 122 of 182 ITL3 codes (67.0 percent) map to an existing NUTS3 concept, while at ITL1/NUTS1 it is 12 of 12 (100 percent); only the NUTS1 level therefore carries realign:nutsRegion. No rdfs:range is declared, since the target vocabulary supplies its own instances.

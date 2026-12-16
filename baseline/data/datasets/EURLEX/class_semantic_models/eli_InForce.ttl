@@ -1,0 +1,8 @@
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# label: In force
+# comment: Formally defined as the set of skos:Concept in concept scheme eli:InForceTable
+# every eli:InForce is also a: skos:Concept
+eli:InForce a owl:Class .

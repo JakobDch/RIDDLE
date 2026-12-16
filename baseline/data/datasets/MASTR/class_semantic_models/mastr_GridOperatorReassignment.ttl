@@ -1,0 +1,57 @@
+@prefix mastr: <https://marktstammdatenregister.de/ontology/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Grid operator reassignment
+# comment: Change of grid operator assignment (MaStR source table 'changed_dso_assignment', 10 columns).
+mastr:GridOperatorReassignment a owl:Class ;
+    mastr:hasDataSource xsd:string ;
+    mastr:hasDownloadDate xsd:dateTime ;
+    mastr:hasFormerGridOperatorMastrNumber xsd:string ;
+    mastr:hasGridOperatorAssignmentChangeDate xsd:dateTime ;
+    mastr:hasGridOperatorAssignmentChangeRegistrationDate xsd:dateTime ;
+    mastr:hasNewGridOperatorMastrNumber xsd:string ;
+    mastr:hasUnitMastrNumber xsd:string ;
+    mastr:formerGridOperator mastr:DeletedMarketActor, mastr:MarketActor ;
+    mastr:hasGridConnectionPoint mastr:GridConnectionPoint ;
+    mastr:newGridOperator mastr:DeletedMarketActor, mastr:MarketActor ;
+    mastr:reassignedUnit mastr:DeletedUnit, mastr:Unit, obo:BFO_0000001 ;
+    mastr:reassignmentLocation mastr:Location .
+
+# mastr:hasDataSource
+#   label: has data source
+#   comment: Maps MaStR source column 'DatenQuelle'.
+# mastr:hasDownloadDate
+#   label: has download date
+#   comment: Maps MaStR source column 'DatumDownload'.
+# mastr:hasFormerGridOperatorMastrNumber
+#   label: has former grid operator MaStR number
+#   comment: Maps MaStR source column 'NetzbetreiberMastrNummerAlt'.
+# mastr:hasGridOperatorAssignmentChangeDate
+#   label: has grid operator assignment change date
+#   comment: Maps MaStR source column 'Netzbetreiberzuordnungsaenderungsdatum'.
+# mastr:hasGridOperatorAssignmentChangeRegistrationDate
+#   label: has grid operator assignment change registration date
+#   comment: Maps MaStR source column 'RegistrierungsdatumNetzbetreiberzuordnungsaenderung'.
+# mastr:hasNewGridOperatorMastrNumber
+#   label: has new grid operator MaStR number
+#   comment: Maps MaStR source column 'NetzbetreiberMastrNummerNeu'.
+# mastr:hasUnitMastrNumber
+#   label: has unit MaStR number
+#   comment: Maps MaStR source column 'EinheitMastrNummer'.
+# mastr:formerGridOperator
+#   label: former grid operator
+#   comment: Grid operator the unit was assigned to before the change.
+# mastr:hasGridConnectionPoint
+#   label: has grid connection point
+#   comment: Derived from MaStR source column 'NetzanschlusspunktMastrNummer'.
+# mastr:newGridOperator
+#   label: new grid operator
+#   comment: Grid operator the unit is assigned to after the change.
+# mastr:reassignedUnit
+#   label: reassigned unit
+#   comment: The unit (generating or storage unit of any technology) whose grid operator assignment was changed.
+# mastr:reassignmentLocation
+#   label: location of the reassigned unit
+#   comment: The location (technical site) of the unit whose grid operator assignment was changed.

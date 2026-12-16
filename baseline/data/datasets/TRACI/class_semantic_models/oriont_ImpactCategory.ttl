@@ -1,0 +1,39 @@
+@prefix lciaext: <https://orienting.eu/oriont-lcia-ext#> .
+@prefix oriont: <https://orienting.eu/oriont#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Impact category
+# comment: Class representing environmental issues of concern to which life cycle inventory analysis results may be assigned; for example climate change or acidification. (ISO 14040)
+# every oriont:ImpactCategory is also a: oriont:SocialTopic
+oriont:ImpactCategory a owl:Class ;
+    lciaext:hasCategoryDescription xsd:string ;
+    lciaext:hasCategoryVersion xsd:string ;
+    lciaext:hasDirection xsd:string ;
+    lciaext:hasLastChange xsd:dateTime ;
+    lciaext:hasReferenceUnitLabel xsd:string ;
+    rdfs:label xsd:string ;
+    oriont:hasImpactCategoryName oriont:ImpactCategoryName ;
+    oriont:isAssessedByIndicator oriont:ImpactCategoryIndicator .
+
+# lciaext:hasCategoryDescription
+#   label: has category description
+# lciaext:hasCategoryVersion
+#   label: has category version
+#   comment: Version of the impact category record in the source.
+# lciaext:hasDirection
+#   label: has direction
+#   comment: INPUT for resource-use categories, OUTPUT for emission categories. Determines whether input or output flows are characterised.
+# lciaext:hasLastChange
+#   label: has last change
+#   comment: Time of the last change of the record in the source.
+# lciaext:hasReferenceUnitLabel
+#   label: has reference unit label
+#   comment: Unit of the category indicator result, e.g. 'kg CO2 eq', 'PM 2.5 eq', 'CTUh'. Complements oriont-ext:hasCFUnitLabel, which carries the unit of the individual factor.
+# oriont:hasImpactCategoryName
+#   label: has impact category name
+#   comment: Specifies the name of an impact category
+# oriont:isAssessedByIndicator
+#   label: is assessed by indicator
+#   comment: Specifies the impact category assessed by an impact category indicator

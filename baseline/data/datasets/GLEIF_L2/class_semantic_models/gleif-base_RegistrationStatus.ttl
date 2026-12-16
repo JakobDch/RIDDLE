@@ -1,0 +1,16 @@
+@prefix gleif-base: <https://www.gleif.org/ontology/Base/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: registration status
+# comment: A lifecycle stage indicating the status of a given registration of something, such as a business or legal entity.
+gleif-base:RegistrationStatus a owl:Class ;
+    gleif-base:hasTag xsd:string ;
+    rdfs:label xsd:string ;
+    skos:notation xsd:string .
+
+# gleif-base:hasTag
+#   label: has tag
+#   comment: Has a unique combination of alphanumeric characters or binary representation corresponding to the identifier, code, or other element to which it applies.

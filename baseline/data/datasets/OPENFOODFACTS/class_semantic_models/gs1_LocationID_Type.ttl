@@ -1,0 +1,8 @@
+@prefix gs1: <https://ref.gs1.org/voc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix voc: <https://gs1.org/voc/> .
+@prefix voc2: <https://www.gs1.org/voc/> .
+
+# label: Location ID Type
+# every gs1:LocationID_Type is also a: gs1:TypeCode, voc2:LocationID_Type, voc2:TypeCode, voc:LocationID_Type, voc:TypeCode
+gs1:LocationID_Type a owl:Class .

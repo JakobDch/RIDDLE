@@ -1,0 +1,44 @@
+@prefix eea: <https://www.eea.europa.eu/ontology/industrial#> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: production installation part
+# comment: Innermost level: large combustion plants (LCP) and waste incineration plants. Reported separately because sector-specific directives apply to them.
+eea:ProductionInstallationPart a owl:Class ;
+    eea:city xsd:string ;
+    eea:countryName xsd:string ;
+    eea:inspireId xsd:string ;
+    eea:permittedCapacityHazardous xsd:decimal ;
+    eea:permittedCapacityNonHazardous xsd:decimal ;
+    eea:reportingYear xsd:integer ;
+    eea:totalNominalCapacityAnyWaste xsd:decimal ;
+    geo1:lat xsd:double ;
+    geo1:long xsd:double ;
+    rdfs:label xsd:string ;
+    eea:atFacility eea:ProductionFacility ;
+    eea:withinInstallation eea:ProductionInstallation .
+
+# eea:city
+#   label: city
+# eea:countryName
+#   label: country name
+#   comment: Country name as printed in the published CSVs.
+# eea:inspireId
+#   label: INSPIRE identifier
+#   comment: The key used at every level; not always a real national identifier, since unmatched pre-2017 records were given dummy IDs in the namespace <CC>.EEA during the historical mapping exercise.
+# eea:permittedCapacityHazardous
+#   label: permitted capacity for hazardous waste (t/h)
+# eea:permittedCapacityNonHazardous
+#   label: permitted capacity for non-hazardous waste (t/h)
+# eea:reportingYear
+#   label: reporting year
+#   comment: 2007-2024 for E-PRTR, 2017-2024 for IED, 2016-2024 for LCP. Occurs on every observation class -> no rdfs:domain.
+# eea:totalNominalCapacityAnyWaste
+#   label: total nominal capacity for any waste (t/h)
+# eea:atFacility
+#   label: at production facility
+#   comment: Links an installation, release, transfer or installation part to its facility. No rdfs:domain is declared.
+# eea:withinInstallation
+#   label: within installation

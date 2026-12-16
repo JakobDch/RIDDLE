@@ -1,0 +1,16 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix span: <http://www.ifomis.org/bfo/1.1/span#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:ProductionLicenceTransfer is also a: n11:Entity, npdv:Transfer, span:Occurrent, span:ProcessualEntity
+npdv:ProductionLicenceTransfer a owl:Class ;
+    npdv:SDFI xsd:decimal ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:dateTransferValidFrom xsd:date ;
+    npdv:dateUpdated xsd:date ;
+    npdv:transferDirection xsd:string ;
+    npdv:transferredInterest xsd:decimal ;
+    npdv:licenceTransferCompany n11:Entity ;
+    npdv:transferredLicence n11:Entity .

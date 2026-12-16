@@ -1,0 +1,166 @@
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix nsta: <https://www.nstauthority.co.uk/ontology/ukcs#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: UKCS petroleum licence
+# comment: A UK production licence, tied to a quadrant/block designation (e.g. '21/25a') rather than to an area.
+# every nsta:ProductionLicence is also a: npdv:ProductionLicence
+nsta:ProductionLicence a owl:Class ;
+    npdv:dateLicenceGranted xsd:date ;
+    nsta:administratorHistoricName xsd:string ;
+    nsta:administratorName xsd:string ;
+    nsta:administratorPreviousNames xsd:string ;
+    nsta:agreedAreaKm2 xsd:double ;
+    nsta:blockList xsd:string ;
+    nsta:calculatedAreaKm2 xsd:double ;
+    nsta:companiesHouseNumber xsd:string ;
+    nsta:currentPhase xsd:string ;
+    nsta:currentTerm xsd:string ;
+    nsta:hasTerm1 xsd:string ;
+    nsta:licenceDocumentUrl xsd:anyURI ;
+    nsta:licenceExpiryDate xsd:date ;
+    nsta:licenceNumber xsd:integer ;
+    nsta:licenceReference xsd:string ;
+    nsta:licenceStatus xsd:string ;
+    nsta:licenceType xsd:string ;
+    nsta:licenseeGroupNames xsd:string ;
+    nsta:licensingRoundEndDate xsd:date ;
+    nsta:licensingRoundNumber xsd:string ;
+    nsta:licensingRoundStartDate xsd:date ;
+    nsta:licensingRoundType xsd:string ;
+    nsta:numberOfExtensions xsd:integer ;
+    nsta:onshoreOffshore xsd:string ;
+    nsta:operatorGroupNames xsd:string ;
+    nsta:phaseAEndDate xsd:date ;
+    nsta:phaseAStartDate xsd:date ;
+    nsta:phaseBEndDate xsd:date ;
+    nsta:phaseBStartDate xsd:date ;
+    nsta:phaseCEndDate xsd:date ;
+    nsta:phaseCStartDate xsd:date ;
+    nsta:region xsd:string ;
+    nsta:term1EndDate xsd:date ;
+    nsta:term1StartDate xsd:date ;
+    nsta:term2EndDate xsd:date ;
+    nsta:term2StartDate xsd:date ;
+    nsta:term3EndDate xsd:date ;
+    nsta:term3StartDate xsd:date ;
+    nsta:administratorGroup nsta:OrganisationGroup ;
+    nsta:licenceParty nsta:LicenceParty ;
+    nsta:targetField nsta:FieldName .
+
+# nsta:administratorHistoricName
+#   label: administrator name at award
+#   comment: Name of the licence administrator as recorded historically.
+# nsta:administratorName
+#   label: licence administrator
+#   comment: Name of the licence administrator (the company that administers the licence on behalf of the licensees); in the block table followed by its company number in brackets.
+# nsta:administratorPreviousNames
+#   label: previous names of the administrator
+#   comment: Earlier company names of the licence administrator (comma-separated).
+# nsta:agreedAreaKm2
+#   label: agreed area (km2)
+#   comment: Licensed area as agreed in the licence, in square kilometres.
+# nsta:blockList
+#   label: blocks of the licence
+#   comment: Blocks and part blocks of the licence (comma-separated block references).
+# nsta:calculatedAreaKm2
+#   label: calculated area (km2)
+#   comment: Licensed area as calculated from the geometry, in square kilometres.
+# nsta:companiesHouseNumber
+#   label: Companies House registration number
+#   comment: The Companies House registration number (UK company register).
+# nsta:currentPhase
+#   label: current phase
+#   comment: Current phase of an Innovate licence (Phase A, B or C).
+# nsta:currentTerm
+#   label: current term
+#   comment: Current licence term (Term 1, 2 or 3).
+# nsta:hasTerm1
+#   label: has term 1
+#   comment: "Y" if the licence has an initial term, otherwise "N".
+# nsta:licenceDocumentUrl
+#   label: licence document
+#   comment: Link to the licence document.
+# nsta:licenceExpiryDate
+#   label: licence expiry date
+#   comment: Date on which the licence expires.
+# nsta:licenceNumber
+#   label: licence number
+#   comment: Number part of the licence reference (without the prefix).
+# nsta:licenceReference
+#   label: licence reference
+# nsta:licenceStatus
+#   label: licence status
+# nsta:licenceType
+#   label: licence type
+# nsta:licenseeGroupNames
+#   label: licensee groups
+#   comment: Corporate groups of the licensees as published with the licence or the relinquishment (comma-separated, each group listed once; the order does not correspond to the order of the licensees).
+# nsta:licensingRoundEndDate
+#   label: licensing round end date
+#   comment: End date of the licensing round in which the licence was awarded.
+# nsta:licensingRoundNumber
+#   label: licensing round number
+#   comment: Number of the licensing round in which the licence was awarded.
+# nsta:licensingRoundStartDate
+#   label: licensing round start date
+#   comment: Start date of the licensing round in which the licence was awarded.
+# nsta:licensingRoundType
+#   label: licensing round type
+#   comment: Type of the licensing round in which the licence was awarded (spelled out in the licence and block tables, a one-letter code in the relinquishment table).
+# nsta:numberOfExtensions
+#   label: number of extensions
+#   comment: Number of extensions granted to the licence.
+# nsta:onshoreOffshore
+#   label: onshore or offshore
+#   comment: Onshore or Offshore.
+# nsta:operatorGroupNames
+#   label: operator groups
+#   comment: Corporate groups of the operators of the licence as published (comma-separated, each group listed once; the order does not correspond to the order of the operators).
+# nsta:phaseAEndDate
+#   label: phase A end date
+#   comment: End of phase A of an Innovate licence.
+# nsta:phaseAStartDate
+#   label: phase A start date
+#   comment: Start of phase A of an Innovate licence.
+# nsta:phaseBEndDate
+#   label: phase B end date
+#   comment: End of phase B of an Innovate licence.
+# nsta:phaseBStartDate
+#   label: phase B start date
+#   comment: Start of phase B of an Innovate licence.
+# nsta:phaseCEndDate
+#   label: phase C end date
+#   comment: End of phase C of an Innovate licence.
+# nsta:phaseCStartDate
+#   label: phase C start date
+#   comment: Start of phase C of an Innovate licence.
+# nsta:region
+#   label: region
+#   comment: Region of the UK continental shelf, e.g. Central North Sea, West of Shetlands (comma-separated if several).
+# nsta:term1EndDate
+#   label: term 1 end date
+#   comment: End of the licence term 1.
+# nsta:term1StartDate
+#   label: term 1 start date
+#   comment: Start of the licence term 1 (initial, second and third term).
+# nsta:term2EndDate
+#   label: term 2 end date
+#   comment: End of the licence term 2.
+# nsta:term2StartDate
+#   label: term 2 start date
+#   comment: Start of the licence term 2 (initial, second and third term).
+# nsta:term3EndDate
+#   label: term 3 end date
+#   comment: End of the licence term 3.
+# nsta:term3StartDate
+#   label: term 3 start date
+#   comment: Start of the licence term 3 (initial, second and third term).
+# nsta:administratorGroup
+#   label: corporate group of the administrator
+#   comment: Corporate group of the licence administrator.
+# nsta:licenceParty
+#   label: licence party
+# nsta:targetField
+#   label: target field

@@ -1,0 +1,13 @@
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+
+# every npdv:DiscoveryArea is also a: geo:Geometry, geo:SpatialObject, n11:Entity, npdv:Area, snap:Continuant
+npdv:DiscoveryArea a owl:Class ;
+    npdv:isGeometryOfFeature n11:Entity ;
+    npdv:resourcesIncludedInDiscovery n11:Entity .
+
+# npdv:isGeometryOfFeature
+#   comment: Note: There is no geos:hasFeature. This property is created for reasons of convenience.

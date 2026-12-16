@@ -1,0 +1,44 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Part as planned
+# comment: A part type (not a physical item) as planned by its manufacturer, with manufacturer part ID and name.
+cx:PartAsPlanned a owl:Class ;
+    cx:bpnl xsd:string ;
+    cx:catenaXId xsd:string ;
+    cx:manufacturerPartId xsd:string ;
+    cx:nameAtManufacturer xsd:string ;
+    cx:hasBomAsPlannedEdge cx:BomAsPlannedEdge ;
+    cx:hasPartSiteInformationAsPlanned cx:PartSiteInformationAsPlanned ;
+    cx:hasPlannedSite cx:PlannedSite ;
+    cx:hasSecondaryMaterialContentCalculated cx:SecondaryMaterialContentCalculated ;
+    cx:hasUsageAsPlannedEdge cx:UsageAsPlannedEdge ;
+    cx:ownedBy cx:BusinessPartner .
+
+# cx:bpnl
+#   label: BPNL
+#   comment: Business Partner Number Legal.
+# cx:catenaXId
+#   label: Catena-X ID
+#   comment: The UUID URN as a literal, for direct matching.
+# cx:manufacturerPartId
+#   label: manufacturer part ID
+# cx:nameAtManufacturer
+#   label: name at manufacturer
+# cx:hasBomAsPlannedEdge
+#   label: has bom as planned edge
+#   comment: Set of child items in As-Planned lifecycle phase, of which the given parent object is assembled by (one structural level down).
+# cx:hasPartSiteInformationAsPlanned
+#   label: has part site information as planned
+# cx:hasPlannedSite
+#   label: has planned site
+#   comment: A site is a delimited geographical area where a legal entity does business (geographical address with geo coordinates).A site always has a primary physical address. It is possible that further physical addresses are specified for the site. P.O. box details are only possible in addition to the physical address. A site has a 1:n relation to addresses, means at least 1 address is necessary and multiple addresses are possible.
+# cx:hasSecondaryMaterialContentCalculated
+#   label: has secondary material content calculated
+# cx:hasUsageAsPlannedEdge
+#   label: has usage as planned edge
+#   comment: Set of parent parts, in which the given child object is assembled in (one structural level up).
+# cx:ownedBy
+#   label: owned by
+#   comment: The participant that publishes this twin.

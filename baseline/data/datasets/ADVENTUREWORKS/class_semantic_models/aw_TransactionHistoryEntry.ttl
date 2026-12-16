@@ -1,0 +1,36 @@
+@prefix aw: <https://adventureworks.example.org/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Transaction history entry
+# comment: An inventory movement of a product caused by a purchase order, a sales order or a work order, with date, quantity and cost. Covers the current and the archived transaction history.
+aw:TransactionHistoryEntry a owl:Class ;
+    aw:hasActualCost xsd:decimal ;
+    aw:hasModifiedDate xsd:dateTime ;
+    aw:hasQuantity xsd:integer ;
+    aw:hasReferenceOrderId xsd:integer ;
+    aw:hasReferenceOrderLineId xsd:integer ;
+    aw:hasTransactionDate xsd:dateTime ;
+    aw:hasTransactionType xsd:string ;
+    aw:hasProduct aw:Product .
+
+# aw:hasActualCost
+#   label: has actual cost
+#   comment: Actual cost of a work order operation or of an inventory transaction.
+# aw:hasModifiedDate
+#   label: has modified date
+# aw:hasQuantity
+#   label: has quantity
+# aw:hasReferenceOrderId
+#   label: has reference order ID
+#   comment: Number of the purchase order, sales order or work order the transaction belongs to, depending on the transaction type.
+# aw:hasReferenceOrderLineId
+#   label: has reference order line ID
+# aw:hasTransactionDate
+#   label: has transaction date
+# aw:hasTransactionType
+#   label: has transaction type
+#   comment: W work order, S sales, P purchase.
+# aw:hasProduct
+#   label: has product
+#   comment: The product an order line, inventory record, work order, review, transaction, vendor offering or special offer refers to.

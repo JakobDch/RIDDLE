@@ -1,0 +1,57 @@
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix fts: <https://ec.europa.eu/budget/financial-transparency-system/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: legal commitment
+# comment: A legal commitment of EU budget funds, identified by its LC reference. One commitment may be shared by several beneficiaries.
+fts:LegalCommitment a owl:Class ;
+    fts:benefitingCountry xsd:string ;
+    fts:budget xsd:string ;
+    fts:commitmentReference xsd:string ;
+    fts:endDate xsd:date ;
+    fts:startDate xsd:date ;
+    fts:subject xsd:string ;
+    fts:year xsd:gYear ;
+    rdfs:label xsd:string ;
+    fts:budgetLine skos:Concept ;
+    fts:contractType skos:Concept ;
+    fts:expenseType skos:Concept ;
+    fts:hasShare fts:BeneficiaryShare ;
+    fts:managementType skos:Concept ;
+    fts:programme skos:Concept ;
+    fts:responsibleDepartment foaf:Agent .
+
+# fts:benefitingCountry
+#   label: benefiting country
+#   comment: Country or countries that benefit from the action - which is NOT the same as the beneficiary organisation's country. The field may list several countries with percentages.
+# fts:budget
+#   label: budget
+#   comment: e.g. 'EU Budget - European Commission', 'European Development Fund'.
+# fts:commitmentReference
+#   label: reference of the legal commitment
+# fts:endDate
+#   label: end date
+# fts:startDate
+#   label: start date
+# fts:subject
+#   label: subject of grant or contract
+#   comment: Free-text description of the subject of the grant or contract.
+# fts:year
+#   label: budget year
+# fts:budgetLine
+#   label: budget line
+# fts:contractType
+#   label: type of contract
+# fts:expenseType
+#   label: expense type
+# fts:hasShare
+#   label: has beneficiary share
+# fts:managementType
+#   label: management type
+# fts:programme
+#   label: programme
+# fts:responsibleDepartment
+#   label: responsible department

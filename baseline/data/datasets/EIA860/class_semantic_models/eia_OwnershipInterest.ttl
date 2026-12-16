@@ -1,0 +1,38 @@
+@prefix eia: <https://www.eia.gov/ontology/eia860#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: ownership interest in a generator
+# comment: An owner's stake in one generator. Entries exist for generators with Ownership = 'J' (jointly owned) or 'W' (wholly owned by an entity other than the operating utility); for 'S' (single ownership by the operating utility) there is no entry.
+eia:OwnershipInterest a owl:Class ;
+    eia:ownerCity xsd:string ;
+    eia:ownerId xsd:string ;
+    eia:ownerName xsd:string ;
+    eia:ownerState xsd:string ;
+    eia:ownerStreetAddress xsd:string ;
+    eia:ownerZip xsd:string ;
+    eia:percentOwned xsd:double ;
+    eia:state xsd:string ;
+    eia:operatedByUtility eia:Utility .
+
+# eia:ownerCity
+#   label: owner city
+# eia:ownerId
+#   label: owner ID
+#   comment: EIA identifier of the owner. The same owner holds interests in many generators under the same ID; where the owner is itself a reporting utility, the ID equals its Utility ID.
+# eia:ownerName
+#   label: owner name
+# eia:ownerState
+#   label: owner state
+# eia:ownerStreetAddress
+#   label: owner street address
+# eia:ownerZip
+#   label: owner ZIP code
+# eia:percentOwned
+#   label: percent owned
+#   comment: Share of the generator held by the owner, as a fraction between 0 and 1 (1 = 100 %).
+# eia:state
+#   label: state
+# eia:operatedByUtility
+#   label: operated by utility
+#   comment: Links a plant, generator or ownership record to the operating utility. No rdfs:domain is declared.

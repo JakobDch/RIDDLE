@@ -1,0 +1,28 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix gtfsx: <http://vocab.gtfs.org/terms-ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema1: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Fare Class
+# comment: A class describing how the fare is calculated.
+# every gtfs:FareClass is also a: schema1:PriceSpecification
+gtfs:FareClass a owl:Class ;
+    dct:identifier xsd:string ;
+    gtfs:transferDuration xsd:integer ;
+    gtfsx:fareCurrency xsd:string ;
+    gtfsx:farePrice xsd:double ;
+    gtfs:paymentMethod gtfs:PaymentMethod .
+
+# gtfs:transferDuration
+#   label: Transfer Duration
+#   comment: Length of time in seconds before a transfer expires. When transfers=0 this field can be used to indicate how long a ticket is valid for or it can can be left empty.
+# gtfsx:fareCurrency
+#   label: fare currency
+#   comment: ISO 4217, e.g. EUR.
+# gtfsx:farePrice
+#   label: fare price
+# gtfs:paymentMethod
+#   label: Payment method
+#   comment: The payment method

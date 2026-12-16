@@ -1,0 +1,31 @@
+USPTO PatentsView Granted Patent Disambiguated Data (PVGPATDIS)
+Obtained from https://data.uspto.gov/bulkdata (manually, see DOWNLOAD.md)
+Slice: CPC subclasses B60L, H01M
+
+g_patent.tsv.zip                     232076712 bytes  sha256=66fa35c7a035ae72ca8af6fa38594510239f8b52aae06418170dbcdad6fcc9a4
+g_cpc_current.tsv.zip                503091774 bytes  sha256=3e117660a3446c5f9efd4fb7e8bcc39200660a9dd057ea9afa3925dbf6ee851b
+g_assignee_disambiguated.tsv.zip     362741666 bytes  sha256=96d3f3c97abd80c82e326d5def9e01cfc431daa46d4bab80e8ccb2c32044a11e
+
+Filtered:
+  patent.csv.gz          136168
+  assignee.csv.gz        142619
+  patent_cpc.csv.gz     1785179
+  cpc_concept.csv.gz      53785
+
+CPC titles: CPCTitleList202608.zip (4680549 bytes, sha256=cd3a64318110395804de7df411e8036211fc3379d93b1a7deb77975777541f92), CPC version 2026.08, retrieved 2026-11-04
+  cpc_title.csv.gz      53034
+
+PVGPATDIS release 2026-04-10 (6:03:25 PM Eastern, product page), downloaded manually 2026-11-04
+(the three ZIPs above belong to the same release, data through 2025-12-30; see DOWNLOAD.md section 4):
+g_us_patent_citation.tsv.zip       2253788290 bytes  sha256=2f47e929065ba42f6e28fd089e776c6bd8847162ef5e79afd2ae39af3222a2f5
+g_location_disambiguated.tsv.zip      2697159 bytes  sha256=526023908343f28491ebe6ea9d0568dfae219418f9c128d8a0c4f49e0ce9d6d9
+
+Filtered 2026-11-04:
+  location.csv.gz           4212   sha256=f43061443e4fc8d647043ef4f2ca092a7dac8a82c44ecfb44620c451c933e083
+                                   (filter_locations.py; locations of organisation assignees,
+                                    of 4328 used ids / 100452 source rows)
+  patent_citation.csv.gz 1761188   sha256=dbf969b8c9a830c540e0646dc89b90d7a2aac9bdb09516357430f45dfee7a582
+                                   (filter_citations.py; citing patent in the slice, of 152631929
+                                    source rows; 108886 citing patents, 293513 cited patents,
+                                    65252 of them in the slice; record_name dropped)
+

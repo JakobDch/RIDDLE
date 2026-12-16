@@ -1,0 +1,50 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Imaging study
+# comment: A radiology study with DICOM modality and body site codes.
+# every syn:ImagingStudy is also a: syn:ClinicalEvent
+syn:ImagingStudy a owl:Class ;
+    syn:hasBodySite xsd:string ;
+    syn:hasBodySiteCode xsd:string ;
+    syn:hasCode xsd:string ;
+    syn:hasCodeSystem xsd:string ;
+    syn:hasDate xsd:dateTime ;
+    syn:hasDescription xsd:string ;
+    syn:hasModality xsd:string ;
+    syn:hasModalityCode xsd:string ;
+    syn:hasSopCode xsd:string ;
+    syn:hasEncounter syn:Encounter ;
+    syn:hasPatient syn:Patient .
+
+# syn:hasBodySite
+#   label: has body site
+# syn:hasBodySiteCode
+#   label: has body site code
+#   comment: SNOMED CT code of the body site.
+# syn:hasCode
+#   label: has code
+#   comment: Terminology code as a literal. The issuing system is given by syn:hasCodeSystem. Codes are NOT resolved into a class hierarchy: SNOMED CT requires an affiliate licence, LOINC restricts redistribution.
+# syn:hasCodeSystem
+#   label: has code system
+#   comment: e.g. http://snomed.info/sct, http://loinc.org
+# syn:hasDate
+#   label: has date
+#   comment: xsd:dateTime or xsd:date, depending on source granularity.
+# syn:hasDescription
+#   label: has description
+#   comment: Human-readable term for the code.
+# syn:hasModality
+#   label: has modality
+# syn:hasModalityCode
+#   label: has modality code
+#   comment: DICOM modality code.
+# syn:hasSopCode
+#   label: has SOP class code
+#   comment: DICOM SOP class UID.
+# syn:hasEncounter
+#   label: has encounter
+# syn:hasPatient
+#   label: has patient
+#   comment: Links a record to the patient it concerns; used across many classes in the ontology.

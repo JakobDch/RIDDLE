@@ -1,0 +1,22 @@
+@prefix gtfs: <http://vocab.gtfs.org/terms#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gtfs:Transfer a owl:Class ;
+    gtfs:minimumTransferTime xsd:integer ;
+    gtfs:destinationStop gtfs:Location ;
+    gtfs:originStop gtfs:Location ;
+    gtfs:transferType gtfs:TransferType .
+
+# gtfs:minimumTransferTime
+#   label: Minimum Transfer Time
+#   comment: The minimum transfer time when the gtfs:transferType is gtfs:MinimumTimeTransfer. It is an amount of time, in seconds, that must be available to permit a transfer between routes at the specified stops. It should be sufficient to permit a typical rider to move between the two stops, including buffer time to allow for schedule variance on each route.
+# gtfs:destinationStop
+#   label: Destination Stop
+#   comment: Link to gtfs:Stop to go to
+# gtfs:originStop
+#   label: Origin Stop
+#   comment: Link to gtfs:Stop to start from
+# gtfs:transferType
+#   label: Transfer Type
+#   comment: Indicates the type of connection between the specified gtfs:originStop and gtfs:destinationStop pair.

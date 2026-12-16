@@ -1,0 +1,435 @@
+@prefix rr:             <http://www.w3.org/ns/r2rml#> .
+@prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:           <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix qb:             <http://purl.org/linked-data/cube#> .
+@prefix sdmx-dimension: <http://purl.org/linked-data/sdmx/2009/dimension#> .
+@prefix sdmx-measure:   <http://purl.org/linked-data/sdmx/2009/measure#> .
+@prefix sdmx-attribute: <http://purl.org/linked-data/sdmx/2009/attribute#> .
+@prefix estat:          <https://ec.europa.eu/eurostat/ontology/cube#> .
+@prefix skos:           <http://www.w3.org/2004/02/skos/core#> .
+
+# =============================================================================
+# R2RML: Eurostat bulk cubes -> W3C RDF Data Cube (qb:) observations
+# =============================================================================
+# IRI strategy
+# ------------
+#   Observation   https://ec.europa.eu/eurostat/data/{cube}/{dim}/.../{period}
+#                 (all dimensions in the IRI -> the observation is uniquely
+#                  identified by its key, as qb requires)
+#   DataSet       estat:ds_{cube}                (constant, in the ontology)
+#   refArea       http://data.europa.eu/nuts/code/{geo}
+#                 ^^^ THE FEDERATION ANCHOR: exactly the NUTS IRIs from
+#                     sources/eu_vocabularies (validated against their SKOS
+#                     file, see data/nuts_codes.txt).
+#   siec/...      https://ec.europa.eu/eurostat/vocab/{codelist}/{code}
+#                 (the generated skos:ConceptSchemes in ontology/)
+#
+# PITFALLS that are deliberately handled here
+# -------------------------------------------
+# 1. rr:datatype is MANDATORY — otherwise UnknownDatatypeException.
+# 2. The measured value is xsd:decimal, NEVER mixed with the flag. The flags
+#    live in a separate column and are mapped via estat:obsFlag (bound to
+#    sdmx-concept:obsStatus via qb:concept — why NOT via
+#    rdfs:subPropertyOf is explained in the ontology).
+# 3. Rows without a value (Eurostat ':' = missing, possibly with a flag such
+#    as ': c') are stored in SQL as obs_value NULL and are FILTERED OUT here
+#    via `WHERE obs_value IS NOT NULL` — a qb:Observation without a measured
+#    value would be worthless in the cube. The rows remain visible in SQL.
+# 4. TIME_PERIOD -> sdmx-dimension:timePeriod (the LITERAL time dimension of
+#    the SDMX COG, exactly the Eurostat column name), NOT refPeriod. Annual
+#    cubes -> xsd:gYear, the monthly cube nrg_cb_pem -> xsd:gYearMonth. The
+#    SQL column is TEXT in the respective lexical space ('2023' or '2024-03'),
+#    so no conversion is needed. ⚠️ The published SDMX-RDF file restricts
+#    timePeriod with `rdfs:range rdfs:Resource`; the merged ontology
+#    eurostat_all.ttl omits this one axiom, because Ontop otherwise rejects
+#    literal periods.
+# 5. PG lowercase: all table/column names are lowercase.
+# 6. `unit` is NOT minted as a dimension of its own but mapped as
+#    sdmx-attribute:unitMeasure onto the UNIT code list — as SDMX-RDF
+#    intends.
+# =============================================================================
+
+
+# 1. nrg_inf_epc — capacities (macro counterpart to mastr/eia860)
+<#EpcObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT freq, siec, plant_tec, operator, unit, geo, time_period,
+               obs_value, obs_flag
+        FROM nrg_inf_epc
+        WHERE obs_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/nrg_inf_epc/{siec}/{plant_tec}/{operator}/{unit}/{geo}/{time_period}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object estat:ds_nrg_inf_epc
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/freq/{freq}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:siec ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/siec/{siec}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:plantTec ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/plant_tec/{plant_tec}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:operator ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/operator/{operator}" ]
+    ] ;
+    # the federation anchor
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{geo}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "time_period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/unit/{unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#EpcFlag>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT siec, plant_tec, operator, unit, geo, time_period, obs_flag
+        FROM nrg_inf_epc
+        WHERE obs_value IS NOT NULL AND obs_flag IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/nrg_inf_epc/{siec}/{plant_tec}/{operator}/{unit}/{geo}/{time_period}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:obsFlag ;
+        rr:objectMap [ rr:column "obs_flag" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 2. nrg_cb_pem — monthly generation. Only monthly cube -> xsd:gYearMonth
+<#PemObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT freq, siec, unit, geo, time_period, obs_value, obs_flag
+        FROM nrg_cb_pem
+        WHERE obs_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/nrg_cb_pem/{siec}/{unit}/{geo}/{time_period}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object estat:ds_nrg_cb_pem
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/freq/{freq}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:siec ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/siec/{siec}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{geo}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "time_period" ; rr:datatype xsd:gYearMonth ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/unit/{unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#PemFlag>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT siec, unit, geo, time_period, obs_flag
+        FROM nrg_cb_pem
+        WHERE obs_value IS NOT NULL AND obs_flag IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/nrg_cb_pem/{siec}/{unit}/{geo}/{time_period}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:obsFlag ;
+        rr:objectMap [ rr:column "obs_flag" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 3. demo_r_pjanaggr3 — population NUTS-3. sex/age directly from SDMX-RDF
+<#DemoObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT freq, unit, sex, age, geo, time_period, obs_value, obs_flag
+        FROM demo_r_pjanaggr3
+        WHERE obs_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/demo_r_pjanaggr3/{unit}/{sex}/{age}/{geo}/{time_period}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object estat:ds_demo_r_pjanaggr3
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/freq/{freq}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:sex ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/sex/{sex}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:age ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/age/{age}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{geo}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "time_period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/unit/{unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#DemoFlag>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT unit, sex, age, geo, time_period, obs_flag
+        FROM demo_r_pjanaggr3
+        WHERE obs_value IS NOT NULL AND obs_flag IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/demo_r_pjanaggr3/{unit}/{sex}/{age}/{geo}/{time_period}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:obsFlag ;
+        rr:objectMap [ rr:column "obs_flag" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 4. nama_10r_2gdp — GDP NUTS-2 (seven unit readings of the same concept)
+<#GdpObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT freq, unit, geo, time_period, obs_value, obs_flag
+        FROM nama_10r_2gdp
+        WHERE obs_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/nama_10r_2gdp/{unit}/{geo}/{time_period}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object estat:ds_nama_10r_2gdp
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/freq/{freq}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{geo}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "time_period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/unit/{unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#GdpFlag>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT unit, geo, time_period, obs_flag
+        FROM nama_10r_2gdp
+        WHERE obs_value IS NOT NULL AND obs_flag IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/nama_10r_2gdp/{unit}/{geo}/{time_period}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:obsFlag ;
+        rr:objectMap [ rr:column "obs_flag" ; rr:datatype xsd:string ]
+    ] .
+
+
+# 5. hlth_rs_physreg — physicians NUTS-2 (anchor to cms)
+<#PhysObs>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT freq, unit, geo, time_period, obs_value, obs_flag
+        FROM hlth_rs_physreg
+        WHERE obs_value IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/hlth_rs_physreg/{unit}/{geo}/{time_period}" ;
+        rr:class qb:Observation
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate qb:dataSet ;
+        rr:object estat:ds_hlth_rs_physreg
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:freq ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/freq/{freq}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:refArea ;
+        rr:objectMap [ rr:template "http://data.europa.eu/nuts/code/{geo}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-dimension:timePeriod ;
+        rr:objectMap [ rr:column "time_period" ; rr:datatype xsd:gYear ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-attribute:unitMeasure ;
+        rr:objectMap [ rr:template "https://ec.europa.eu/eurostat/vocab/unit/{unit}" ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate sdmx-measure:obsValue ;
+        rr:objectMap [ rr:column "obs_value" ; rr:datatype xsd:decimal ]
+    ] .
+
+<#PhysFlag>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT unit, geo, time_period, obs_flag
+        FROM hlth_rs_physreg
+        WHERE obs_value IS NOT NULL AND obs_flag IS NOT NULL
+    """ ] ;
+    rr:subjectMap [
+        rr:template "https://ec.europa.eu/eurostat/data/hlth_rs_physreg/{unit}/{geo}/{time_period}"
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate estat:obsFlag ;
+        rr:objectMap [ rr:column "obs_flag" ; rr:datatype xsd:string ]
+    ] .
+
+# 6. The SDMX code lists — SKOS, mapped relationally
+# Why the code lists are mapped although they are available as a SKOS
+#    ontology
+# ontology/codelist_*.ttl contains the same 2,658 concepts including
+# skos:prefLabel (en/de/fr), skos:notation and skos:inScheme, and these
+# files are passed to Ontop as ontology. Ontop 5.4.0, however, returns
+# nothing from them: SKOS annotation and mapping properties lie outside of
+# OWL 2 QL and are silently discarded by the reasoner. Cross-checked on the
+# running endpoint: `?a skos:prefLabel ?b` -> 0 hits for 2,658 declared
+# concepts. The same class of error as an empty lookup table: silent, and
+# not caught by entity count checks.
+#
+# The code lists are the key to the cube dimensions (siec, unit, age, sex,
+# plant_tec, operator, nrg_bal, freq, obs_flag) — without them every
+# dimension IRI is an opaque string. They are therefore additionally kept
+# relationally (tables codelist/codelist_label, generated from the same TTL
+# files, mapping/load_codelists.py) and mapped here.
+# The TTL files remain the publishable SKOS artefact.
+#
+# Not mapped: the GEO code list. The geo dimension deliberately resolves to
+# the NUTS IRIs of eu_vocabularies — foreign IRIs that are resolved
+# elsewhere in the data space. That is the federation anchor, not a missing
+# mapping.
+
+# The concepts themselves
+# concept_iri is a complete IRI from the source -> rr:column + rr:termType
+# rr:IRI. Never rr:template "{concept_iri}": a template with exactly one
+# placeholder silently turns it into a relative IRI behind
+# http://example.com/base/.
+<#CodelistConcept>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT concept_iri, notation, scheme_iri
+        FROM codelist
+        WHERE kind = 'Concept'
+    """ ] ;
+    rr:subjectMap [
+        rr:column "concept_iri" ; rr:termType rr:IRI ;
+        rr:class skos:Concept
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:inScheme ;
+        rr:objectMap [ rr:column "scheme_iri" ; rr:termType rr:IRI ]
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+# The ConceptSchemes
+<#CodelistScheme>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT concept_iri, notation
+        FROM codelist
+        WHERE kind = 'ConceptScheme'
+    """ ] ;
+    rr:subjectMap [
+        rr:column "concept_iri" ; rr:termType rr:IRI ;
+        rr:class skos:ConceptScheme
+    ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:notation ;
+        rr:objectMap [ rr:column "notation" ; rr:datatype xsd:string ]
+    ] .
+
+# no skos:broader
+# The Eurostat SDMX code lists are flat (no Parent element in any of the nine
+# lists), so codelist.broader_iri is NULL for every row and no skos:broader
+# TriplesMap is defined. Totals (e.g. SIEC total, RA000) are codes of their
+# own and are not linked to their parts.
+
+# The labels, one TriplesMap per language
+# rr:language is a constant language tag per TriplesMap. A language tag from
+# a column does not exist in R2RML (rr:languageColumn is RML, not
+# R2RML) — hence three TriplesMaps, each with its own WHERE lang = '...'.
+<#CodelistLabelEn>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT concept_iri, label FROM codelist_label WHERE lang = 'en'
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:language "en" ]
+    ] .
+
+<#CodelistLabelDe>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT concept_iri, label FROM codelist_label WHERE lang = 'de'
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:language "de" ]
+    ] .
+
+<#CodelistLabelFr>
+    rr:logicalTable [ rr:sqlQuery """
+        SELECT concept_iri, label FROM codelist_label WHERE lang = 'fr'
+    """ ] ;
+    rr:subjectMap [ rr:column "concept_iri" ; rr:termType rr:IRI ] ;
+    rr:predicateObjectMap [
+        rr:predicate skos:prefLabel ;
+        rr:objectMap [ rr:column "label" ; rr:language "fr" ]
+    ] .

@@ -1,0 +1,158 @@
+@prefix cx: <https://catenax.example.org/ontology/ext#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: Transmission Pass
+# comment: The transmission passport corresponds to the digital product passport information required by the proposed Ecodesign Regulation (ESPR-2022) and describes the data that is collected and available during the lifespan of a transmission.
+cx:TransmissionPass a owl:Class ;
+    cx:additionalInformation xsd:string ;
+    cx:co2FootprintTotal xsd:double ;
+    cx:cobalt xsd:double ;
+    cx:criticalRawMaterial xsd:string ;
+    cx:dataMatrixCode xsd:string ;
+    cx:diameter xsd:double ;
+    cx:driveType xsd:string ;
+    cx:electricPerformance xsd:string ;
+    cx:expectedLifespan xsd:double ;
+    cx:height xsd:double ;
+    cx:length xsd:double ;
+    cx:lithium xsd:double ;
+    cx:manufacturerId xsd:string ;
+    cx:nickel xsd:double ;
+    cx:oilCapacity xsd:double ;
+    cx:oilType xsd:string ;
+    cx:power xsd:double ;
+    cx:productDescription xsd:string ;
+    cx:productStatusValue xsd:string ;
+    cx:productType xsd:string ;
+    cx:ratio xsd:double ;
+    cx:remanufacturingDate xsd:dateTime ;
+    cx:serviceHistory xsd:dateTime ;
+    cx:speedResistanceGear xsd:string ;
+    cx:speedResistanceSpeed xsd:double ;
+    cx:spreading xsd:double ;
+    cx:standardGearRatioGear xsd:string ;
+    cx:substanceOfConcern xsd:string ;
+    cx:torque xsd:double ;
+    cx:torqueConverter xsd:string ;
+    cx:warrantyPeriod xsd:double ;
+    cx:weight xsd:double ;
+    cx:width xsd:double ;
+    cx:hasCrossSectoralStandard cx:CrossSectoralStandard ;
+    cx:hasOtherSubstance cx:RecyclateSubstance ;
+    cx:hasPassportLocalIdentifier cx:PassportLocalIdentifier ;
+    cx:hasProductOrSectorSpecificRule cx:ProductOrSectorSpecificRule ;
+    cx:hasSparePartSupplier cx:SparePartSupplier ;
+    cx:hasTransmissionPassDocument cx:TransmissionPassDocument .
+
+# cx:additionalInformation
+#   label: Additional Information
+#   comment: Open field for additional information such as a link.
+# cx:co2FootprintTotal
+#   label: CO2 Footprint Total
+#   comment: The total carbon footprint of the transmission, calculated as kg of carbon dioxide equivalent.
+# cx:cobalt
+#   label: Cobalt
+#   comment: Percentage of the recyclate content of cobalt.
+# cx:criticalRawMaterial
+#   label: Critical
+#   comment: The list of critical raw materials in the product (CRM) which is specified by EU.
+# cx:dataMatrixCode
+#   label: Data Matrix Code
+#   comment: Data Matrix Code (DMC) link to the public of the transmission as specified in section 31 / page 26.
+# cx:diameter
+#   label: diameter
+#   comment: Diameter of the item.
+# cx:driveType
+#   label: Drive Type
+#   comment: The type of transmission drive (combustion engine, hybrid drive or purely electric drive).
+# cx:electricPerformance
+#   label: Electric Performance
+#   comment: The electric machine performance (the operating characteristics of the electric motor). Values are the kilowatt, volt and newtonmetre. An example could be 22 kW; 49 V and 150 Nm.
+# cx:expectedLifespan
+#   label: Expected Lifespan
+#   comment: Expected transmission lifespan.
+# cx:height
+#   label: height
+#   comment: Height of the item is describing a business requirement.
+# cx:length
+#   label: length
+#   comment: Length of the item is describing a business requirement.
+# cx:lithium
+#   label: Lithium
+#   comment: Percentage of the recyclate content of lithium.
+# cx:manufacturerId
+#   label: Manufacturer Id
+#   comment: The main manufacturer, if different from the passport owner.
+# cx:nickel
+#   label: Nickel
+#   comment: Percentage of the recyclate content of nickel.
+# cx:oilCapacity
+#   label: Oil Capacity
+#   comment: The recomended oil volume in the transmission.
+# cx:oilType
+#   label: Oil Type
+#   comment: The suitable type of the oil for the transmission.
+# cx:power
+#   label: Power
+#   comment: The maximum power in kilowatt (the operating characteristics of the transmission).
+# cx:productDescription
+#   label: product description
+#   comment: The description of the product on the marketplace.
+# cx:productStatusValue
+#   label: Product Status Value
+#   comment: Status of the transmission as first life or second life.
+# cx:productType
+#   label: type
+#   comment: type of the battery
+# cx:ratio
+#   label: Ratio
+#   comment: The ratio in the respective gear (ratio between transmission input speed and transmission output speed).
+# cx:remanufacturingDate
+#   label: Remanufacturing Date
+#   comment: Date of the (re-)manufacturing
+# cx:serviceHistory
+#   label: Service History
+#   comment: The dates of putting the transmission into service (service history).
+# cx:speedResistanceGear
+#   label: speed resistance gear
+# cx:speedResistanceSpeed
+#   label: speed resistance speed
+# cx:spreading
+#   label: Spreading
+#   comment: The transmission spreading coefficient. The ratio between the smallest (shortest gear) and the largest (longest gear) ratio.
+# cx:standardGearRatioGear
+#   label: standard gear ratio gear
+# cx:substanceOfConcern
+#   label: Substances of Concern
+#   comment: List of substances of concern. The name of the substances of concern present in the product. For example Lead; Cadmium; Dibortrioxide.
+# cx:torque
+#   label: Torque Performance
+#   comment: The maximum input torque in newton meters (the operating characteristics of the transmission).
+# cx:torqueConverter
+#   label: Torque Converter
+#   comment: A list of the used transmission damper technology (depending on the transmission type). For example NW 200 TTD and NW 200 ZDW
+# cx:warrantyPeriod
+#   label: warranty period
+#   comment: Commercial warranty period of the battery is describing a regulatory requirement.
+# cx:weight
+#   label: weight
+#   comment: Weight of the item is describing a regulatory requirement.
+# cx:width
+#   label: width
+#   comment: Width of the item is describing a business requirement.
+# cx:hasCrossSectoralStandard
+#   label: has cross sectoral standard
+#   comment: Discloses the cross-sectoral standards applied for calculating or allocating GHG (Greenhouse Gas) emissions as specified by the WBCSD (World Business Council for Sustainable Development) Pathfinder initiative.
+# cx:hasOtherSubstance
+#   label: has other substance
+#   comment: Details for the other optional substances.
+# cx:hasPassportLocalIdentifier
+#   label: has passport local identifier
+# cx:hasProductOrSectorSpecificRule
+#   label: has product or sector specific rule
+# cx:hasSparePartSupplier
+#   label: has spare part supplier
+#   comment: Details of the spare parts and suppliers of replacement parts / spare parts.
+# cx:hasTransmissionPassDocument
+#   label: has transmission pass document

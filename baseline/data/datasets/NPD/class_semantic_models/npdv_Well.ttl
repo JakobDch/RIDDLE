@@ -1,0 +1,11 @@
+@prefix n11: <http://www.ifomis.org/bfo/1.1#> .
+@prefix npdv: <http://sws.ifi.uio.no/vocab/npd-v2#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix snap: <http://www.ifomis.org/bfo/1.1/snap#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# every npdv:Well is also a: n11:Entity, snap:Continuant
+npdv:Well a owl:Class ;
+    npdv:dateSyncNPD xsd:date ;
+    npdv:name xsd:string ;
+    npdv:wellType xsd:string .

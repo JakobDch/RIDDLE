@@ -1,0 +1,233 @@
+@prefix cms: <https://data.cms.gov/ontology/medicare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix syn: <https://synthetichealth.github.io/synthea/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# label: inpatient provider annual summary
+# comment: Aggregate of inpatient care for one provider in one data year (cms:dataYear), distinct from an individual claim in that it sums all cases of a hospital. It carries three separate amount fields for the same episode of care: submittedCoveredCharge (the billed list price), totalPayment (the amount actually paid, including co-payments), and medicarePayment (the portion covered by Medicare); the three can differ by large factors.
+cms:InpatientProviderSummary a owl:Class ;
+    cms:addressLine1 xsd:string ;
+    cms:amount xsd:double ;
+    cms:asianPacificIslanderBeneficiaries xsd:integer ;
+    cms:averageAge xsd:double ;
+    cms:averageRiskScore xsd:double ;
+    cms:beneficiaries65To74 xsd:integer ;
+    cms:beneficiaries75To84 xsd:integer ;
+    cms:beneficiariesOver84 xsd:integer ;
+    cms:beneficiariesUnder65 xsd:integer ;
+    cms:blackBeneficiaries xsd:integer ;
+    cms:ccn xsd:string ;
+    cms:city xsd:string ;
+    cms:dataYear xsd:integer ;
+    cms:dualEligibleBeneficiaries xsd:integer ;
+    cms:femaleBeneficiaries xsd:integer ;
+    cms:hispanicBeneficiaries xsd:integer ;
+    cms:maleBeneficiaries xsd:integer ;
+    cms:medicareOnlyBeneficiaries xsd:integer ;
+    cms:medicarePayment xsd:double ;
+    cms:nativeAmericanBeneficiaries xsd:integer ;
+    cms:otherRaceBeneficiaries xsd:integer ;
+    cms:rucaCode xsd:string ;
+    cms:rucaDescription xsd:string ;
+    cms:shareWithAdhdOthcd xsd:double ;
+    cms:shareWithAfib xsd:double ;
+    cms:shareWithAlcoholDrug xsd:double ;
+    cms:shareWithAlzNonalzdem xsd:double ;
+    cms:shareWithAnxiety xsd:double ;
+    cms:shareWithArthritis xsd:double ;
+    cms:shareWithAsthma xsd:double ;
+    cms:shareWithBipolar xsd:double ;
+    cms:shareWithCancer6 xsd:double ;
+    cms:shareWithCkd xsd:double ;
+    cms:shareWithCopd xsd:double ;
+    cms:shareWithDepression xsd:double ;
+    cms:shareWithDiabetes xsd:double ;
+    cms:shareWithHfNonihd xsd:double ;
+    cms:shareWithHyperlipidemia xsd:double ;
+    cms:shareWithHypertension xsd:double ;
+    cms:shareWithIschemicheart xsd:double ;
+    cms:shareWithMood xsd:double ;
+    cms:shareWithOsteoporosis xsd:double ;
+    cms:shareWithParkinson xsd:double ;
+    cms:shareWithPd xsd:double ;
+    cms:shareWithPtsd xsd:double ;
+    cms:shareWithSchizoOthpsy xsd:double ;
+    cms:shareWithStrokeTia xsd:double ;
+    cms:shareWithTobacco xsd:double ;
+    cms:state xsd:string ;
+    cms:stateFips xsd:string ;
+    cms:submittedCoveredCharge xsd:double ;
+    cms:totalBeneficiaries xsd:integer ;
+    cms:totalCoveredDays xsd:integer ;
+    cms:totalDays xsd:integer ;
+    cms:totalDischarges xsd:integer ;
+    cms:totalPayment xsd:double ;
+    cms:whiteBeneficiaries xsd:integer ;
+    cms:zipCode xsd:string ;
+    rdfs:label xsd:string ;
+    cms:summaryFor syn:Organization .
+
+# cms:addressLine1
+#   label: address line 1
+# cms:amount
+#   label: monetary amount
+#   comment: Umbrella property — never populated directly.
+# cms:asianPacificIslanderBeneficiaries
+#   label: number of Asian Pacific Islander beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:averageAge
+#   label: average beneficiary age
+# cms:averageRiskScore
+#   label: average HCC risk score
+# cms:beneficiaries65To74
+#   label: number of beneficiaries aged 65 to 74
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:beneficiaries75To84
+#   label: number of beneficiaries aged 75 to 84
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:beneficiariesOver84
+#   label: number of beneficiaries over 84
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:beneficiariesUnder65
+#   label: number of beneficiaries under 65
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:blackBeneficiaries
+#   label: number of Black or African American beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:ccn
+#   label: CMS certification number
+#   comment: The CCN (CMS Certification Number), the key linking enrollment and care aggregate records.
+# cms:city
+#   label: city
+# cms:dataYear
+#   label: data year
+#   comment: Calendar year of the inpatient stays that the summary aggregates.
+# cms:dualEligibleBeneficiaries
+#   label: number of beneficiaries eligible for Medicare and Medicaid
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:femaleBeneficiaries
+#   label: number of female beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:hispanicBeneficiaries
+#   label: number of Hispanic beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:maleBeneficiaries
+#   label: number of male beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:medicareOnlyBeneficiaries
+#   label: number of beneficiaries eligible for Medicare only
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:medicarePayment
+#   label: Medicare payment amount
+# cms:nativeAmericanBeneficiaries
+#   label: number of American Indian or Alaska Native beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:otherRaceBeneficiaries
+#   label: number of beneficiaries of other or unknown race
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:rucaCode
+#   label: rural-urban commuting area code
+# cms:rucaDescription
+#   label: rural-urban commuting area
+# cms:shareWithAdhdOthcd
+#   label: share of beneficiaries with ADHD and other conduct disorders
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithAfib
+#   label: share of beneficiaries with atrial fibrillation
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithAlcoholDrug
+#   label: share of beneficiaries with alcohol and drug use disorders
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithAlzNonalzdem
+#   label: share of beneficiaries with Alzheimer's disease and related dementia
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithAnxiety
+#   label: share of beneficiaries with anxiety disorders
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithArthritis
+#   label: share of beneficiaries with rheumatoid arthritis and osteoarthritis
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithAsthma
+#   label: share of beneficiaries with asthma
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithBipolar
+#   label: share of beneficiaries with bipolar disorder
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithCancer6
+#   label: share of beneficiaries with cancer (six types combined)
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithCkd
+#   label: share of beneficiaries with chronic kidney disease
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithCopd
+#   label: share of beneficiaries with chronic obstructive pulmonary disease
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithDepression
+#   label: share of beneficiaries with depression
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithDiabetes
+#   label: share of beneficiaries with diabetes
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithHfNonihd
+#   label: share of beneficiaries with heart failure and non-ischemic heart disease
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithHyperlipidemia
+#   label: share of beneficiaries with hyperlipidemia
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithHypertension
+#   label: share of beneficiaries with hypertension
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithIschemicheart
+#   label: share of beneficiaries with ischemic heart disease
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithMood
+#   label: share of beneficiaries with major depressive and mood disorders
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithOsteoporosis
+#   label: share of beneficiaries with osteoporosis
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithParkinson
+#   label: share of beneficiaries with Parkinson's disease
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithPd
+#   label: share of beneficiaries with personality disorders
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithPtsd
+#   label: share of beneficiaries with post-traumatic stress disorder
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithSchizoOthpsy
+#   label: share of beneficiaries with schizophrenia and other psychotic disorders
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithStrokeTia
+#   label: share of beneficiaries with stroke and transient ischemic attack
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:shareWithTobacco
+#   label: share of beneficiaries with tobacco use
+#   comment: Fraction between 0 and 1 of the provider's Medicare beneficiaries with this chronic condition.
+# cms:state
+#   label: state
+# cms:stateFips
+#   label: state FIPS code
+# cms:submittedCoveredCharge
+#   label: total submitted covered charges
+#   comment: Submitted covered charge, the billed list price, which is typically a multiple of the amount actually paid.
+# cms:totalBeneficiaries
+#   label: total beneficiaries
+# cms:totalCoveredDays
+#   label: total covered days
+#   comment: Days of stay covered by Medicare.
+# cms:totalDays
+#   label: total days
+# cms:totalDischarges
+#   label: total discharges
+# cms:totalPayment
+#   label: total payment amount
+# cms:whiteBeneficiaries
+#   label: number of non-Hispanic white beneficiaries
+#   comment: Count of distinct Medicare beneficiaries; CMS leaves counts below 11 empty.
+# cms:zipCode
+#   label: ZIP code
+# cms:summaryFor
+#   label: summary for hospital
+#   comment: Links the summary to the provider via the CCN (CMS Certification Number).

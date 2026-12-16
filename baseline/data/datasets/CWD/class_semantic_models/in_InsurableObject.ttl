@@ -1,0 +1,10 @@
+@prefix in: <http://data.world/schema/insurance/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# label: Insurable Object
+# comment: An object (e.g. a building) that can be insured.
+in:InsurableObject a owl:Class ;
+    in:hasLocation in:Location .
+
+# in:hasLocation
+#   label: has location
